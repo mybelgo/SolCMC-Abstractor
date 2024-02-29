@@ -1,0 +1,59 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/RefrigeratedTransportation.sol
+Ruta archivos salidas: resultados/azure/corregidos/RefrigeratedTransportation_explorativo
+
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: IngestTelemetry(int humidity, int temperature, uint timestamp)
+ Precondición: (State != StateType.Completed && State != StateType.OutOfCompliance)
+
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: (State != StateType.Completed && State != StateType.OutOfCompliance)
+
+ Función: Complete()
+ Precondición: (State == StateType.InTransit)
+
+Explorando desde (inicio)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      CHC SMT: (8 consultas)
+        (inicio) ---_constructor_--> (IngestTelemetry-TransferResponsibility)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.1050267219543457
+
+Explorando desde (IngestTelemetry-TransferResponsibility)
+ Explorando mediante ---IngestTelemetry-->
+ Explorando mediante ---TransferResponsibility-->
+ Consultando transiciones
+      CHC SMT: (16 consultas)
+        (IngestTelemetry-TransferResponsibility) ---IngestTelemetry--> (IngestTelemetry-TransferResponsibility)
+        (IngestTelemetry-TransferResponsibility) ---IngestTelemetry--> ()
+        (IngestTelemetry-TransferResponsibility) ---TransferResponsibility--> (IngestTelemetry-TransferResponsibility-Complete)
+        (3 confirmadas, 13 descartadas, 0 sin decidir)
+      Tiempo consultando: 14.373362302780151
+
+Explorando desde ()
+ Consultando transiciones
+
+Explorando desde (IngestTelemetry-TransferResponsibility-Complete)
+ Explorando mediante ---IngestTelemetry-->
+ Explorando mediante ---TransferResponsibility-->
+ Explorando mediante ---Complete-->
+ Consultando transiciones
+      CHC SMT: (24 consultas)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (IngestTelemetry-TransferResponsibility-Complete)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> ()
+        (IngestTelemetry-TransferResponsibility-Complete) ---TransferResponsibility--> (IngestTelemetry-TransferResponsibility-Complete)
+        (IngestTelemetry-TransferResponsibility-Complete) ---Complete--> ()
+        (4 confirmadas, 20 descartadas, 0 sin decidir)
+      Tiempo consultando: 266.2562954425812
+
+
+Tiempo (segundos): 282.7354826927185
+Digrafo guardado en resultados/azure/corregidos/RefrigeratedTransportation_explorativo/abstraccion.dot[.pdf]

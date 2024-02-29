@@ -1,0 +1,51 @@
+
+Ruta archivo contrato: contratos/azure/originales/RoomThermostat.sol
+Ruta archivos salidas: resultados/azure/originales/RoomThermostat_explorativo
+
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: StartThermostat()
+ Precondición: (State == StateType.Created)
+
+ Función: SetTargetTemperature(int targetTemperature)
+ Precondición: (State == StateType.InUse)
+
+ Función: SetMode(ModeEnum mode)
+ Precondición: (State == StateType.InUse)
+
+Explorando desde (inicio)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      CHC SMT: (8 consultas)
+        (inicio) ---_constructor_--> (SetTargetTemperature-SetMode)
+        (inicio) ---_constructor_--> (StartThermostat)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8820295333862305
+
+Explorando desde (SetTargetTemperature-SetMode)
+ Explorando mediante ---SetTargetTemperature-->
+ Explorando mediante ---SetMode-->
+ Consultando transiciones
+      CHC SMT: (16 consultas)
+        (SetTargetTemperature-SetMode) ---SetTargetTemperature--> (SetTargetTemperature-SetMode)
+        (SetTargetTemperature-SetMode) ---SetMode--> (SetTargetTemperature-SetMode)
+        (2 confirmadas, 14 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.813403129577637
+
+Explorando desde (StartThermostat)
+ Explorando mediante ---StartThermostat-->
+ Consultando transiciones
+      CHC SMT: (8 consultas)
+        (StartThermostat) ---StartThermostat--> (SetTargetTemperature-SetMode)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.105409860610962
+
+
+Tiempo (segundos): 13.801599740982056
+Digrafo guardado en resultados/azure/originales/RoomThermostat_explorativo/abstraccion.dot[.pdf]

@@ -1,0 +1,114 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/SimpleMarketplace.sol
+Ruta archivos salidas: resultados/azure/corregidos/SimpleMarketplace_optimizando
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: MakeOffer(int offerPrice)
+ Precondición: (State == StateType.ItemAvailable)
+
+ Función: Reject()
+ Precondición: (State == StateType.OfferPlaced)
+
+ Función: AcceptOffer()
+ Precondición: (State == StateType.OfferPlaced)
+
+Explorando desde (inicio)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (inicio) ---_constructor_--> (MakeOffer habilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7804384231567383
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.23659729957580566
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (MakeOffer)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.38623952865600586
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (inicio) ---_constructor_--> (MakeOffer)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6030087471008301
+
+Explorando desde (MakeOffer)
+ Explorando mediante ---MakeOffer-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (MakeOffer) ---MakeOffer--> (Reject habilitada)
+        (MakeOffer) ---MakeOffer--> (AcceptOffer habilitada)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9190289974212646
+   MakeOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.28892016410827637
+   Reject siempre habilitada
+   AcceptOffer siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (Reject-AcceptOffer)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.726809024810791
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (MakeOffer) ---MakeOffer--> (Reject-AcceptOffer)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7462220191955566
+
+Explorando desde (Reject-AcceptOffer)
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (Reject-AcceptOffer) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9461710453033447
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.23754072189331055
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---AcceptOffer-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.33739423751831055
+   MakeOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0831103324890137
+ Consultando transiciones
+      CHC SMT: (2 consultas)
+        (Reject-AcceptOffer) ---Reject--> (MakeOffer)
+        (Reject-AcceptOffer) ---AcceptOffer--> ()
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.490924596786499
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 8.78606367111206
+Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_optimizando/abstraccion.dot[.pdf]

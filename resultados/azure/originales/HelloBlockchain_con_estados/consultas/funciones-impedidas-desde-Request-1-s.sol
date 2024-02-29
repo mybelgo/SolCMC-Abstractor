@@ -1,0 +1,50 @@
+contract HelloBlockchain {
+	enum StateType {Request, Respond}
+	
+	StateType public State;
+	address public Requestor;
+	address public Responder;
+	
+	string public RequestMessage;
+	string public ResponseMessage;
+	
+	
+	function _constructor_(string memory message) el_constructor public {
+		Requestor = msg.sender;
+		RequestMessage = message;
+		State = StateType.Request;
+	}
+	
+	
+	function SendRequest(string memory requestMessage) public {
+		if (Requestor != msg.sender) { revert(); }
+		
+		RequestMessage = requestMessage;
+		State = StateType.Request;
+	}
+	
+	
+	function SendResponse(string memory responseMessage) public {
+		Responder = msg.sender;
+		ResponseMessage = responseMessage;
+		State = StateType.Respond;
+	}
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0() consulta public {
+		// (Request) -----> (SendRequest habilitada)
+		require(State == StateType.Request);
+		assert(!(true || true));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
+		// (Request) -----> (SendResponse habilitada)
+		require(State == StateType.Request);
+		assert(!(true || true));  // Consulta 1
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}

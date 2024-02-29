@@ -1,0 +1,241 @@
+
+Ruta archivo contrato: contratos/smartpulse/SimpleAuction.sol
+Ruta archivos salidas: resultados/smartpulse/SimpleAuction_optimizando
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: bid()
+ Precondición: (block_timestamp <= auctionEndTime())
+ (es pagable)
+
+ Función: withdraw()
+ Precondición: true || true
+
+ Función: auctionEnd()
+ Precondición: (block_timestamp >= auctionEndTime()) && (!ended)
+
+Explorando desde (inicio)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (inicio) ---_constructor_--> (bid habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4819607734680176
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.27878832817077637
+   bid siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (bid-withdraw)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.365007162094116
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (inicio) ---_constructor_--> (bid-withdraw)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8169815540313721
+
+Explorando desde (bid-withdraw)
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (bid-withdraw) ---bid--> (bid habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 20.348442316055298
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9276111125946045
+   bid siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (bid-withdraw) ---withdraw--> (bid habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 31.81296396255493
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0227808952331543
+   bid siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (bid-withdraw) ---_tiempo_--> (bid habilitada)
+        (bid-withdraw) ---_tiempo_--> (auctionEnd habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.6755945682525635
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (bid-withdraw) ---_tiempo_--> (bid deshabilitada)
+        (bid-withdraw) ---_tiempo_--> (auctionEnd deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.870770454406738
+Buscando estados inalcanzables
+      CHC SMT: (3 consultas)
+        (⊤) -----> (bid-withdraw-auctionEnd)
+        (⊤) -----> (withdraw-auctionEnd)
+        (⊤) -----> (withdraw)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.664182424545288
+ Consultando transiciones
+      CHC SMT: (6 consultas)
+        (bid-withdraw) ---bid--> (bid-withdraw)
+        (bid-withdraw) ---withdraw--> (bid-withdraw)
+        (bid-withdraw) ---_tiempo_--> (bid-withdraw-auctionEnd)
+        (bid-withdraw) ---_tiempo_--> (withdraw-auctionEnd)
+        (bid-withdraw) ---_tiempo_--> (bid-withdraw)
+        (bid-withdraw) ---_tiempo_--> (withdraw)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 36.9019250869751
+
+Explorando desde (bid-withdraw-auctionEnd)
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (bid-withdraw-auctionEnd) ---bid--> (bid habilitada)
+        (bid-withdraw-auctionEnd) ---bid--> (auctionEnd habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0893046855926514
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 36.822357177734375
+   bid siempre habilitada
+   auctionEnd siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (bid-withdraw-auctionEnd) ---withdraw--> (bid habilitada)
+        (bid-withdraw-auctionEnd) ---withdraw--> (auctionEnd habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8720455169677734
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.689584016799927
+   bid siempre habilitada
+   auctionEnd siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---auctionEnd-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (bid-withdraw-auctionEnd) ---auctionEnd--> (bid habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0785257816314697
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.29891085624694824
+   bid siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (bid-withdraw-auctionEnd) ---_tiempo_--> (auctionEnd habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8338878154754639
+   bid siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.30858373641967773
+   auctionEnd siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (4 consultas)
+        (bid-withdraw-auctionEnd) ---bid--> (bid-withdraw-auctionEnd)
+        (bid-withdraw-auctionEnd) ---withdraw--> (bid-withdraw-auctionEnd)
+        (bid-withdraw-auctionEnd) ---auctionEnd--> (bid-withdraw)
+        (bid-withdraw-auctionEnd) ---_tiempo_--> (withdraw-auctionEnd)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.029815673828125
+
+Explorando desde (withdraw-auctionEnd)
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (withdraw-auctionEnd) ---withdraw--> (auctionEnd habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 19.37292790412903
+   bid siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.515897750854492
+   auctionEnd siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---auctionEnd-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.39827990531921387
+   bid siempre deshabilitada
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (withdraw-auctionEnd) ---_tiempo_--> (auctionEnd habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.8719260692596436
+   bid siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.30756545066833496
+   auctionEnd siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (3 consultas)
+        (withdraw-auctionEnd) ---withdraw--> (withdraw-auctionEnd)
+        (withdraw-auctionEnd) ---auctionEnd--> (withdraw)
+        (withdraw-auctionEnd) ---_tiempo_--> (withdraw-auctionEnd)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.221872568130493
+
+Explorando desde (withdraw)
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.153991937637329
+   bid siempre deshabilitada
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4178314208984375
+   bid siempre deshabilitada
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (2 consultas)
+        (withdraw) ---withdraw--> (withdraw)
+        (withdraw) ---_tiempo_--> (withdraw)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.666224718093872
+
+
+Tiempo (segundos): 242.12469267845154
+Digrafo guardado en resultados/smartpulse/SimpleAuction_optimizando/abstraccion.dot[.pdf]

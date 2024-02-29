@@ -1,0 +1,53 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/SimpleMarketplace.sol
+Ruta archivos salidas: resultados/azure/corregidos/SimpleMarketplace_explorativo
+
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: MakeOffer(int offerPrice)
+ Precondición: (State == StateType.ItemAvailable)
+
+ Función: Reject()
+ Precondición: (State == StateType.OfferPlaced)
+
+ Función: AcceptOffer()
+ Precondición: (State == StateType.OfferPlaced)
+
+Explorando desde (inicio)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      CHC SMT: (8 consultas)
+        (inicio) ---_constructor_--> (MakeOffer)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0971105098724365
+
+Explorando desde (MakeOffer)
+ Explorando mediante ---MakeOffer-->
+ Consultando transiciones
+      CHC SMT: (8 consultas)
+        (MakeOffer) ---MakeOffer--> (Reject-AcceptOffer)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0453896522521973
+
+Explorando desde (Reject-AcceptOffer)
+ Explorando mediante ---Reject-->
+ Explorando mediante ---AcceptOffer-->
+ Consultando transiciones
+      CHC SMT: (16 consultas)
+        (Reject-AcceptOffer) ---Reject--> (MakeOffer)
+        (Reject-AcceptOffer) ---AcceptOffer--> ()
+        (2 confirmadas, 14 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.275783061981201
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 14.419283390045166
+Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_explorativo/abstraccion.dot[.pdf]

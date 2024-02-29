@@ -1,7 +1,7 @@
 import os, sys, json
-from preparador_contratos import *
-from consultador_transiciones import *
-from tipos import *
+from preparador_contratos import preparar_contrato, obtener_funciones_mutadadoras
+from consultador_transiciones import consultar_transiciones, negar, registro
+from tipos import Estado, Transición
 import time
 import graphviz
 from itertools import combinations
@@ -9,200 +9,382 @@ from itertools import combinations
 
 
 def generar_abstraccion():
-    print()
+    global ruta_contrato_preparado, motores
     
     # Procesar argumentos de entrada
-    ruta_archivo = sys.argv[1]
-    print("Ruta archivo:", ruta_archivo)
+    ruta_archivo_contrato = sys.argv[1]
+    ruta_archivos_salidas = sys.argv[2]
+    try: os.makedirs(f"{ruta_archivos_salidas}/consultas")
+    except FileExistsError: pass
+    registro("")
+    registro(f"Ruta archivo contrato: {ruta_archivo_contrato}")
+    registro(f"Ruta archivos salidas: {ruta_archivos_salidas}")
     
-    ruta_salidas = sys.argv[2]
-    print("Ruta salidas:", ruta_salidas)
+    generación_explorativa = "--generación-explorativa" in sys.argv
+    buscar_estado_inalcanzable = "--buscar-estado-inalcanzable" in sys.argv
+    buscar_habilitación_obligada = "--buscar-habilitación-obligada" in sys.argv
+    buscar_habilitación_impedida = "--buscar-habilitación-impedida" in sys.argv
+    buscar_precondición_tautológica = "--buscar-precondición-tautológica" in sys.argv
+    utilizar_estados_predefinidos = "--utilizar-estados-predefinidos" in sys.argv
+    buscar_funciones_impedidas = utilizar_estados_predefinidos and "--buscar-funciones-impedidas" in sys.argv
+    verificar_estados_disjuntos = utilizar_estados_predefinidos and "--verificar-estados-disjuntos" in sys.argv
+    verificar_estados_completos = utilizar_estados_predefinidos and "--verificar-estados-completos" in sys.argv
+    motores = [('s',0)]
+    if "--motores" in sys.argv:
+        motores = []
+        i = sys.argv.index("--motores")+1
+        while i < len(sys.argv):
+            motores.append((str(sys.argv[i]), int(sys.argv[i+1])))
+            i += 2
     
-    try: os.makedirs(os.path.join(ruta_salidas, "consultas"))
-    except FileExistsError:  pass
+    if utilizar_estados_predefinidos:
+        registro(f"Ruta estados predefinidos: {sys.argv[3]}")
+        datos = json.load(open(sys.argv[3]))
+        estados_predefinidos = [Estado(e["nombre"], e["condicion"]) for e in datos]
+        for estado in estados_predefinidos:
+            registro("")
+            registro(f" Estado: {estado.nombre}")
+            registro(f"   Condición: {estado.condición}")
+    registro("")
     
-    con_estados_manuales = len(sys.argv) > 4 and sys.argv[3] == "--estados-manuales"
-    if (con_estados_manuales):
-        ruta_estados_manuales = sys.argv[4]
-        print("Ruta estados manuales:", ruta_estados_manuales)
-    print()
+    registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
+    registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")
+    registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
+    registro(f"Buscar habilitación impedida: {'sí' if buscar_habilitación_impedida else 'no'}")
+    registro(f"Buscar precondición tautológica: {'sí' if buscar_precondición_tautológica else 'no'}")
+    registro(f"Utilizar estados predefinidos: {'sí' if utilizar_estados_predefinidos else 'no'}")
+    if utilizar_estados_predefinidos:
+        registro(f"  Buscar funciónes impedidas: {'sí' if buscar_funciones_impedidas else 'no'}")
+        registro(f"  Verificar estados completos: {'sí' if verificar_estados_completos else 'no'}")
+        registro(f"  Verificar estados disjuntos: {'sí' if verificar_estados_disjuntos else 'no'}")
+    registro("")
     
-    # Preprocesar contrato para abstraer
-    ruta_archivo_preparado = preparar_contrato(ruta_archivo, ruta_salidas)
-    funciones = obtener_funciones_mutadadoras(ruta_archivo_preparado)
     
-    # Distinguir funciones especiales
-    for funcion in funciones:
-        if funcion.nombre == "_constructor_":
-            constructor = funcion
-        if funcion.nombre == "_tiempo_":
-            tiempo = funcion
     
-    estados = []
-    funciones_deshabilitadas = {}
+    # Adecuar contrato a abstraer y extraer información de funciones
+    ruta_contrato_preparado = preparar_contrato(ruta_archivo_contrato, ruta_archivos_salidas)
+    funciones = obtener_funciones_mutadadoras(ruta_contrato_preparado)
+    función_pasar_tiempo = [f for f in funciones if f.nombre == "_tiempo_"]
+    función_constructora = [f for f in funciones if f.nombre == "_constructor_"][0]
+    funciones_originales = filtrar(filtrar(funciones, función_pasar_tiempo), [función_constructora])
     
-    # Incluir estados según habilitación funcional
-    if not con_estados_manuales:
-        for cardinal in range(len(funciones)):
-            funciones_originales = funciones.copy()
-            funciones_originales.remove(tiempo)
-            funciones_originales.remove(constructor)
-            for habilitadas in combinations(funciones_originales, cardinal):
-                deshabilitadas = [f for f in funciones_originales if f not in habilitadas]
-                estado = generar_estado_desde_habilitacion_funcional(habilitadas, deshabilitadas)
-                estados.append(estado)
-                deshabilitadas.append(constructor)
-                funciones_deshabilitadas[estado] = deshabilitadas
+    registro("Funciónes encontradas:")
+    for función in funciones_originales:
+        registro(f" Función: {función.nombre}({función.argumentos_con_tipos})")
+        registro(f" Precondición: {función.precondición}")
+        if función.es_pagable: registro(" (es pagable)")
+        registro("")
     
-    # Incluir estados definidos manualmente
-    if con_estados_manuales:
-        json_manuales = json.load(open(ruta_estados_manuales))
-        for estado in json_manuales:
-            estado = Estado(estado["nombre"], estado["condicion"])
-            estados.append(estado)
-            funciones_deshabilitadas[estado] = [constructor]
     
-    # Agregar estado inical
-    estado_inicial = Estado("inicio", "!construido")
-    funciones_deshabilitadas[estado_inicial] = funciones.copy()
-    funciones_deshabilitadas[estado_inicial].remove(constructor)
-    
-    explorativo = True
-    
-    # Exponer plan de trabajo
-    print("Construcción explorativa:", "sí" if explorativo else "no")
-    print()
-    for funcion in funciones:
-        if funcion in {constructor, tiempo}: continue
-        print(f"Funcion: {funcion.nombre}({funcion.argumentos_con_tipos})")
-        print(f"  Precondición: {funcion.precondicion}")
-    print()
-    print(f"Estado: (inicio)")
-    for estado in estados:
-        print(f"Estado: ({estado.nombre})")
-        if con_estados_manuales:
-            print(f"  Condición: {estado.condicion}")
-    print()
-    
-    #Temporizar
+    # Iniciar temporizador
     tiempo_inicial = time.time()
     
-    print("Consultando ...")
-    if explorativo:
-        # Mediante una recorrida explorativa, construir la abstracción
-        transiciones_respondidas = construir_explorativamente(
-            funciones, estados, estado_inicial, funciones_deshabilitadas,
-            ruta_archivo_preparado, ruta_salidas)
-    else:
-        transiciones_respondidas = construir_simultaneamente(
-            funciones, estados, funciones_deshabilitadas,
-            ruta_archivo_preparado, ruta_salidas)
+    funciones_tautológicas = []
+    if buscar_precondición_tautológica:
+        funciones_tautológicas = [f for f in funciones if f.precondición == "true || true"]
     
-    #Temporizar
-    tiempo_final = time.time() - tiempo_inicial
-    ruta_archivo_tiempo = os.path.join(ruta_salidas, "tiempo.txt")
-    archivo_preparado = open(ruta_archivo_tiempo, 'w')
-    archivo_preparado.write(str(tiempo_final)+"\n")
-    archivo_preparado.close()
-    print("\nTiempo (segundos):", tiempo_final)
+    funciones_deshabilitables = filtrar(funciones_originales, funciones_tautológicas)
     
-    generar_digrafo(ruta_salidas, transiciones_respondidas)
-
-
-
-def generar_estado_desde_habilitacion_funcional(habilitadas, deshabilitadas):
-    nombre = ",".join([funcion.nombre for funcion in habilitadas])
-    condiciones = [f"({funcion.precondicion})" for funcion in habilitadas]
-    condiciones.extend([f"(!({funcion.precondicion}))" for funcion in deshabilitadas])
-    condicion = " && ".join(condiciones)
-    return Estado(nombre, condicion)
-
-
-def transiciones_salientes(estado_partida, estados_llegada, funciones_transicion):
-    transiciones = []
-    for estado in estados_llegada:
-         for funcion in funciones_transicion:
-            transiciones.append(Transicion(estado_partida, estado, funcion))
-    return transiciones
-
-
-def construir_explorativamente(
-        funciones, estados, estado_inicial, funciones_deshabilitadas,
-        ruta_archivo_preparado, ruta_salidas):
+    funciones_impedidas = {}
+    if utilizar_estados_predefinidos:
+        if verificar_estados_completos:
+            f_verificar_estados_completos(estados_predefinidos)
+        if verificar_estados_disjuntos:
+            f_verificar_estados_disjuntos(estados_predefinidos)
+    elif not buscar_habilitación_obligada and not buscar_habilitación_impedida:
+        estados_habilitación_funcional = []
+        # Precomputar todos los estados candidatos
+        for deshabilitadas in partes(funciones_deshabilitables):
+            habilitadas = filtrar(funciones_originales, deshabilitadas)
+            estado = estado_habilitación_funcional(habilitadas, deshabilitadas, funciones_impedidas)
+            funciones_impedidas[estado].append(función_constructora)
+            estados_habilitación_funcional.append(estado)
+        if buscar_estado_inalcanzable:
+            estados_inalcanzables = f_buscar_estados_inalcanzables(
+                estados_habilitación_funcional, "estados-inalcanzables")
+            estados_habilitación_funcional = filtrar(estados_habilitación_funcional, estados_inalcanzables)
     
+    # Definir estado inicial
+    estado_inicial = Estado("inicio", "!construido")
+    
+    funciones_impedidas[estado_inicial] = filtrar(funciones, [función_constructora])
+    
+    # Generar abstracción
     estados_para_revisar = [estado_inicial]
-    estados_ya_revisados = []
-    transiciones_respondidas = {}
+    if not generación_explorativa:
+        if utilizar_estados_predefinidos:
+            estados_para_revisar.extend(estados_predefinidos)
+        else:
+            estados_para_revisar.extend(estados_habilitación_funcional)
+    estados_ya_revisados = set()
+    transiciones_propuestas = list()
+    transiciones_respondidas = dict()
     
-    while len(estados_para_revisar) > 0:
-        estado_partida = estados_para_revisar.pop()
-        estados_ya_revisados.append(estado_partida)
+    while estados_para_revisar:
+        estado_partida = estados_para_revisar[0]
+        estados_para_revisar = estados_para_revisar[1:]
+        estados_ya_revisados.add(estado_partida)
+        registro(f"Explorando desde ({estado_partida.nombre})")
+        if estado_partida == estado_inicial:
+            funciones_transición = [función_constructora]
+        else:
+            if utilizar_estados_predefinidos:
+                funciones_impedidas[estado_partida] = []
+                if buscar_funciones_impedidas:
+                    registro(" Buscando funciones impedidas")
+                    consultas = []
+                    función_asociada = {}
+                    for función in funciones_originales:
+                        estado_función = Estado(f"{función.nombre} habilitada", función.precondición)
+                        función_asociada[estado_función] = función
+                        consultas.append(Transición(estado_partida, estado_función, None))
+                    respuestas = consultar_transiciones(ruta_contrato_preparado, consultas,
+                        f"funciones-impedidas-desde-{estado_partida.nombre}", motores)
+                    
+                    for consulta in consultas:
+                        if respuestas[consulta] is False:
+                            función_impedida = función_asociada[consulta.estado_llegada]
+                            funciones_impedidas[estado_partida].append(función_impedida)
+                            registro(f"  {función_impedida.nombre} no puede ser invocada")
+            
+            funciones_transición = filtrar(funciones_originales, funciones_impedidas[estado_partida])
+            funciones_transición.extend(función_pasar_tiempo)
         
-        funciones_transicion = [f for f in funciones if f not in funciones_deshabilitadas[estado_partida]]
-        transiciones_propuestas = transiciones_salientes(estado_partida, estados, funciones_transicion)
-        # Pendiente: excluir transiciones a estados con funciones forzosamente deshabilitadas
-        # (el diseño del programa ya está preparado para articular este cambio)
+        transiciones_propuestas_desde_estado = []
+        for función_t in funciones_transición:
+            registro(f" Explorando mediante ---{función_t.nombre}-->")
+            if utilizar_estados_predefinidos:
+                estados_llegada = estados_predefinidos
+            else:
+                if not buscar_habilitación_obligada and not buscar_habilitación_impedida:
+                    estados_llegada = estados_habilitación_funcional
+                else:
+                    estados_llegada = []
+                    
+                    siempre_deshabilitadas = []
+                    if buscar_habilitación_impedida:
+                        siempre_deshabilitadas = f_buscar_habilitación_impedida(
+                            estado_partida, función_t, funciones_deshabilitables,
+                            ruta_contrato_preparado)
+                    
+                    deshabilitables_siempre_habilitadas = []
+                    if buscar_habilitación_obligada:
+                        deshabilitables_siempre_habilitadas = f_buscar_habilitación_obligada(
+                            estado_partida, función_t,
+                            filtrar(funciones_deshabilitables, siempre_deshabilitadas),
+                            ruta_contrato_preparado)
+                    siempre_habilitadas = []
+                    for f in funciones_originales:
+                        if f in funciones_tautológicas or f in deshabilitables_siempre_habilitadas:
+                            siempre_habilitadas.append(f)
+                    
+                    
+                    deshabilitables_dependientes = filtrar(
+                        filtrar(funciones_deshabilitables, siempre_habilitadas), siempre_deshabilitadas)
+                    for deshabilitables_elegidas in partes(deshabilitables_dependientes):
+                        habilitadas = filtrar(
+                            filtrar(funciones_originales, siempre_deshabilitadas), deshabilitables_elegidas)
+                        
+                        deshabilitadas = filtrar(funciones_originales, habilitadas)
+                        
+                        estado = estado_habilitación_funcional(habilitadas, deshabilitadas, funciones_impedidas)
+                        funciones_impedidas[estado].append(función_constructora)
+                        estados_llegada.append(estado)
+                    
+                    if buscar_estado_inalcanzable:
+                        estados_inalcanzables = f_buscar_estados_inalcanzables(
+                            estados_llegada, f"estados-inalcanzables-nuevos-desde-{estado_partida.nombre}")
+                        estados_llegada = filtrar(estados_llegada, estados_inalcanzables)
+            
+            for estado in estados_llegada:
+                transición_propuesta = Transición(estado_partida, estado, función_t)
+                transiciones_propuestas_desde_estado.append(transición_propuesta)
         
-        print(f"Consultando desde ({estado_partida.nombre}):")
-        nombre_archivo = estado_partida.nombre.replace(",","-")
-        transiciones_respondidas_nuevas = consultar_transiciones(
-            ruta_archivo_preparado, transiciones_propuestas,
-            os.path.join(ruta_salidas, f"consultas/desde-{nombre_archivo}.sol"))
-        
-        transiciones_respondidas.update(transiciones_respondidas_nuevas)
-        
-        estados_alcanzados = []
-        for transicion in transiciones_propuestas:
-            respuesta = transiciones_respondidas_nuevas[transicion]
-            if respuesta in {True, None}:
-                if transicion.estado_llegada not in estados_ya_revisados:
-                    if transicion.estado_llegada not in estados_para_revisar:
-                        estados_para_revisar.append(transicion.estado_llegada)
+        if not generación_explorativa:
+            transiciones_propuestas.extend(transiciones_propuestas_desde_estado)
+        else:
+            registro(" Consultando transiciones")
+            transiciones_respondidas_nuevas = consultar_transiciones(
+                ruta_contrato_preparado, transiciones_propuestas_desde_estado,
+                f"desde-{estado_partida.nombre}", motores)
+            
+            transiciones_respondidas.update(transiciones_respondidas_nuevas)
+            
+            estados_alcanzados = []
+            for transición in transiciones_propuestas_desde_estado:
+                respuesta = transiciones_respondidas_nuevas[transición]
+                if respuesta in {True, None}:
+                    if transición.estado_llegada not in estados_ya_revisados:
+                        if transición.estado_llegada not in estados_para_revisar:
+                            estados_para_revisar.append(transición.estado_llegada)
+        registro("")
     
-    return transiciones_respondidas
+    if not generación_explorativa:
+        transiciones_respondidas = consultar_transiciones(
+                ruta_contrato_preparado, transiciones_propuestas, "consultas_simultaneas", motores)
+    
+    # Tomar tiempo y guardar medición
+    tiempo_final = time.time() - tiempo_inicial
+    archivo_tiempo = open(f"{ruta_archivos_salidas}/tiempo.txt", 'w')
+    archivo_tiempo.write(str(tiempo_final)+"\n")
+    archivo_tiempo.close()
+    registro(f"\nTiempo (segundos): {tiempo_final}")
+    
+    # Generar y guardar visualización
+    generar_digrafo(ruta_archivos_salidas, transiciones_respondidas)
+    
 
 
-def construir_simultaneamente(
-        funciones, estados, funciones_deshabilitadas,
-        ruta_archivo_preparado, ruta_salidas):
-    
-    transiciones_respondidas = {}
-    transiciones_propuestas = []
-    
-    for estado in estados:
-        funciones_transicion = [f for f in funciones if f not in funciones_deshabilitadas[estado]]
-        transiciones_propuestas.extend(transiciones_salientes(estado, estados, funciones_transicion))
-    
-    transiciones_respondidas = consultar_transiciones(
-        ruta_archivo_preparado, transiciones_propuestas,
-        os.path.join(ruta_salidas, f"consultas/simultaneas.sol"))
-    
-    return transiciones_respondidas
+def estado_habilitación_funcional(habilitadas, deshabilitadas, funciones_impedidas):
+    nombre = "-".join([función.nombre for función in habilitadas])
+    condiciones = [función.precondición for función in habilitadas]
+    condiciones.extend([negar(función.precondición) for función in deshabilitadas])
+    condición = " && ".join([f"({condición})" for condición in condiciones])
+    estado = Estado(nombre, condición)
+    funciones_impedidas[estado] = list(deshabilitadas)
+    return estado
 
 
 
-def generar_digrafo(ruta_salidas, transiciones_respondidas):
-    dot = graphviz.Digraph()
-    flechas = {}
-
-    for transicion in transiciones_respondidas:
-        respuesta = transiciones_respondidas[transicion]
-        tupla = (transicion.estado_partida.nombre, transicion.estado_llegada.nombre)
-        if respuesta in {True, None}:
-            if not tupla in flechas: flechas[tupla] = []
-        if respuesta == True:
-            flechas[tupla].append(transicion.funcion_tomada.nombre)
-        if respuesta == None:
-            flechas[tupla].append(transicion.funcion_tomada.nombre + "[¿?]")
+def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas):
+    # Agrupar transiciones entre estados iguales
+    etiquetas = {}
+    for transición in transiciones_respondidas:
+        respuesta = transiciones_respondidas[transición]
+        if respuesta is False: continue
+        estados = (transición.estado_partida.nombre, transición.estado_llegada.nombre)
+        if estados not in etiquetas.keys():
+            etiquetas[estados] = []
+        if respuesta is True:
+            etiquetas[estados].append(transición.función_tomada.nombre)
+        if respuesta is None:
+            etiquetas[estados].append(transición.función_tomada.nombre + "[¿?]")
     
-    for flecha in flechas:
+    # Generar el digrafo con tales transiciones
+    dot = graphviz.Digraph()    
+    for flecha in etiquetas:
         dot.edge(
-            flecha[0].replace(",", "\\n"),
-            flecha[1].replace(",", "\\n"),
-            label="\\n".join(flechas[flecha]),
+            flecha[0].replace("-", "\\n"),
+            flecha[1].replace("-", "\\n"),
+            label="\\n".join(etiquetas[flecha]),
             fontsize="10")
-    dot.render(os.path.join(ruta_salidas, "abstraccion.dot"))
+    dot.render(f"{ruta_archivos_salidas}/abstraccion.dot")
+    registro(f"Digrafo guardado en {ruta_archivos_salidas}/abstraccion.dot[.pdf]")
 
+
+
+def filtrar(secuencia_original, elementos_filtrados):
+    return [e for e in secuencia_original if e not in elementos_filtrados]
+
+def partes(secuencia):
+    resultado = []
+    for cardinal in range(len(secuencia)+1):
+        resultado.extend(combinations(secuencia, cardinal))
+    return resultado
+
+
+def f_buscar_habilitación_impedida(estado_partida, función_transición, funciones_objetivo, ruta_contrato_preparado):
+    registro("  Buscando habilitaciones impedidas")
+    siempre_deshabilitadas = []
+    consultas = []
+    función_asociada = {}
+    for función_o in funciones_objetivo:
+        estado = Estado(f"{función_o.nombre} habilitada", función_o.precondición)
+        función_asociada[estado] = función_o
+        consultas.append(Transición(estado_partida, estado, función_transición))
+    respuestas = consultar_transiciones(
+        ruta_contrato_preparado, consultas,
+        f"desde-{estado_partida.nombre}-deshabilitadas-mediante-{función_transición.nombre}", motores)
+    for consulta in consultas:
+        if respuestas[consulta] is False:
+            siempre_deshabilitadas.append(función_asociada[consulta.estado_llegada])
+    [registro(f"   {función.nombre} siempre deshabilitada") for función in siempre_deshabilitadas]
+    return siempre_deshabilitadas
+
+
+def f_buscar_habilitación_obligada(estado_partida, función_transición, funciones_objetivo, ruta_contrato_preparado):
+    registro("  Buscando habilitaciones obligadas")
+    siempre_habilitadas = []
+    consultas = []
+    función_asociada = {}
+    for función_o in funciones_objetivo:
+        estado = Estado(f"{función_o.nombre} deshabilitada", negar(función_o.precondición))
+        función_asociada[estado] = función_o
+        consultas.append(Transición(estado_partida, estado, función_transición))
+    respuestas = consultar_transiciones(
+        ruta_contrato_preparado, consultas,
+        f"desde-{estado_partida.nombre}-habilitadas-mediante-{función_transición.nombre}", motores)
+    for consulta in consultas:
+        if respuestas[consulta] is False:
+            siempre_habilitadas.append(función_asociada[consulta.estado_llegada])
+    [registro(f"   {función.nombre} siempre habilitada") for función in siempre_habilitadas]
+    return siempre_habilitadas
+
+
+inalcanzables_validados = []
+inalcanzables_refutados = []
+estado_tautológico = Estado("⊤", "true")
+
+def f_buscar_estados_inalcanzables(estados_candidatos, nombre_archivo):
+    registro("Buscando estados inalcanzables")
+    
+    inalcanzables = []
+    consultas = []
+    for estado in estados_candidatos:
+        if estado in inalcanzables_validados:
+            inalcanzables.append(estado)
+        elif estado not in inalcanzables_refutados:
+            consultas.append(Transición(estado_tautológico, estado, None))
+    
+    respuestas = consultar_transiciones(ruta_contrato_preparado, consultas, f"{nombre_archivo}", motores)
+    
+    for consulta in consultas:
+        if respuestas[consulta] is False:
+            inalcanzables.append(consulta.estado_llegada)
+            inalcanzables_validados.append(consulta.estado_llegada)
+        if respuestas[consulta] is True:
+            inalcanzables_refutados.append(consulta.estado_llegada)
+    return inalcanzables
+
+
+def conteo_estados_asociados(estados_predefinidos):
+    expresión = "0"
+    for estado in estados_predefinidos:
+        expresión += f" + (({estado.condición})?1:0)"
+    return expresión
+
+
+def f_verificar_estados_completos(estados_predefinidos):
+    registro("Verificando estados completos:")
+    condición_complemento = conteo_estados_asociados(estados_predefinidos)+" == 0"
+    estado_complemento = Estado("complemento", condición_complemento)
+    consulta = Transición(estado_tautológico, estado_complemento, None)
+    respuesta = consultar_transiciones(
+        ruta_contrato_preparado, [consulta], "estados-completos", motores)[consulta]
+    if respuesta is None:
+        registro(" No se logró decicir")
+    if respuesta is True:
+        registro(" Existe estado concreto alcanzable no comtemplado")
+    if respuesta is False:
+        registro(" Todo estado concreto alcanzable está contemplado")
+    else:
+        estados_predefinidos.append(estado_complemento)
+
+
+def f_verificar_estados_disjuntos(estados_predefinidos):
+    registro("Verificando estados disjuntos:")
+    condición_superpuestos = conteo_estados_asociados(estados_predefinidos)+" > 1"
+    estado_superpuestos = Estado("superposición", condición_superpuestos)
+    consulta = Transición(estado_tautológico, estado_superpuestos, None)
+    respuesta = consultar_transiciones(
+        ruta_contrato_preparado, [consulta], "estados-disjuntos", motores)[consulta]
+    if respuesta is None:
+        registro(" No se logró decicir")
+    if respuesta is False:
+        registro(" Los estados abstractos predefinidos son disjuntos")
+    if respuesta is True:
+        registro(" Los estados abstractos predefinidos NO son disjuntos")
+        exit()
 
 
 generar_abstraccion()

@@ -1,0 +1,110 @@
+
+Ruta archivo contrato: contratos/azure/originales/RefrigeratedTransportation.sol
+Ruta archivos salidas: resultados/azure/originales/RefrigeratedTransportation_optimizando
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: IngestTelemetry(int humidity, int temperature, uint timestamp)
+ Precondición: (State != StateType.Completed && State != StateType.OutOfCompliance)
+
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: (State != StateType.Completed && State != StateType.OutOfCompliance)
+
+ Función: Complete()
+ Precondición: (State != StateType.Completed && State != StateType.OutOfCompliance)
+
+Explorando desde (inicio)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (inicio) ---_constructor_--> (IngestTelemetry habilitada)
+        (inicio) ---_constructor_--> (TransferResponsibility habilitada)
+        (inicio) ---_constructor_--> (Complete habilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4130303859710693
+  Buscando habilitaciones obligadas
+      CHC SMT: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5475437641143799
+   IngestTelemetry siempre habilitada
+   TransferResponsibility siempre habilitada
+   Complete siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (IngestTelemetry-TransferResponsibility-Complete)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.48453617095947266
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (inicio) ---_constructor_--> (IngestTelemetry-TransferResponsibility-Complete)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8778083324432373
+
+Explorando desde (IngestTelemetry-TransferResponsibility-Complete)
+ Explorando mediante ---IngestTelemetry-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (IngestTelemetry habilitada)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (TransferResponsibility habilitada)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (Complete habilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.534504652023315
+  Buscando habilitaciones obligadas
+      CHC SMT: (3 consultas)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (IngestTelemetry deshabilitada)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (TransferResponsibility deshabilitada)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (Complete deshabilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.826102256774902
+Buscando estados inalcanzables
+      CHC SMT: (7 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.513357639312744
+ Explorando mediante ---TransferResponsibility-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (IngestTelemetry-TransferResponsibility-Complete) ---TransferResponsibility--> (IngestTelemetry habilitada)
+        (IngestTelemetry-TransferResponsibility-Complete) ---TransferResponsibility--> (TransferResponsibility habilitada)
+        (IngestTelemetry-TransferResponsibility-Complete) ---TransferResponsibility--> (Complete habilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.355897903442383
+  Buscando habilitaciones obligadas
+      CHC SMT: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.72334885597229
+   IngestTelemetry siempre habilitada
+   TransferResponsibility siempre habilitada
+   Complete siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Complete-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5205063819885254
+   IngestTelemetry siempre deshabilitada
+   TransferResponsibility siempre deshabilitada
+   Complete siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (4 consultas)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> (IngestTelemetry-TransferResponsibility-Complete)
+        (IngestTelemetry-TransferResponsibility-Complete) ---IngestTelemetry--> ()
+        (IngestTelemetry-TransferResponsibility-Complete) ---TransferResponsibility--> (IngestTelemetry-TransferResponsibility-Complete)
+        (IngestTelemetry-TransferResponsibility-Complete) ---Complete--> ()
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.349550247192383
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 44.14891743659973
+Digrafo guardado en resultados/azure/originales/RefrigeratedTransportation_optimizando/abstraccion.dot[.pdf]

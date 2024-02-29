@@ -1,0 +1,49 @@
+contract DefectiveComponentCounter {
+	enum StateType {Create, ComputeTotal}
+	
+	StateType public State;
+	address public Manufacturer;
+	int[12] public DefectiveComponentsCount;
+	int public Total;
+	
+	function _constructor_(int[12] memory defectiveComponentsCount) el_constructor public {
+		Manufacturer = msg.sender;
+		DefectiveComponentsCount = defectiveComponentsCount;
+		Total = 0;
+		State = StateType.Create;
+	}
+	
+	function ComputeTotal() public {
+		if (msg.sender != Manufacturer) { revert(); }
+		
+		for (uint i = 0; i < 12; i++) {
+			Total += DefectiveComponentsCount[i];
+		}
+		
+		State = StateType.ComputeTotal;
+	}
+	
+	function GetDefectiveComponentsCount() public view returns (int[12] memory) {
+		return DefectiveComponentsCount;
+	}
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0() consulta public {
+		// (Create) ---ComputeTotal--> (Create)
+		require(State == StateType.Create);
+		ComputeTotal();
+		assert(!(State == StateType.Create));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
+		// (Create) ---ComputeTotal--> (ComputeTotal)
+		require(State == StateType.Create);
+		ComputeTotal();
+		assert(!(State == StateType.ComputeTotal));  // Consulta 1
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}

@@ -1,44 +1,38 @@
-import subprocess, re
+import subprocess, re, sys, time
+from preparador_contratos import usa_balance
 
-def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, ruta_archivo_consulta):
-    respuestas = {}
+def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores=[('s',0)]):
+    if len(transiciones_propuestas) == 0: return {}
+    ruta_archivos_salidas = sys.argv[2]
+    ruta_archivo_consulta = f"{ruta_archivos_salidas}/consultas/{nombre_archivo_consulta}.sol"
+    #motores = [('s', 5), ('e', 60), ('s', 60)]
+    respuestas = { t:None for t in transiciones_propuestas }
     transiciones_inciertas = transiciones_propuestas
+    tiempo_inicial = time.time()
     
-    # Generar archivo que incluye consultas
-    ruta = ruta_archivo_consulta[:-4]+"-chc-smt-inicial.sol"
-    archivo_consulta = open(ruta, 'w')
-    archivo_consulta.write(extender_contrato_con_consultas(ruta_archivo_base, transiciones_inciertas))
-    archivo_consulta.close()
-    # Realizar consultas (chc smt)
-    respuestas = consultar_transiciones_chc_smt(transiciones_inciertas, ruta, 3)
-    transiciones_inciertas = [t for t in respuestas if respuestas[t] is None]
+    for (índice, (motor, tiempo)) in enumerate(motores):
+        # Generar archivo que incluye consultas
+        ruta = f"{ruta_archivo_consulta[:-4]}-{índice+1}-{motor}.sol"
+        archivo_consulta = open(ruta, 'w')
+        archivo_consulta.write(extender_contrato_con_consultas(ruta_archivo_base, transiciones_inciertas))
+        archivo_consulta.close()
+        
+        # Realizar consultas
+        if motor == "s": #sol-cmc
+            respuestas.update(consultar_transiciones_chc_smt(transiciones_inciertas, ruta, tiempo))
+        if motor == "e": #echidna
+            respuestas.update(consultar_transiciones_echidna(transiciones_inciertas, ruta, tiempo))
+        
+        transiciones_inciertas = [t for t in respuestas if respuestas[t] is None]
+        if not transiciones_inciertas: break
     
-    
-    # Generar archivo que incluye consultas
-    ruta = ruta_archivo_consulta[:-4]+"-echidna.sol"
-    archivo_consulta = open(ruta, 'w')
-    archivo_consulta.write(extender_contrato_con_consultas(ruta_archivo_base, transiciones_inciertas))
-    archivo_consulta.close()
-    # Realizar consultas (echidna)
-    respuestas.update(consultar_transiciones_echidna(transiciones_inciertas, ruta, 10))
-    transiciones_inciertas = [t for t in respuestas if respuestas[t] is None]
-    
-    
-    # Generar archivo que incluye consultas
-    ruta = ruta_archivo_consulta[:-4]+"-chc-smt-final.sol"
-    archivo_consulta = open(ruta, 'w')
-    archivo_consulta.write(extender_contrato_con_consultas(ruta_archivo_base, transiciones_inciertas))
-    archivo_consulta.close()
-    # Realizar consultas (chc smt)
-    respuestas.update(consultar_transiciones_chc_smt(transiciones_inciertas, ruta, 25))
-    #respuestas.update(consultar_transiciones_chc_smt(transiciones_inciertas, ruta, 0))
-    
+    registro(f"      Tiempo consultando: {time.time() - tiempo_inicial}")
     return respuestas
 
 
 def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consulta, temporizador):
     if len(transiciones_propuestas) == 0: return {}
-    print(f"  Echidna: ({len(transiciones_propuestas)} consultas)")
+    registro(f"      Echidna: ({len(transiciones_propuestas)} consultas)")
     
     subproceso = subprocess.Popen(
         ['echidna', ruta_archivo_consulta,
@@ -75,16 +69,19 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
 
 def consultar_transiciones_chc_smt(transiciones_propuestas, ruta_archivo_consulta, temporizador):
     if len(transiciones_propuestas) == 0: return {}
-    print(f"  CHC SMT: ({len(transiciones_propuestas)} consultas)")
-    
-    salida_subproceso = subprocess.run(
-        ['solc', ruta_archivo_consulta,
-        "--model-checker-targets", "assert",
-        "--model-checker-engine", "chc",
-        "--model-checker-show-unproved",
-        "--model-checker-timeout", f"{temporizador*1000}"],
-        capture_output = True, text = True, check = True
-    ).stderr
+    registro(f"      CHC SMT: ({len(transiciones_propuestas)} consultas)")
+    invocación = ['solc', ruta_archivo_consulta,
+            "--model-checker-targets", "assert",
+            "--model-checker-engine", "chc",
+            "--model-checker-show-unproved",
+            "--model-checker-timeout", f"{temporizador*1000}"]
+    try:
+        salida_subproceso = subprocess.run(invocación,
+            capture_output = True, text = True, check = True
+        ).stderr
+    except subprocess.CalledProcessError:
+        registro(f"Error al invocar: {' '.join(invocación)}")
+        exit()
     
     consultas_respondidas = {}
     
@@ -121,13 +118,15 @@ def extender_contrato_con_consultas(ruta_archivo_base, transiciones):
 def generar_funcion_de_consulta(indice, transicion):
     e_p = transicion.estado_partida
     e_l = transicion.estado_llegada
-    f_t = transicion.funcion_tomada
+    f_t = transicion.función_tomada
     
-    signatura = "\n\tfunction consulta_"+str(indice)+"("+f_t.argumentos_con_tipos+") consulta public {"
-    dibujitos = "\n\t\t// ("+e_p.nombre+") ---"+f_t.nombre+"--> ("+e_l.nombre+")"
-    condicion = "\n\t\trequire("+e_p.condicion+");"
-    ejecucion = "\n\t\t"+f_t.nombre+"("+f_t.argumentos_sin_tipos+");"
-    verificar = "\n\t\tassert(!("+e_l.condicion+"));  // Consulta "+str(indice)
+    modifican = "consulta public" + (" payable" if f_t is not None and f_t.es_pagable else "") + (" balancear" if usa_balance() else "")
+    parametros = "" if f_t is None else f_t.argumentos_con_tipos
+    signatura = "\n\tfunction consulta_"+str(indice)+"("+parametros+") "+ modifican+" {"
+    dibujitos = "\n\t\t// ("+e_p.nombre+") ---"+("" if f_t is None else f_t.nombre)+"--> ("+e_l.nombre+")"
+    condicion = "\n\t\trequire("+e_p.condición.replace("\n"," ")+");"
+    ejecucion = "" if f_t is None else "\n\t\t"+f_t.nombre+"("+f_t.argumentos_sin_tipos+");"
+    verificar = "\n\t\tassert(!("+e_l.condición.replace("\n"," ")+"));  // Consulta "+str(indice)
     clausurar = "\n\t}\n"
     
     return signatura + dibujitos + condicion + ejecucion + verificar + clausurar
@@ -135,9 +134,9 @@ def generar_funcion_de_consulta(indice, transicion):
 def imprimir_transicion(transicion, incertidumbre):
     e_p_n = transicion.estado_partida.nombre
     e_l_n = transicion.estado_llegada.nombre
-    f_t_n = transicion.funcion_tomada.nombre
+    f_t_n = "" if transicion.función_tomada is None else transicion.función_tomada.nombre
     if incertidumbre: f_t_n += "[¿?]"
-    print("    ("+e_p_n+") ---"+f_t_n+"--> ("+e_l_n+")")
+    registro(f"        ({e_p_n}) ---{f_t_n}--> ({e_l_n})")
 
 def imprimir_resumen_respuestas(respuestas, ignorar_descarte=False):
     confirmadas = 0
@@ -151,7 +150,16 @@ def imprimir_resumen_respuestas(respuestas, ignorar_descarte=False):
         if respuestas[transicion] == False:
             descartadas += 1
     if ignorar_descarte:
-    	print(f"    ({confirmadas} confirmadas, {sin_decidir} sin decidir)")
+    	registro(f"        ({confirmadas} confirmadas, {sin_decidir} sin decidir)")
     else:
-    	print(f"    ({confirmadas} confirmadas, {descartadas} descartadas, {sin_decidir} sin decidir)")
-    
+    	registro(f"        ({confirmadas} confirmadas, {descartadas} descartadas, {sin_decidir} sin decidir)")
+
+def negar(condicion): return f"!({condicion})"
+
+
+def registro(string: str):
+    ruta_archivos_salidas = sys.argv[2]
+    archivo = open(f"{ruta_archivos_salidas}/registro.txt", "a+")
+    archivo.write(string+"\n")
+    archivo.close()
+    print(string)

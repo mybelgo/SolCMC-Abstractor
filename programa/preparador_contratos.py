@@ -1,15 +1,16 @@
 import os, subprocess, json
 import re
-from tipos import Funcion
+from tipos import Función
 
 
 def preparar_contrato(ruta_archivo, ruta_salidas):
-    ruta_archivo_preparado = os.path.join(ruta_salidas, "contrato-preparado.sol")
+    ruta_archivo_preparado = f"{ruta_salidas}/contrato-preparado.sol"
     archivo_preparado = open(ruta_archivo_preparado, 'w')
     archivo_preparado.write(
+        #agregar_registros_para_balance_propio(
         agregar_control_sobre_avance_temporal(
-    	convertir_constuctor_en_funcion_comun(
-            open(ruta_archivo).read())))
+        convertir_constuctor_en_funcion_comun(
+            open(ruta_archivo).read())))#)
     archivo_preparado.close()
     
     return ruta_archivo_preparado
@@ -39,6 +40,8 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
             break
         if(json_declaracion["expression"]["nodeType"] != "FunctionCall"):
             break
+        if("name" not in json_declaracion["expression"]["expression"]):
+            break
         if(json_declaracion["expression"]["expression"]["name"] != "require"):
             break
         
@@ -65,14 +68,21 @@ def obtener_funciones_mutadadoras(ruta_al_archivo):
             parametros_con_tipos = fragmento_fuente(json_parametros["src"], texto_de_archivo)[1:-1]
             parametros_sin_tipos = ', '.join([parameter["name"] for parameter in json_parametros["parameters"]])
             precondicion = obtener_precondicion_funcion(json_funcion, texto_de_archivo)
-            funciones_mutadoras.append(Funcion(nombre, precondicion, parametros_con_tipos, parametros_sin_tipos))
+            es_pagable = json_funcion["stateMutability"] == "payable"
+            funciones_mutadoras.append(Función(nombre, precondicion, parametros_con_tipos, parametros_sin_tipos, es_pagable))
     
     return funciones_mutadoras
 
 
 
 def agregar_control_sobre_avance_temporal(texto_para_modificar):
-    texto = texto_para_modificar
+    if texto_para_modificar.find("block.number") == -1:
+        if texto_para_modificar.find("block.timestamp") == -1:
+            return texto_para_modificar
+    
+    contrato_desde = texto_para_modificar.rfind("contract ")
+    texto = texto_para_modificar[contrato_desde:]
+    
     texto = re.sub(r'block.number', r'block_number', texto)
     texto = re.sub(r'block.timestamp', r'block_timestamp', texto)
     
@@ -80,36 +90,68 @@ def agregar_control_sobre_avance_temporal(texto_para_modificar):
     texto += "\n\tuint block_number;"
     texto += "\n\tuint block_timestamp;"
     texto += "\n\tfunction _tiempo_(uint avance_numero, uint avance_tiempo) public {"
+    texto += "\n\t\tif (avance_numero == 0 || avance_tiempo == 0) { revert(); }"
     texto += "\n\t\tblock_number += avance_numero;"
     texto += "\n\t\tblock_timestamp += avance_tiempo;"
     texto += "\n\t}"
     texto = poner_llave_de_cierre(texto)
-    return texto
+    return texto_para_modificar[:contrato_desde] + texto
 
+def usa_balance():
+    global usa_balance
+    return False#usa_balance
+
+def agregar_registros_para_balance_propio(texto_para_modificar):
+    global usa_balance
+    if texto_para_modificar.find("address(this).balance") == -1:
+        usa_balance = False
+        return texto_para_modificar
+    
+    usa_balance = True
+    
+    contrato_desde = texto_para_modificar.rfind("contract ")
+    texto = texto_para_modificar[contrato_desde:]
+    
+    texto = re.sub( r'address\(this\)\.balance', r'balance_propio', texto)
+    
+    # Agregar a cada función el modificador "fue_construido"
+    texto = re.sub( r'function([^\{(returns)]*){', r'function\1 balancear {', texto)
+    
+    # Agregar lógica de modificadores
+    texto = sacar_llave_de_cierre(texto)
+    texto += "\n\tuint balance_propio;"
+    texto += "\n\tmodifier balancear { balance_propio = address(this).balance; _; balance_propio = address(this).balance; }"
+    # (Lo anterior es redundante pero elimina algunos falsos positivos)
+    texto = poner_llave_de_cierre(texto)
+    
+    return texto_para_modificar[:contrato_desde] + texto
 
 
 def convertir_constuctor_en_funcion_comun(texto_para_modificar):
+    contrato_desde = texto_para_modificar.rfind("contract ")
+    texto = texto_para_modificar[contrato_desde:]
+    
     # Agregar a cada función el modificador "fue_construido"
-    texto = re.sub( r'function([^\)]*)\)', r'function\1) no_constructor ', texto_para_modificar)
+    texto = re.sub( r'function([^\)(returns)]*)\)', r'function\1) fue_construido ', texto)
     
     # Si el constructor está implícito, explicitarlo
-    if texto.find("constructor(") == -1:
+    if texto.find("constructor") == -1:
         texto = sacar_llave_de_cierre(texto)
-        texto += "\n\tconstructor() public {}"  # Constructor explícito
+        texto += "\n\tconstructor() {}"  # Constructor explícito
         texto = poner_llave_de_cierre(texto)
-        
     
     # Transformar el constructor en función común, y agregar el modificador "el_constructor"
-    texto = re.sub(r'constructor(.*)\)', r'function _constructor_\1) el_constructor ', texto)
+    texto = re.sub(r'constructor(.*)\)', r'function _constructor_\1) el_constructor public', texto)
     
     # Agregar lógica de modificadores
     texto = sacar_llave_de_cierre(texto)
     texto += "\n\tbool construido = false;"                  # Agregar variable centinela
-    texto += "\n\tmodifier no_constructor { require(construido); _; }"  # Y modificadores
+    texto += "\n\tmodifier fue_construido { require(construido); _; }"  # Y modificadores
     texto += "\n\tmodifier el_constructor { require(!construido); construido = true; _; }"
     texto = poner_llave_de_cierre(texto)
     
-    return texto
+    return texto_para_modificar[:contrato_desde] + texto
+
 
 
 

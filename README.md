@@ -1,7 +1,5 @@
 # Absractor EPA SolCMC Echidna
 
-Muy breve síntesis del estado actual de la herramienta en la [bitácora más reciente](bitacoras-varias/3_octubre-23.md).
-
 ## Antes de ejecutar
 
 ### Agregar enlaces a librería de z3
@@ -26,6 +24,8 @@ sudo ln --symbolic -T /usr/lib/x86_64-linux-gnu/libz3.so.4 /usr/lib/x86_64-linux
 ```
 Notar que en caso de tener una versión de z3 >=4.8.16, se debe cambiar "solc-select" en "./preparar-ambiente.sh" de "0.8.13" a "0.8.14" (o "latest").
 
+(En Ubuntu, parece haber un problema con las demostraciones de z3. (Pendiente a revisar))
+
 ### Preparar ambiente de trabajo
 Con conexión a Internet, ejecutar:
 ```
@@ -36,9 +36,9 @@ Con conexión a Internet, ejecutar:
 
 ## Para ejecutar todo
 ```
-./correr-todo-y-abrir-resultados.sh
+./experimentos.sh
 ```
-(Corre el abstractor contra los (actualmente 6) contratos de ejemplo, narrando la exploración, y va abriendo los diagramas a medida que los obtiene.)
+(Editar condiciones del los if para seleccionar el experimento)
 
 ## Para ejecutar objetivos individuales
 Entrar al ambiente virtual:
@@ -46,10 +46,15 @@ Entrar al ambiente virtual:
 source ambiente/bin/activate
 ```
 y ejecutar el abstractor:
+
+# NUEVO FORMATO
+(Pendiente de completar)
+
+Correr desde los scripts (./correr-optimizando.sh azure/corregido/HelloBlockchain)
+Ver experimentos.sh
+
+O corer directamente con flags
 ```
-python3 programa/generar_abstraccion.py contratos/2_HelloBlockchain.sol resultados/ejemplo
+python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockchain.sol resultados/ejemplo --generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica
 ```
-o bien (para utilizar estados manuales):
-```
-python3 programa/generar_abstraccion.py contratos/2_HelloBlockchainFixed.sol resultados/ejemplo --estados-manuales estados-manuales/2_HelloBlockchainFixed.json
-```
+

@@ -1,0 +1,14 @@
+digraph {
+	inicio -> BeginReviewProcess [label=_constructor_ fontsize=10]
+	BeginReviewProcess -> "RejectApplication\nUploadDocuments" [label=BeginReviewProcess fontsize=10]
+	"RejectApplication\nUploadDocuments" -> "RejectApplication\nUploadDocuments" [label=RejectApplication fontsize=10]
+	"RejectApplication\nUploadDocuments" -> "ShareWithThirdParty\nRequestLockerAccess\nTerminate" [label=UploadDocuments fontsize=10]
+	"ShareWithThirdParty\nRequestLockerAccess\nTerminate" -> "ReleaseLockerAccess\nRevokeAccessFromThirdParty\nTerminate" [label="ShareWithThirdParty[¿?]" fontsize=10]
+	"ShareWithThirdParty\nRequestLockerAccess\nTerminate" -> "AcceptSharingRequest\nRejectSharingRequest\nTerminate" [label=RequestLockerAccess fontsize=10]
+	"ShareWithThirdParty\nRequestLockerAccess\nTerminate" -> "" [label=Terminate fontsize=10]
+	"ReleaseLockerAccess\nRevokeAccessFromThirdParty\nTerminate" -> "ShareWithThirdParty\nRequestLockerAccess\nTerminate" [label="ReleaseLockerAccess[¿?]\nRevokeAccessFromThirdParty[¿?]" fontsize=10]
+	"ReleaseLockerAccess\nRevokeAccessFromThirdParty\nTerminate" -> "" [label="Terminate[¿?]" fontsize=10]
+	"AcceptSharingRequest\nRejectSharingRequest\nTerminate" -> "ReleaseLockerAccess\nRevokeAccessFromThirdParty\nTerminate" [label=AcceptSharingRequest fontsize=10]
+	"AcceptSharingRequest\nRejectSharingRequest\nTerminate" -> "ShareWithThirdParty\nRequestLockerAccess\nTerminate" [label="RejectSharingRequest[¿?]" fontsize=10]
+	"AcceptSharingRequest\nRejectSharingRequest\nTerminate" -> "" [label=Terminate fontsize=10]
+}
