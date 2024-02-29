@@ -1,6 +1,6 @@
 
 # Azure optimizando
-if false;
+if true;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
     		nombre=$(echo $archivo | head --bytes -6)
@@ -19,7 +19,7 @@ done fi
 
 
 # Smartpulse optimizando
-if true;
+if false;
 then for archivo in $(ls contratos/smartpulse); do
     nombre=$(echo $archivo | head --bytes -5)
 	./correr-optimizando.sh smartpulse/$nombre
