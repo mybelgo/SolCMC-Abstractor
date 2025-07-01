@@ -33,12 +33,54 @@ Con conexión a Internet, ejecutar:
 ```
 (Genera un ambiente virtual para: descargar Echidna, sus dependencias de Python, y configurar el compilador)
 
+### Dependencias adicionales en macOS
+
+#### Solidity Compiler (solc)
+En macOS, si tienes problemas con solc-select (errores SSL como "certificate verify failed"), instala solc directamente con Homebrew y reemplaza el wrapper en el ambiente virtual:
+
+```bash
+# Instalar solc del sistema
+brew install solidity
+
+# Después de crear el ambiente virtual, reemplazar el wrapper problemático
+source ambiente/bin/activate
+mv ambiente/bin/solc ambiente/bin/solc-select-original
+
+# Crear un wrapper que use el solc del sistema
+cat > ambiente/bin/solc << 'EOF'
+#!/bin/bash
+# Wrapper to use system solc instead of solc-select
+exec /opt/homebrew/bin/solc "$@"
+EOF
+
+chmod +x ambiente/bin/solc
+```
+
+#### GraphViz
+Para generar los diagramas de estados, instala GraphViz:
+```bash
+brew install graphviz
+```
 
 ## Para ejecutar todo
 ```
 ./experimentos.sh
 ```
 (Editar condiciones del los if para seleccionar el experimento)
+
+#### Manejo de consultas SMT lentas
+
+Algunas consultas SMT pueden tardar mucho tiempo o colgarse. Para esto se creó `experimentos-robusto.sh` que incluye:
+
+- **Timeout automático**: Limita cada análisis a 5 minutos
+- **Mejor logging**: Muestra progreso y resultados de cada contrato
+- **Manejo de errores**: Continúa con el siguiente contrato si uno falla
+
+```bash
+# Usar el script robusto en lugar del original
+./experimentos-robusto.sh
+```
+
 
 ## Para ejecutar objetivos individuales
 Entrar al ambiente virtual:
@@ -50,11 +92,17 @@ y ejecutar el abstractor:
 # NUEVO FORMATO
 (Pendiente de completar)
 
-Correr desde los scripts (./correr-optimizando.sh azure/corregido/HelloBlockchain)
+## Uso
+
+Correr desde los scripts:
+```
+./correr-optimizando.sh azure/corregidos/HelloBlockchain
+```
 Ver experimentos.sh
 
 O corer directamente con flags
 ```
 python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockchain.sol resultados/ejemplo --generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica
 ```
+
 
