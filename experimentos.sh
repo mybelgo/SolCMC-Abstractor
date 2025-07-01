@@ -3,7 +3,7 @@
 if true;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
-    		nombre=$(echo $archivo | head --bytes -6)
+    		nombre=$(basename "$archivo" .json)
 		./correr-optimizando.sh azure/$version/$nombre
 	done
 done fi
@@ -12,7 +12,7 @@ done fi
 if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
-    		nombre=$(echo $archivo | head --bytes -6)
+    		nombre=$(basename "$archivo" .json)
 		./correr-con-estados.sh azure/$version/$nombre azure/$nombre
 	done
 done fi
@@ -21,7 +21,7 @@ done fi
 # Smartpulse optimizando
 if false;
 then for archivo in $(ls contratos/smartpulse); do
-    nombre=$(echo $archivo | head --bytes -5)
+    nombre=$(basename "$archivo" .sol)
 	./correr-optimizando.sh smartpulse/$nombre
 done fi
 
@@ -30,7 +30,7 @@ done fi
 if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
-    		nombre=$(echo $archivo | head --bytes -6)
+    		nombre=$(basename "$archivo" .json)
 		./correr-explorativo.sh azure/$version/$nombre
 	done
 done fi
