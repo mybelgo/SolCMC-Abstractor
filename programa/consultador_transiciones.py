@@ -48,7 +48,7 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
     while True:
         nueva_linea = subproceso.stdout.readline()
         if not nueva_linea: break
-        busqueda = re.search('Test consulta_(\d+).* falsified!', nueva_linea)
+        busqueda = re.search(r'Test consulta_(\d+).* falsified!', nueva_linea)
         if busqueda:
             indice_de_consulta = int(busqueda.group(1))
             transicion = transiciones_propuestas[indice_de_consulta]
@@ -89,7 +89,10 @@ def consultar_transiciones_chc_smt(transiciones_propuestas, ruta_archivo_consult
     for advertencia in advertencias:
         if advertencia.startswith("CHC: Assertion violation"):
             incertidumbre = advertencia.find("violation might happen") > -1
-            indice_de_consulta = int(advertencia.splitlines()[-3].split()[-1])
+            linea_chc = advertencia.splitlines()[-3]
+            if not linea_chc:
+                linea_chc = advertencia.splitlines()[-5]
+            indice_de_consulta = int(linea_chc.split()[-1])
             transicion = transiciones_propuestas[indice_de_consulta]
             consultas_respondidas[transicion] = True if not incertidumbre else None
             imprimir_transicion(transicion, incertidumbre)
@@ -150,9 +153,9 @@ def imprimir_resumen_respuestas(respuestas, ignorar_descarte=False):
         if respuestas[transicion] == False:
             descartadas += 1
     if ignorar_descarte:
-    	registro(f"        ({confirmadas} confirmadas, {sin_decidir} sin decidir)")
+        registro(f"        ({confirmadas} confirmadas, {sin_decidir} sin decidir)")
     else:
-    	registro(f"        ({confirmadas} confirmadas, {descartadas} descartadas, {sin_decidir} sin decidir)")
+        registro(f"        ({confirmadas} confirmadas, {descartadas} descartadas, {sin_decidir} sin decidir)")
 
 def negar(condicion): return f"!({condicion})"
 
