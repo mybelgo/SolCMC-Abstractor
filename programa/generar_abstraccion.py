@@ -362,7 +362,7 @@ def f_verificar_estados_completos(estados_predefinidos):
     respuesta = consultar_transiciones(
         ruta_contrato_preparado, [consulta], "estados-completos", motores)[consulta]
     if respuesta is None:
-        registro(" No se logró decicir")
+        registro(" No se logró decidir")
     if respuesta is True:
         registro(" Existe estado concreto alcanzable no comtemplado")
     if respuesta is False:
@@ -379,7 +379,7 @@ def f_verificar_estados_disjuntos(estados_predefinidos):
     respuesta = consultar_transiciones(
         ruta_contrato_preparado, [consulta], "estados-disjuntos", motores)[consulta]
     if respuesta is None:
-        registro(" No se logró decicir")
+        registro(" No se logró decidir")
     if respuesta is False:
         registro(" Los estados abstractos predefinidos son disjuntos")
     if respuesta is True:
