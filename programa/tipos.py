@@ -11,6 +11,9 @@ class Función(NamedTuple):
 	argumentos_sin_tipos: str
 	es_pagable: bool
 
+	def __str__(self):
+		return f"{self.nombre}({self.argumentos_sin_tipos});"
+
 class Transición(NamedTuple):
 	estado_partida: Estado
 	estado_llegada: Estado

@@ -17,13 +17,15 @@ def preparar_contrato(ruta_archivo, ruta_salidas):
 
 
 
-def obtener_arbol_sintactico_funciones(ruta_al_archivo):
+def obtener_arbol_sintactico_funciones(ruta_al_archivo, guardar_ast = False):
     json_ast = subprocess.run(
         ['solc', '--ast-compact-json', ruta_al_archivo],
         capture_output = True, text = True, check = True
     ).stdout
     json_ast = ''.join(json_ast.splitlines()[4:])  # Recortar encabezado
     json_ast = json.loads(json_ast)  # Recuperar estructura
+    if guardar_ast:
+        json.dump(json_ast, open(f"{ruta_al_archivo}.ast.json", 'w'), indent=2)
     
     json_contrato = json_ast["nodes"][-1]
     assert(json_contrato["nodeType"] == "ContractDefinition")
@@ -51,12 +53,13 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
         requerimientos.append(f"({fuente_require})")
     
     precondicion = " && ".join(requerimientos)
+    print(requerimientos)
     return precondicion if precondicion != "" else "true || true" # Solo true rompe Echidna (Slither): assert((true) && true)) rompe, assert(true && true)) no
 
 
 
-def obtener_funciones_mutadadoras(ruta_al_archivo):
-    json_funciones = obtener_arbol_sintactico_funciones(ruta_al_archivo)
+def obtener_funciones_mutadadoras(ruta_al_archivo, guardar_ast = False):
+    json_funciones = obtener_arbol_sintactico_funciones(ruta_al_archivo, guardar_ast)
     texto_de_archivo = open(ruta_al_archivo).read()
     
     funciones_mutadoras = []
@@ -64,7 +67,6 @@ def obtener_funciones_mutadadoras(ruta_al_archivo):
         if json_funcion["stateMutability"] not in ["view", "pure"]:
             nombre = json_funcion["name"]
             json_parametros = json_funcion["parameters"]
-            
             parametros_con_tipos = fragmento_fuente(json_parametros["src"], texto_de_archivo)[1:-1]
             parametros_sin_tipos = ', '.join([parameter["name"] for parameter in json_parametros["parameters"]])
             precondicion = obtener_precondicion_funcion(json_funcion, texto_de_archivo)
@@ -142,6 +144,8 @@ def convertir_constuctor_en_funcion_comun(texto_para_modificar):
     
     # Transformar el constructor en función común, y agregar el modificador "el_constructor"
     texto = re.sub(r'constructor(.*)\)', r'function _constructor_\1) el_constructor public', texto)
+    # Quitar doble public en caso de que el constructor original lo tuviera
+    texto = re.sub(r'public public', r'public', texto)
     
     # Agregar lógica de modificadores
     texto = sacar_llave_de_cierre(texto)

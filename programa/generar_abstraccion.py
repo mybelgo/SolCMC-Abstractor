@@ -29,6 +29,7 @@ def generar_abstraccion():
     buscar_funciones_impedidas = utilizar_estados_predefinidos and "--buscar-funciones-impedidas" in sys.argv
     verificar_estados_disjuntos = utilizar_estados_predefinidos and "--verificar-estados-disjuntos" in sys.argv
     verificar_estados_completos = utilizar_estados_predefinidos and "--verificar-estados-completos" in sys.argv
+    guardar_ast = "--guardar-ast" in sys.argv
     motores = [('s',0)]
     if "--motores" in sys.argv:
         motores = []
@@ -63,7 +64,7 @@ def generar_abstraccion():
     
     # Adecuar contrato a abstraer y extraer información de funciones
     ruta_contrato_preparado = preparar_contrato(ruta_archivo_contrato, ruta_archivos_salidas)
-    funciones = obtener_funciones_mutadadoras(ruta_contrato_preparado)
+    funciones = obtener_funciones_mutadadoras(ruta_contrato_preparado, guardar_ast)
     función_pasar_tiempo = [f for f in funciones if f.nombre == "_tiempo_"]
     función_constructora = [f for f in funciones if f.nombre == "_constructor_"][0]
     funciones_originales = filtrar(filtrar(funciones, función_pasar_tiempo), [función_constructora])
@@ -86,11 +87,13 @@ def generar_abstraccion():
     funciones_deshabilitables = filtrar(funciones_originales, funciones_tautológicas)
     
     funciones_impedidas = {}
+    # MB: solo cuando se corre "con_estados"
     if utilizar_estados_predefinidos:
         if verificar_estados_completos:
             f_verificar_estados_completos(estados_predefinidos)
         if verificar_estados_disjuntos:
             f_verificar_estados_disjuntos(estados_predefinidos)
+    # MB: no se utiliza en "con_estados" ni en "optimizado"
     elif not buscar_habilitación_obligada and not buscar_habilitación_impedida:
         estados_habilitación_funcional = []
         # Precomputar todos los estados candidatos
@@ -105,12 +108,13 @@ def generar_abstraccion():
             estados_habilitación_funcional = filtrar(estados_habilitación_funcional, estados_inalcanzables)
     
     # Definir estado inicial
-    estado_inicial = Estado("inicio", "!construido")
+    estado_inicial = Estado("init", "!construido")
     
     funciones_impedidas[estado_inicial] = filtrar(funciones, [función_constructora])
     
     # Generar abstracción
     estados_para_revisar = [estado_inicial]
+    # MB: no se utiliza en "con_estados" ni en "optimizado"
     if not generación_explorativa:
         if utilizar_estados_predefinidos:
             estados_para_revisar.extend(estados_predefinidos)
@@ -197,9 +201,11 @@ def generar_abstraccion():
                         estados_llegada = filtrar(estados_llegada, estados_inalcanzables)
             
             for estado in estados_llegada:
+                print(estado_partida.nombre, estado.nombre, función_t.nombre)
                 transición_propuesta = Transición(estado_partida, estado, función_t)
                 transiciones_propuestas_desde_estado.append(transición_propuesta)
         
+        # MB: no se utiliza en "con_estados" ni en "optimizado"
         if not generación_explorativa:
             transiciones_propuestas.extend(transiciones_propuestas_desde_estado)
         else:
@@ -219,6 +225,7 @@ def generar_abstraccion():
                             estados_para_revisar.append(transición.estado_llegada)
         registro("")
     
+    # MB: no se utiliza en "con_estados" ni en "optimizado"
     if not generación_explorativa:
         transiciones_respondidas = consultar_transiciones(
                 ruta_contrato_preparado, transiciones_propuestas, "consultas_simultaneas", motores)
@@ -236,7 +243,7 @@ def generar_abstraccion():
 
 
 def estado_habilitación_funcional(habilitadas, deshabilitadas, funciones_impedidas):
-    nombre = "-".join([función.nombre for función in habilitadas])
+    nombre = "-".join([f"{función.nombre}({función.argumentos_sin_tipos})" for función in habilitadas])
     condiciones = [función.precondición for función in habilitadas]
     condiciones.extend([negar(función.precondición) for función in deshabilitadas])
     condición = " && ".join([f"({condición})" for condición in condiciones])
@@ -249,25 +256,51 @@ def estado_habilitación_funcional(habilitadas, deshabilitadas, funciones_impedi
 def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas):
     # Agrupar transiciones entre estados iguales
     etiquetas = {}
+    estados_usados = set()
+    
     for transición in transiciones_respondidas:
         respuesta = transiciones_respondidas[transición]
         if respuesta is False: continue
+        
+        # Agregar estados al conjunto de estados usados
+        estados_usados.add(transición.estado_partida)
+        estados_usados.add(transición.estado_llegada)
+        
         estados = (transición.estado_partida.nombre, transición.estado_llegada.nombre)
         if estados not in etiquetas.keys():
             etiquetas[estados] = []
+        
+        # Incluir nombre y parámetros de la función
+        # Las funciones especiales se muestran sin underscores ni parámetros
+        if transición.función_tomada.nombre == "_constructor_":
+            función_label = "constructor"
+        elif transición.función_tomada.nombre == "_tiempo_":
+            función_label = "tiempo"
+        else:
+            función_label = f"{transición.función_tomada.nombre}({transición.función_tomada.argumentos_sin_tipos})"
+        
         if respuesta is True:
-            etiquetas[estados].append(transición.función_tomada.nombre)
+            etiquetas[estados].append(función_label)
         if respuesta is None:
-            etiquetas[estados].append(transición.función_tomada.nombre + "[¿?]")
+            etiquetas[estados].append(función_label + "[¿?]")
     
     # Generar el digrafo con tales transiciones
-    dot = graphviz.Digraph()    
+    dot = graphviz.Digraph()
+    
+    # Primero crear todos los nodos explícitamente
+    for estado in estados_usados:
+        estado_id = estado.nombre
+        estado_label = estado.nombre.replace("-", "\n")
+        dot.node(estado_id, estado_label)
+    
+    # Luego crear las aristas
     for flecha in etiquetas:
         dot.edge(
-            flecha[0].replace("-", "\\n"),
-            flecha[1].replace("-", "\\n"),
+            flecha[0],
+            flecha[1],
             label="\\n".join(etiquetas[flecha]),
             fontsize="10")
+    
     dot.render(f"{ruta_archivos_salidas}/abstraccion.dot")
     registro(f"Digrafo guardado en {ruta_archivos_salidas}/abstraccion.dot[.pdf]")
 
