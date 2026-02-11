@@ -1,6 +1,3 @@
-
-
-
 contract BasicProvenance {
 
     //Set of States
@@ -25,8 +22,9 @@ contract BasicProvenance {
 
     function TransferResponsibility(address newCounterparty) public
     {
+        require(State != StateType.Completed);
 
-        if (Counterparty != msg.sender || State == StateType.Completed)
+        if (Counterparty != msg.sender)
         {
             revert();
         }
@@ -42,13 +40,9 @@ contract BasicProvenance {
 
     function Complete() public
     {
-        if (SupplyChainOwner != msg.sender || State == StateType.Completed)
-        {
-            revert();
-        }
+        require(State != StateType.Completed && State != StateType.Created);
 
-        //FIX: Add precondition
-        if (State == StateType.Created)
+        if (SupplyChainOwner != msg.sender)
         {
             revert();
         }

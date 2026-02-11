@@ -1,0 +1,81 @@
+contract BasicProvenance {
+
+    //Set of States
+    enum StateType { Created, InTransit, Completed}
+    
+    //List of properties
+    StateType State;
+    address InitiatingCounterparty;
+    address Counterparty;
+    address PreviousCounterparty;
+    address SupplyChainOwner;
+    address SupplyChainObserver;
+    
+    function _constructor_(address supplyChainOwner, address supplyChainObserver) el_constructor public
+    {
+        InitiatingCounterparty = msg.sender;
+        Counterparty = InitiatingCounterparty;
+        SupplyChainOwner = supplyChainOwner;
+        SupplyChainObserver = supplyChainObserver;
+        State = StateType.Created;
+    }
+
+    function TransferResponsibility(address newCounterparty) public
+    {
+        require(State != StateType.Completed);
+
+        if (Counterparty != msg.sender)
+        {
+            revert();
+        }
+
+        if (State == StateType.Created)
+        {
+            State = StateType.InTransit;
+        }
+
+        PreviousCounterparty = Counterparty;
+        Counterparty = newCounterparty;
+    }
+
+    function Complete() public
+    {
+        require(State != StateType.Completed && State != StateType.Created);
+
+        if (SupplyChainOwner != msg.sender)
+        {
+            revert();
+        }
+
+        State = StateType.Completed;
+        PreviousCounterparty = Counterparty;
+        Counterparty = address(0);
+    }
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0(address supplyChainOwner, address supplyChainObserver) consulta public {
+		// (init) ---_constructor_--> (Created)
+		require(!construido);
+		_constructor_(supplyChainOwner, supplyChainObserver);
+		assert(!(State == StateType.Created));  // Consulta 0
+	}
+
+	function consulta_1(address supplyChainOwner, address supplyChainObserver) consulta public {
+		// (init) ---_constructor_--> (InTransit)
+		require(!construido);
+		_constructor_(supplyChainOwner, supplyChainObserver);
+		assert(!(State == StateType.InTransit));  // Consulta 1
+	}
+
+	function consulta_2(address supplyChainOwner, address supplyChainObserver) consulta public {
+		// (init) ---_constructor_--> (Completed)
+		require(!construido);
+		_constructor_(supplyChainOwner, supplyChainObserver);
+		assert(!(State == StateType.Completed));  // Consulta 2
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}
