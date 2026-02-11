@@ -243,12 +243,16 @@ def generar_abstraccion():
 
 
 def estado_habilitación_funcional(habilitadas, deshabilitadas, funciones_impedidas):
-    nombre = "-".join([f"{función.nombre}({función.argumentos_sin_tipos})" for función in habilitadas])
-    condiciones = [función.precondición for función in habilitadas]
-    condiciones.extend([negar(función.precondición) for función in deshabilitadas])
+    # Ordenar funciones por nombre para garantizar consistencia
+    habilitadas_ordenadas = sorted(habilitadas, key=lambda f: f.nombre)
+    deshabilitadas_ordenadas = sorted(deshabilitadas, key=lambda f: f.nombre)
+    
+    nombre = "-".join([f"{función.nombre}({función.argumentos_sin_tipos})" for función in habilitadas_ordenadas])
+    condiciones = [función.precondición for función in habilitadas_ordenadas]
+    condiciones.extend([negar(función.precondición) for función in deshabilitadas_ordenadas])
     condición = " && ".join([f"({condición})" for condición in condiciones])
     estado = Estado(nombre, condición)
-    funciones_impedidas[estado] = list(deshabilitadas)
+    funciones_impedidas[estado] = list(deshabilitadas_ordenadas)
     return estado
 
 
@@ -286,11 +290,16 @@ def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas):
     
     # Generar el digrafo con tales transiciones
     dot = graphviz.Digraph()
+    dot.attr(rankdir='TB')
+    dot.attr('node', shape='box')
     
-    # Primero crear todos los nodos explícitamente
-    for estado in estados_usados:
+    # Primero crear todos los nodos explícitamente en orden
+    # Ordenar estados: init primero, luego alfabéticamente
+    estados_ordenados = sorted(estados_usados, key=lambda e: (e.nombre != 'init', e.nombre))
+    
+    for estado in estados_ordenados:
         estado_id = estado.nombre
-        estado_label = estado.nombre.replace("-", "\n")
+        estado_label = estado.nombre.replace("-", "\\n")
         dot.node(estado_id, estado_label)
     
     # Luego crear las aristas
