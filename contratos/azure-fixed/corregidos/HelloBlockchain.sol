@@ -23,13 +23,9 @@ contract HelloBlockchain {
     // call this function to send a request
     function SendRequest(uint requestMessageCode) public
     {
-        if (Requestor != msg.sender)
-        {
-            revert();
-        }
+        require(State == StateType.Respond);
 
-        // FIX: Add precondition
-        if (State != StateType.Respond)
+        if (Requestor != msg.sender)
         {
             revert();
         }
@@ -41,13 +37,7 @@ contract HelloBlockchain {
     // call this function to send a response
     function SendResponse(uint responseMessageCode) public
     {
-        // FIX: Add precondition
-        if (State != StateType.Request)
-        {
-            revert();
-        }
-
-       //Verification.Assert(State == StateType.Request);
+        require(State == StateType.Request);
 
         Responder = msg.sender;
 
