@@ -1,5 +1,3 @@
-pragma solidity ^0.5.10;
-
 contract DefectiveComponentCounter {
 
      //Set of States
@@ -23,13 +21,9 @@ contract DefectiveComponentCounter {
     // call this function to send a request
     function ComputeTotal() public
     {
-        if (Manufacturer != msg.sender)
-        {
-            revert();
-        }
+        require(State != StateType.ComputeTotal);
 
-        //FIX: Add precondition
-        if (State == StateType.ComputeTotal)
+        if (Manufacturer != msg.sender)
         {
             revert();
         }
