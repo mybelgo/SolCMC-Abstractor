@@ -1,5 +1,3 @@
-pragma solidity >=0.4.25 <0.9.0;
-
 contract RoomThermostat {
     //Set of States
     enum StateType { Created, InUse}
@@ -22,7 +20,9 @@ contract RoomThermostat {
 
     function StartThermostat() public
     {
-        if (Installer != msg.sender || State != StateType.Created)
+        require(State == StateType.Created);
+
+        if (Installer != msg.sender)
         {
             revert();
         }
@@ -32,7 +32,9 @@ contract RoomThermostat {
 
     function SetTargetTemperature(int targetTemperature) public
     {
-        if (User != msg.sender || State != StateType.InUse)
+        require(State == StateType.InUse);
+
+        if (User != msg.sender)
         {
             revert();
         }
@@ -41,7 +43,9 @@ contract RoomThermostat {
 
     function SetMode(ModeEnum mode) public
     {
-        if (User != msg.sender || State != StateType.InUse)
+        require(State == StateType.InUse);
+
+        if (User != msg.sender)
         {
             revert();
         }
