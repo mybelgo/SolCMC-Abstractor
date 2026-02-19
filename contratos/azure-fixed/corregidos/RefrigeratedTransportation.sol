@@ -1,5 +1,3 @@
-
-
 contract RefrigeratedTransportation {
     //Set of States
     enum StateType { Created, InTransit, Completed, OutOfCompliance}
@@ -45,19 +43,8 @@ contract RefrigeratedTransportation {
 
     function IngestTelemetry(int humidity, int temperature, int timestamp) public
     {
-        // Separately check for states and sender 
-        // to avoid not checking for state when the sender is the device
-        // because of the logical OR
-        if ( State == StateType.Completed )
-        {
-            revert();
-        }
-
-        if ( State == StateType.OutOfCompliance )
-        {
-            revert();
-        }
-
+        require(State != StateType.Completed && State != StateType.OutOfCompliance);
+        
         if (Device != msg.sender)
         {
             revert();
@@ -88,17 +75,7 @@ contract RefrigeratedTransportation {
 
     function TransferResponsibility(address newCounterparty) public
     {
-        // keep the state checking, message sender, and device checks separate
-        // to not get cloberred by the order of evaluation for logical OR
-        if ( State == StateType.Completed )
-        {
-            revert();
-        }
-
-        if ( State == StateType.OutOfCompliance )
-        {
-            revert();
-        }
+        require(State != StateType.Completed && State != StateType.OutOfCompliance);
 
         if ( InitiatingCounterparty != msg.sender && Counterparty != msg.sender )
         {
@@ -122,25 +99,9 @@ contract RefrigeratedTransportation {
 
     function Complete() public
     {
-        // keep the state checking, message sender, and device checks separate
-        // to not get cloberred by the order of evaluation for logical OR
-        if ( State == StateType.Completed )
-        {
-            revert();
-        }
-
-        if ( State == StateType.OutOfCompliance )
-        {
-            revert();
-        }
+        require(State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created);
 
         if (Owner != msg.sender && SupplyChainOwner != msg.sender)
-        {
-            revert();
-        }
-
-        //Fix: Add precondition
-        if ( State == StateType.Created )
         {
             revert();
         }
