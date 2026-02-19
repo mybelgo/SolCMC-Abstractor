@@ -1,5 +1,3 @@
-
-
 contract SimpleMarketplace {
     enum StateType { 
       ItemAvailable,
@@ -23,12 +21,9 @@ contract SimpleMarketplace {
 
     function MakeOffer(int offerPrice) public
     {
-        if (offerPrice == 0)
-        {
-            revert();
-        }
+        require(State == StateType.ItemAvailable);
 
-        if (State != StateType.ItemAvailable)
+        if (offerPrice == 0)
         {
             revert();
         }
@@ -45,10 +40,7 @@ contract SimpleMarketplace {
 
     function Reject() public
     {
-        if ( State != StateType.OfferPlaced )
-        {
-            revert();
-        }
+        require(State == StateType.OfferPlaced);
 
         if (InstanceOwner != msg.sender)
         {
@@ -61,13 +53,9 @@ contract SimpleMarketplace {
 
     function AcceptOffer() public
     {
-        if ( msg.sender != InstanceOwner )
-        {
-            revert();
-        }
+        require(State == StateType.OfferPlaced);
 
-        //FIX: Add precondition
-        if ( State != StateType.OfferPlaced )
+        if ( msg.sender != InstanceOwner )
         {
             revert();
         }
