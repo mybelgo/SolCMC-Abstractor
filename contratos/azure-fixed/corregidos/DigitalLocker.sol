@@ -26,6 +26,8 @@ contract DigitalLocker {
 
     function BeginReviewProcess() public
     {
+        require(State == StateType.Requested);
+
         /* Need to update, likely with registry to confirm sender is agent
         Also need to add a function to re-assign the agent.
         */
@@ -33,9 +35,6 @@ contract DigitalLocker {
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.Requested);
 
         BankAgent = msg.sender;
 
@@ -57,14 +56,12 @@ contract DigitalLocker {
 
     function UploadDocuments(uint lockerIdentifier, uint imageCode) public
     {
+        require(State == StateType.DocumentReview);
+
         if (BankAgent != msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.DocumentReview);
-
 
         LockerStatus = LockerStatusEnum.Approved;
         ImageCode = imageCode;
@@ -74,13 +71,12 @@ contract DigitalLocker {
 
     function ShareWithThirdParty(address thirdPartyRequestor, uint expirationTimestamp) public
     {
+        require(State == StateType.AvailableToShare);
+
         if (Owner != msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.AvailableToShare);
 
         ThirdPartyRequestor = thirdPartyRequestor;
         CurrentAuthorizedUser = ThirdPartyRequestor;
@@ -93,13 +89,12 @@ contract DigitalLocker {
 
     function AcceptSharingRequest() public
     {
+        require(State == StateType.SharingRequestPending);
+
         if (Owner != msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.SharingRequestPending);
 
         CurrentAuthorizedUser = ThirdPartyRequestor;
         State = StateType.SharingWithThirdParty;
@@ -107,13 +102,12 @@ contract DigitalLocker {
 
     function RejectSharingRequest() public
     {
+        require(State == StateType.SharingRequestPending);
+
         if (Owner != msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.SharingRequestPending);
 
         LockerStatus = LockerStatusEnum.Available;
         CurrentAuthorizedUser = address(0);
@@ -122,13 +116,12 @@ contract DigitalLocker {
 
     function RequestLockerAccess() public
     {
+        require(State == StateType.AvailableToShare);
+
         if (Owner == msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.AvailableToShare);
 
         ThirdPartyRequestor = msg.sender;
         HasIntendedPurpose = true;
@@ -137,14 +130,12 @@ contract DigitalLocker {
 
     function ReleaseLockerAccess() public
     {
+        require(State == StateType.SharingWithThirdParty);
 
         if (CurrentAuthorizedUser != msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.SharingWithThirdParty);
 
         LockerStatus = LockerStatusEnum.Available;
         ThirdPartyRequestor = address(0);
@@ -155,13 +146,12 @@ contract DigitalLocker {
     
     function RevokeAccessFromThirdParty() public
     {
+        require(State == StateType.SharingWithThirdParty);
+
         if (Owner != msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State == StateType.SharingWithThirdParty);
 
         LockerStatus = LockerStatusEnum.Available;
         CurrentAuthorizedUser = address(0);
@@ -170,15 +160,12 @@ contract DigitalLocker {
 
     function Terminate() public
     {
+        require(State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated);
+
         if (Owner != msg.sender)
         {
             revert();
         }
-
-        //FIX: Add precondition
-        require(State != StateType.Requested &&
-                State != StateType.DocumentReview &&
-                State != StateType.Terminated);
 
         CurrentAuthorizedUser = address(0);
         State = StateType.Terminated;
