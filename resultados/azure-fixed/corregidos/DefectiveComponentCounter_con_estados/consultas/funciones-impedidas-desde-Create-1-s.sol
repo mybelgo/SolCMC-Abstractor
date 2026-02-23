@@ -38,7 +38,7 @@ contract DefectiveComponentCounter {
     }
 
     // add the required getter function for array DefectiveComponentsCount
-    function GetDefectiveComponentsCount() internal view returns (int[12] memory) {
+    function GetDefectiveComponentsCount() public returns (int[12] memory) {
         return DefectiveComponentsCount;
     }
 
@@ -51,6 +51,12 @@ contract DefectiveComponentCounter {
 		// (Create) -----> (ComputeTotal habilitada)
 		require(State == StateType.Create);
 		assert(!((State != StateType.ComputeTotal)));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
+		// (Create) -----> (GetDefectiveComponentsCount habilitada)
+		require(State == StateType.Create);
+		assert(!(true || true));  // Consulta 1
 	}
 
 	bool consultado = false;
