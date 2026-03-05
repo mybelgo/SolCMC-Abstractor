@@ -30,7 +30,7 @@ def generar_abstraccion():
     verificar_estados_disjuntos = utilizar_estados_predefinidos and "--verificar-estados-disjuntos" in sys.argv
     verificar_estados_completos = utilizar_estados_predefinidos and "--verificar-estados-completos" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
-    motores = [('s',0)]
+    motores = [('s', 180)]
     if "--motores" in sys.argv:
         motores = []
         i = sys.argv.index("--motores")+1

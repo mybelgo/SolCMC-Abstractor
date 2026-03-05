@@ -1,7 +1,7 @@
 import subprocess, re, sys, time
 from preparador_contratos import usa_balance
 
-def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores=[('s',0)]):
+def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores=[('s', 180)]):
     if len(transiciones_propuestas) == 0: return {}
     ruta_archivos_salidas = sys.argv[2]
     ruta_archivo_consulta = f"{ruta_archivos_salidas}/consultas/{nombre_archivo_consulta}.sol"
@@ -66,7 +66,7 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
     return consultas_respondidas
 
 
-
+# TODO: debug
 def consultar_transiciones_chc_smt(transiciones_propuestas, ruta_archivo_consulta, temporizador):
     if len(transiciones_propuestas) == 0: return {}
     registro(f"      CHC SMT: ({len(transiciones_propuestas)} consultas)")
