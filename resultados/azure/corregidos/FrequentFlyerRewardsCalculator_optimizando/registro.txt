@@ -1,6 +1,6 @@
 
-Ruta archivo contrato: contratos/azure/corregidos/FrequentFlyerRewardsCalculator.sol
-Ruta archivos salidas: resultados/azure/corregidos/FrequentFlyerRewardsCalculator_optimizando
+Ruta archivo contrato: contratos/azure-fixed/corregidos/FrequentFlyerRewardsCalculator.sol
+Ruta archivos salidas: resultados/azure-fixed/corregidos/FrequentFlyerRewardsCalculator_optimizando
 
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
@@ -9,3 +9,44 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Utilizar estados predefinidos: no
 
+Funciónes encontradas:
+ Función: AddMiles(int[] memory miles)
+ Precondición: true || true
+
+ Función: ComputeTotalRewards()
+ Precondición: true || true
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (AddMiles(miles)-ComputeTotalRewards())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2707061767578125
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (AddMiles(miles)-ComputeTotalRewards())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.364591121673584
+
+Explorando desde (AddMiles(miles)-ComputeTotalRewards())
+ Explorando mediante ---AddMiles-->
+  Buscando habilitaciones impedidas
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---ComputeTotalRewards-->
+  Buscando habilitaciones impedidas
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (2 consultas)
+        (AddMiles(miles)-ComputeTotalRewards()) ---AddMiles--> (AddMiles(miles)-ComputeTotalRewards())
+        (AddMiles(miles)-ComputeTotalRewards()) ---ComputeTotalRewards--> (AddMiles(miles)-ComputeTotalRewards())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.099114179611206
+
+
+Tiempo (segundos): 1.738029956817627
+Digrafo guardado en resultados/azure-fixed/corregidos/FrequentFlyerRewardsCalculator_optimizando/abstraccion.dot[.pdf]

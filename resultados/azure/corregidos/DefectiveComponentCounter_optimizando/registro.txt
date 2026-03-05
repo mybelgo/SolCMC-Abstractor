@@ -1,6 +1,6 @@
 
-Ruta archivo contrato: contratos/azure/corregidos/DefectiveComponentCounter.sol
-Ruta archivos salidas: resultados/azure/corregidos/DefectiveComponentCounter_optimizando
+Ruta archivo contrato: contratos/azure-fixed/corregidos/DefectiveComponentCounter.sol
+Ruta archivos salidas: resultados/azure-fixed/corregidos/DefectiveComponentCounter_optimizando
 
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
@@ -13,51 +13,79 @@ Funciónes encontradas:
  Función: ComputeTotal()
  Precondición: (State != StateType.ComputeTotal)
 
-Explorando desde (inicio)
+ Función: GetDefectiveComponentsCount()
+ Precondición: true || true
+
+Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
       CHC SMT: (1 consultas)
-        (inicio) ---_constructor_--> (ComputeTotal habilitada)
+        (init) ---_constructor_--> (ComputeTotal habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.29494500160217285
+      Tiempo consultando: 0.29842591285705566
   Buscando habilitaciones obligadas
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11505317687988281
+      Tiempo consultando: 0.11776018142700195
    ComputeTotal siempre habilitada
 Buscando estados inalcanzables
       CHC SMT: (1 consultas)
-        (⊤) -----> (ComputeTotal)
+        (⊤) -----> (ComputeTotal()-GetDefectiveComponentsCount())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2490370273590088
+      Tiempo consultando: 0.2664148807525635
  Consultando transiciones
       CHC SMT: (1 consultas)
-        (inicio) ---_constructor_--> (ComputeTotal)
+        (init) ---_constructor_--> (ComputeTotal()-GetDefectiveComponentsCount())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3427469730377197
+      Tiempo consultando: 0.4660329818725586
 
-Explorando desde (ComputeTotal)
+Explorando desde (ComputeTotal()-GetDefectiveComponentsCount())
  Explorando mediante ---ComputeTotal-->
   Buscando habilitaciones impedidas
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1276230812072754
+      Tiempo consultando: 0.26200079917907715
    ComputeTotal siempre deshabilitada
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
       CHC SMT: (1 consultas)
-        (⊤) -----> ()
+        (⊤) -----> (GetDefectiveComponentsCount())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.1025140285491943
+      Tiempo consultando: 1.9560678005218506
+ Explorando mediante ---GetDefectiveComponentsCount-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (1 consultas)
+        (ComputeTotal()-GetDefectiveComponentsCount()) ---GetDefectiveComponentsCount--> (ComputeTotal habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3992500305175781
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11468124389648438
+   ComputeTotal siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (2 consultas)
+        (ComputeTotal()-GetDefectiveComponentsCount()) ---ComputeTotal--> (GetDefectiveComponentsCount())
+        (ComputeTotal()-GetDefectiveComponentsCount()) ---GetDefectiveComponentsCount--> (ComputeTotal()-GetDefectiveComponentsCount())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2516961097717285
+
+Explorando desde (GetDefectiveComponentsCount())
+ Explorando mediante ---GetDefectiveComponentsCount-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11663007736206055
+   ComputeTotal siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
  Consultando transiciones
       CHC SMT: (1 consultas)
-        (ComputeTotal) ---ComputeTotal--> ()
+        (GetDefectiveComponentsCount()) ---GetDefectiveComponentsCount--> (GetDefectiveComponentsCount())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.604398727416992
-
-Explorando desde ()
- Consultando transiciones
+      Tiempo consultando: 1.9341692924499512
 
 
-Tiempo (segundos): 5.841201305389404
-Digrafo guardado en resultados/azure/corregidos/DefectiveComponentCounter_optimizando/abstraccion.dot[.pdf]
+Tiempo (segundos): 9.190959215164185
+Digrafo guardado en resultados/azure-fixed/corregidos/DefectiveComponentCounter_optimizando/abstraccion.dot[.pdf]

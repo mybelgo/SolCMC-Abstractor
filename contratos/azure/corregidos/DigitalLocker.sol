@@ -1,137 +1,173 @@
+
+
 contract DigitalLocker {
-	enum StateType {Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated}
-	address public Owner;
-	address public BankAgent;
-	string public LockerFriendlyName;
-	string public LockerIdentifier;
-	address public CurrentAuthorizedUser;
-	string public ExpirationDate;
-	string public Image;
-	address public ThirdPartyRequestor;
-	string public IntendedPurpose;
-	string public LockerStatus;
-	string public RejectionReason;
-	StateType public State;
-	
-	
-	constructor(string memory lockerFriendlyName, address bankAgent) {
-		Owner = msg.sender;
-		LockerFriendlyName = lockerFriendlyName;
-		State = StateType.Requested;
-		BankAgent = bankAgent;
-	}
-	
-	
-	function BeginReviewProcess() public {
-		require(State == StateType.Requested);
-		
-		if (msg.sender != BankAgent) { revert(); }
-		
-		LockerStatus = "Pending";
-		State = StateType.DocumentReview;
-	}
-	
-	
-	function RejectApplication(string memory rejectionReason) public {
-		require(State == StateType.DocumentReview);
-		
-		if (msg.sender != BankAgent) { revert(); }
-		
-		RejectionReason = rejectionReason;
-		LockerStatus = "Rejected";
-		State = StateType.DocumentReview;
-	}
-	
-	
-	function UploadDocuments(string memory lockerIdentifier, string memory image) public {
-		require(State == StateType.DocumentReview);
-		
-		if (msg.sender != BankAgent) { revert(); }
-		
-		LockerStatus = "Approved";
-		Image = image;
-		LockerIdentifier = lockerIdentifier;
-		State = StateType.AvailableToShare;
-	}
-	
-	
-	function ShareWithThirdParty(address thirdPartyRequestor, string memory expirationDate, string memory intendedPurpose) public {
-		require(State == StateType.AvailableToShare);
-		
-		if (msg.sender != Owner) { revert(); }
-		
-		ThirdPartyRequestor = thirdPartyRequestor;
-		CurrentAuthorizedUser = ThirdPartyRequestor;
-		LockerStatus = "Shared";
-		IntendedPurpose = intendedPurpose;
-		ExpirationDate = expirationDate;
-		State = StateType.SharingWithThirdParty;
-	}
-	
-	
-	function AcceptSharingRequest() public {
-		require(State == StateType.SharingRequestPending);
-		
-		if (msg.sender != Owner) { revert(); }
-		
-		CurrentAuthorizedUser = ThirdPartyRequestor;
-		State = StateType.SharingWithThirdParty;
-	}
-	
-	
-	function RejectSharingRequest() public {
-		require(State == StateType.SharingRequestPending);
-		
-		if (msg.sender != Owner) { revert(); }
-		
-		LockerStatus = "Available";
-		CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
-		State = StateType.AvailableToShare;
-	}
+    enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
+    address Owner;
+    address BankAgent;
+    uint LockerIdentifier;
+    address CurrentAuthorizedUser;
+    uint ExpirationTimestamp;
+    uint ImageCode;
+    address ThirdPartyRequestor;
+    bool HasIntendedPurpose;
+    enum LockerStatusEnum {Pending, Rejected, Approved, Shared, Available}
+    LockerStatusEnum LockerStatus;
+    uint RejectionReasonCode;
+    StateType State;
 
-	function RequestLockerAccess(string memory intendedPurpose) public {
-		require(State == StateType.AvailableToShare);
-		
-		if (msg.sender == Owner) { revert(); }
-		
-		ThirdPartyRequestor = msg.sender;
-		IntendedPurpose = intendedPurpose;
-		State = StateType.SharingRequestPending;
-	}
-	
-	
-	function ReleaseLockerAccess() public {
-		require(State == StateType.SharingWithThirdParty);
-		
-		if (msg.sender != CurrentAuthorizedUser) { revert(); }
-		
-		LockerStatus = "Available";
-		ThirdPartyRequestor = 0x0000000000000000000000000000000000000000;
-		CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
-		IntendedPurpose = "";
-		State = StateType.AvailableToShare;
-	}
-	
-	
-	function RevokeAccessFromThirdParty() public {
-		require(State == StateType.SharingWithThirdParty);
-		
-		if (msg.sender != Owner) { revert(); }
-		
-		LockerStatus = "Available";
-		CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
-		State = StateType.AvailableToShare;
-	}
+    constructor(address bankAgent) public
+    {
+        Owner = msg.sender;
 
-	function Terminate() public {
-		require(State == StateType.AvailableToShare ||
-		        State == StateType.SharingRequestPending ||
-		        State == StateType.SharingWithThirdParty);
-		
-		if (msg.sender != BankAgent) { revert(); }
-		
-		CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
-		State = StateType.Terminated;
-	}
+        State = StateType.Requested;
+
+        BankAgent = bankAgent;
+    }
+
+    function BeginReviewProcess() public
+    {
+        require(State == StateType.Requested);
+
+        /* Need to update, likely with registry to confirm sender is agent
+        Also need to add a function to re-assign the agent.
+        */
+        if (Owner == msg.sender)
+        {
+            revert();
+        }
+
+        BankAgent = msg.sender;
+
+        LockerStatus = LockerStatusEnum.Pending;
+        State = StateType.DocumentReview;
+    }
+
+    function RejectApplication(uint rejectionReason) internal
+    {
+        if (BankAgent != msg.sender)
+        {
+            revert();
+        }
+
+        RejectionReasonCode = rejectionReason;
+        LockerStatus = LockerStatusEnum.Rejected;
+        State = StateType.DocumentReview;
+    }
+
+    function UploadDocuments(uint lockerIdentifier, uint imageCode) public
+    {
+        require(State == StateType.DocumentReview);
+
+        if (BankAgent != msg.sender)
+        {
+            revert();
+        }
+
+        LockerStatus = LockerStatusEnum.Approved;
+        ImageCode = imageCode;
+        LockerIdentifier = lockerIdentifier;
+        State = StateType.AvailableToShare;
+    }
+
+    function ShareWithThirdParty(address thirdPartyRequestor, uint expirationTimestamp) public
+    {
+        require(State == StateType.AvailableToShare);
+
+        if (Owner != msg.sender)
+        {
+            revert();
+        }
+
+        ThirdPartyRequestor = thirdPartyRequestor;
+        CurrentAuthorizedUser = ThirdPartyRequestor;
+
+        LockerStatus = LockerStatusEnum.Shared;
+        HasIntendedPurpose = true;
+        ExpirationTimestamp = expirationTimestamp;
+        State = StateType.SharingWithThirdParty;
+    }
+
+    function AcceptSharingRequest() public
+    {
+        require(State == StateType.SharingRequestPending);
+
+        if (Owner != msg.sender)
+        {
+            revert();
+        }
+
+        CurrentAuthorizedUser = ThirdPartyRequestor;
+        State = StateType.SharingWithThirdParty;
+    }
+
+    function RejectSharingRequest() public
+    {
+        require(State == StateType.SharingRequestPending);
+
+        if (Owner != msg.sender)
+        {
+            revert();
+        }
+
+        LockerStatus = LockerStatusEnum.Available;
+        CurrentAuthorizedUser = address(0);
+        State = StateType.AvailableToShare;
+    }
+
+    function RequestLockerAccess() public
+    {
+        require(State == StateType.AvailableToShare);
+
+        if (Owner == msg.sender)
+        {
+            revert();
+        }
+
+        ThirdPartyRequestor = msg.sender;
+        HasIntendedPurpose = true;
+        State = StateType.SharingRequestPending;
+    }
+
+    function ReleaseLockerAccess() public
+    {
+        require(State == StateType.SharingWithThirdParty);
+
+        if (CurrentAuthorizedUser != msg.sender)
+        {
+            revert();
+        }
+
+        LockerStatus = LockerStatusEnum.Available;
+        ThirdPartyRequestor = address(0);
+        CurrentAuthorizedUser = address(0);
+        HasIntendedPurpose = false;
+        State = StateType.AvailableToShare;
+    }
+    
+    function RevokeAccessFromThirdParty() public
+    {
+        require(State == StateType.SharingWithThirdParty);
+
+        if (Owner != msg.sender)
+        {
+            revert();
+        }
+
+        LockerStatus = LockerStatusEnum.Available;
+        CurrentAuthorizedUser = address(0);
+        State = StateType.AvailableToShare;
+    }
+
+    function Terminate() public
+    {
+        require(State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated);
+
+        if (Owner != msg.sender)
+        {
+            revert();
+        }
+
+        CurrentAuthorizedUser = address(0);
+        State = StateType.Terminated;
+    }
 }
-

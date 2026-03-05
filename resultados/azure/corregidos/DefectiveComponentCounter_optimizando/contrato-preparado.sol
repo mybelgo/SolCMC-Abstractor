@@ -1,33 +1,47 @@
 contract DefectiveComponentCounter {
-	enum StateType {Create, ComputeTotal}
-	
-	StateType public State;
-	address public Manufacturer;
-	int[12] public DefectiveComponentsCount;
-	int public Total;
-	
-	function _constructor_(int[12] memory defectiveComponentsCount) el_constructor public {
-		Manufacturer = msg.sender;
-		DefectiveComponentsCount = defectiveComponentsCount;
-		Total = 0;
-		State = StateType.Create;
-	}
-	
-	function ComputeTotal() public {
-		require(State != StateType.ComputeTotal);
-		
-		if (msg.sender != Manufacturer) { revert(); }
-		
-		for (uint i = 0; i < 12; i++) {
-			Total += DefectiveComponentsCount[i];
-		}
-		
-		State = StateType.ComputeTotal;
-	}
-	
-	function GetDefectiveComponentsCount() public view returns (int[12] memory) {
-		return DefectiveComponentsCount;
-	}
+
+     //Set of States
+    enum StateType {Create, ComputeTotal}
+
+    //List of properties
+    StateType State;
+    address Manufacturer;
+    int[12] DefectiveComponentsCount;
+    int Total;
+
+    // constructor function
+    function _constructor_(int[12] memory defectiveComponentsCount) el_constructor public
+    {
+        Manufacturer = msg.sender;
+        DefectiveComponentsCount = defectiveComponentsCount;
+        Total = 0;
+        State = StateType.Create;
+    }
+
+    // call this function to send a request
+    function ComputeTotal() public
+    {
+        require(State != StateType.ComputeTotal);
+
+        if (Manufacturer != msg.sender)
+        {
+            revert();
+        }
+
+        // calculate total for only the first 12 values, in case more than 12 are entered
+        for (uint i = 0; i < 12; i++)
+        {
+            Total += DefectiveComponentsCount[i];
+        }
+
+        State = StateType.ComputeTotal;
+    }
+
+    // add the required getter function for array DefectiveComponentsCount
+    function GetDefectiveComponentsCount() public returns (int[12] memory) {
+        return DefectiveComponentsCount;
+    }
+
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }

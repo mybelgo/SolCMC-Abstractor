@@ -1,48 +1,76 @@
-contract SimpleMarketplace {
-	enum StateType {ItemAvailable, OfferPlaced, Accepted}
-	StateType public State;
-	
-	address public InstanceOwner;
-	address public InstanceBuyer;
-	string public Description;
-	int public AskingPrice;
-	int public OfferPrice;
-	
-	
-	constructor(string memory description, int price) {
-		InstanceOwner = msg.sender;
-		Description = description;
-		AskingPrice = price;
-		State = StateType.ItemAvailable;
-	}
-	
-	
-	function MakeOffer(int offerPrice) public {
-		require(State == StateType.ItemAvailable);
-		
-		if (InstanceOwner == msg.sender) { revert(); }
-		if (offerPrice == 0) { revert(); }
-		
-		InstanceBuyer = msg.sender;
-		OfferPrice = offerPrice;
-		State = StateType.OfferPlaced;
-	}
-	
-	
-	function Reject() public {
-		require(State == StateType.OfferPlaced);
-		
-		if (InstanceOwner != msg.sender) { revert(); }
-		
-		InstanceBuyer = 0x0000000000000000000000000000000000000000;
-		State = StateType.ItemAvailable;
-	}
-	
-	
-	function AcceptOffer() public {
-		if ( msg.sender != InstanceOwner ) { revert(); }
-		
-		State = StateType.Accepted;
-	}
-}
+pragma solidity >=0.4.25 <0.9.0;
+pragma experimental ABIEncoderV2;
 
+contract SimpleMarketplace {
+
+    enum StateType { 
+      ItemAvailable,
+      OfferPlaced,
+      Accepted
+    }
+
+    address public InstanceOwner;
+    string public Description;
+    int public AskingPrice;
+    StateType public StateEnum;
+    int256[][] result;
+
+    address public InstanceBuyer;
+    int public OfferPrice;
+
+    constructor(string memory description, int price, address sender) public
+    {
+        InstanceOwner = sender;
+        AskingPrice = price;
+        Description = description;
+        StateEnum = StateType.ItemAvailable;
+    }
+
+    function MakeOffer(int offerPrice) public
+    {
+        if (offerPrice == 0)
+        {
+            revert();
+        }
+
+        if (StateEnum != StateType.ItemAvailable)
+        {
+            revert();
+        }
+        
+        if (InstanceOwner == msg.sender)
+        {
+            revert();
+        }
+
+        InstanceBuyer = msg.sender;
+        OfferPrice = offerPrice;
+        StateEnum = StateType.OfferPlaced;
+    }
+
+    function Reject() public
+    {
+        if ( StateEnum != StateType.OfferPlaced )
+        {
+            revert();
+        }
+
+        if (InstanceOwner != msg.sender)
+        {
+            revert();
+        }
+
+       //InstanceBuyer = 0x0;
+        StateEnum = StateType.ItemAvailable;
+    }
+
+    function AcceptOffer() public
+    {
+        if ( msg.sender != InstanceOwner )
+        {
+            revert();
+        }
+
+        StateEnum = StateType.Accepted;
+    }
+}
