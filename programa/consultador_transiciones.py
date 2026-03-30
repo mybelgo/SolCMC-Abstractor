@@ -20,6 +20,8 @@ def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_ar
         # Realizar consultas
         if motor == "s": #sol-cmc
             respuestas.update(consultar_transiciones_chc_smt(transiciones_inciertas, ruta, tiempo))
+        if motor == "b": #sol-bmc
+            respuestas.update(consultar_transiciones_bmc(transiciones_inciertas, ruta, tiempo))
         if motor == "e": #echidna
             respuestas.update(consultar_transiciones_echidna(transiciones_inciertas, ruta, tiempo))
         
@@ -63,6 +65,47 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
             imprimir_transicion(transicion, True)
     
     imprimir_resumen_respuestas(consultas_respondidas, ignorar_descarte=True)
+    return consultas_respondidas
+
+
+def consultar_transiciones_bmc(transiciones_propuestas, ruta_archivo_consulta, temporizador):
+    if len(transiciones_propuestas) == 0: return {}
+    registro(f"      BMC: ({len(transiciones_propuestas)} consultas)")
+    invocación = ['solc', ruta_archivo_consulta,
+            "--model-checker-targets", "assert",
+            "--model-checker-engine", "bmc",
+            "--model-checker-show-unproved",
+            "--model-checker-timeout", f"{temporizador*1000}"]
+    try:
+        salida_subproceso = subprocess.run(invocación,
+            capture_output = True, text = True, check = True
+        ).stderr
+    except subprocess.CalledProcessError:
+        registro(f"Error al invocar: {' '.join(invocación)}")
+        exit()
+    
+    consultas_respondidas = {}
+    
+    advertencias = salida_subproceso.split("Warning: ")
+    for advertencia in advertencias:
+        if advertencia.startswith("BMC: Assertion violation"):
+            incertidumbre = advertencia.find("violation might happen") > -1
+            linea_consulta = None
+            for linea in advertencia.splitlines():
+                if "// Consulta " in linea:
+                    linea_consulta = linea
+                    break
+            if linea_consulta is None: continue
+            indice_de_consulta = int(linea_consulta.split()[-1])
+            transicion = transiciones_propuestas[indice_de_consulta]
+            consultas_respondidas[transicion] = True if not incertidumbre else None
+            imprimir_transicion(transicion, incertidumbre)
+    
+    for transicion in transiciones_propuestas:
+        if transicion not in consultas_respondidas:
+            consultas_respondidas[transicion] = False
+    
+    imprimir_resumen_respuestas(consultas_respondidas)
     return consultas_respondidas
 
 

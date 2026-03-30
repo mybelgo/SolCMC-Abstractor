@@ -1,6 +1,6 @@
 
-# Azure optimizando
-if true;
+# Azure optimizando CHC
+if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
     		nombre=$(basename "$archivo" .json)
@@ -8,7 +8,7 @@ then for version in corregidos originales; do
 	done
 done fi
 
-# Azure con estados
+# Azure con estados CHC
 if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
@@ -17,6 +17,23 @@ then for version in corregidos originales; do
 	done
 done fi
 
+# Azure optimizando BMC
+if false;
+then for version in corregidos originales; do
+	for archivo in $(ls estados-predefinidos/azure); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-optimizando-bmc.sh azure/$version/$nombre
+	done
+done fi
+
+# Azure con estados BMC
+if false;
+then for version in corregidos originales; do
+	for archivo in $(ls estados-predefinidos/azure); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-con-estados-bmc.sh azure/$version/$nombre azure/$nombre
+	done
+done fi
 
 # Smartpulse optimizando
 if false;
