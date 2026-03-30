@@ -1,0 +1,69 @@
+contract SimpleMarketplace {
+    enum StateType { 
+      ItemAvailable,
+      OfferPlaced,
+      Accepted
+    }
+
+    address InstanceOwner;
+    int AskingPrice;
+    StateType State;
+
+    address InstanceBuyer;
+    int OfferPrice;
+
+    function _constructor_(int price) el_constructor public
+    {
+        InstanceOwner = msg.sender;
+        AskingPrice = price;
+        State = StateType.ItemAvailable;
+    }
+
+    function MakeOffer(int offerPrice) public
+    {
+        require(State == StateType.ItemAvailable);
+
+        if (offerPrice == 0)
+        {
+            revert();
+        }
+        
+        if (InstanceOwner == msg.sender)
+        {
+            revert();
+        }
+
+        InstanceBuyer = msg.sender;
+        OfferPrice = offerPrice;
+        State = StateType.OfferPlaced;
+    }
+
+    function Reject() public
+    {
+        require(State == StateType.OfferPlaced);
+
+        if (InstanceOwner != msg.sender)
+        {
+            revert();
+        }
+
+        InstanceBuyer = address(0);
+        State = StateType.ItemAvailable;
+    }
+
+    function AcceptOffer() public
+    {
+        require(State == StateType.OfferPlaced);
+
+        if ( msg.sender != InstanceOwner )
+        {
+            revert();
+        }
+
+        State = StateType.Accepted;
+    }
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+}

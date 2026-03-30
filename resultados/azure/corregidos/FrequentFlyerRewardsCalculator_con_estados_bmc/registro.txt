@@ -1,0 +1,81 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/FrequentFlyerRewardsCalculator.sol
+Ruta archivos salidas: resultados/azure/corregidos/FrequentFlyerRewardsCalculator_con_estados_bmc
+Ruta estados predefinidos: estados-predefinidos/azure/FrequentFlyerRewardsCalculator.json
+
+ Estado: SetFlyerAndReward
+   Condición: State == StateType.SetFlyerAndReward
+
+ Estado: MilesAdded
+   Condición: State == StateType.MilesAdded
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: AddMiles(int[] memory miles)
+ Precondición: true || true
+
+ Función: ComputeTotalRewards()
+ Precondición: true || true
+
+Verificando estados completos:
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06689190864562988
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06474900245666504
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (SetFlyerAndReward)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07993197441101074
+
+Explorando desde (SetFlyerAndReward)
+ Buscando funciones impedidas
+      BMC: (2 consultas)
+        (SetFlyerAndReward) -----> (AddMiles habilitada)
+        (SetFlyerAndReward) -----> (ComputeTotalRewards habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06727409362792969
+ Explorando mediante ---AddMiles-->
+ Explorando mediante ---ComputeTotalRewards-->
+ Consultando transiciones
+      BMC: (4 consultas)
+        (SetFlyerAndReward) ---AddMiles--> (MilesAdded)
+        (SetFlyerAndReward) ---ComputeTotalRewards--> (SetFlyerAndReward)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12542390823364258
+
+Explorando desde (MilesAdded)
+ Buscando funciones impedidas
+      BMC: (2 consultas)
+        (MilesAdded) -----> (AddMiles habilitada)
+        (MilesAdded) -----> (ComputeTotalRewards habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06602907180786133
+ Explorando mediante ---AddMiles-->
+ Explorando mediante ---ComputeTotalRewards-->
+ Consultando transiciones
+      BMC: (4 consultas)
+        (MilesAdded) ---AddMiles--> (MilesAdded)
+        (MilesAdded) ---ComputeTotalRewards--> (MilesAdded)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1191401481628418
+
+
+Tiempo (segundos): 0.5935337543487549
+Digrafo guardado en resultados/azure/corregidos/FrequentFlyerRewardsCalculator_con_estados_bmc/abstraccion.dot[.pdf]

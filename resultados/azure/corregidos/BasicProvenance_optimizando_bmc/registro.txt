@@ -1,0 +1,108 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/BasicProvenance.sol
+Ruta archivos salidas: resultados/azure/corregidos/BasicProvenance_optimizando_bmc
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: (State != StateType.Completed)
+
+ Función: Complete()
+ Precondición: (State != StateType.Completed && State != StateType.Created)
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (TransferResponsibility habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0664970874786377
+   Complete siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06456398963928223
+   TransferResponsibility siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.057209014892578125
+ Consultando transiciones
+      BMC: (1 consultas)
+        (init) ---_constructor_--> (TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06381416320800781
+
+Explorando desde (TransferResponsibility(newCounterparty))
+ Explorando mediante ---TransferResponsibility-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07786417007446289
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08526372909545898
+   TransferResponsibility siempre habilitada
+   Complete siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (Complete()-TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.05838274955749512
+ Consultando transiciones
+      BMC: (1 consultas)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06251406669616699
+
+Explorando desde (Complete()-TransferResponsibility(newCounterparty))
+ Explorando mediante ---TransferResponsibility-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07933998107910156
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09186887741088867
+   TransferResponsibility siempre habilitada
+   Complete siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Complete-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07561397552490234
+   TransferResponsibility siempre deshabilitada
+   Complete siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0593562126159668
+ Consultando transiciones
+      BMC: (2 consultas)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-TransferResponsibility(newCounterparty))
+        (Complete()-TransferResponsibility(newCounterparty)) ---Complete--> ()
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07805514335632324
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 0.9298450946807861
+Digrafo guardado en resultados/azure/corregidos/BasicProvenance_optimizando_bmc/abstraccion.dot[.pdf]
