@@ -4,7 +4,7 @@ if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
     		nombre=$(basename "$archivo" .json)
-		./correr-optimizando.sh azure/$version/$nombre
+		./correr-optimizando.sh azure/$version/$nombre azure/$nombre
 	done
 done fi
 
@@ -13,7 +13,7 @@ if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
     		nombre=$(basename "$archivo" .json)
-		./correr-con-estados.sh azure/$version/$nombre azure/$nombre
+		./correr-con-estados.sh azure/$version/$nombre azure/$nombre azure/$nombre
 	done
 done fi
 
@@ -22,7 +22,7 @@ if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
     		nombre=$(basename "$archivo" .json)
-		./correr-optimizando-bmc.sh azure/$version/$nombre
+		./correr-optimizando-bmc.sh azure/$version/$nombre azure/$nombre
 	done
 done fi
 
@@ -31,7 +31,7 @@ if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
     		nombre=$(basename "$archivo" .json)
-		./correr-con-estados-bmc.sh azure/$version/$nombre azure/$nombre
+		./correr-con-estados-bmc.sh azure/$version/$nombre azure/$nombre azure/$nombre
 	done
 done fi
 

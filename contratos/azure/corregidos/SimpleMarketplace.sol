@@ -21,8 +21,6 @@ contract SimpleMarketplace {
 
     function MakeOffer(int offerPrice) public
     {
-        require(State == StateType.ItemAvailable);
-
         if (offerPrice == 0)
         {
             revert();
@@ -40,8 +38,6 @@ contract SimpleMarketplace {
 
     function Reject() public
     {
-        require(State == StateType.OfferPlaced);
-
         if (InstanceOwner != msg.sender)
         {
             revert();
@@ -53,8 +49,6 @@ contract SimpleMarketplace {
 
     function AcceptOffer() public
     {
-        require(State == StateType.OfferPlaced);
-
         if ( msg.sender != InstanceOwner )
         {
             revert();

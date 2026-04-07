@@ -1,5 +1,5 @@
 import os, sys, json
-from preparador_contratos import preparar_contrato, obtener_funciones_mutadadoras
+from preparador_contratos import preparar_contrato, obtener_funciones_mutadadoras, aplicar_precondiciones_externas
 from consultador_transiciones import consultar_transiciones, negar, registro
 from tipos import Estado, Transición
 import time
@@ -34,7 +34,7 @@ def generar_abstraccion():
     if "--motores" in sys.argv:
         motores = []
         i = sys.argv.index("--motores")+1
-        while i < len(sys.argv):
+        while i < len(sys.argv) and not sys.argv[i].startswith("--"):
             motores.append((str(sys.argv[i]), int(sys.argv[i+1])))
             i += 2
     
@@ -58,6 +58,14 @@ def generar_abstraccion():
         registro(f"  Buscar funciónes impedidas: {'sí' if buscar_funciones_impedidas else 'no'}")
         registro(f"  Verificar estados completos: {'sí' if verificar_estados_completos else 'no'}")
         registro(f"  Verificar estados disjuntos: {'sí' if verificar_estados_disjuntos else 'no'}")
+    
+    precondiciones_externas = {}
+    if "--precondiciones" in sys.argv:
+        ruta_precondiciones = sys.argv[sys.argv.index("--precondiciones")+1]
+        precondiciones_externas = json.load(open(ruta_precondiciones))
+        registro(f"Precondiciones externas: {ruta_precondiciones}")
+        for nombre, condicion in precondiciones_externas.items():
+            registro(f"  {nombre}: {condicion}")
     registro("")
     
     
@@ -65,6 +73,8 @@ def generar_abstraccion():
     # Adecuar contrato a abstraer y extraer información de funciones
     ruta_contrato_preparado = preparar_contrato(ruta_archivo_contrato, ruta_archivos_salidas)
     funciones = obtener_funciones_mutadadoras(ruta_contrato_preparado, guardar_ast)
+    if precondiciones_externas:
+        funciones = aplicar_precondiciones_externas(funciones, precondiciones_externas)
     función_pasar_tiempo = [f for f in funciones if f.nombre == "_tiempo_"]
     función_constructora = [f for f in funciones if f.nombre == "_constructor_"][0]
     funciones_originales = filtrar(filtrar(funciones, función_pasar_tiempo), [función_constructora])

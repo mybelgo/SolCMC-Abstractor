@@ -172,3 +172,18 @@ def sacar_llave_de_cierre(texto):
 
 def poner_llave_de_cierre(texto):
     return texto + "\n}"
+
+
+def aplicar_precondiciones_externas(funciones, precondiciones):
+    resultado = []
+    for f in funciones:
+        if f.nombre in precondiciones:
+            condicion_externa = f"({precondiciones[f.nombre]})"
+            if f.precondición == "true || true":
+                nueva_precondicion = condicion_externa
+            else:
+                nueva_precondicion = f"{condicion_externa} && {f.precondición}"
+            resultado.append(Función(f.nombre, nueva_precondicion, f.argumentos_con_tipos, f.argumentos_sin_tipos, f.es_pagable))
+        else:
+            resultado.append(f)
+    return resultado
