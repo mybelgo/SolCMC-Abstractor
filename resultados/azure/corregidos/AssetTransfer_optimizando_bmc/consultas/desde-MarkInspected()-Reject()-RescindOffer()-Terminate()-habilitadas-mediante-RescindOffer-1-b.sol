@@ -18,8 +18,6 @@ contract AssetTransfer {
 
     function Terminate() public
     {
-        require(State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted);
-        
         if (InstanceOwner != msg.sender)
         {
             revert();
@@ -30,8 +28,6 @@ contract AssetTransfer {
 
     function Modify(uint256 price) public
     {
-        require(State == StateType.Active);
-        
         if (InstanceOwner != msg.sender)
         {
             revert();
@@ -42,8 +38,6 @@ contract AssetTransfer {
 
     function MakeOffer(address inspector, address appraiser, uint256 offerPrice) public
     {
-        require(State == StateType.Active);
-        
         if (inspector == address(0x0) || appraiser == address(0x0) || offerPrice == 0)
         {
             revert();
@@ -63,8 +57,6 @@ contract AssetTransfer {
 
     function AcceptOffer() public
     {
-        require(State == StateType.OfferPlaced);
-        
         if (InstanceOwner != msg.sender)
         {
             revert();
@@ -75,8 +67,6 @@ contract AssetTransfer {
 
     function Reject() public
     {
-        require(State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted);
-        
         if (InstanceOwner != msg.sender)
         {
             revert();
@@ -88,8 +78,6 @@ contract AssetTransfer {
 
     function Accept() public
     {
-        require(State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted);
-        
         if (msg.sender != InstanceBuyer && msg.sender != InstanceOwner)
         {
             revert();
@@ -135,8 +123,6 @@ contract AssetTransfer {
 
     function ModifyOffer(uint256 offerPrice) public
     {
-        require(State == StateType.OfferPlaced);
-        
         if (InstanceBuyer != msg.sender || offerPrice == 0)
         {
             revert();
@@ -147,8 +133,6 @@ contract AssetTransfer {
 
     function RescindOffer() public
     {
-        require(State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted);
-        
         if (InstanceBuyer != msg.sender)
         {
             revert();
@@ -161,8 +145,6 @@ contract AssetTransfer {
 
     function MarkAppraised() public
     {
-        require(State == StateType.PendingInspection || State == StateType.Inspected);
-
         if (InstanceAppraiser != msg.sender)
         {
             revert();
@@ -180,8 +162,6 @@ contract AssetTransfer {
 
     function MarkInspected() public
     {
-        require(State == StateType.PendingInspection || State == StateType.Appraised);
-
         if (InstanceInspector != msg.sender)
         {
             revert();

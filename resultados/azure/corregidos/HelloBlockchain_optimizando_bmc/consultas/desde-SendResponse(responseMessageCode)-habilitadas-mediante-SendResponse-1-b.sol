@@ -1,5 +1,3 @@
-
-
 contract HelloBlockchain {
      //Set of States
     enum StateType { Request, Respond}
@@ -23,8 +21,6 @@ contract HelloBlockchain {
     // call this function to send a request
     function SendRequest(uint requestMessageCode) public
     {
-        require(State == StateType.Respond);
-
         if (Requestor != msg.sender)
         {
             revert();
@@ -37,8 +33,6 @@ contract HelloBlockchain {
     // call this function to send a response
     function SendResponse(uint responseMessageCode) public
     {
-        require(State == StateType.Request);
-
         Responder = msg.sender;
 
         // call ContractUpdated() to record this action

@@ -21,8 +21,6 @@ contract DefectiveComponentCounter {
     // call this function to send a request
     function ComputeTotal() public
     {
-        require(State != StateType.ComputeTotal);
-
         if (Manufacturer != msg.sender)
         {
             revert();
@@ -41,7 +39,6 @@ contract DefectiveComponentCounter {
     function GetDefectiveComponentsCount() public returns (int[12] memory) {
         return DefectiveComponentsCount;
     }
-
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }

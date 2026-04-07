@@ -22,8 +22,6 @@ contract BasicProvenance {
 
     function TransferResponsibility(address newCounterparty) public
     {
-        require(State != StateType.Completed);
-
         if (Counterparty != msg.sender)
         {
             revert();
@@ -40,8 +38,6 @@ contract BasicProvenance {
 
     function Complete() public
     {
-        require(State != StateType.Completed && State != StateType.Created);
-
         if (SupplyChainOwner != msg.sender)
         {
             revert();
