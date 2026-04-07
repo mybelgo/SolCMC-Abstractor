@@ -43,8 +43,6 @@ contract RefrigeratedTransportation {
 
     function IngestTelemetry(int humidity, int temperature, int timestamp) public
     {
-        require(State != StateType.Completed && State != StateType.OutOfCompliance);
-        
         if (Device != msg.sender)
         {
             revert();
@@ -75,8 +73,6 @@ contract RefrigeratedTransportation {
 
     function TransferResponsibility(address newCounterparty) public
     {
-        require(State != StateType.Completed && State != StateType.OutOfCompliance);
-
         if ( InitiatingCounterparty != msg.sender && Counterparty != msg.sender )
         {
             revert();
@@ -99,8 +95,6 @@ contract RefrigeratedTransportation {
 
     function Complete() public
     {
-        require(State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created);
-
         if (Owner != msg.sender && SupplyChainOwner != msg.sender)
         {
             revert();

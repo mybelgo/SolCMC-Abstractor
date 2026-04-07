@@ -21,6 +21,10 @@ Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
+Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
+  MakeOffer: State == StateType.ItemAvailable
+  Reject: State == StateType.OfferPlaced
+  AcceptOffer: State == StateType.OfferPlaced
 
 Funciónes encontradas:
  Función: MakeOffer(int offerPrice)
@@ -35,12 +39,12 @@ Funciónes encontradas:
 Verificando estados completos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13982272148132324
+      Tiempo consultando: 0.13017964363098145
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14616608619689941
+      Tiempo consultando: 0.1291038990020752
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -48,14 +52,14 @@ Explorando desde (init)
       CHC SMT: (3 consultas)
         (init) ---_constructor_--> (ItemAvailable)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.657468318939209
+      Tiempo consultando: 0.5361230373382568
 
 Explorando desde (ItemAvailable)
  Buscando funciones impedidas
       CHC SMT: (3 consultas)
         (ItemAvailable) -----> (MakeOffer habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.40000271797180176
+      Tiempo consultando: 0.3891730308532715
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Explorando mediante ---MakeOffer-->
@@ -63,7 +67,7 @@ Explorando desde (ItemAvailable)
       CHC SMT: (3 consultas)
         (ItemAvailable) ---MakeOffer--> (OfferPlaced)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3487937450408936
+      Tiempo consultando: 0.501194953918457
 
 Explorando desde (OfferPlaced)
  Buscando funciones impedidas
@@ -71,7 +75,7 @@ Explorando desde (OfferPlaced)
         (OfferPlaced) -----> (Reject habilitada)
         (OfferPlaced) -----> (AcceptOffer habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.478403091430664
+      Tiempo consultando: 1.2329089641571045
   MakeOffer no puede ser invocada
  Explorando mediante ---Reject-->
  Explorando mediante ---AcceptOffer-->
@@ -80,18 +84,18 @@ Explorando desde (OfferPlaced)
         (OfferPlaced) ---Reject--> (ItemAvailable)
         (OfferPlaced) ---AcceptOffer--> (Accepted)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.2080891132354736
+      Tiempo consultando: 2.462528944015503
 
 Explorando desde (Accepted)
  Buscando funciones impedidas
       CHC SMT: (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2340710163116455
+      Tiempo consultando: 0.22182607650756836
   MakeOffer no puede ser invocada
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 7.619550943374634
+Tiempo (segundos): 5.610885858535767
 Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_con_estados/abstraccion.dot[.pdf]

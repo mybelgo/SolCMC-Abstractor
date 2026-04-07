@@ -1,5 +1,3 @@
-
-
 contract DigitalLocker {
     enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
     address Owner;
@@ -26,8 +24,6 @@ contract DigitalLocker {
 
     function BeginReviewProcess() public
     {
-        require(State == StateType.Requested);
-
         /* Need to update, likely with registry to confirm sender is agent
         Also need to add a function to re-assign the agent.
         */
@@ -56,8 +52,6 @@ contract DigitalLocker {
 
     function UploadDocuments(uint lockerIdentifier, uint imageCode) public
     {
-        require(State == StateType.DocumentReview);
-
         if (BankAgent != msg.sender)
         {
             revert();
@@ -71,8 +65,6 @@ contract DigitalLocker {
 
     function ShareWithThirdParty(address thirdPartyRequestor, uint expirationTimestamp) public
     {
-        require(State == StateType.AvailableToShare);
-
         if (Owner != msg.sender)
         {
             revert();
@@ -89,8 +81,6 @@ contract DigitalLocker {
 
     function AcceptSharingRequest() public
     {
-        require(State == StateType.SharingRequestPending);
-
         if (Owner != msg.sender)
         {
             revert();
@@ -102,8 +92,6 @@ contract DigitalLocker {
 
     function RejectSharingRequest() public
     {
-        require(State == StateType.SharingRequestPending);
-
         if (Owner != msg.sender)
         {
             revert();
@@ -116,8 +104,6 @@ contract DigitalLocker {
 
     function RequestLockerAccess() public
     {
-        require(State == StateType.AvailableToShare);
-
         if (Owner == msg.sender)
         {
             revert();
@@ -130,8 +116,6 @@ contract DigitalLocker {
 
     function ReleaseLockerAccess() public
     {
-        require(State == StateType.SharingWithThirdParty);
-
         if (CurrentAuthorizedUser != msg.sender)
         {
             revert();
@@ -146,8 +130,6 @@ contract DigitalLocker {
     
     function RevokeAccessFromThirdParty() public
     {
-        require(State == StateType.SharingWithThirdParty);
-
         if (Owner != msg.sender)
         {
             revert();
@@ -160,8 +142,6 @@ contract DigitalLocker {
 
     function Terminate() public
     {
-        require(State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated);
-
         if (Owner != msg.sender)
         {
             revert();

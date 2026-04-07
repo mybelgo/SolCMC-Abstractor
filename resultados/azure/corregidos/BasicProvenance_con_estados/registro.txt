@@ -21,6 +21,9 @@ Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
+Precondiciones externas: precondiciones/azure/BasicProvenance.json
+  TransferResponsibility: State != StateType.Completed
+  Complete: State != StateType.Completed && State != StateType.Created
 
 Funciónes encontradas:
  Función: TransferResponsibility(address newCounterparty)
@@ -32,12 +35,12 @@ Funciónes encontradas:
 Verificando estados completos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1360938549041748
+      Tiempo consultando: 0.12691783905029297
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13315296173095703
+      Tiempo consultando: 0.12166714668273926
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -45,21 +48,21 @@ Explorando desde (init)
       CHC SMT: (3 consultas)
         (init) ---_constructor_--> (Created)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6334640979766846
+      Tiempo consultando: 0.4355790615081787
 
 Explorando desde (Created)
  Buscando funciones impedidas
       CHC SMT: (2 consultas)
         (Created) -----> (TransferResponsibility habilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3397030830383301
+      Tiempo consultando: 0.31299924850463867
   Complete no puede ser invocada
  Explorando mediante ---TransferResponsibility-->
  Consultando transiciones
       CHC SMT: (3 consultas)
         (Created) ---TransferResponsibility--> (InTransit)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6001830101013184
+      Tiempo consultando: 0.5203430652618408
 
 Explorando desde (InTransit)
  Buscando funciones impedidas
@@ -67,7 +70,7 @@ Explorando desde (InTransit)
         (InTransit) -----> (TransferResponsibility habilitada)
         (InTransit) -----> (Complete habilitada)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1950688362121582
+      Tiempo consultando: 1.1655972003936768
  Explorando mediante ---TransferResponsibility-->
  Explorando mediante ---Complete-->
  Consultando transiciones
@@ -75,17 +78,17 @@ Explorando desde (InTransit)
         (InTransit) ---TransferResponsibility--> (InTransit)
         (InTransit) ---Complete--> (Completed)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.609052896499634
+      Tiempo consultando: 2.5666370391845703
 
 Explorando desde (Completed)
  Buscando funciones impedidas
       CHC SMT: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16567087173461914
+      Tiempo consultando: 0.15973973274230957
   TransferResponsibility no puede ser invocada
   Complete no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 5.819319725036621
+Tiempo (segundos): 5.4166419506073
 Digrafo guardado en resultados/azure/corregidos/BasicProvenance_con_estados/abstraccion.dot[.pdf]

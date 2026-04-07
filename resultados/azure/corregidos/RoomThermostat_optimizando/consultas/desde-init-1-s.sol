@@ -20,8 +20,6 @@ contract RoomThermostat {
 
     function StartThermostat() public
     {
-        require(State == StateType.Created);
-
         if (Installer != msg.sender)
         {
             revert();
@@ -32,8 +30,6 @@ contract RoomThermostat {
 
     function SetTargetTemperature(int targetTemperature) public
     {
-        require(State == StateType.InUse);
-
         if (User != msg.sender)
         {
             revert();
@@ -43,8 +39,6 @@ contract RoomThermostat {
 
     function SetMode(ModeEnum mode) public
     {
-        require(State == StateType.InUse);
-
         if (User != msg.sender)
         {
             revert();
