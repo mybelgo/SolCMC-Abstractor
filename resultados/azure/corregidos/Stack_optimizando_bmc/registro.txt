@@ -1,0 +1,110 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/Stack.sol
+Ruta archivos salidas: resultados/azure/corregidos/Stack_optimizando_bmc
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+Precondiciones externas: precondiciones/azure/Stack.json
+  push: true
+  pop: State != StateType.Empty
+
+Funciónes encontradas:
+ Función: push()
+ Precondición: (true)
+
+ Función: pop()
+ Precondición: (State != StateType.Empty)
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (push habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.061139822006225586
+   pop siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.050865888595581055
+   push siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0502469539642334
+ Consultando transiciones
+      BMC: (1 consultas)
+        (init) ---_constructor_--> (push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.056086063385009766
+
+Explorando desde (push())
+ Explorando mediante ---push-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (push()) ---push--> (push habilitada)
+        (push()) ---push--> (pop habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06162095069885254
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06359601020812988
+   push siempre habilitada
+   pop siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (pop()-push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.05640387535095215
+ Consultando transiciones
+      BMC: (1 consultas)
+        (push()) ---push--> (pop()-push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.060273170471191406
+
+Explorando desde (pop()-push())
+ Explorando mediante ---push-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (pop()-push()) ---push--> (push habilitada)
+        (pop()-push()) ---push--> (pop habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06279206275939941
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06396603584289551
+   push siempre habilitada
+   pop siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---pop-->
+  Buscando habilitaciones impedidas
+      BMC: (2 consultas)
+        (pop()-push()) ---pop--> (push habilitada)
+        (pop()-push()) ---pop--> (pop habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0752708911895752
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (pop()-push()) ---pop--> (pop deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07426714897155762
+   push siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (3 consultas)
+        (pop()-push()) ---push--> (pop()-push())
+        (pop()-push()) ---pop--> (pop()-push())
+        (pop()-push()) ---pop--> (push())
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07767391204833984
+
+
+Tiempo (segundos): 0.821727991104126
+Digrafo guardado en resultados/azure/corregidos/Stack_optimizando_bmc/abstraccion.dot[.pdf]

@@ -1,0 +1,49 @@
+contract Stack {
+    enum StateType { Empty, Normal, MoreThan50 }
+
+    uint size;
+    StateType State;
+
+    function _constructor_() el_constructor public
+    {
+        size = 0;
+        State = StateType.Empty;
+    }
+
+    function push() public
+    {
+        size = size + 1;
+        if (size > 50) {
+            State = StateType.MoreThan50;
+        } else {
+            State = StateType.Normal;
+        }
+    }
+
+    function pop() public
+    {
+        if (size == 0) {
+            revert();
+        }
+        size = size - 1;
+        if (size == 0) {
+            State = StateType.Empty;
+        } else if (size > 50) {
+            State = StateType.MoreThan50;
+        } else {
+            State = StateType.Normal;
+        }
+    }
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0() consulta public {
+		// (⊤) -----> (complemento)
+		require(true);
+		assert(!(0 + ((State == StateType.Empty)?1:0) + ((State == StateType.Normal)?1:0) + ((State == StateType.MoreThan50)?1:0) == 0));  // Consulta 0
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}
