@@ -1,22 +1,4 @@
 
-# Azure optimizando CHC
-if false;
-then for version in corregidos originales; do
-	for archivo in $(ls estados-predefinidos/azure); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-optimizando.sh azure/$version/$nombre azure/$nombre
-	done
-done fi
-
-# Azure con estados CHC
-if false;
-then for version in corregidos originales; do
-	for archivo in $(ls estados-predefinidos/azure); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-con-estados.sh azure/$version/$nombre azure/$nombre azure/$nombre
-	done
-done fi
-
 # Azure optimizando BMC
 if false;
 then for version in corregidos originales; do
@@ -35,20 +17,58 @@ then for version in corregidos originales; do
 	done
 done fi
 
-# Smartpulse optimizando
-if false;
-then for archivo in $(ls contratos/smartpulse); do
-    nombre=$(basename "$archivo" .sol)
-	./correr-optimizando.sh smartpulse/$nombre
-done fi
-
-
-# Azure explorativo
+# Azure optimizando CHC
 if false;
 then for version in corregidos originales; do
 	for archivo in $(ls estados-predefinidos/azure); do
     		nombre=$(basename "$archivo" .json)
-		./correr-explorativo.sh azure/$version/$nombre
+		./correr-optimizando.sh azure/$version/$nombre azure/$nombre
+	done
+done fi
+
+# Azure con estados CHC
+if false;
+then for version in corregidos originales; do
+	for archivo in $(ls estados-predefinidos/azure); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-con-estados.sh azure/$version/$nombre azure/$nombre azure/$nombre
+	done
+done fi
+
+
+# Smartpulse optimizando BMC
+if false;
+then for version in corregidos originales; do
+	for archivo in $(ls estados-predefinidos/smartpulse); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-optimizando-bmc.sh smartpulse/$version/$nombre smartpulse/$nombre
+	done
+done fi
+
+# Smartpulse con estados BMC
+if false;
+then for version in corregidos originales; do
+	for archivo in $(ls estados-predefinidos/smartpulse); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-con-estados-bmc.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
+	done
+done fi
+
+# Smartpulse optimizando CHC
+if false;
+then for version in corregidos originales; do
+	for archivo in $(ls estados-predefinidos/smartpulse); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-optimizando.sh smartpulse/$version/$nombre smartpulse/$nombre
+	done
+done fi
+
+# Smartpulse con estados CHC
+if false;
+then for version in corregidos originales; do
+	for archivo in $(ls estados-predefinidos/smartpulse); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-con-estados.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
 	done
 done fi
 
