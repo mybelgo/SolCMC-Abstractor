@@ -1,11 +1,17 @@
+pragma solidity ^0.5.0;
+
+// bugs:
+// 1. Auction can never end
+// 2. highest bidder can never be refunded their highest bid
+
 contract Auction {
     uint auctionStart;
     uint biddingTime;
     address payable beneficiary;
 
     bool ended = false;
-    address payable highestBidder = payable(address(0x0));
-    address payable A = payable(address(0x0));
+    address payable highestBidder = address(0x0);
+    address payable A = address(0x0);
     uint highestBid = 0;
     mapping(address => uint) pendingReturns;
     address[] pendingReturnsArray = new address[](0);
@@ -35,11 +41,11 @@ contract Auction {
                 if (highestBidder != address(0x0)) {
                     pendingReturnsArray.push(highestBidder);
                 }
-                highestBidder = payable(msg.sender);
+                highestBidder = msg.sender;
                 highestBid = msg.value;
             }
         }
-        t();
+        // t();
     }
 
     function Withdraw() public {
@@ -53,7 +59,7 @@ contract Auction {
         else {
             revert();
         }
-        t();
+        // t();
     }
 
     function remove(address _valueToFindAndRemove, address[] memory _array) public  returns(address[] memory) {
@@ -79,7 +85,7 @@ contract Auction {
             ended = true;
             //beneficiary.transfer(highestBid);
         }
-        t();
+        // t();
     }
 
     function t() public {
