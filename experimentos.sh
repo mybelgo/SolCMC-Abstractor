@@ -71,11 +71,3 @@ then for version in corregidos; do
 		./correr-con-estados.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
 	done
 done fi
-
-
-# Sobreaproximación balance
-if false;
-then for caso in 0 no_0 todo nada; do
-	./correr-optimizando.sh otros/Balance_recibe_$caso
-done fi
-

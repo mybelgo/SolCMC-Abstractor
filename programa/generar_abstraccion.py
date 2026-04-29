@@ -416,7 +416,7 @@ def f_verificar_estados_completos(estados_predefinidos):
     if respuesta is None:
         registro(" No se logró decidir")
     if respuesta is True:
-        registro(" Existe estado concreto alcanzable no comtemplado")
+        registro(" Existe estado concreto alcanzable no contemplado")
     if respuesta is False:
         registro(" Todo estado concreto alcanzable está contemplado")
     else:
