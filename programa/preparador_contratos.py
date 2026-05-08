@@ -116,8 +116,8 @@ def agregar_registros_para_balance_propio(texto_para_modificar):
     
     texto = re.sub( r'address\(this\)\.balance', r'balance_propio', texto)
     
-    # Agregar a cada función el modificador "fue_construido"
-    texto = re.sub( r'function([^\{(returns)]*){', r'function\1 balancear {', texto)
+    # Agregar a cada función el modificador "balancear"
+    texto = re.sub( r'function([^\{]*){', r'function\1 balancear {', texto)
     
     # Agregar lógica de modificadores
     texto = sacar_llave_de_cierre(texto)
@@ -134,7 +134,7 @@ def convertir_constuctor_en_funcion_comun(texto_para_modificar):
     texto = texto_para_modificar[contrato_desde:]
     
     # Agregar a cada función el modificador "fue_construido"
-    texto = re.sub( r'function([^\)(returns)]*)\)', r'function\1) fue_construido ', texto)
+    texto = re.sub( r'function([^)]*)\)', r'function\1) fue_construido ', texto)
     
     # Si el constructor está implícito, explicitarlo
     if texto.find("constructor") == -1:
