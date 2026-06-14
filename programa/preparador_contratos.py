@@ -3,6 +3,12 @@ import re
 from tipos import Función
 
 
+def buscar_inicio_ultimo_contrato(texto):
+    """Encuentra la posición del último 'contract NombreContrato' real (no en comentarios)."""
+    matches = list(re.finditer(r'contract\s+\w+\s*(?:is\s|{)', texto))
+    return matches[-1].start() if matches else texto.rfind("contract ")
+
+
 def preparar_contrato(ruta_archivo, ruta_salidas):
     ruta_archivo_preparado = f"{ruta_salidas}/contrato-preparado.sol"
     archivo_preparado = open(ruta_archivo_preparado, 'w')
@@ -64,6 +70,8 @@ def obtener_funciones_mutadadoras(ruta_al_archivo, guardar_ast = False):
     
     funciones_mutadoras = []
     for json_funcion in json_funciones:
+        if json_funcion.get("kind") in ["receive", "fallback"]:
+            continue
         if json_funcion["stateMutability"] not in ["view", "pure"]:
             nombre = json_funcion["name"]
             json_parametros = json_funcion["parameters"]
@@ -82,7 +90,7 @@ def agregar_control_sobre_avance_temporal(texto_para_modificar):
         if texto_para_modificar.find("block.timestamp") == -1:
             return texto_para_modificar
     
-    contrato_desde = texto_para_modificar.rfind("contract ")
+    contrato_desde = buscar_inicio_ultimo_contrato(texto_para_modificar)
     texto = texto_para_modificar[contrato_desde:]
     
     texto = re.sub(r'block.number', r'block_number', texto)
@@ -111,7 +119,7 @@ def agregar_registros_para_balance_propio(texto_para_modificar):
     
     usa_balance = True
     
-    contrato_desde = texto_para_modificar.rfind("contract ")
+    contrato_desde = buscar_inicio_ultimo_contrato(texto_para_modificar)
     texto = texto_para_modificar[contrato_desde:]
     
     texto = re.sub( r'address\(this\)\.balance', r'balance_propio', texto)
@@ -129,18 +137,72 @@ def agregar_registros_para_balance_propio(texto_para_modificar):
     return texto_para_modificar[:contrato_desde] + texto
 
 
+def mover_inicializaciones_al_constructor(texto):
+    """Mueve inicializaciones de variables de estado al inicio del body del constructor."""
+    inicializaciones = []
+    lineas = texto.split('\n')
+    profundidad = 0
+    nuevas_lineas = []
+    
+    for linea in lineas:
+        if profundidad == 1 and '=' in linea and ';' in linea:
+            stripped = linea.strip()
+            if not any(stripped.startswith(kw) for kw in
+                      ['function', 'constructor', 'event', 'enum', 'struct', 'modifier',
+                       'mapping', 'using', '//', '/*', '*']):
+                match = re.match(r'^(\s*)(.*?)\b(\w+)\s*=\s*(.+?)\s*;\s*(//.*)?$', linea)
+                if match:
+                    type_part = match.group(2).strip()
+                    var_name = match.group(3)
+                    init_value = match.group(4)
+                    
+                    if type_part and 'constant' not in type_part:
+                        indent = match.group(1)
+                        comment = match.group(5) or ''
+                        comment_str = f" {comment}" if comment else ""
+                        nuevas_lineas.append(f"{indent}{type_part} {var_name};{comment_str}")
+                        inicializaciones.append(f"\t\t{var_name} = {init_value};")
+                        profundidad += linea.count('{') - linea.count('}')
+                        continue
+        
+        profundidad += linea.count('{') - linea.count('}')
+        nuevas_lineas.append(linea)
+    
+    if not inicializaciones:
+        return texto
+    
+    resultado = '\n'.join(nuevas_lineas)
+    match = re.search(r'(constructor[^{]*\{)', resultado)
+    if match:
+        insert_point = match.end()
+        init_code = '\n' + '\n'.join(inicializaciones)
+        resultado = resultado[:insert_point] + init_code + resultado[insert_point:]
+    
+    return resultado
+
+
 def convertir_constuctor_en_funcion_comun(texto_para_modificar):
-    contrato_desde = texto_para_modificar.rfind("contract ")
+    contrato_desde = buscar_inicio_ultimo_contrato(texto_para_modificar)
     texto = texto_para_modificar[contrato_desde:]
     
-    # Agregar a cada función el modificador "fue_construido"
-    texto = re.sub( r'function([^)]*)\)', r'function\1) fue_construido ', texto)
+    # Convertir fallback function de estilo viejo a sintaxis 0.8.x
+    texto = re.sub(r'function\s*\(\s*\)\s*(external|public)\s+payable', r'receive() external payable', texto)
+    texto = re.sub(r'function\s*\(\s*\)\s*(external|public)', r'fallback() external', texto)
     
     # Si el constructor está implícito, explicitarlo
     if texto.find("constructor") == -1:
         texto = sacar_llave_de_cierre(texto)
         texto += "\n\tconstructor() {}"  # Constructor explícito
         texto = poner_llave_de_cierre(texto)
+    
+    # Mover inicializaciones de variables de estado al constructor
+    texto = mover_inicializaciones_al_constructor(texto)
+    
+    # Agregar a cada función (con nombre) el modificador "fue_construido"
+    texto = re.sub( r'function(\s+\w+[^)]*)\)', r'function\1) fue_construido ', texto)
+    # Agregar también a receive/fallback
+    texto = re.sub( r'(receive\(\))', r'\1 fue_construido ', texto)
+    texto = re.sub( r'(fallback\(\))', r'\1 fue_construido ', texto)
     
     # Transformar el constructor en función común, y agregar el modificador "el_constructor"
     texto = re.sub(r'constructor(.*)\)', r'function _constructor_\1) el_constructor public', texto)

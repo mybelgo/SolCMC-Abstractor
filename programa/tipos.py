@@ -3,6 +3,7 @@ from typing import NamedTuple
 class Estado(NamedTuple):
     nombre: str
     condición: str
+    parámetros: str = ""
 
 class Función(NamedTuple):
 	nombre: str

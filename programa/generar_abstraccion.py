@@ -1,10 +1,31 @@
-import os, sys, json
+import os, sys, json, re
 from preparador_contratos import preparar_contrato, obtener_funciones_mutadadoras, aplicar_precondiciones_externas
-from consultador_transiciones import consultar_transiciones, negar, registro
+from consultador_transiciones import consultar_transiciones, negar, registro, _merge_params
 from tipos import Estado, Transición
 import time
 import graphviz
 from itertools import combinations
+
+
+def sanitizar_nombre(nombre):
+    """Convierte un nombre de estado a un formato seguro para nombres de archivo."""
+    nombre = nombre.replace(" && ", "_AND_")
+    nombre = nombre.replace("&&", "_AND_")
+    nombre = nombre.replace(" || ", "_OR_")
+    nombre = nombre.replace("||", "_OR_")
+    nombre = nombre.replace(">=", "GEQ")
+    nombre = nombre.replace("<=", "LEQ")
+    nombre = nombre.replace("!=", "NEQ")
+    nombre = nombre.replace(">", "GT")
+    nombre = nombre.replace("<", "LT")
+    nombre = nombre.replace("==", "EQ")
+    nombre = nombre.replace("=", "EQ")
+    nombre = nombre.replace("!", "NOT_")
+    nombre = nombre.replace("(", "")
+    nombre = nombre.replace(")", "")
+    nombre = nombre.replace(" ", "_")
+    nombre = re.sub(r'[^\w\-.]', '', nombre)
+    return nombre
 
 
 
@@ -149,11 +170,11 @@ def generar_abstraccion():
                     consultas = []
                     función_asociada = {}
                     for función in funciones_originales:
-                        estado_función = Estado(f"{función.nombre} habilitada", función.precondición)
+                        estado_función = Estado(f"{función.nombre} habilitada", función.precondición, función.argumentos_con_tipos)
                         función_asociada[estado_función] = función
                         consultas.append(Transición(estado_partida, estado_función, None))
                     respuestas = consultar_transiciones(ruta_contrato_preparado, consultas,
-                        f"funciones-impedidas-desde-{estado_partida.nombre}", motores)
+                        f"funciones-impedidas-desde-{sanitizar_nombre(estado_partida.nombre)}", motores)
                     
                     for consulta in consultas:
                         if respuestas[consulta] is False:
@@ -207,7 +228,7 @@ def generar_abstraccion():
                     
                     if buscar_estado_inalcanzable:
                         estados_inalcanzables = f_buscar_estados_inalcanzables(
-                            estados_llegada, f"estados-inalcanzables-nuevos-desde-{estado_partida.nombre}")
+                            estados_llegada, f"estados-inalcanzables-nuevos-desde-{sanitizar_nombre(estado_partida.nombre)}")
                         estados_llegada = filtrar(estados_llegada, estados_inalcanzables)
             
             for estado in estados_llegada:
@@ -222,7 +243,7 @@ def generar_abstraccion():
             registro(" Consultando transiciones")
             transiciones_respondidas_nuevas = consultar_transiciones(
                 ruta_contrato_preparado, transiciones_propuestas_desde_estado,
-                f"desde-{estado_partida.nombre}", motores)
+                f"desde-{sanitizar_nombre(estado_partida.nombre)}", motores)
             
             transiciones_respondidas.update(transiciones_respondidas_nuevas)
             
@@ -261,7 +282,9 @@ def estado_habilitación_funcional(habilitadas, deshabilitadas, funciones_impedi
     condiciones = [función.precondición for función in habilitadas_ordenadas]
     condiciones.extend([negar(función.precondición) for función in deshabilitadas_ordenadas])
     condición = " && ".join([f"({condición})" for condición in condiciones])
-    estado = Estado(nombre, condición)
+    todas_funciones = list(habilitadas_ordenadas) + list(deshabilitadas_ordenadas)
+    parámetros = _merge_params(*[f.argumentos_con_tipos for f in todas_funciones])
+    estado = Estado(nombre, condición, parámetros)
     funciones_impedidas[estado] = list(deshabilitadas_ordenadas)
     return estado
 
@@ -341,12 +364,12 @@ def f_buscar_habilitación_impedida(estado_partida, función_transición, funcio
     consultas = []
     función_asociada = {}
     for función_o in funciones_objetivo:
-        estado = Estado(f"{función_o.nombre} habilitada", función_o.precondición)
+        estado = Estado(f"{función_o.nombre} habilitada", función_o.precondición, función_o.argumentos_con_tipos)
         función_asociada[estado] = función_o
         consultas.append(Transición(estado_partida, estado, función_transición))
     respuestas = consultar_transiciones(
         ruta_contrato_preparado, consultas,
-        f"desde-{estado_partida.nombre}-deshabilitadas-mediante-{función_transición.nombre}", motores)
+        f"desde-{sanitizar_nombre(estado_partida.nombre)}-deshabilitadas-mediante-{función_transición.nombre}", motores)
     for consulta in consultas:
         if respuestas[consulta] is False:
             siempre_deshabilitadas.append(función_asociada[consulta.estado_llegada])
@@ -360,12 +383,12 @@ def f_buscar_habilitación_obligada(estado_partida, función_transición, funcio
     consultas = []
     función_asociada = {}
     for función_o in funciones_objetivo:
-        estado = Estado(f"{función_o.nombre} deshabilitada", negar(función_o.precondición))
+        estado = Estado(f"{función_o.nombre} deshabilitada", negar(función_o.precondición), función_o.argumentos_con_tipos)
         función_asociada[estado] = función_o
         consultas.append(Transición(estado_partida, estado, función_transición))
     respuestas = consultar_transiciones(
         ruta_contrato_preparado, consultas,
-        f"desde-{estado_partida.nombre}-habilitadas-mediante-{función_transición.nombre}", motores)
+        f"desde-{sanitizar_nombre(estado_partida.nombre)}-habilitadas-mediante-{función_transición.nombre}", motores)
     for consulta in consultas:
         if respuestas[consulta] is False:
             siempre_habilitadas.append(función_asociada[consulta.estado_llegada])

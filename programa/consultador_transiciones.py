@@ -161,13 +161,31 @@ def extender_contrato_con_consultas(ruta_archivo_base, transiciones):
 
 
 
+def _merge_params(*param_strings):
+    seen_names = set()
+    result = []
+    for ps in param_strings:
+        if not ps:
+            continue
+        for p in [x.strip() for x in ps.split(',')]:
+            if not p:
+                continue
+            name = p.split()[-1]
+            if name not in seen_names:
+                seen_names.add(name)
+                result.append(p)
+    return ', '.join(result)
+
+
 def generar_funcion_de_consulta(indice, transicion):
     e_p = transicion.estado_partida
     e_l = transicion.estado_llegada
     f_t = transicion.función_tomada
     
-    modifican = "consulta public" + (" payable" if f_t is not None and f_t.es_pagable else "") + (" balancear" if usa_balance() else "")
-    parametros = "" if f_t is None else f_t.argumentos_con_tipos
+    es_pagable = (f_t is not None and f_t.es_pagable) or "msg.value" in e_p.condición or "msg.value" in e_l.condición
+    modifican = "consulta public" + (" payable" if es_pagable else "") + (" balancear" if usa_balance() else "")
+    parametros_ft = "" if f_t is None else f_t.argumentos_con_tipos
+    parametros = _merge_params(parametros_ft, e_p.parámetros, e_l.parámetros)
     signatura = "\n\tfunction consulta_"+str(indice)+"("+parametros+") "+ modifican+" {"
     dibujitos = "\n\t\t// ("+e_p.nombre+") ---"+("" if f_t is None else f_t.nombre)+"--> ("+e_l.nombre+")"
     condicion = "\n\t\trequire("+e_p.condición.replace("\n"," ")+");"
