@@ -9,8 +9,13 @@ Ruta estados predefinidos: estados-predefinidos/Stack.json
  Estado: Normal
    Condición: State == StateType.Normal
 
- Estado: MoreThan50
-   Condición: State == StateType.MoreThan50
+ Estado: Full
+   Condición: State == StateType.Full
+
+Precondiciones externas: precondiciones/Stack.json
+  push: size < limit
+  pop: State != StateType.Empty
+  invariante: limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)
 
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
@@ -21,49 +26,46 @@ Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
-Precondiciones externas: precondiciones/Stack.json
-  push: true
-  pop: State != StateType.Empty
 
 Funciónes encontradas:
  Función: push()
- Precondición: (true)
+ Precondición: ((size < limit) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit))) && (size < limit)
 
  Función: pop()
- Precondición: (State != StateType.Empty)
+ Precondición: ((State != StateType.Empty) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)))
 
 Verificando estados completos:
       BMC: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05223822593688965
- Todo estado concreto alcanzable está contemplado
+        (⊤) -----> (complemento)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08503031730651855
+ Existe estado concreto alcanzable no contemplado
 Verificando estados disjuntos:
       BMC: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05269289016723633
+      Tiempo consultando: 0.2193312644958496
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC: (4 consultas)
         (init) ---_constructor_--> (Empty)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06127786636352539
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14736294746398926
 
 Explorando desde (Empty)
  Buscando funciones impedidas
       BMC: (2 consultas)
         (Empty) -----> (push habilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05146598815917969
+      Tiempo consultando: 0.07517385482788086
   pop no puede ser invocada
  Explorando mediante ---push-->
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC: (4 consultas)
         (Empty) ---push--> (Normal)
-        (Empty) ---push--> (MoreThan50)
-        (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06319785118103027
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.18470120429992676
 
 Explorando desde (Normal)
  Buscando funciones impedidas
@@ -71,38 +73,32 @@ Explorando desde (Normal)
         (Normal) -----> (push habilitada)
         (Normal) -----> (pop habilitada)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05520200729370117
+      Tiempo consultando: 0.10383272171020508
  Explorando mediante ---push-->
  Explorando mediante ---pop-->
  Consultando transiciones
-      BMC: (6 consultas)
+      BMC: (8 consultas)
         (Normal) ---push--> (Normal)
-        (Normal) ---push--> (MoreThan50)
+        (Normal) ---push--> (Full)
         (Normal) ---pop--> (Empty)
         (Normal) ---pop--> (Normal)
-        (Normal) ---pop--> (MoreThan50)
-        (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09200525283813477
+        (4 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3657243251800537
 
-Explorando desde (MoreThan50)
+Explorando desde (Full)
  Buscando funciones impedidas
       BMC: (2 consultas)
-        (MoreThan50) -----> (push habilitada)
-        (MoreThan50) -----> (pop habilitada)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05023384094238281
- Explorando mediante ---push-->
+        (Full) -----> (pop habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07732510566711426
+  push no puede ser invocada
  Explorando mediante ---pop-->
  Consultando transiciones
-      BMC: (6 consultas)
-        (MoreThan50) ---push--> (Normal)
-        (MoreThan50) ---push--> (MoreThan50)
-        (MoreThan50) ---pop--> (Empty)
-        (MoreThan50) ---pop--> (Normal)
-        (MoreThan50) ---pop--> (MoreThan50)
-        (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09384799003601074
+      BMC: (4 consultas)
+        (Full) ---pop--> (Normal)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.22716903686523438
 
 
-Tiempo (segundos): 0.5776698589324951
+Tiempo (segundos): 1.4922449588775635
 Digrafo guardado en resultados/Stack_con_estados_bmc/abstraccion.dot[.pdf]

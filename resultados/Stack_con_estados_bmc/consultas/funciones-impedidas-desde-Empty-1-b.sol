@@ -1,26 +1,30 @@
 contract Stack {
-    enum StateType { Empty, Normal, MoreThan50 }
+    enum StateType { Empty, Normal, Full }
 
     uint size;
+    uint limit;
     StateType State;
 
-    function _constructor_() el_constructor public
+    function _constructor_(uint _limit) el_constructor public
     {
+        require(_limit > 1);
+        limit = _limit;
         size = 0;
         State = StateType.Empty;
     }
 
-    function push() public
+    function push() fue_construido  public
     {
+        require(size < limit);
         size = size + 1;
-        if (size > 50) {
-            State = StateType.MoreThan50;
+        if (size == limit) {
+            State = StateType.Full;
         } else {
             State = StateType.Normal;
         }
     }
 
-    function pop() public
+    function pop() fue_construido  public
     {
         if (size == 0) {
             revert();
@@ -28,11 +32,10 @@ contract Stack {
         size = size - 1;
         if (size == 0) {
             State = StateType.Empty;
-        } else if (size > 50) {
-            State = StateType.MoreThan50;
         } else {
             State = StateType.Normal;
         }
+
     }
 
 	bool construido = false;
@@ -41,14 +44,14 @@ contract Stack {
 
 	function consulta_0() consulta public {
 		// (Empty) -----> (push habilitada)
-		require(State == StateType.Empty);
-		assert(!((true)));  // Consulta 0
+		require((State == StateType.Empty) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)));
+		assert(!(((size < limit) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit))) && (size < limit)));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (Empty) -----> (pop habilitada)
-		require(State == StateType.Empty);
-		assert(!((State != StateType.Empty)));  // Consulta 1
+		require((State == StateType.Empty) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)));
+		assert(!(((State != StateType.Empty) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)))));  // Consulta 1
 	}
 
 	bool consultado = false;

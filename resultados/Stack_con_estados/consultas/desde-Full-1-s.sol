@@ -1,26 +1,30 @@
 contract Stack {
-    enum StateType { Empty, Normal, MoreThan50 }
+    enum StateType { Empty, Normal, Full }
 
     uint size;
+    uint limit;
     StateType State;
 
-    function _constructor_() el_constructor public
+    function _constructor_(uint _limit) el_constructor public
     {
+        require(_limit > 1);
+        limit = _limit;
         size = 0;
         State = StateType.Empty;
     }
 
-    function push() public
+    function push() fue_construido  public
     {
+        require(size < limit);
         size = size + 1;
-        if (size > 50) {
-            State = StateType.MoreThan50;
+        if (size == limit) {
+            State = StateType.Full;
         } else {
             State = StateType.Normal;
         }
     }
 
-    function pop() public
+    function pop() fue_construido  public
     {
         if (size == 0) {
             revert();
@@ -28,11 +32,10 @@ contract Stack {
         size = size - 1;
         if (size == 0) {
             State = StateType.Empty;
-        } else if (size > 50) {
-            State = StateType.MoreThan50;
         } else {
             State = StateType.Normal;
         }
+
     }
 
 	bool construido = false;
@@ -40,24 +43,24 @@ contract Stack {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
-		// (pop()-push()) ---push--> (pop()-push())
-		require(((State != StateType.Empty)) && ((true)));
-		push();
-		assert(!(((State != StateType.Empty)) && ((true))));  // Consulta 0
+		// (Full) ---pop--> (Empty)
+		require(State == StateType.Full);
+		pop();
+		assert(!(State == StateType.Empty));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
-		// (pop()-push()) ---pop--> (pop()-push())
-		require(((State != StateType.Empty)) && ((true)));
+		// (Full) ---pop--> (Normal)
+		require(State == StateType.Full);
 		pop();
-		assert(!(((State != StateType.Empty)) && ((true))));  // Consulta 1
+		assert(!(State == StateType.Normal));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
-		// (pop()-push()) ---pop--> (push())
-		require(((State != StateType.Empty)) && ((true)));
+		// (Full) ---pop--> (Full)
+		require(State == StateType.Full);
 		pop();
-		assert(!(((true)) && (!((State != StateType.Empty)))));  // Consulta 2
+		assert(!(State == StateType.Full));  // Consulta 2
 	}
 
 	bool consultado = false;

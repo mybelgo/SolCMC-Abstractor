@@ -1,26 +1,30 @@
 contract Stack {
-    enum StateType { Empty, Normal, MoreThan50 }
+    enum StateType { Empty, Normal, Full }
 
     uint size;
+    uint limit;
     StateType State;
 
-    function _constructor_() el_constructor public
+    function _constructor_(uint _limit) el_constructor public
     {
+        require(_limit > 1);
+        limit = _limit;
         size = 0;
         State = StateType.Empty;
     }
 
-    function push() public
+    function push() fue_construido  public
     {
+        require(size < limit);
         size = size + 1;
-        if (size > 50) {
-            State = StateType.MoreThan50;
+        if (size == limit) {
+            State = StateType.Full;
         } else {
             State = StateType.Normal;
         }
     }
 
-    function pop() public
+    function pop() fue_construido  public
     {
         if (size == 0) {
             revert();
@@ -28,22 +32,21 @@ contract Stack {
         size = size - 1;
         if (size == 0) {
             State = StateType.Empty;
-        } else if (size > 50) {
-            State = StateType.MoreThan50;
         } else {
             State = StateType.Normal;
         }
+
     }
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0() consulta public {
+	function consulta_0(uint _limit) consulta public {
 		// (init) ---_constructor_--> (push())
 		require(!construido);
-		_constructor_();
-		assert(!(((true)) && (!((State != StateType.Empty)))));  // Consulta 0
+		_constructor_(_limit);
+		assert(!((((size < limit)) && (size < limit)) && (!(((State != StateType.Empty))))));  // Consulta 0
 	}
 
 	bool consultado = false;
