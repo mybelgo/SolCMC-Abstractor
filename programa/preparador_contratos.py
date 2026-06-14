@@ -236,11 +236,14 @@ def poner_llave_de_cierre(texto):
     return texto + "\n}"
 
 
-def aplicar_precondiciones_externas(funciones, precondiciones):
+def aplicar_precondiciones_externas(funciones, precondiciones, usar_invariante):
     resultado = []
+    invariante = ""
+    if usar_invariante and "invariante" in precondiciones:
+        invariante = f" && ({precondiciones["invariante"]})" 
     for f in funciones:
         if f.nombre in precondiciones:
-            condicion_externa = f"({precondiciones[f.nombre]})"
+            condicion_externa = f"(({precondiciones[f.nombre]}){invariante})"
             if f.precondición == "true || true":
                 nueva_precondicion = condicion_externa
             else:

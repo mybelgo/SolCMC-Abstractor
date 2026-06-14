@@ -50,6 +50,7 @@ def generar_abstraccion():
     buscar_funciones_impedidas = utilizar_estados_predefinidos and "--buscar-funciones-impedidas" in sys.argv
     verificar_estados_disjuntos = utilizar_estados_predefinidos and "--verificar-estados-disjuntos" in sys.argv
     verificar_estados_completos = utilizar_estados_predefinidos and "--verificar-estados-completos" in sys.argv
+    usar_invariante = "--usar-invariante" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
     motores = [('s', 180)]
     if "--motores" in sys.argv:
@@ -69,6 +70,19 @@ def generar_abstraccion():
             registro(f"   Condición: {estado.condición}")
     registro("")
     
+    precondiciones_externas = {}
+    if "--precondiciones" in sys.argv:
+        ruta_precondiciones = sys.argv[sys.argv.index("--precondiciones")+1]
+        precondiciones_externas = json.load(open(ruta_precondiciones))
+        registro(f"Precondiciones externas: {ruta_precondiciones}")
+        for nombre, condicion in precondiciones_externas.items():
+            registro(f"  {nombre}: {condicion}")
+    registro("")
+    
+    if utilizar_estados_predefinidos and usar_invariante and "invariante" in precondiciones_externas:
+        invariante = precondiciones_externas["invariante"]
+        estados_predefinidos = [Estado(e.nombre, f"({e.condición}) && ({invariante})", e.parámetros) for e in estados_predefinidos]
+    
     registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
     registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
@@ -79,14 +93,6 @@ def generar_abstraccion():
         registro(f"  Buscar funciónes impedidas: {'sí' if buscar_funciones_impedidas else 'no'}")
         registro(f"  Verificar estados completos: {'sí' if verificar_estados_completos else 'no'}")
         registro(f"  Verificar estados disjuntos: {'sí' if verificar_estados_disjuntos else 'no'}")
-    
-    precondiciones_externas = {}
-    if "--precondiciones" in sys.argv:
-        ruta_precondiciones = sys.argv[sys.argv.index("--precondiciones")+1]
-        precondiciones_externas = json.load(open(ruta_precondiciones))
-        registro(f"Precondiciones externas: {ruta_precondiciones}")
-        for nombre, condicion in precondiciones_externas.items():
-            registro(f"  {nombre}: {condicion}")
     registro("")
     
     
@@ -95,7 +101,7 @@ def generar_abstraccion():
     ruta_contrato_preparado = preparar_contrato(ruta_archivo_contrato, ruta_archivos_salidas)
     funciones = obtener_funciones_mutadadoras(ruta_contrato_preparado, guardar_ast)
     if precondiciones_externas:
-        funciones = aplicar_precondiciones_externas(funciones, precondiciones_externas)
+        funciones = aplicar_precondiciones_externas(funciones, precondiciones_externas, usar_invariante)
     función_pasar_tiempo = [f for f in funciones if f.nombre == "_tiempo_"]
     función_constructora = [f for f in funciones if f.nombre == "_constructor_"][0]
     funciones_originales = filtrar(filtrar(funciones, función_pasar_tiempo), [función_constructora])

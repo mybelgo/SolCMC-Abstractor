@@ -5,7 +5,7 @@ contrato=$1
 estados=$2
 precondiciones=$3
 
-args="--generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica --utilizar-estados-predefinidos --buscar-funciones-impedidas --verificar-estados-disjuntos --verificar-estados-completos --motores b 180"
+args="--generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica --utilizar-estados-predefinidos --buscar-funciones-impedidas --verificar-estados-disjuntos --verificar-estados-completos --usar-invariante --motores b 180"
 if [ -n "$precondiciones" ]; then
 	args="$args --precondiciones precondiciones/$precondiciones.json"
 fi
