@@ -1,0 +1,245 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/AuctionT.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/AuctionT_con_estados_bmc
+Ruta estados predefinidos: estados-predefinidos/smartpulse/AuctionT.json
+
+ Estado: Bid && !Withdraw && !AuctionEnd && !ended
+   Condición: (!ended && (auctionStart + biddingTime) >= blockNumber) && !(pendingReturnsCount > 0) && !(ended && blockNumber > (auctionStart + biddingTime)) && !ended
+
+ Estado: Bid && Withdraw && !AuctionEnd && !ended
+   Condición: (!ended && (auctionStart + biddingTime) >= blockNumber) && (pendingReturnsCount > 0) && !(ended && blockNumber > (auctionStart + biddingTime)) && !ended
+
+ Estado: !Bid && Withdraw && !AuctionEnd && !ended
+   Condición: !(!ended && (auctionStart + biddingTime) >= blockNumber) && (pendingReturnsCount > 0) && !(ended && blockNumber > (auctionStart + biddingTime)) && !ended
+
+ Estado: !Bid && !Withdraw && !AuctionEnd && !ended
+   Condición: !(!ended && (auctionStart + biddingTime) >= blockNumber) && !(pendingReturnsCount > 0) && !(ended && blockNumber > (auctionStart + biddingTime)) && !ended
+
+ Estado: !Bid && Withdraw && !AuctionEnd && ended
+   Condición: !(!ended && (auctionStart + biddingTime) >= blockNumber) && (pendingReturnsCount > 0) && !(ended && blockNumber > (auctionStart + biddingTime)) && ended
+
+ Estado: !Bid && Withdraw && AuctionEnd && ended
+   Condición: !(!ended && (auctionStart + biddingTime) >= blockNumber) && (pendingReturnsCount > 0) && (ended && blockNumber > (auctionStart + biddingTime)) && ended
+
+ Estado: !Bid && !Withdraw && AuctionEnd && ended
+   Condición: !(!ended && (auctionStart + biddingTime) >= blockNumber) && !(pendingReturnsCount > 0) && (ended && blockNumber > (auctionStart + biddingTime)) && ended
+
+ Estado: !Bid && !Withdraw && !AuctionEnd && ended
+   Condición: !(!ended && (auctionStart + biddingTime) >= blockNumber) && !(pendingReturnsCount > 0) && !(ended && blockNumber > (auctionStart + biddingTime))&& ended
+
+Precondiciones externas: precondiciones/smartpulse/AuctionT.json
+  Bid: (!ended && (auctionStart + biddingTime) >= blockNumber)
+  Withdraw: pendingReturnsArray.length != 0
+  AuctionEnd: (ended && blockNumber > (auctionStart + biddingTime))
+  invariante: beneficiary != address(0x0) && (highestBidder != address(0x0)) == (highestBid > 0) && (!(pendingReturnsCount > 1 && !ended && !(auctionStart + biddingTime < blockNumber)) || (highestBid > 0)) && (!(pendingReturnsCount > 1) || (highestBid > 0)) && (!(ended == true) || (blockNumber > auctionStart + biddingTime))
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: Bid()
+ Precondición: (((!ended && (auctionStart + biddingTime) >= blockNumber)) && (beneficiary != address(0x0) && (highestBidder != address(0x0)) == (highestBid > 0) && (!(pendingReturnsCount > 1 && !ended && !(auctionStart + biddingTime < blockNumber)) || (highestBid > 0)) && (!(pendingReturnsCount > 1) || (highestBid > 0)) && (!(ended == true) || (blockNumber > auctionStart + biddingTime))))
+ (es pagable)
+
+ Función: Withdraw()
+ Precondición: ((pendingReturnsArray.length != 0) && (beneficiary != address(0x0) && (highestBidder != address(0x0)) == (highestBid > 0) && (!(pendingReturnsCount > 1 && !ended && !(auctionStart + biddingTime < blockNumber)) || (highestBid > 0)) && (!(pendingReturnsCount > 1) || (highestBid > 0)) && (!(ended == true) || (blockNumber > auctionStart + biddingTime))))
+
+ Función: remove(address _valueToFindAndRemove, address[] memory _array)
+ Precondición: true || true
+
+ Función: AuctionEnd()
+ Precondición: (((ended && blockNumber > (auctionStart + biddingTime))) && (beneficiary != address(0x0) && (highestBidder != address(0x0)) == (highestBid > 0) && (!(pendingReturnsCount > 1 && !ended && !(auctionStart + biddingTime < blockNumber)) || (highestBid > 0)) && (!(pendingReturnsCount > 1) || (highestBid > 0)) && (!(ended == true) || (blockNumber > auctionStart + biddingTime))))
+
+ Función: t()
+ Precondición: true || true
+
+Verificando estados completos:
+      BMC: (1 consultas)
+        (⊤) -----> (complemento)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7676889896392822
+ Existe estado concreto alcanzable no contemplado
+Verificando estados disjuntos:
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.274231672286987
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      BMC: (9 consultas)
+        (init) ---_constructor_--> (Bid && !Withdraw && !AuctionEnd && !ended)
+        (init) ---_constructor_--> (!Bid && !Withdraw && !AuctionEnd && !ended)
+        (init) ---_constructor_--> (complemento)
+        (3 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4877429008483887
+
+Explorando desde (Bid && !Withdraw && !AuctionEnd && !ended)
+ Buscando funciones impedidas
+      BMC: (5 consultas)
+        (Bid && !Withdraw && !AuctionEnd && !ended) -----> (Bid habilitada)
+        (Bid && !Withdraw && !AuctionEnd && !ended) -----> (Withdraw habilitada)
+        (Bid && !Withdraw && !AuctionEnd && !ended) -----> (remove habilitada)
+        (Bid && !Withdraw && !AuctionEnd && !ended) -----> (t habilitada)
+        (4 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21082115173339844
+  AuctionEnd no puede ser invocada
+ Explorando mediante ---Bid-->
+ Explorando mediante ---Withdraw-->
+ Explorando mediante ---remove-->
+ Explorando mediante ---t-->
+ Consultando transiciones
+      BMC: (36 consultas)
+        (Bid && !Withdraw && !AuctionEnd && !ended) ---Bid--> (Bid && Withdraw && !AuctionEnd && !ended)
+        (Bid && !Withdraw && !AuctionEnd && !ended) ---Bid--> (complemento)
+        (Bid && !Withdraw && !AuctionEnd && !ended) ---remove--> (Bid && !Withdraw && !AuctionEnd && !ended)
+        (Bid && !Withdraw && !AuctionEnd && !ended) ---t--> (Bid && !Withdraw && !AuctionEnd && !ended)
+        (Bid && !Withdraw && !AuctionEnd && !ended) ---t--> (!Bid && !Withdraw && !AuctionEnd && !ended)
+        (5 confirmadas, 31 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.473211288452148
+
+Explorando desde (!Bid && !Withdraw && !AuctionEnd && !ended)
+ Buscando funciones impedidas
+      BMC: (5 consultas)
+        (!Bid && !Withdraw && !AuctionEnd && !ended) -----> (Withdraw habilitada)
+        (!Bid && !Withdraw && !AuctionEnd && !ended) -----> (remove habilitada)
+        (!Bid && !Withdraw && !AuctionEnd && !ended) -----> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.20038390159606934
+  Bid no puede ser invocada
+  AuctionEnd no puede ser invocada
+ Explorando mediante ---Withdraw-->
+ Explorando mediante ---remove-->
+ Explorando mediante ---t-->
+ Consultando transiciones
+      BMC: (27 consultas)
+        (!Bid && !Withdraw && !AuctionEnd && !ended) ---remove--> (!Bid && !Withdraw && !AuctionEnd && !ended)
+        (!Bid && !Withdraw && !AuctionEnd && !ended) ---t--> (!Bid && !Withdraw && !AuctionEnd && !ended)
+        (2 confirmadas, 25 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.614176034927368
+
+Explorando desde (complemento)
+ Buscando funciones impedidas
+      BMC: (5 consultas)
+        (complemento) -----> (remove habilitada)
+        (complemento) -----> (t habilitada)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.5415308475494385
+  Bid no puede ser invocada
+  Withdraw no puede ser invocada
+  AuctionEnd no puede ser invocada
+ Explorando mediante ---remove-->
+ Explorando mediante ---t-->
+ Consultando transiciones
+      BMC: (18 consultas)
+        (complemento) ---remove--> (complemento)
+        (complemento) ---t--> (!Bid && Withdraw && AuctionEnd && ended)
+        (complemento) ---t--> (!Bid && !Withdraw && AuctionEnd && ended)
+        (complemento) ---t--> (complemento)
+        (4 confirmadas, 14 descartadas, 0 sin decidir)
+      Tiempo consultando: 18.42718195915222
+
+Explorando desde (Bid && Withdraw && !AuctionEnd && !ended)
+ Buscando funciones impedidas
+      BMC: (5 consultas)
+        (Bid && Withdraw && !AuctionEnd && !ended) -----> (Bid habilitada)
+        (Bid && Withdraw && !AuctionEnd && !ended) -----> (Withdraw habilitada)
+        (Bid && Withdraw && !AuctionEnd && !ended) -----> (remove habilitada)
+        (Bid && Withdraw && !AuctionEnd && !ended) -----> (t habilitada)
+        (4 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.23196077346801758
+  AuctionEnd no puede ser invocada
+ Explorando mediante ---Bid-->
+ Explorando mediante ---Withdraw-->
+ Explorando mediante ---remove-->
+ Explorando mediante ---t-->
+ Consultando transiciones
+      BMC: (36 consultas)
+        (Bid && Withdraw && !AuctionEnd && !ended) ---Bid--> (Bid && Withdraw && !AuctionEnd && !ended)
+        (Bid && Withdraw && !AuctionEnd && !ended) ---Bid--> (complemento)
+        (Bid && Withdraw && !AuctionEnd && !ended) ---Withdraw--> (Bid && !Withdraw && !AuctionEnd && !ended)
+        (Bid && Withdraw && !AuctionEnd && !ended) ---Withdraw--> (Bid && Withdraw && !AuctionEnd && !ended)
+        (Bid && Withdraw && !AuctionEnd && !ended) ---remove--> (Bid && Withdraw && !AuctionEnd && !ended)
+        (Bid && Withdraw && !AuctionEnd && !ended) ---t--> (Bid && Withdraw && !AuctionEnd && !ended)
+        (Bid && Withdraw && !AuctionEnd && !ended) ---t--> (!Bid && Withdraw && !AuctionEnd && !ended)
+        (7 confirmadas, 29 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.528420686721802
+
+Explorando desde (!Bid && Withdraw && AuctionEnd && ended)
+ Buscando funciones impedidas
+      BMC: (5 consultas)
+        (!Bid && Withdraw && AuctionEnd && ended) -----> (Withdraw habilitada)
+        (!Bid && Withdraw && AuctionEnd && ended) -----> (remove habilitada)
+        (!Bid && Withdraw && AuctionEnd && ended) -----> (AuctionEnd habilitada)
+        (!Bid && Withdraw && AuctionEnd && ended) -----> (t habilitada)
+        (4 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2119157314300537
+  Bid no puede ser invocada
+ Explorando mediante ---Withdraw-->
+ Explorando mediante ---remove-->
+ Explorando mediante ---AuctionEnd-->
+ Explorando mediante ---t-->
+ Consultando transiciones
+      BMC: (36 consultas)
+        (!Bid && Withdraw && AuctionEnd && ended) ---Withdraw--> (!Bid && Withdraw && AuctionEnd && ended)
+        (!Bid && Withdraw && AuctionEnd && ended) ---Withdraw--> (!Bid && !Withdraw && AuctionEnd && ended)
+        (!Bid && Withdraw && AuctionEnd && ended) ---remove--> (!Bid && Withdraw && AuctionEnd && ended)
+        (!Bid && Withdraw && AuctionEnd && ended) ---AuctionEnd--> (!Bid && Withdraw && AuctionEnd && ended)
+        (!Bid && Withdraw && AuctionEnd && ended) ---t--> (!Bid && Withdraw && AuctionEnd && ended)
+        (5 confirmadas, 31 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.966933965682983
+
+Explorando desde (!Bid && !Withdraw && AuctionEnd && ended)
+ Buscando funciones impedidas
+      BMC: (5 consultas)
+        (!Bid && !Withdraw && AuctionEnd && ended) -----> (Withdraw habilitada)
+        (!Bid && !Withdraw && AuctionEnd && ended) -----> (remove habilitada)
+        (!Bid && !Withdraw && AuctionEnd && ended) -----> (AuctionEnd habilitada)
+        (!Bid && !Withdraw && AuctionEnd && ended) -----> (t habilitada)
+        (4 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21103906631469727
+  Bid no puede ser invocada
+ Explorando mediante ---Withdraw-->
+ Explorando mediante ---remove-->
+ Explorando mediante ---AuctionEnd-->
+ Explorando mediante ---t-->
+ Consultando transiciones
+      BMC: (36 consultas)
+        (!Bid && !Withdraw && AuctionEnd && ended) ---remove--> (!Bid && !Withdraw && AuctionEnd && ended)
+        (!Bid && !Withdraw && AuctionEnd && ended) ---AuctionEnd--> (!Bid && !Withdraw && AuctionEnd && ended)
+        (!Bid && !Withdraw && AuctionEnd && ended) ---t--> (!Bid && !Withdraw && AuctionEnd && ended)
+        (3 confirmadas, 33 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.060910940170288
+
+Explorando desde (!Bid && Withdraw && !AuctionEnd && !ended)
+ Buscando funciones impedidas
+      BMC: (5 consultas)
+        (!Bid && Withdraw && !AuctionEnd && !ended) -----> (Withdraw habilitada)
+        (!Bid && Withdraw && !AuctionEnd && !ended) -----> (remove habilitada)
+        (!Bid && Withdraw && !AuctionEnd && !ended) -----> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.22910499572753906
+  Bid no puede ser invocada
+  AuctionEnd no puede ser invocada
+ Explorando mediante ---Withdraw-->
+ Explorando mediante ---remove-->
+ Explorando mediante ---t-->
+ Consultando transiciones
+      BMC: (27 consultas)
+        (!Bid && Withdraw && !AuctionEnd && !ended) ---Withdraw--> (!Bid && Withdraw && !AuctionEnd && !ended)
+        (!Bid && Withdraw && !AuctionEnd && !ended) ---Withdraw--> (!Bid && !Withdraw && !AuctionEnd && !ended)
+        (!Bid && Withdraw && !AuctionEnd && !ended) ---remove--> (!Bid && Withdraw && !AuctionEnd && !ended)
+        (!Bid && Withdraw && !AuctionEnd && !ended) ---t--> (!Bid && Withdraw && !AuctionEnd && !ended)
+        (4 confirmadas, 23 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.576962232589722
+
+
+Tiempo (segundos): 70.03148603439331
+Digrafo guardado en resultados/smartpulse/corregidos/AuctionT_con_estados_bmc/abstraccion.dot[.pdf]
