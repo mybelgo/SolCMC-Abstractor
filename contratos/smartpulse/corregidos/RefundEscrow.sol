@@ -64,8 +64,6 @@ library SafeMath {
 
 // File: installed_contracts/openzeppelin-solidity/contracts/ownership/Secondary.sol
 
-pragma solidity ^0.5.0;
-
 /**
  * @title Secondary
  * @dev A Secondary contract can only be used by its primary account (the one that created it)
@@ -80,7 +78,7 @@ contract Secondary {
     /**
      * @dev Sets the primary account to the one that is creating the Secondary contract.
      */
-    constructor () internal {
+    constructor () {
         _primary = msg.sender;
         emit PrimaryTransferred(_primary);
     }
@@ -113,10 +111,6 @@ contract Secondary {
 
 // File: installed_contracts/openzeppelin-solidity/contracts/payment/escrow/Escrow.sol
 
-pragma solidity ^0.5.0;
-
-
-
  /**
   * @title Escrow
   * @dev Base escrow contract, holds funds designated for a payee until they
@@ -145,7 +139,7 @@ contract Escrow is Secondary {
      * @dev Stores the sent amount as credit to be withdrawn.
      * @param payee The destination address of the funds.
      */
-    function deposit(address payee) public payable onlyPrimary {
+    function deposit(address payee) public payable virtual onlyPrimary {
         uint256 amount = msg.value;
         _deposits[payee] = _deposits[payee].add(amount);
 
@@ -156,7 +150,7 @@ contract Escrow is Secondary {
      * @dev Withdraw accumulated balance for a payee.
      * @param payee The address whose funds will be withdrawn and transferred to.
      */
-    function withdraw(address payable payee) public onlyPrimary {
+    function withdraw(address payable payee) public virtual onlyPrimary {
         uint256 payment = _deposits[payee];
 
         _deposits[payee] = 0;
@@ -169,32 +163,26 @@ contract Escrow is Secondary {
 
 // File: installed_contracts/openzeppelin-solidity/contracts/payment/escrow/ConditionalEscrow.sol
 
-pragma solidity ^0.5.0;
-
-
 /**
  * @title ConditionalEscrow
  * @dev Base abstract escrow to only allow withdrawal if a condition is met.
  * @dev Intended usage: See Escrow.sol. Same usage guidelines apply here.
  */
-contract ConditionalEscrow is Escrow {
+abstract contract ConditionalEscrow is Escrow {
     /**
      * @dev Returns whether an address is allowed to withdraw their funds. To be
      * implemented by derived contracts.
      * @param payee The destination address of the funds.
      */
-    function withdrawalAllowed(address payee) public view returns (bool);
+    function withdrawalAllowed(address payee) public view virtual returns (bool);
 
-    function withdraw(address payable payee) public {
+    function withdraw(address payable payee) public virtual override {
         require(withdrawalAllowed(payee));
         //super.withdraw(payee);
     }
 }
 
 // File: installed_contracts/openzeppelin-solidity/contracts/payment/escrow/RefundEscrow.sol
-
-pragma solidity ^0.5.0;
-
 
 /**
  * @title RefundEscrow
@@ -244,7 +232,7 @@ contract RefundEscrow is ConditionalEscrow {
      * @dev Stores funds that may later be refunded.
      * @param refundee The address funds will be sent to if a refund occurs.
      */
-    function deposit(address refundee) public payable {
+    function deposit(address refundee) public payable override {
         require(_state == State.Active);
         //super.deposit(refundee);
     }
@@ -280,7 +268,7 @@ contract RefundEscrow is ConditionalEscrow {
      * @dev Returns whether refundees can withdraw their deposits (be refunded). The overridden function receives a
      * 'payee' argument, but we ignore it here since the condition is global, not per-payee.
      */
-    function withdrawalAllowed(address) public view returns (bool) {
+    function withdrawalAllowed(address) public view override returns (bool) {
         return _state == State.Refunding;
     }
 }

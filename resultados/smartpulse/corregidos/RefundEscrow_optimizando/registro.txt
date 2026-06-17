@@ -1,0 +1,149 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/RefundEscrow.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/RefundEscrow_optimizando
+
+Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
+  deposit: _state == State.Active
+  close: _state == State.Active
+  enableRefunds: _state == State.Active
+  beneficiaryWithdraw: _state == State.Closed
+  withdraw: true
+  transferPrimary: true
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: deposit(address refundee)
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+ (es pagable)
+
+ Función: close()
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+
+ Función: enableRefunds()
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+
+ Función: beneficiaryWithdraw()
+ Precondición: ((_state == State.Closed)) && (_state == State.Closed)
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (4 consultas)
+        (init) ---_constructor_--> (deposit habilitada)
+        (init) ---_constructor_--> (close habilitada)
+        (init) ---_constructor_--> (enableRefunds habilitada)
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.019205093383789
+   beneficiaryWithdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7184970378875732
+   deposit siempre habilitada
+   close siempre habilitada
+   enableRefunds siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (close()-deposit(refundee)-enableRefunds())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7754580974578857
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (close()-deposit(refundee)-enableRefunds())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1109240055084229
+
+Explorando desde (close()-deposit(refundee)-enableRefunds())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (4 consultas)
+        (close()-deposit(refundee)-enableRefunds()) ---deposit--> (deposit habilitada)
+        (close()-deposit(refundee)-enableRefunds()) ---deposit--> (close habilitada)
+        (close()-deposit(refundee)-enableRefunds()) ---deposit--> (enableRefunds habilitada)
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.335558176040649
+   beneficiaryWithdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7464299201965332
+   deposit siempre habilitada
+   close siempre habilitada
+   enableRefunds siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---close-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (4 consultas)
+        (close()-deposit(refundee)-enableRefunds()) ---close--> (beneficiaryWithdraw habilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.45900297164917
+   deposit siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.49047398567199707
+   beneficiaryWithdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (beneficiaryWithdraw())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6968703269958496
+ Explorando mediante ---enableRefunds-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8752000331878662
+   deposit siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   beneficiaryWithdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.924785852432251
+ Consultando transiciones
+      CHC SMT: (3 consultas)
+        (close()-deposit(refundee)-enableRefunds()) ---deposit--> (close()-deposit(refundee)-enableRefunds())
+        (close()-deposit(refundee)-enableRefunds()) ---close--> (beneficiaryWithdraw())
+        (close()-deposit(refundee)-enableRefunds()) ---enableRefunds--> ()
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.5338921546936035
+
+Explorando desde (beneficiaryWithdraw())
+ Explorando mediante ---beneficiaryWithdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (4 consultas)
+        (beneficiaryWithdraw()) ---beneficiaryWithdraw--> (beneficiaryWithdraw habilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.263717889785767
+   deposit siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.49043798446655273
+   beneficiaryWithdraw siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (beneficiaryWithdraw()) ---beneficiaryWithdraw--> (beneficiaryWithdraw())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.7505297660827637
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 49.20469403266907
+Digrafo guardado en resultados/smartpulse/corregidos/RefundEscrow_optimizando/abstraccion.dot[.pdf]
