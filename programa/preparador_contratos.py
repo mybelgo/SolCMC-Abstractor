@@ -205,7 +205,7 @@ def convertir_constuctor_en_funcion_comun(texto_para_modificar):
     texto = re.sub( r'(fallback\(\))', r'\1 fue_construido ', texto)
     
     # Transformar el constructor en función común, y agregar el modificador "el_constructor"
-    texto = re.sub(r'constructor(.*)\)', r'function _constructor_\1) el_constructor public', texto)
+    texto = re.sub(r'constructor(.*?)\)', r'function _constructor_\1) el_constructor public', texto, flags=re.DOTALL)
     # Quitar doble public en caso de que el constructor original lo tuviera
     texto = re.sub(r'public public', r'public', texto)
     
