@@ -199,7 +199,7 @@ def convertir_constuctor_en_funcion_comun(texto_para_modificar):
     texto = mover_inicializaciones_al_constructor(texto)
     
     # Agregar a cada función (con nombre) el modificador "fue_construido"
-    texto = re.sub( r'function(\s+\w+[^)]*)\)', r'function\1) fue_construido ', texto)
+    texto = re.sub(r'^(\s*)function(\s+\w+[^)]*)\)', r'\1function\2) fue_construido ', texto, flags=re.MULTILINE)
     # Agregar también a receive/fallback
     texto = re.sub( r'(receive\(\))', r'\1 fue_construido ', texto)
     texto = re.sub( r'(fallback\(\))', r'\1 fue_construido ', texto)
