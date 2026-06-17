@@ -66,7 +66,7 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
 
 def obtener_funciones_mutadadoras(ruta_al_archivo, guardar_ast = False):
     json_funciones = obtener_arbol_sintactico_funciones(ruta_al_archivo, guardar_ast)
-    texto_de_archivo = open(ruta_al_archivo).read()
+    texto_de_archivo = open(ruta_al_archivo, 'rb').read()
     
     funciones_mutadoras = []
     for json_funcion in json_funciones:
@@ -226,7 +226,7 @@ def convertir_constuctor_en_funcion_comun(texto_para_modificar):
 def fragmento_fuente(json_ubicacion, texto_de_archivo):
     empieza = int(json_ubicacion.split(':')[0])
     termina = int(json_ubicacion.split(':')[1]) + empieza
-    return texto_de_archivo[empieza:termina]
+    return texto_de_archivo[empieza:termina].decode('utf-8')
 
 
 def sacar_llave_de_cierre(texto):
