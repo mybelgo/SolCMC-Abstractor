@@ -1,0 +1,340 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/EscrowVault.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/EscrowVault_optimizando_bmc
+
+Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
+  deposit: (state == State.Active || state == State.GoalReached)
+  setGoalReached: state == State.Active
+  withdraw: state == State.GoalReached
+  withdrawAll: state == State.GoalReached
+  close: state == State.GoalReached
+  enableRefunds: state == State.Active
+  refund: state == State.Refunding
+  transferOwnership: true
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: deposit(address investor)
+ Precondición: (((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)
+ (es pagable)
+
+ Función: setGoalReached()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: withdraw(uint256 _amount)
+ Precondición: ((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
+
+ Función: withdrawAll()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: close()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: enableRefunds()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: refund(address payable investor)
+ Precondición: ((state == State.Refunding)) && (state == State.Refunding)
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (init) ---_constructor_--> (deposit habilitada)
+        (init) ---_constructor_--> (setGoalReached habilitada)
+        (init) ---_constructor_--> (enableRefunds habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14790606498718262
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09920811653137207
+   deposit siempre habilitada
+   setGoalReached siempre habilitada
+   enableRefunds siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (deposit(investor)-enableRefunds()-setGoalReached())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0962669849395752
+ Consultando transiciones
+      BMC: (1 consultas)
+        (init) ---_constructor_--> (deposit(investor)-enableRefunds()-setGoalReached())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11478614807128906
+
+Explorando desde (deposit(investor)-enableRefunds()-setGoalReached())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---deposit--> (deposit habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---deposit--> (setGoalReached habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---deposit--> (enableRefunds habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3978540897369385
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21079182624816895
+   deposit siempre habilitada
+   setGoalReached siempre habilitada
+   enableRefunds siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---setGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---setGoalReached--> (deposit habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---setGoalReached--> (withdraw habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---setGoalReached--> (withdrawAll habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---setGoalReached--> (close habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.23604416847229004
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---setGoalReached--> (withdraw deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.17214417457580566
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+Buscando estados inalcanzables
+      BMC: (2 consultas)
+        (⊤) -----> (close()-deposit(investor)-withdraw(_amount)-withdrawAll())
+        (⊤) -----> (close()-deposit(investor)-withdrawAll())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11448502540588379
+ Explorando mediante ---enableRefunds-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---enableRefunds--> (refund habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.22130799293518066
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09740900993347168
+   refund siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (refund(investor))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09154820442199707
+ Consultando transiciones
+      BMC: (4 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---deposit--> (deposit(investor)-enableRefunds()-setGoalReached())
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---setGoalReached--> (close()-deposit(investor)-withdraw(_amount)-withdrawAll())
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---setGoalReached--> (close()-deposit(investor)-withdrawAll())
+        (deposit(investor)-enableRefunds()-setGoalReached()) ---enableRefunds--> (refund(investor))
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.330460786819458
+
+Explorando desde (close()-deposit(investor)-withdraw(_amount)-withdrawAll())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---deposit--> (deposit habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---deposit--> (withdraw habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---deposit--> (withdrawAll habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---deposit--> (close habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4038999080657959
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.26041388511657715
+   deposit siempre habilitada
+   withdraw siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdraw--> (deposit habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdraw habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdrawAll habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2633941173553467
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdraw deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.18302202224731445
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawAll-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdraw habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdrawAll habilitada)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2596597671508789
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdraw deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.17969107627868652
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---close-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7601442337036133
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09903788566589355
+ Consultando transiciones
+      BMC: (6 consultas)
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---deposit--> (close()-deposit(investor)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close()-deposit(investor)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close()-deposit(investor)-withdrawAll())
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-withdrawAll())
+        (close()-deposit(investor)-withdraw(_amount)-withdrawAll()) ---close--> ()
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6939358711242676
+
+Explorando desde (close()-deposit(investor)-withdrawAll())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (close()-deposit(investor)-withdrawAll()) ---deposit--> (deposit habilitada)
+        (close()-deposit(investor)-withdrawAll()) ---deposit--> (withdrawAll habilitada)
+        (close()-deposit(investor)-withdrawAll()) ---deposit--> (close habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.39409422874450684
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.20951104164123535
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawAll-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (close()-deposit(investor)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
+        (close()-deposit(investor)-withdrawAll()) ---withdrawAll--> (withdrawAll habilitada)
+        (close()-deposit(investor)-withdrawAll()) ---withdrawAll--> (close habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.255612850189209
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14893102645874023
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---close-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7600059509277344
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (3 consultas)
+        (close()-deposit(investor)-withdrawAll()) ---deposit--> (close()-deposit(investor)-withdrawAll())
+        (close()-deposit(investor)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-withdrawAll())
+        (close()-deposit(investor)-withdrawAll()) ---close--> ()
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5381929874420166
+
+Explorando desde (refund(investor))
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (refund(investor)) ---refund--> (refund habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.26088881492614746
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0997459888458252
+   refund siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (1 consultas)
+        (refund(investor)) ---refund--> (refund(investor))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12952423095703125
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 8.264968872070312
+Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_optimizando_bmc/abstraccion.dot[.pdf]
