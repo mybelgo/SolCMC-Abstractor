@@ -72,6 +72,8 @@ def obtener_funciones_mutadadoras(ruta_al_archivo, guardar_ast = False):
     for json_funcion in json_funciones:
         if json_funcion.get("kind") in ["receive", "fallback"]:
             continue
+        if json_funcion.get("visibility") in ["internal", "private"]:
+            continue
         if json_funcion["stateMutability"] not in ["view", "pure"]:
             nombre = json_funcion["name"]
             json_parametros = json_funcion["parameters"]
