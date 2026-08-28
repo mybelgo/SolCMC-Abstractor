@@ -1,0 +1,729 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/EPXCrowdsale.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/EPXCrowdsale_optimizando_bmc
+
+Precondiciones externas: precondiciones/smartpulse/EPXCrowdsale.json
+  SetupCrowdsale: (!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))
+  buy: (tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock))
+  checkGoalReached: isCrowdSaleSetup
+  refund: ((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueArray.length != 0))
+  t: true
+  invariante: admin != address(0x0) && owner != address(0x0) && admin == owner && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup)
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: SetupCrowdsale(uint256 _fundingStartBlock, uint256 _fundingEndBlock)
+ Precondición: (((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))) && (admin != address(0x0) && owner != address(0x0) && admin == owner && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup)))
+
+ Función: buy()
+ Precondición: (((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock))) && (admin != address(0x0) && owner != address(0x0) && admin == owner && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup))) && (!(msg.value == 0)
+    /* && (msg.data.length == 0) */
+    && (blockNumber <= fundingEndBlock)
+    && (blockNumber >= fundingStartBlock)
+    && (tokensRemaining > 0))
+ (es pagable)
+
+ Función: beneficiaryMultiSigWithdraw(uint256 _amount)
+ Precondición: (areFundsReleasedToBeneficiary && (amountRaisedInWei >= fundingMinCapInWei))
+
+ Función: checkGoalReached()
+ Precondición: ((isCrowdSaleSetup) && (admin != address(0x0) && owner != address(0x0) && admin == owner && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup))) && (isCrowdSaleSetup)
+
+ Función: refund()
+ Precondición: ((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueArray.length != 0))) && (admin != address(0x0) && owner != address(0x0) && admin == owner && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup))) && ((amountRaisedInWei < fundingMinCapInWei)
+    && (isCrowdSaleClosed)
+    && (blockNumber > fundingEndBlock)
+    && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueArray.length != 0)
+
+ Función: t()
+ Precondición: ((true) && (admin != address(0x0) && owner != address(0x0) && admin == owner && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup)))
+
+ Función: remove(address _valueToFindAndRemove, address[] memory _array)
+ Precondición: true || true
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (init) ---_constructor_--> (SetupCrowdsale habilitada)
+        (init) ---_constructor_--> (t habilitada)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.019016981124878
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (SetupCrowdsale deshabilitada)
+        (init) ---_constructor_--> (t deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6873610019683838
+Buscando estados inalcanzables
+      BMC: (4 consultas)
+        (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
+        (⊤) -----> (remove(_valueToFindAndRemove, _array)-t())
+        (⊤) -----> (remove(_valueToFindAndRemove, _array))
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0657150745391846
+ Consultando transiciones
+      BMC: (3 consultas)
+        (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
+        (init) ---_constructor_--> (remove(_valueToFindAndRemove, _array))
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3737237453460693
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale--> (buy habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale--> (checkGoalReached habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.887821197509766
+   SetupCrowdsale siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale--> (buy deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.835728883743286
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      BMC: (2 consultas)
+        (⊤) -----> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (⊤) -----> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2930629253387451
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---t--> (SetupCrowdsale habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6405928134918213
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.57523775100708
+   SetupCrowdsale siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (SetupCrowdsale habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.8538289070129395
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6091930866241455
+   SetupCrowdsale siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (4 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.608868837356567
+
+Explorando desde (remove(_valueToFindAndRemove, _array))
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.964109182357788
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (1 consultas)
+        (remove(_valueToFindAndRemove, _array)) ---remove--> (remove(_valueToFindAndRemove, _array))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9518818855285645
+
+Explorando desde (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (SetupCrowdsale habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (buy habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (refund habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (t habilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.205362796783447
+  Buscando habilitaciones obligadas
+      BMC: (6 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (SetupCrowdsale deshabilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (buy deshabilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw deshabilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached deshabilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (refund deshabilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (t deshabilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.110177993774414
+Buscando estados inalcanzables
+      BMC: (58 consultas)
+        (⊤) -----> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (⊤) -----> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+        (⊤) -----> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (⊤) -----> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
+        (4 confirmadas, 54 descartadas, 0 sin decidir)
+      Tiempo consultando: 29.7413969039917
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (buy habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (t habilitada)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.741150856018066
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.284103155136108
+   buy siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6137290000915527
+   SetupCrowdsale siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.1812140941619873
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (buy habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.8730170726776123
+   SetupCrowdsale siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2077901363372803
+   buy siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (14 consultas)
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (remove(_valueToFindAndRemove, _array))
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (14 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 38.95369911193848
+
+Explorando desde (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw habilitada)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (refund habilitada)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (t habilitada)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.505524158477783
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw deshabilitada)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (refund deshabilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.2280378341674805
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy habilitada)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached habilitada)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.5722439289093018
+   SetupCrowdsale siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0688669681549072
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (checkGoalReached habilitada)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.84889817237854
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6364808082580566
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (6 consultas)
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.235841035842896
+
+Explorando desde (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (SetupCrowdsale habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (buy habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (refund habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (t habilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.940307140350342
+  Buscando habilitaciones obligadas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (SetupCrowdsale deshabilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (buy deshabilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw deshabilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached deshabilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (refund deshabilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (t deshabilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.076971054077148
+Buscando estados inalcanzables
+ Explorando mediante ---beneficiaryMultiSigWithdraw-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (buy habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (t habilitada)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6910860538482666
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.544506311416626
+   buy siempre habilitada
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (buy habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (t habilitada)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.555185794830322
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.2874250411987305
+   buy siempre habilitada
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.5851757526397705
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.479841709136963
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (buy habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.930655002593994
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6500558853149414
+   buy siempre habilitada
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (14 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy--> (remove(_valueToFindAndRemove, _array))
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (14 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 38.057509899139404
+
+Explorando desde (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (refund habilitada)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.528645038604736
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.432770013809204
+   checkGoalReached siempre habilitada
+   refund siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund--> (t habilitada)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.830227851867676
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9527621269226074
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (refund habilitada)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.570694923400879
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.088036060333252
+   checkGoalReached siempre habilitada
+   refund siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (refund habilitada)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.9081060886383057
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.228346109390259
+   checkGoalReached siempre habilitada
+   refund siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (4 consultas)
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+        (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.531045198440552
+
+Explorando desde (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+ Explorando mediante ---beneficiaryMultiSigWithdraw-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6923282146453857
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.95169997215271
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.284440040588379
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.1931676864624023
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6361517906188965
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5094470977783203
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (beneficiaryMultiSigWithdraw habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (checkGoalReached habilitada)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.86165189743042
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.128811836242676
+   beneficiaryMultiSigWithdraw siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (5 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.589006900787354
+
+Explorando desde (remove(_valueToFindAndRemove, _array)-t())
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.605053186416626
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.022001028060913
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.9044668674468994
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   beneficiaryMultiSigWithdraw siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0665380954742432
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (2 consultas)
+        (remove(_valueToFindAndRemove, _array)-t()) ---t--> (remove(_valueToFindAndRemove, _array)-t())
+        (remove(_valueToFindAndRemove, _array)-t()) ---remove--> (remove(_valueToFindAndRemove, _array)-t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.3334767818450928
+
+Explorando desde (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
+ Explorando mediante ---beneficiaryMultiSigWithdraw-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)) ---beneficiaryMultiSigWithdraw--> (beneficiaryMultiSigWithdraw habilitada)
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.7038707733154297
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9120938777923584
+   beneficiaryMultiSigWithdraw siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---remove-->
+  Buscando habilitaciones impedidas
+      BMC: (6 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)) ---remove--> (beneficiaryMultiSigWithdraw habilitada)
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.863950729370117
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9297549724578857
+   beneficiaryMultiSigWithdraw siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (2 consultas)
+        (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)) ---beneficiaryMultiSigWithdraw--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
+        (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)) ---remove--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.326129198074341
+
+
+Tiempo (segundos): 361.8339309692383
+Digrafo guardado en resultados/smartpulse/corregidos/EPXCrowdsale_optimizando_bmc/abstraccion.dot[.pdf]
