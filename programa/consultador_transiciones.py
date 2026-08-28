@@ -1,9 +1,18 @@
-import subprocess, re, sys, time
+import subprocess, re, sys, time, hashlib
 from preparador_contratos import usa_balance
+
+_MAX_NOMBRE_CONSULTA = 200  # leave room for index/engine suffixes and stay under 255-byte macOS limit
+
+def _truncar_nombre(nombre):
+    if len(nombre) <= _MAX_NOMBRE_CONSULTA:
+        return nombre
+    hash_suffix = hashlib.md5(nombre.encode()).hexdigest()[:8]
+    return nombre[:_MAX_NOMBRE_CONSULTA - 9] + '-' + hash_suffix
 
 def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores=[('s', 180)]):
     if len(transiciones_propuestas) == 0: return {}
     ruta_archivos_salidas = sys.argv[2]
+    nombre_archivo_consulta = _truncar_nombre(nombre_archivo_consulta)
     ruta_archivo_consulta = f"{ruta_archivos_salidas}/consultas/{nombre_archivo_consulta}.sol"
     #motores = [('s', 5), ('e', 60), ('s', 60)]
     respuestas = { t:None for t in transiciones_propuestas }
@@ -82,7 +91,9 @@ def consultar_transiciones_bmc(transiciones_propuestas, ruta_archivo_consulta, t
         ).stderr
     except subprocess.CalledProcessError:
         registro(f"Error al invocar: {' '.join(invocación)}")
-        exit()
+        consultas_sin_decidir = {t: None for t in transiciones_propuestas}
+        imprimir_resumen_respuestas(consultas_sin_decidir)
+        return consultas_sin_decidir
     
     consultas_respondidas = {}
     
@@ -124,7 +135,9 @@ def consultar_transiciones_chc_smt(transiciones_propuestas, ruta_archivo_consult
         ).stderr
     except subprocess.CalledProcessError:
         registro(f"Error al invocar: {' '.join(invocación)}")
-        exit()
+        consultas_sin_decidir = {t: None for t in transiciones_propuestas}
+        imprimir_resumen_respuestas(consultas_sin_decidir)
+        return consultas_sin_decidir
     
     consultas_respondidas = {}
     
