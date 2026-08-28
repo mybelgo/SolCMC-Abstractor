@@ -51,6 +51,7 @@ def generar_abstraccion():
     verificar_estados_disjuntos = utilizar_estados_predefinidos and "--verificar-estados-disjuntos" in sys.argv
     verificar_estados_completos = utilizar_estados_predefinidos and "--verificar-estados-completos" in sys.argv
     usar_invariante = "--usar-invariante" in sys.argv
+    verificar_invariante = usar_invariante and "--verificar-invariante" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
     motores = [('s', 180)]
     if "--motores" in sys.argv:
@@ -79,8 +80,9 @@ def generar_abstraccion():
             registro(f"  {nombre}: {condicion}")
     registro("")
     
-    if utilizar_estados_predefinidos and usar_invariante and "invariante" in precondiciones_externas:
-        invariante = precondiciones_externas["invariante"]
+    # Solo conjugarla en los estados requiere estados predefinidos; los otros usos no
+    invariante = precondiciones_externas.get("invariante", "true") if usar_invariante else "true"
+    if utilizar_estados_predefinidos and invariante != "true":
         estados_predefinidos = [Estado(e.nombre, f"({e.condición}) && ({invariante})", e.parámetros) for e in estados_predefinidos]
     
     registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
@@ -88,6 +90,7 @@ def generar_abstraccion():
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
     registro(f"Buscar habilitación impedida: {'sí' if buscar_habilitación_impedida else 'no'}")
     registro(f"Buscar precondición tautológica: {'sí' if buscar_precondición_tautológica else 'no'}")
+    registro(f"Verificar invariante: {'sí' if verificar_invariante else 'no'}")
     registro(f"Utilizar estados predefinidos: {'sí' if utilizar_estados_predefinidos else 'no'}")
     if utilizar_estados_predefinidos:
         registro(f"  Buscar funciónes impedidas: {'sí' if buscar_funciones_impedidas else 'no'}")
@@ -123,11 +126,14 @@ def generar_abstraccion():
     
     funciones_deshabilitables = filtrar(funciones_originales, funciones_tautológicas)
     
+    if verificar_invariante and invariante != "true":
+        f_verificar_invariante(funciones_originales, función_constructora, invariante)
+
     funciones_impedidas = {}
     # MB: solo cuando se corre "con_estados"
     if utilizar_estados_predefinidos:
         if verificar_estados_completos:
-            f_verificar_estados_completos(estados_predefinidos)
+            f_verificar_estados_completos(estados_predefinidos, invariante)
         if verificar_estados_disjuntos:
             f_verificar_estados_disjuntos(estados_predefinidos)
     # MB: no se utiliza en "con_estados" ni en "optimizado"
@@ -435,20 +441,45 @@ def conteo_estados_asociados(estados_predefinidos):
     return expresión
 
 
-def f_verificar_estados_completos(estados_predefinidos):
+def f_verificar_invariante(funciones_originales, función_constructora, invariante):
+    # Verifica que la invariante externa sea realmente una invariante del contrato.
+    # Consultas de un solo paso, que es donde BMC converge:
+    #   establecimiento: require(!construido); _constructor_(); assert(invariante)
+    #   preservación:    require(invariante);  f();             assert(invariante)
+    # El estado de llegada es ¬invariante, así que "confirmada" = la invariante se rompe
+    registro("Verificando invariante:")
+    estado_invariante = Estado("invariante", invariante)
+    estado_violada = Estado("¬invariante", negar(invariante))
+    consultas = [Transición(Estado("init", "!construido"), estado_violada, función_constructora)]
+    consultas += [Transición(estado_invariante, estado_violada, f) for f in funciones_originales]
+    respuestas = consultar_transiciones(
+        ruta_contrato_preparado, consultas, "invariante", motores)
+
+    rotas = [c for c in consultas if respuestas[c] is True]
+    indecisas = [c for c in consultas if respuestas[c] is None]
+    for consulta in rotas:
+        registro(f" La invariante NO se preserva: {consulta.función_tomada.nombre}")
+    for consulta in indecisas:
+        registro(f" No se logró decidir: {consulta.función_tomada.nombre}")
+    if not rotas and not indecisas:
+        registro(" La invariante es inductiva")
+    return rotas, indecisas
+
+
+def f_verificar_estados_completos(estados_predefinidos, invariante="true"):
     registro("Verificando estados completos:")
     condición_complemento = conteo_estados_asociados(estados_predefinidos)+" == 0"
     estado_complemento = Estado("complemento", condición_complemento)
-    consulta = Transición(estado_tautológico, estado_complemento, None)
+    # Partiendo de ⊤ toda valuación que viole la invariante cae en el complemento
+    estado_partida = estado_tautológico if invariante == "true" else Estado("⊤ ∧ inv", invariante)
+    consulta = Transición(estado_partida, estado_complemento, None)
     respuesta = consultar_transiciones(
         ruta_contrato_preparado, [consulta], "estados-completos", motores)[consulta]
-    if respuesta is None:
-        registro(" No se logró decidir")
-    if respuesta is True:
-        registro(" Existe estado concreto alcanzable no contemplado")
     if respuesta is False:
         registro(" Todo estado concreto alcanzable está contemplado")
     else:
+        registro(" No se logró decidir" if respuesta is None
+                 else " Existe estado concreto alcanzable no contemplado")
         estados_predefinidos.append(estado_complemento)
 
 
