@@ -1,0 +1,22 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	Deployed [label=Deployed]
+	DepositPending [label=DepositPending]
+	Ended [label=Ended]
+	Failed [label=Failed]
+	Started [label=Started]
+	init -> Deployed [label=constructor fontsize=10]
+	Deployed -> Started [label="startAuction()" fontsize=10]
+	Deployed -> Deployed [label="addToWhitelist(addressesToWhitelist)\nt()" fontsize=10]
+	Started -> Deployed [label="bid()" fontsize=10]
+	Started -> Started [label="bid()\nt()" fontsize=10]
+	Started -> DepositPending [label="bid()\ncloseAuction()" fontsize=10]
+	Started -> Ended [label="bid()" fontsize=10]
+	Started -> Failed [label="bid()\ncloseAuction()" fontsize=10]
+	DepositPending -> Ended [label="depositBids()" fontsize=10]
+	DepositPending -> DepositPending [label="t()" fontsize=10]
+	Ended -> Ended [label="withdrawA()\nwithdrawNoA()\nt()" fontsize=10]
+	Failed -> Failed [label="withdrawA()\nwithdrawNoA()\nt()" fontsize=10]
+}

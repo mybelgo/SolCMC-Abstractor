@@ -1,0 +1,1674 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/ValidatorAuction.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/ValidatorAuction_optimizando_bmc
+
+Precondiciones externas: precondiciones/smartpulse/ValidatorAuction.json
+  bid: ((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
+  startAuction: depositLocker.initialized() && auctionState == AuctionState.Deployed
+  depositBids: auctionState == AuctionState.DepositPending
+  closeAuction: ((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
+  addToWhitelist: auctionState == AuctionState.Deployed
+  withdrawA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA)
+  withdrawNoA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1))
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: bid()
+ Precondición: ((((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays)
+ (es pagable)
+
+ Función: startAuction()
+ Precondición: ((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized())
+
+ Función: depositBids()
+ Precondición: ((auctionState == AuctionState.DepositPending))
+
+ Función: closeAuction()
+ Precondición: ((((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (bidders.length < maximalNumberOfParticipants)
+
+ Función: addToWhitelist(address[] memory addressesToWhitelist)
+ Precondición: ((auctionState == AuctionState.Deployed))
+
+ Función: withdrawA()
+ Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA))) && (((auctionState == AuctionState.Ended ||
+                auctionState == AuctionState.Failed))) && (biddersArray.length > 0 && hasA && msg.sender == A)
+
+ Función: withdrawNoA()
+ Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1)))) && (((auctionState == AuctionState.Ended ||
+                auctionState == AuctionState.Failed) && bids[msg.sender] > 0)) && (biddersArray.length > 0 && (!hasA || biddersArray.length > 1)  && msg.sender != A)
+
+ Función: t()
+ Precondición: true || true
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (init) ---_constructor_--> (startAuction habilitada)
+        (init) ---_constructor_--> (addToWhitelist habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.820242166519165
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8298869132995605
+   addToWhitelist siempre habilitada
+Buscando estados inalcanzables
+      BMC: (2 consultas)
+        (⊤) -----> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (⊤) -----> (addToWhitelist(addressesToWhitelist)-t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6543080806732178
+ Consultando transiciones
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3867440223693848
+
+Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (closeAuction habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2940990924835205
+   depositBids siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (bid deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (startAuction deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (closeAuction deshabilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.342829942703247
+Buscando estados inalcanzables
+      BMC: (8 consultas)
+        (⊤) -----> (closeAuction()-startAuction()-t())
+        (⊤) -----> (bid()-startAuction()-t())
+        (⊤) -----> (closeAuction()-t())
+        (⊤) -----> (startAuction()-t())
+        (⊤) -----> (bid()-t())
+        (⊤) -----> (t())
+        (6 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2525620460510254
+ Explorando mediante ---addToWhitelist-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---addToWhitelist--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---addToWhitelist--> (addToWhitelist habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.075397253036499
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---addToWhitelist--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9573349952697754
+   addToWhitelist siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (addToWhitelist habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2694709300994873
+   depositBids siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (bid deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (startAuction deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (closeAuction deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (addToWhitelist deshabilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.961766004562378
+Buscando estados inalcanzables
+      BMC: (6 consultas)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0213589668273926
+ Consultando transiciones
+      BMC: (16 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (closeAuction()-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (bid()-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (closeAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (bid()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---startAuction--> (t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---addToWhitelist--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---addToWhitelist--> (addToWhitelist(addressesToWhitelist)-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (bid()-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (closeAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (bid()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()) ---t--> (t())
+        (16 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.190177917480469
+
+Explorando desde (addToWhitelist(addressesToWhitelist)-t())
+ Explorando mediante ---addToWhitelist-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-t()) ---addToWhitelist--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---addToWhitelist--> (addToWhitelist habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.1436870098114014
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (addToWhitelist(addressesToWhitelist)-t()) ---addToWhitelist--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.021069049835205
+   addToWhitelist siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (addToWhitelist habilitada)
+        (5 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.343325138092041
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (5 consultas)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (bid deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (startAuction deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (depositBids deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (closeAuction deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (addToWhitelist deshabilitada)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.101256847381592
+Buscando estados inalcanzables
+      BMC: (16 consultas)
+        (⊤) -----> (depositBids()-startAuction()-t())
+        (⊤) -----> (depositBids()-t())
+        (2 confirmadas, 14 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.998967170715332
+ Consultando transiciones
+      BMC: (12 consultas)
+        (addToWhitelist(addressesToWhitelist)-t()) ---addToWhitelist--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---addToWhitelist--> (addToWhitelist(addressesToWhitelist)-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (closeAuction()-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (depositBids()-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (bid()-startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (closeAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (depositBids()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (bid()-t())
+        (addToWhitelist(addressesToWhitelist)-t()) ---t--> (t())
+        (12 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.931152105331421
+
+Explorando desde (closeAuction()-startAuction()-t())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.278468132019043
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---closeAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (startAuction habilitada)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (depositBids habilitada)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (withdrawA habilitada)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (withdrawNoA habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.831981897354126
+   bid siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (startAuction deshabilitada)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (depositBids deshabilitada)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (withdrawA deshabilitada)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (withdrawNoA deshabilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.094715118408203
+Buscando estados inalcanzables
+      BMC: (12 consultas)
+        (⊤) -----> (depositBids()-startAuction()-t()-withdrawNoA())
+        (⊤) -----> (depositBids()-startAuction()-t()-withdrawA())
+        (⊤) -----> (startAuction()-t()-withdrawNoA())
+        (⊤) -----> (startAuction()-t()-withdrawA())
+        (⊤) -----> (t()-withdrawNoA())
+        (⊤) -----> (t()-withdrawA())
+        (6 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.567996025085449
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-startAuction()-t()) ---t--> (bid habilitada)
+        (closeAuction()-startAuction()-t()) ---t--> (startAuction habilitada)
+        (closeAuction()-startAuction()-t()) ---t--> (closeAuction habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.29091215133667
+   depositBids siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (closeAuction()-startAuction()-t()) ---t--> (bid deshabilitada)
+        (closeAuction()-startAuction()-t()) ---t--> (startAuction deshabilitada)
+        (closeAuction()-startAuction()-t()) ---t--> (closeAuction deshabilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8767437934875488
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (17 consultas)
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (depositBids()-startAuction()-t()-withdrawNoA())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (depositBids()-startAuction()-t()-withdrawA())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (startAuction()-t()-withdrawNoA())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (startAuction()-t()-withdrawA())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (depositBids()-startAuction()-t())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (t()-withdrawNoA())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (t()-withdrawA())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (depositBids()-t())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (startAuction()-t())
+        (closeAuction()-startAuction()-t()) ---closeAuction--> (t())
+        (closeAuction()-startAuction()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (closeAuction()-startAuction()-t()) ---t--> (bid()-startAuction()-t())
+        (closeAuction()-startAuction()-t()) ---t--> (closeAuction()-t())
+        (closeAuction()-startAuction()-t()) ---t--> (startAuction()-t())
+        (closeAuction()-startAuction()-t()) ---t--> (bid()-t())
+        (closeAuction()-startAuction()-t()) ---t--> (t())
+        (16 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 21.856040000915527
+
+Explorando desde (bid()-startAuction()-t())
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-startAuction()-t()) ---bid--> (bid habilitada)
+        (bid()-startAuction()-t()) ---bid--> (startAuction habilitada)
+        (bid()-startAuction()-t()) ---bid--> (depositBids habilitada)
+        (bid()-startAuction()-t()) ---bid--> (closeAuction habilitada)
+        (bid()-startAuction()-t()) ---bid--> (addToWhitelist habilitada)
+        (bid()-startAuction()-t()) ---bid--> (withdrawA habilitada)
+        (bid()-startAuction()-t()) ---bid--> (withdrawNoA habilitada)
+        (7 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.196909189224243
+  Buscando habilitaciones obligadas
+      BMC: (7 consultas)
+        (bid()-startAuction()-t()) ---bid--> (bid deshabilitada)
+        (bid()-startAuction()-t()) ---bid--> (startAuction deshabilitada)
+        (bid()-startAuction()-t()) ---bid--> (depositBids deshabilitada)
+        (bid()-startAuction()-t()) ---bid--> (closeAuction deshabilitada)
+        (bid()-startAuction()-t()) ---bid--> (addToWhitelist deshabilitada)
+        (bid()-startAuction()-t()) ---bid--> (withdrawA deshabilitada)
+        (bid()-startAuction()-t()) ---bid--> (withdrawNoA deshabilitada)
+        (7 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.328541994094849
+Buscando estados inalcanzables
+      BMC: (84 consultas)
+        (⊤) -----> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA())
+        (⊤) -----> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA())
+        (⊤) -----> (closeAuction()-startAuction()-t()-withdrawNoA())
+        (⊤) -----> (closeAuction()-startAuction()-t()-withdrawA())
+        (⊤) -----> (bid()-startAuction()-t()-withdrawNoA())
+        (⊤) -----> (bid()-startAuction()-t()-withdrawA())
+        (6 confirmadas, 78 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.006967067718506
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.259882926940918
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-startAuction()-t()) ---t--> (bid habilitada)
+        (bid()-startAuction()-t()) ---t--> (startAuction habilitada)
+        (bid()-startAuction()-t()) ---t--> (closeAuction habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2784042358398438
+   depositBids siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (bid()-startAuction()-t()) ---t--> (bid deshabilitada)
+        (bid()-startAuction()-t()) ---t--> (startAuction deshabilitada)
+        (bid()-startAuction()-t()) ---t--> (closeAuction deshabilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8918170928955078
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (29 consultas)
+        (bid()-startAuction()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA())
+        (bid()-startAuction()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA())
+        (bid()-startAuction()-t()) ---bid--> (closeAuction()-startAuction()-t()-withdrawNoA())
+        (bid()-startAuction()-t()) ---bid--> (closeAuction()-startAuction()-t()-withdrawA())
+        (bid()-startAuction()-t()) ---bid--> (depositBids()-startAuction()-t()-withdrawNoA())
+        (bid()-startAuction()-t()) ---bid--> (depositBids()-startAuction()-t()-withdrawA())
+        (bid()-startAuction()-t()) ---bid--> (bid()-startAuction()-t()-withdrawNoA())
+        (bid()-startAuction()-t()) ---bid--> (bid()-startAuction()-t()-withdrawA())
+        (bid()-startAuction()-t()) ---bid--> (startAuction()-t()-withdrawNoA())
+        (bid()-startAuction()-t()) ---bid--> (startAuction()-t()-withdrawA())
+        (bid()-startAuction()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (bid()-startAuction()-t()) ---bid--> (closeAuction()-startAuction()-t())
+        (bid()-startAuction()-t()) ---bid--> (depositBids()-startAuction()-t())
+        (bid()-startAuction()-t()) ---bid--> (bid()-startAuction()-t())
+        (bid()-startAuction()-t()) ---bid--> (t()-withdrawNoA())
+        (bid()-startAuction()-t()) ---bid--> (t()-withdrawA())
+        (bid()-startAuction()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-t())
+        (bid()-startAuction()-t()) ---bid--> (closeAuction()-t())
+        (bid()-startAuction()-t()) ---bid--> (depositBids()-t())
+        (bid()-startAuction()-t()) ---bid--> (startAuction()-t())
+        (bid()-startAuction()-t()) ---bid--> (bid()-t())
+        (bid()-startAuction()-t()) ---bid--> (t())
+        (bid()-startAuction()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (bid()-startAuction()-t()) ---t--> (bid()-startAuction()-t())
+        (bid()-startAuction()-t()) ---t--> (closeAuction()-t())
+        (bid()-startAuction()-t()) ---t--> (startAuction()-t())
+        (bid()-startAuction()-t()) ---t--> (bid()-t())
+        (bid()-startAuction()-t()) ---t--> (t())
+        (28 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 79.05049014091492
+
+Explorando desde (closeAuction()-t())
+ Explorando mediante ---closeAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-t()) ---closeAuction--> (startAuction habilitada)
+        (closeAuction()-t()) ---closeAuction--> (depositBids habilitada)
+        (closeAuction()-t()) ---closeAuction--> (withdrawA habilitada)
+        (closeAuction()-t()) ---closeAuction--> (withdrawNoA habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.8122758865356445
+   bid siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (closeAuction()-t()) ---closeAuction--> (startAuction deshabilitada)
+        (closeAuction()-t()) ---closeAuction--> (depositBids deshabilitada)
+        (closeAuction()-t()) ---closeAuction--> (withdrawA deshabilitada)
+        (closeAuction()-t()) ---closeAuction--> (withdrawNoA deshabilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.108306169509888
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-t()) ---t--> (bid habilitada)
+        (closeAuction()-t()) ---t--> (startAuction habilitada)
+        (closeAuction()-t()) ---t--> (depositBids habilitada)
+        (closeAuction()-t()) ---t--> (closeAuction habilitada)
+        (closeAuction()-t()) ---t--> (addToWhitelist habilitada)
+        (5 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3191890716552734
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (5 consultas)
+        (closeAuction()-t()) ---t--> (bid deshabilitada)
+        (closeAuction()-t()) ---t--> (startAuction deshabilitada)
+        (closeAuction()-t()) ---t--> (depositBids deshabilitada)
+        (closeAuction()-t()) ---t--> (closeAuction deshabilitada)
+        (closeAuction()-t()) ---t--> (addToWhitelist deshabilitada)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0789878368377686
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (20 consultas)
+        (closeAuction()-t()) ---closeAuction--> (depositBids()-startAuction()-t()-withdrawNoA())
+        (closeAuction()-t()) ---closeAuction--> (depositBids()-startAuction()-t()-withdrawA())
+        (closeAuction()-t()) ---closeAuction--> (startAuction()-t()-withdrawNoA())
+        (closeAuction()-t()) ---closeAuction--> (startAuction()-t()-withdrawA())
+        (closeAuction()-t()) ---closeAuction--> (depositBids()-startAuction()-t())
+        (closeAuction()-t()) ---closeAuction--> (t()-withdrawNoA())
+        (closeAuction()-t()) ---closeAuction--> (t()-withdrawA())
+        (closeAuction()-t()) ---closeAuction--> (depositBids()-t())
+        (closeAuction()-t()) ---closeAuction--> (startAuction()-t())
+        (closeAuction()-t()) ---closeAuction--> (t())
+        (closeAuction()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (closeAuction()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (closeAuction()-t()) ---t--> (depositBids()-startAuction()-t())
+        (closeAuction()-t()) ---t--> (bid()-startAuction()-t())
+        (closeAuction()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (closeAuction()-t()) ---t--> (closeAuction()-t())
+        (closeAuction()-t()) ---t--> (depositBids()-t())
+        (closeAuction()-t()) ---t--> (startAuction()-t())
+        (closeAuction()-t()) ---t--> (bid()-t())
+        (closeAuction()-t()) ---t--> (t())
+        (20 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 22.76384687423706
+
+Explorando desde (startAuction()-t())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.1536402702331543
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (startAuction()-t()) ---t--> (bid habilitada)
+        (startAuction()-t()) ---t--> (startAuction habilitada)
+        (startAuction()-t()) ---t--> (closeAuction habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2326951026916504
+   depositBids siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (startAuction()-t()) ---t--> (bid deshabilitada)
+        (startAuction()-t()) ---t--> (startAuction deshabilitada)
+        (startAuction()-t()) ---t--> (closeAuction deshabilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8700120449066162
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (7 consultas)
+        (startAuction()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (startAuction()-t()) ---t--> (bid()-startAuction()-t())
+        (startAuction()-t()) ---t--> (closeAuction()-t())
+        (startAuction()-t()) ---t--> (startAuction()-t())
+        (startAuction()-t()) ---t--> (bid()-t())
+        (startAuction()-t()) ---t--> (t())
+        (6 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.806549072265625
+
+Explorando desde (bid()-t())
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-t()) ---bid--> (bid habilitada)
+        (bid()-t()) ---bid--> (startAuction habilitada)
+        (bid()-t()) ---bid--> (depositBids habilitada)
+        (bid()-t()) ---bid--> (closeAuction habilitada)
+        (bid()-t()) ---bid--> (addToWhitelist habilitada)
+        (bid()-t()) ---bid--> (withdrawA habilitada)
+        (bid()-t()) ---bid--> (withdrawNoA habilitada)
+        (7 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.197419881820679
+  Buscando habilitaciones obligadas
+      BMC: (7 consultas)
+        (bid()-t()) ---bid--> (bid deshabilitada)
+        (bid()-t()) ---bid--> (startAuction deshabilitada)
+        (bid()-t()) ---bid--> (depositBids deshabilitada)
+        (bid()-t()) ---bid--> (closeAuction deshabilitada)
+        (bid()-t()) ---bid--> (addToWhitelist deshabilitada)
+        (bid()-t()) ---bid--> (withdrawA deshabilitada)
+        (bid()-t()) ---bid--> (withdrawNoA deshabilitada)
+        (7 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.198086261749268
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-t()) ---t--> (bid habilitada)
+        (bid()-t()) ---t--> (startAuction habilitada)
+        (bid()-t()) ---t--> (depositBids habilitada)
+        (bid()-t()) ---t--> (closeAuction habilitada)
+        (bid()-t()) ---t--> (addToWhitelist habilitada)
+        (5 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3032138347625732
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (5 consultas)
+        (bid()-t()) ---t--> (bid deshabilitada)
+        (bid()-t()) ---t--> (startAuction deshabilitada)
+        (bid()-t()) ---t--> (depositBids deshabilitada)
+        (bid()-t()) ---t--> (closeAuction deshabilitada)
+        (bid()-t()) ---t--> (addToWhitelist deshabilitada)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0818798542022705
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (32 consultas)
+        (bid()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA())
+        (bid()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA())
+        (bid()-t()) ---bid--> (closeAuction()-startAuction()-t()-withdrawNoA())
+        (bid()-t()) ---bid--> (closeAuction()-startAuction()-t()-withdrawA())
+        (bid()-t()) ---bid--> (depositBids()-startAuction()-t()-withdrawNoA())
+        (bid()-t()) ---bid--> (depositBids()-startAuction()-t()-withdrawA())
+        (bid()-t()) ---bid--> (bid()-startAuction()-t()-withdrawNoA())
+        (bid()-t()) ---bid--> (bid()-startAuction()-t()-withdrawA())
+        (bid()-t()) ---bid--> (startAuction()-t()-withdrawNoA())
+        (bid()-t()) ---bid--> (startAuction()-t()-withdrawA())
+        (bid()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (bid()-t()) ---bid--> (closeAuction()-startAuction()-t())
+        (bid()-t()) ---bid--> (depositBids()-startAuction()-t())
+        (bid()-t()) ---bid--> (bid()-startAuction()-t())
+        (bid()-t()) ---bid--> (t()-withdrawNoA())
+        (bid()-t()) ---bid--> (t()-withdrawA())
+        (bid()-t()) ---bid--> (addToWhitelist(addressesToWhitelist)-t())
+        (bid()-t()) ---bid--> (closeAuction()-t())
+        (bid()-t()) ---bid--> (depositBids()-t())
+        (bid()-t()) ---bid--> (startAuction()-t())
+        (bid()-t()) ---bid--> (bid()-t())
+        (bid()-t()) ---bid--> (t())
+        (bid()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (bid()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (bid()-t()) ---t--> (depositBids()-startAuction()-t())
+        (bid()-t()) ---t--> (bid()-startAuction()-t())
+        (bid()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (bid()-t()) ---t--> (closeAuction()-t())
+        (bid()-t()) ---t--> (depositBids()-t())
+        (bid()-t()) ---t--> (startAuction()-t())
+        (bid()-t()) ---t--> (bid()-t())
+        (bid()-t()) ---t--> (t())
+        (32 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 77.94078278541565
+
+Explorando desde (t())
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (t()) ---t--> (bid habilitada)
+        (t()) ---t--> (startAuction habilitada)
+        (t()) ---t--> (depositBids habilitada)
+        (t()) ---t--> (closeAuction habilitada)
+        (t()) ---t--> (addToWhitelist habilitada)
+        (5 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.311046838760376
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (5 consultas)
+        (t()) ---t--> (bid deshabilitada)
+        (t()) ---t--> (startAuction deshabilitada)
+        (t()) ---t--> (depositBids deshabilitada)
+        (t()) ---t--> (closeAuction deshabilitada)
+        (t()) ---t--> (addToWhitelist deshabilitada)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0774638652801514
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (10 consultas)
+        (t()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (t()) ---t--> (closeAuction()-startAuction()-t())
+        (t()) ---t--> (depositBids()-startAuction()-t())
+        (t()) ---t--> (bid()-startAuction()-t())
+        (t()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (t()) ---t--> (closeAuction()-t())
+        (t()) ---t--> (depositBids()-t())
+        (t()) ---t--> (startAuction()-t())
+        (t()) ---t--> (bid()-t())
+        (t()) ---t--> (t())
+        (10 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.416187047958374
+
+Explorando desde (depositBids()-startAuction()-t())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2675042152404785
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---depositBids-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-startAuction()-t()) ---depositBids--> (startAuction habilitada)
+        (depositBids()-startAuction()-t()) ---depositBids--> (withdrawA habilitada)
+        (depositBids()-startAuction()-t()) ---depositBids--> (withdrawNoA habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6219239234924316
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (depositBids()-startAuction()-t()) ---depositBids--> (startAuction deshabilitada)
+        (depositBids()-startAuction()-t()) ---depositBids--> (withdrawA deshabilitada)
+        (depositBids()-startAuction()-t()) ---depositBids--> (withdrawNoA deshabilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.092548131942749
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-startAuction()-t()) ---t--> (bid habilitada)
+        (depositBids()-startAuction()-t()) ---t--> (startAuction habilitada)
+        (depositBids()-startAuction()-t()) ---t--> (depositBids habilitada)
+        (depositBids()-startAuction()-t()) ---t--> (closeAuction habilitada)
+        (4 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.283673048019409
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (depositBids()-startAuction()-t()) ---t--> (bid deshabilitada)
+        (depositBids()-startAuction()-t()) ---t--> (startAuction deshabilitada)
+        (depositBids()-startAuction()-t()) ---t--> (depositBids deshabilitada)
+        (depositBids()-startAuction()-t()) ---t--> (closeAuction deshabilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9583828449249268
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (15 consultas)
+        (depositBids()-startAuction()-t()) ---depositBids--> (startAuction()-t()-withdrawNoA())
+        (depositBids()-startAuction()-t()) ---depositBids--> (startAuction()-t()-withdrawA())
+        (depositBids()-startAuction()-t()) ---depositBids--> (t()-withdrawNoA())
+        (depositBids()-startAuction()-t()) ---depositBids--> (t()-withdrawA())
+        (depositBids()-startAuction()-t()) ---depositBids--> (startAuction()-t())
+        (depositBids()-startAuction()-t()) ---depositBids--> (t())
+        (depositBids()-startAuction()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (depositBids()-startAuction()-t()) ---t--> (depositBids()-startAuction()-t())
+        (depositBids()-startAuction()-t()) ---t--> (bid()-startAuction()-t())
+        (depositBids()-startAuction()-t()) ---t--> (closeAuction()-t())
+        (depositBids()-startAuction()-t()) ---t--> (depositBids()-t())
+        (depositBids()-startAuction()-t()) ---t--> (startAuction()-t())
+        (depositBids()-startAuction()-t()) ---t--> (bid()-t())
+        (depositBids()-startAuction()-t()) ---t--> (t())
+        (14 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.309721946716309
+
+Explorando desde (depositBids()-t())
+ Explorando mediante ---depositBids-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-t()) ---depositBids--> (startAuction habilitada)
+        (depositBids()-t()) ---depositBids--> (withdrawA habilitada)
+        (depositBids()-t()) ---depositBids--> (withdrawNoA habilitada)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.648138999938965
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (depositBids()-t()) ---depositBids--> (startAuction deshabilitada)
+        (depositBids()-t()) ---depositBids--> (withdrawA deshabilitada)
+        (depositBids()-t()) ---depositBids--> (withdrawNoA deshabilitada)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0616559982299805
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-t()) ---t--> (bid habilitada)
+        (depositBids()-t()) ---t--> (startAuction habilitada)
+        (depositBids()-t()) ---t--> (depositBids habilitada)
+        (depositBids()-t()) ---t--> (closeAuction habilitada)
+        (depositBids()-t()) ---t--> (addToWhitelist habilitada)
+        (5 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3006463050842285
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (5 consultas)
+        (depositBids()-t()) ---t--> (bid deshabilitada)
+        (depositBids()-t()) ---t--> (startAuction deshabilitada)
+        (depositBids()-t()) ---t--> (depositBids deshabilitada)
+        (depositBids()-t()) ---t--> (closeAuction deshabilitada)
+        (depositBids()-t()) ---t--> (addToWhitelist deshabilitada)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0942158699035645
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (16 consultas)
+        (depositBids()-t()) ---depositBids--> (startAuction()-t()-withdrawNoA())
+        (depositBids()-t()) ---depositBids--> (startAuction()-t()-withdrawA())
+        (depositBids()-t()) ---depositBids--> (t()-withdrawNoA())
+        (depositBids()-t()) ---depositBids--> (t()-withdrawA())
+        (depositBids()-t()) ---depositBids--> (startAuction()-t())
+        (depositBids()-t()) ---depositBids--> (t())
+        (depositBids()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (depositBids()-t()) ---t--> (closeAuction()-startAuction()-t())
+        (depositBids()-t()) ---t--> (depositBids()-startAuction()-t())
+        (depositBids()-t()) ---t--> (bid()-startAuction()-t())
+        (depositBids()-t()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (depositBids()-t()) ---t--> (closeAuction()-t())
+        (depositBids()-t()) ---t--> (depositBids()-t())
+        (depositBids()-t()) ---t--> (startAuction()-t())
+        (depositBids()-t()) ---t--> (bid()-t())
+        (depositBids()-t()) ---t--> (t())
+        (16 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.13870906829834
+
+Explorando desde (depositBids()-startAuction()-t()-withdrawNoA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2083680629730225
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---depositBids-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5662341117858887
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawNoA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction habilitada)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.011774063110352
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction deshabilitada)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.677251100540161
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction habilitada)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---t--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.299055814743042
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7729289531707764
+   withdrawNoA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (8 consultas)
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t()-withdrawNoA())
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t()-withdrawNoA())
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t())
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t())
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction()-t()-withdrawNoA())
+        (depositBids()-startAuction()-t()-withdrawNoA()) ---t--> (t()-withdrawNoA())
+        (6 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.557858943939209
+
+Explorando desde (depositBids()-startAuction()-t()-withdrawA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2005810737609863
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---depositBids-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.588573932647705
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.911832809448242
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (depositBids()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.619049310684204
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (depositBids()-startAuction()-t()-withdrawA()) ---t--> (startAuction habilitada)
+        (depositBids()-startAuction()-t()-withdrawA()) ---t--> (withdrawA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.296191930770874
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (depositBids()-startAuction()-t()-withdrawA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.742475986480713
+   withdrawA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (6 consultas)
+        (depositBids()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction()-t())
+        (depositBids()-startAuction()-t()-withdrawA()) ---withdrawA--> (t())
+        (depositBids()-startAuction()-t()-withdrawA()) ---t--> (startAuction()-t()-withdrawA())
+        (depositBids()-startAuction()-t()-withdrawA()) ---t--> (t()-withdrawA())
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.87324070930481
+
+Explorando desde (startAuction()-t()-withdrawNoA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.1406948566436768
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawNoA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction habilitada)
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.855039119720459
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction deshabilitada)
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.633028984069824
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (startAuction()-t()-withdrawNoA()) ---t--> (startAuction habilitada)
+        (startAuction()-t()-withdrawNoA()) ---t--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.248868942260742
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (startAuction()-t()-withdrawNoA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7520480155944824
+   withdrawNoA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (7 consultas)
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t()-withdrawNoA())
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t()-withdrawNoA())
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t())
+        (startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t())
+        (startAuction()-t()-withdrawNoA()) ---t--> (startAuction()-t()-withdrawNoA())
+        (startAuction()-t()-withdrawNoA()) ---t--> (t()-withdrawNoA())
+        (6 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.763042211532593
+
+Explorando desde (startAuction()-t()-withdrawA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.1904549598693848
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.728886127471924
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.615583896636963
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (startAuction()-t()-withdrawA()) ---t--> (startAuction habilitada)
+        (startAuction()-t()-withdrawA()) ---t--> (withdrawA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.235642910003662
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (startAuction()-t()-withdrawA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7358081340789795
+   withdrawA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (5 consultas)
+        (startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction()-t())
+        (startAuction()-t()-withdrawA()) ---withdrawA--> (t())
+        (startAuction()-t()-withdrawA()) ---t--> (startAuction()-t()-withdrawA())
+        (startAuction()-t()-withdrawA()) ---t--> (t()-withdrawA())
+        (4 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.329812049865723
+
+Explorando desde (t()-withdrawNoA())
+ Explorando mediante ---withdrawNoA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (t()-withdrawNoA()) ---withdrawNoA--> (startAuction habilitada)
+        (t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.829438209533691
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (t()-withdrawNoA()) ---withdrawNoA--> (startAuction deshabilitada)
+        (t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6819939613342285
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (t()-withdrawNoA()) ---t--> (bid habilitada)
+        (t()-withdrawNoA()) ---t--> (startAuction habilitada)
+        (t()-withdrawNoA()) ---t--> (depositBids habilitada)
+        (t()-withdrawNoA()) ---t--> (closeAuction habilitada)
+        (t()-withdrawNoA()) ---t--> (addToWhitelist habilitada)
+        (t()-withdrawNoA()) ---t--> (withdrawNoA habilitada)
+        (6 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.338554859161377
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (6 consultas)
+        (t()-withdrawNoA()) ---t--> (bid deshabilitada)
+        (t()-withdrawNoA()) ---t--> (startAuction deshabilitada)
+        (t()-withdrawNoA()) ---t--> (depositBids deshabilitada)
+        (t()-withdrawNoA()) ---t--> (closeAuction deshabilitada)
+        (t()-withdrawNoA()) ---t--> (addToWhitelist deshabilitada)
+        (t()-withdrawNoA()) ---t--> (withdrawNoA deshabilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2168869972229004
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (20 consultas)
+        (t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t()-withdrawNoA())
+        (t()-withdrawNoA()) ---withdrawNoA--> (t()-withdrawNoA())
+        (t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t())
+        (t()-withdrawNoA()) ---withdrawNoA--> (t())
+        (t()-withdrawNoA()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA())
+        (t()-withdrawNoA()) ---t--> (closeAuction()-startAuction()-t()-withdrawNoA())
+        (t()-withdrawNoA()) ---t--> (depositBids()-startAuction()-t()-withdrawNoA())
+        (t()-withdrawNoA()) ---t--> (bid()-startAuction()-t()-withdrawNoA())
+        (t()-withdrawNoA()) ---t--> (startAuction()-t()-withdrawNoA())
+        (t()-withdrawNoA()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (t()-withdrawNoA()) ---t--> (closeAuction()-startAuction()-t())
+        (t()-withdrawNoA()) ---t--> (depositBids()-startAuction()-t())
+        (t()-withdrawNoA()) ---t--> (bid()-startAuction()-t())
+        (t()-withdrawNoA()) ---t--> (t()-withdrawNoA())
+        (t()-withdrawNoA()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (t()-withdrawNoA()) ---t--> (closeAuction()-t())
+        (t()-withdrawNoA()) ---t--> (depositBids()-t())
+        (t()-withdrawNoA()) ---t--> (startAuction()-t())
+        (t()-withdrawNoA()) ---t--> (bid()-t())
+        (t()-withdrawNoA()) ---t--> (t())
+        (20 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 15.077467918395996
+
+Explorando desde (t()-withdrawA())
+ Explorando mediante ---withdrawA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (t()-withdrawA()) ---withdrawA--> (startAuction habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.954233884811401
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (t()-withdrawA()) ---withdrawA--> (startAuction deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6116816997528076
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (t()-withdrawA()) ---t--> (bid habilitada)
+        (t()-withdrawA()) ---t--> (startAuction habilitada)
+        (t()-withdrawA()) ---t--> (depositBids habilitada)
+        (t()-withdrawA()) ---t--> (closeAuction habilitada)
+        (t()-withdrawA()) ---t--> (addToWhitelist habilitada)
+        (t()-withdrawA()) ---t--> (withdrawA habilitada)
+        (6 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3266499042510986
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (6 consultas)
+        (t()-withdrawA()) ---t--> (bid deshabilitada)
+        (t()-withdrawA()) ---t--> (startAuction deshabilitada)
+        (t()-withdrawA()) ---t--> (depositBids deshabilitada)
+        (t()-withdrawA()) ---t--> (closeAuction deshabilitada)
+        (t()-withdrawA()) ---t--> (addToWhitelist deshabilitada)
+        (t()-withdrawA()) ---t--> (withdrawA deshabilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.1836910247802734
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (18 consultas)
+        (t()-withdrawA()) ---withdrawA--> (startAuction()-t())
+        (t()-withdrawA()) ---withdrawA--> (t())
+        (t()-withdrawA()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA())
+        (t()-withdrawA()) ---t--> (closeAuction()-startAuction()-t()-withdrawA())
+        (t()-withdrawA()) ---t--> (depositBids()-startAuction()-t()-withdrawA())
+        (t()-withdrawA()) ---t--> (bid()-startAuction()-t()-withdrawA())
+        (t()-withdrawA()) ---t--> (startAuction()-t()-withdrawA())
+        (t()-withdrawA()) ---t--> (addToWhitelist(addressesToWhitelist)-startAuction()-t())
+        (t()-withdrawA()) ---t--> (closeAuction()-startAuction()-t())
+        (t()-withdrawA()) ---t--> (depositBids()-startAuction()-t())
+        (t()-withdrawA()) ---t--> (bid()-startAuction()-t())
+        (t()-withdrawA()) ---t--> (t()-withdrawA())
+        (t()-withdrawA()) ---t--> (addToWhitelist(addressesToWhitelist)-t())
+        (t()-withdrawA()) ---t--> (closeAuction()-t())
+        (t()-withdrawA()) ---t--> (depositBids()-t())
+        (t()-withdrawA()) ---t--> (startAuction()-t())
+        (t()-withdrawA()) ---t--> (bid()-t())
+        (t()-withdrawA()) ---t--> (t())
+        (18 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.657031059265137
+
+Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2464089393615723
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---addToWhitelist-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.0708158016204834
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawNoA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.849530935287476
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.7596049308776855
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---t--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---t--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.304570198059082
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7856721878051758
+   withdrawNoA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (8 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t()-withdrawNoA())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t()-withdrawNoA())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---t--> (startAuction()-t()-withdrawNoA())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawNoA()) ---t--> (t()-withdrawNoA())
+        (6 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.645305871963501
+
+Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2522389888763428
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---addToWhitelist-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.104489326477051
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.892171144485474
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.624725103378296
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---t--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---t--> (withdrawA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2619330883026123
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.753615140914917
+   withdrawA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction()-t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---withdrawA--> (t())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---t--> (startAuction()-t()-withdrawA())
+        (addToWhitelist(addressesToWhitelist)-startAuction()-t()-withdrawA()) ---t--> (t()-withdrawA())
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.093386888504028
+
+Explorando desde (closeAuction()-startAuction()-t()-withdrawNoA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2929060459136963
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---closeAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.658786058425903
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawNoA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction habilitada)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.04884934425354
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction deshabilitada)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.665701150894165
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction habilitada)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---t--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2915451526641846
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.762049913406372
+   withdrawNoA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (8 consultas)
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t()-withdrawNoA())
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t()-withdrawNoA())
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t())
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t())
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction()-t()-withdrawNoA())
+        (closeAuction()-startAuction()-t()-withdrawNoA()) ---t--> (t()-withdrawNoA())
+        (6 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.809438943862915
+
+Explorando desde (closeAuction()-startAuction()-t()-withdrawA())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2435250282287598
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---closeAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.639878034591675
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.874014854431152
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (closeAuction()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.63039493560791
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (closeAuction()-startAuction()-t()-withdrawA()) ---t--> (startAuction habilitada)
+        (closeAuction()-startAuction()-t()-withdrawA()) ---t--> (withdrawA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2719149589538574
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (closeAuction()-startAuction()-t()-withdrawA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7659189701080322
+   withdrawA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (6 consultas)
+        (closeAuction()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction()-t())
+        (closeAuction()-startAuction()-t()-withdrawA()) ---withdrawA--> (t())
+        (closeAuction()-startAuction()-t()-withdrawA()) ---t--> (startAuction()-t()-withdrawA())
+        (closeAuction()-startAuction()-t()-withdrawA()) ---t--> (t()-withdrawA())
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.528327941894531
+
+Explorando desde (bid()-startAuction()-t()-withdrawNoA())
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.948733806610107
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2441470623016357
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawNoA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction habilitada)
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.78510594367981
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction deshabilitada)
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (withdrawNoA deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6649019718170166
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction habilitada)
+        (bid()-startAuction()-t()-withdrawNoA()) ---t--> (withdrawNoA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2697668075561523
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (bid()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7785511016845703
+   withdrawNoA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (8 consultas)
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t()-withdrawNoA())
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t()-withdrawNoA())
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (startAuction()-t())
+        (bid()-startAuction()-t()-withdrawNoA()) ---withdrawNoA--> (t())
+        (bid()-startAuction()-t()-withdrawNoA()) ---t--> (startAuction()-t()-withdrawNoA())
+        (bid()-startAuction()-t()-withdrawNoA()) ---t--> (t()-withdrawNoA())
+        (6 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 15.207512140274048
+
+Explorando desde (bid()-startAuction()-t()-withdrawA())
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.008641004562378
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.264193058013916
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawA-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction habilitada)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.8437628746032715
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawA siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (bid()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.593122720718384
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (7 consultas)
+        (bid()-startAuction()-t()-withdrawA()) ---t--> (startAuction habilitada)
+        (bid()-startAuction()-t()-withdrawA()) ---t--> (withdrawA habilitada)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2817587852478027
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+   withdrawNoA siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (bid()-startAuction()-t()-withdrawA()) ---t--> (startAuction deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7238500118255615
+   withdrawA siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (6 consultas)
+        (bid()-startAuction()-t()-withdrawA()) ---withdrawA--> (startAuction()-t())
+        (bid()-startAuction()-t()-withdrawA()) ---withdrawA--> (t())
+        (bid()-startAuction()-t()-withdrawA()) ---t--> (startAuction()-t()-withdrawA())
+        (bid()-startAuction()-t()-withdrawA()) ---t--> (t()-withdrawA())
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.69704008102417
+
+
+Tiempo (segundos): 797.8988049030304
+Digrafo guardado en resultados/smartpulse/corregidos/ValidatorAuction_optimizando_bmc/abstraccion.dot[.pdf]

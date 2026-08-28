@@ -1,7 +1,7 @@
 contract Ownable {
     address public owner;
 
-    constructor() public {
+    constructor() {
         owner = msg.sender;
     }
 
@@ -20,8 +20,8 @@ contract Ownable {
     }
 }
 
-contract DepositLockerInterface {
-    function slash(address _depositorToBeSlashed) public;
+abstract contract DepositLockerInterface {
+    function slash(address _depositorToBeSlashed) public virtual;
 
 }
 
@@ -80,7 +80,7 @@ contract DepositLocker is DepositLockerInterface, Ownable {
         _;
     }
 
-    function() external {}
+    fallback() external {}
 
     function init(
         uint _releaseTimestamp,
@@ -159,6 +159,7 @@ contract DepositLocker is DepositLockerInterface, Ownable {
 
     function slash(address _depositorToBeSlashed)
         public
+        override
         isInitialised
         isDeposited
     {
@@ -294,7 +295,7 @@ contract ValidatorAuction is Ownable {
         t();
     }
 
-    function() external payable stateIs(AuctionState.Started) {
+    receive() external payable stateIs(AuctionState.Started) {
         bid();
     }
 
