@@ -1,0 +1,214 @@
+
+Ruta archivo contrato: contratos/SimpleWallet.sol
+Ruta archivos salidas: resultados/SimpleWallet_optimizando_bmc
+
+Precondiciones externas: precondiciones/SimpleWallet.json
+  deposit: true
+  createTransaction: true
+  executeTransaction: _txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance
+  withdraw: true
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: deposit()
+ Precondición: ((true))
+ (es pagable)
+
+ Función: createTransaction(address _to, uint _value, bytes memory _data)
+ Precondición: ((true))
+
+ Función: executeTransaction(uint _txId)
+ Precondición: ((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed)
+
+ Función: withdraw()
+ Precondición: ((true))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (init) ---_constructor_--> (deposit habilitada)
+        (init) ---_constructor_--> (createTransaction habilitada)
+        (init) ---_constructor_--> (executeTransaction habilitada)
+        (init) ---_constructor_--> (withdraw habilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1591479778289795
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (init) ---_constructor_--> (executeTransaction deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11156916618347168
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      BMC: (2 consultas)
+        (⊤) -----> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (⊤) -----> (createTransaction(_to, _value, _data)-deposit()-withdraw())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10047698020935059
+ Consultando transiciones
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (init) ---_constructor_--> (createTransaction(_to, _value, _data)-deposit()-withdraw())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1233830451965332
+
+Explorando desde (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---deposit--> (deposit habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---deposit--> (createTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---deposit--> (executeTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---deposit--> (withdraw habilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11894106864929199
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1153569221496582
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   executeTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---createTransaction-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---createTransaction--> (deposit habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---createTransaction--> (createTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---createTransaction--> (executeTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---createTransaction--> (withdraw habilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15540003776550293
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14542007446289062
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   executeTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---executeTransaction-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (deposit habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (createTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (executeTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (withdraw habilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.274367094039917
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (executeTransaction deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.28620195388793945
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---withdraw--> (deposit habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---withdraw--> (createTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---withdraw--> (executeTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---withdraw--> (withdraw habilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1681959629058838
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---withdraw--> (executeTransaction deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.16477513313293457
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (6 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---deposit--> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---createTransaction--> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (createTransaction(_to, _value, _data)-deposit()-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---withdraw--> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---withdraw--> (createTransaction(_to, _value, _data)-deposit()-withdraw())
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.31467103958129883
+
+Explorando desde (createTransaction(_to, _value, _data)-deposit()-withdraw())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---deposit--> (deposit habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---deposit--> (createTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---deposit--> (withdraw habilitada)
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12037396430969238
+   executeTransaction siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14361882209777832
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---createTransaction-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (deposit habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (createTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (executeTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (withdraw habilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15369892120361328
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (executeTransaction deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15273594856262207
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (deposit habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (createTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (executeTransaction habilitada)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (withdraw habilitada)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1732311248779297
+  Buscando habilitaciones obligadas
+      BMC: (4 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (executeTransaction deshabilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15545320510864258
+   deposit siempre habilitada
+   createTransaction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (5 consultas)
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---deposit--> (createTransaction(_to, _value, _data)-deposit()-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (createTransaction(_to, _value, _data)-deposit()-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw())
+        (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (createTransaction(_to, _value, _data)-deposit()-withdraw())
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21607398986816406
+
+
+Tiempo (segundos): 3.370893955230713
+Digrafo guardado en resultados/SimpleWallet_optimizando_bmc/abstraccion.dot[.pdf]

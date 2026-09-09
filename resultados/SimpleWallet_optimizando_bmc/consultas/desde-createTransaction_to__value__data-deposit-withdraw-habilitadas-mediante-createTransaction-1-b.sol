@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: MIT
+// Adapted from https://solidity-by-example.org/app/multi-sig-wallet/
+// Source: https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
+
+pragma solidity ^0.8.0;
+
+contract SimpleWallet{
+
+    struct Transaction {
+        address to;
+        uint value;
+        bytes data;
+        bool executed;
+    }
+
+    Transaction[] public transactions;
+    address payable private owner;
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Only the owner");
+        _;
+    }
+
+    function _constructor_(address payable _owner) el_constructor public {
+        require(_owner != address(0), "Invalid address.");
+        owner = _owner;
+        }
+
+    function deposit() fue_construido  public payable {}
+
+    function createTransaction(address _to, uint _value, bytes memory _data) fue_construido  public onlyOwner {
+        uint txId = transactions.length;
+        transactions.push(
+            Transaction({
+                to: _to,
+                value: _value,
+                data: _data,
+                executed: false
+            })
+        );
+    }
+
+    function executeTransaction(uint _txId) fue_construido  public onlyOwner {
+        require(_txId < transactions.length, "Transaction does not exist.");
+        require(!transactions[_txId].executed, "Transaction already executed.");
+
+        //Transaction storage
+        Transaction memory transaction = transactions[_txId];
+        require(transaction.value < address(this).balance, "Insufficient funds.");
+        transaction.executed = true;
+        (bool success, ) = transaction.to.call{value: transaction.value}(
+            transaction.data
+        );
+        require(success, "Transfer failed.");
+   }
+
+
+    function withdraw() fue_construido  public onlyOwner {
+        uint withdraw_value = address(this).balance;
+        (bool success, ) = owner.call{value: withdraw_value}("");
+        require(success, "Transfer failed.");
+    }
+
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0(address _to, uint _value, bytes memory _data, uint _txId) consulta public {
+		// (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (deposit deshabilitada)
+		require((((true))) && (((true))) && (((true))) && (!(((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed))));
+		createTransaction(_to, _value, _data);
+		assert(!(!(((true)))));  // Consulta 0
+	}
+
+	function consulta_1(address _to, uint _value, bytes memory _data, uint _txId) consulta public {
+		// (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (createTransaction deshabilitada)
+		require((((true))) && (((true))) && (((true))) && (!(((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed))));
+		createTransaction(_to, _value, _data);
+		assert(!(!(((true)))));  // Consulta 1
+	}
+
+	function consulta_2(address _to, uint _value, bytes memory _data, uint _txId) consulta public {
+		// (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (executeTransaction deshabilitada)
+		require((((true))) && (((true))) && (((true))) && (!(((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed))));
+		createTransaction(_to, _value, _data);
+		assert(!(!(((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed))));  // Consulta 2
+	}
+
+	function consulta_3(address _to, uint _value, bytes memory _data, uint _txId) consulta public {
+		// (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---createTransaction--> (withdraw deshabilitada)
+		require((((true))) && (((true))) && (((true))) && (!(((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed))));
+		createTransaction(_to, _value, _data);
+		assert(!(!(((true)))));  // Consulta 3
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}
