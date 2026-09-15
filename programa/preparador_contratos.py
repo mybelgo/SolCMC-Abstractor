@@ -79,6 +79,38 @@ def obtener_arbol_sintactico_funciones(ruta_al_archivo, guardar_ast = False):
     return funciones
 
 
+def _recolectar_identificadores(nodo, acumulador):
+    """Junta todos los nodos Identifier dentro de una expresión (AST compact-json)."""
+    if isinstance(nodo, dict):
+        if nodo.get("nodeType") == "Identifier":
+            acumulador.append(nodo)
+        for valor in nodo.values():
+            _recolectar_identificadores(valor, acumulador)
+    elif isinstance(nodo, list):
+        for elemento in nodo:
+            _recolectar_identificadores(elemento, acumulador)
+
+
+def _condicion_depende_solo_de_parametros(json_condicion, ids_parametros):
+    """True si la condición referencia algún parámetro de la función y NINGUNA otra
+    variable (de estado, global, otra función, this, msg, ...).
+
+    Esas guardas dependen únicamente del input de la llamada, así que su habilitación
+    es ∃ params. guarda, trivialmente satisfacible ⇒ tautológica. Mantenerlas en la
+    precondición hace que al negarla (estado "deshabilitado") aparezcan estados gemelos
+    espurios que PASCo no tiene. Las guardas mixtas (parámetro + estado) NO caen acá:
+    ésas necesitarían eliminación de cuantificador (ruta 2) y se conservan tal cual."""
+    identificadores = []
+    _recolectar_identificadores(json_condicion, identificadores)
+    referencia_parametro = False
+    for identificador in identificadores:
+        if identificador.get("referencedDeclaration") in ids_parametros:
+            referencia_parametro = True
+        else:
+            return False  # Referencia algo que no es parámetro ⇒ no se descarta
+    return referencia_parametro
+
+
 def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
     ids_parametros = {
         parametro["id"]
@@ -95,7 +127,14 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
             break
         if(json_declaracion["expression"]["expression"]["name"] != "require"):
             break
-        
+
+        # Guardas que dependen solo de parámetros de la llamada son tautológicas
+        # para la habilitación (∃ input las satisface); descartarlas evita estados
+        # "deshabilitados" espurios al negar la precondición.
+        json_condicion = json_declaracion["expression"]["arguments"][0]
+        if _condicion_depende_solo_de_parametros(json_condicion, ids_parametros):
+            continue
+
         # Extraer condición
         ubicacion_condicion = json_condicion["src"]
         fuente_require = fragmento_fuente(ubicacion_condicion, texto_de_archivo)
