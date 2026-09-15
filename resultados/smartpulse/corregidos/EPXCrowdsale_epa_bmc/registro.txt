@@ -1,0 +1,336 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/EPXCrowdsale.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/EPXCrowdsale_epa_bmc
+
+Precondiciones externas: precondiciones/smartpulse/EPXCrowdsale.json
+  SetupCrowdsale: (!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))
+  buy: (tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock))
+  checkGoalReached: isCrowdSaleSetup
+  refund: ((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0))
+  t: true
+  invariante: construido && admin != address(0x0) && owner != address(0x0) && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: SetupCrowdsale(uint256 _fundingStartBlock, uint256 _fundingEndBlock)
+ Precondición: (((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))) && (construido && admin != address(0x0) && owner != address(0x0) && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)))
+
+ Función: buy()
+ Precondición: (((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock))) && (construido && admin != address(0x0) && owner != address(0x0) && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup))) && (!(msg.value == 0)
+    /* && (msg.data.length == 0) */
+    && (blockNumber <= fundingEndBlock)
+    && (blockNumber >= fundingStartBlock)
+    && (tokensRemaining > 0))
+ (es pagable)
+
+ Función: checkGoalReached()
+ Precondición: ((isCrowdSaleSetup) && (construido && admin != address(0x0) && owner != address(0x0) && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup))) && (isCrowdSaleSetup)
+
+ Función: refund()
+ Precondición: ((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0))) && (construido && admin != address(0x0) && owner != address(0x0) && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup))) && ((amountRaisedInWei < fundingMinCapInWei)
+    && (isCrowdSaleClosed)
+    && (blockNumber > fundingEndBlock)
+    && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0)
+
+ Función: t()
+ Precondición: ((true) && (construido && admin != address(0x0) && owner != address(0x0) && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (init) ---_constructor_--> (SetupCrowdsale habilitada)
+        (init) ---_constructor_--> (t habilitada)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1034550666809082
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (init) ---_constructor_--> (SetupCrowdsale deshabilitada)
+        (init) ---_constructor_--> (t deshabilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6258111000061035
+Buscando estados inalcanzables
+      BMC: (4 consultas)
+        (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (⊤) -----> (t())
+        (⊤) -----> ()
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.063140869140625
+ Consultando transiciones
+      BMC: (3 consultas)
+        (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (init) ---_constructor_--> ()
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.529011964797974
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.070342302322388
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.577347040176392
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      BMC: (2 consultas)
+        (⊤) -----> (buy()-checkGoalReached()-t())
+        (⊤) -----> (checkGoalReached()-t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6998510360717773
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (t habilitada)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.637022972106934
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.689368963241577
+   SetupCrowdsale siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (3 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy()-checkGoalReached()-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached()-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 16.1767098903656
+
+Explorando desde ()
+ Consultando transiciones
+
+Explorando desde (buy()-checkGoalReached()-t())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (buy()-checkGoalReached()-t()) ---buy--> (SetupCrowdsale habilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (refund habilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (t habilitada)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 15.694647073745728
+  Buscando habilitaciones obligadas
+      BMC: (5 consultas)
+        (buy()-checkGoalReached()-t()) ---buy--> (SetupCrowdsale deshabilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (buy deshabilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (checkGoalReached deshabilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (refund deshabilitada)
+        (buy()-checkGoalReached()-t()) ---buy--> (t deshabilitada)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 15.542060136795044
+Buscando estados inalcanzables
+      BMC: (26 consultas)
+        (⊤) -----> (checkGoalReached()-refund()-t())
+        (1 confirmadas, 25 descartadas, 0 sin decidir)
+      Tiempo consultando: 31.190460205078125
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.953288078308105
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.571847915649414
+   buy siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (buy()-checkGoalReached()-t()) ---t--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---t--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-t()) ---t--> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.846251964569092
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (buy()-checkGoalReached()-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.314855098724365
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (9 consultas)
+        (buy()-checkGoalReached()-t()) ---buy--> (checkGoalReached()-refund()-t())
+        (buy()-checkGoalReached()-t()) ---buy--> (buy()-checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---buy--> (checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---buy--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (buy()-checkGoalReached()-t()) ---buy--> (t())
+        (buy()-checkGoalReached()-t()) ---buy--> ()
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (buy()-checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---t--> (checkGoalReached()-t())
+        (9 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 68.99296617507935
+
+Explorando desde (checkGoalReached()-t())
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (checkGoalReached()-t()) ---checkGoalReached--> (refund habilitada)
+        (checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 14.244874954223633
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (checkGoalReached()-t()) ---checkGoalReached--> (refund deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.232915163040161
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (checkGoalReached()-t()) ---t--> (buy habilitada)
+        (checkGoalReached()-t()) ---t--> (checkGoalReached habilitada)
+        (checkGoalReached()-t()) ---t--> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.967389106750488
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (checkGoalReached()-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.4162437915802
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (4 consultas)
+        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached()-refund()-t())
+        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached()-t())
+        (checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
+        (checkGoalReached()-t()) ---t--> (checkGoalReached()-t())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 21.89692521095276
+
+Explorando desde (checkGoalReached()-refund()-t())
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (refund habilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.400732040405273
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.595376014709473
+   checkGoalReached siempre habilitada
+   refund siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (checkGoalReached()-refund()-t()) ---refund--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-t()) ---refund--> (t habilitada)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.312547206878662
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.8505070209503174
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (checkGoalReached()-refund()-t()) ---t--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-t()) ---t--> (refund habilitada)
+        (checkGoalReached()-refund()-t()) ---t--> (t habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.555279970169067
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.285164833068848
+   checkGoalReached siempre habilitada
+   refund siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (3 consultas)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (checkGoalReached()-refund()-t())
+        (checkGoalReached()-refund()-t()) ---refund--> (checkGoalReached()-t())
+        (checkGoalReached()-refund()-t()) ---t--> (checkGoalReached()-refund()-t())
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 16.016385078430176
+
+Explorando desde (t())
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (t()) ---t--> (t habilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.547534227371216
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9868478775024414
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (1 consultas)
+        (t()) ---t--> (t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.950969696044922
+
+
+Tiempo (segundos): 364.57156920433044
+Digrafo guardado en resultados/smartpulse/corregidos/EPXCrowdsale_epa_bmc/abstraccion.dot[.pdf]

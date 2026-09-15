@@ -130,13 +130,13 @@ def generar_abstraccion():
         f_verificar_invariante(funciones_originales, función_constructora, invariante)
 
     funciones_impedidas = {}
-    # MB: solo cuando se corre "con_estados"
+    # MB: solo cuando se corre "states_chc"
     if utilizar_estados_predefinidos:
         if verificar_estados_completos:
             f_verificar_estados_completos(estados_predefinidos, invariante)
         if verificar_estados_disjuntos:
             f_verificar_estados_disjuntos(estados_predefinidos)
-    # MB: no se utiliza en "con_estados" ni en "optimizado"
+    # MB: no se utiliza en "states_chc" ni en "epa_chc"
     elif not buscar_habilitación_obligada and not buscar_habilitación_impedida:
         estados_habilitación_funcional = []
         # Precomputar todos los estados candidatos
@@ -157,7 +157,7 @@ def generar_abstraccion():
     
     # Generar abstracción
     estados_para_revisar = [estado_inicial]
-    # MB: no se utiliza en "con_estados" ni en "optimizado"
+    # MB: no se utiliza en "states_chc" ni en "epa_chc"
     if not generación_explorativa:
         if utilizar_estados_predefinidos:
             estados_para_revisar.extend(estados_predefinidos)
@@ -248,7 +248,7 @@ def generar_abstraccion():
                 transición_propuesta = Transición(estado_partida, estado, función_t)
                 transiciones_propuestas_desde_estado.append(transición_propuesta)
         
-        # MB: no se utiliza en "con_estados" ni en "optimizado"
+        # MB: no se utiliza en "states_chc" ni en "epa_chc"
         if not generación_explorativa:
             transiciones_propuestas.extend(transiciones_propuestas_desde_estado)
         else:
@@ -268,7 +268,7 @@ def generar_abstraccion():
                             estados_para_revisar.append(transición.estado_llegada)
         registro("")
     
-    # MB: no se utiliza en "con_estados" ni en "optimizado"
+    # MB: no se utiliza en "states_chc" ni en "epa_chc"
     if not generación_explorativa:
         transiciones_respondidas = consultar_transiciones(
                 ruta_contrato_preparado, transiciones_propuestas, "consultas_simultaneas", motores)

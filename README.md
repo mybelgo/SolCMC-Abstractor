@@ -96,7 +96,7 @@ y ejecutar el abstractor:
 
 Correr desde los scripts:
 ```
-./correr-optimizando.sh azure/corregidos/HelloBlockchain
+./correr-epa-chc.sh azure/corregidos/HelloBlockchain
 ```
 Ver experimentos.sh
 

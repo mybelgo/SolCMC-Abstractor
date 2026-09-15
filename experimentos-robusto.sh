@@ -26,34 +26,34 @@ run_with_timeout() {
     echo ""
 }
 
-# Azure optimizando
-if true; then
-    echo "=== AZURE OPTIMIZANDO ==="
+# Azure epa_chc
+if false; then
+    echo "=== AZURE EPA_CHC ==="
     for version in corregidos originales; do
         for archivo in $(ls estados-predefinidos/azure); do
             nombre=$(basename "$archivo" .json)
-            run_with_timeout "correr-optimizando.sh" "azure/$version/$nombre"
+            run_with_timeout "correr-epa-chc.sh" "azure/$version/$nombre"
         done
     done
 fi
 
-# Azure con estados  
+# Azure states_chc
 if false; then
-    echo "=== AZURE CON ESTADOS ==="
+    echo "=== AZURE STATES_CHC ==="
     for version in corregidos originales; do
         for archivo in $(ls estados-predefinidos/azure); do
             nombre=$(basename "$archivo" .json)
-            run_with_timeout "correr-con-estados.sh" "azure/$version/$nombre" "azure/$nombre"
+            run_with_timeout "correr-states-chc.sh" "azure/$version/$nombre" "azure/$nombre"
         done
     done
 fi
 
-# Smartpulse optimizando
+# Smartpulse epa_chc
 if false; then
-    echo "=== SMARTPULSE OPTIMIZANDO ==="
+    echo "=== SMARTPULSE EPA_CHC ==="
     for archivo in $(ls contratos/smartpulse); do
         nombre=$(basename "$archivo" .sol)
-        run_with_timeout "correr-optimizando.sh" "smartpulse/$nombre"
+        run_with_timeout "correr-epa-chc.sh" "smartpulse/$nombre"
     done
 fi
 
@@ -72,7 +72,7 @@ fi
 if false; then
     echo "=== BALANCE TESTS ==="
     for caso in 0 no_0 todo nada; do
-        run_with_timeout "correr-optimizando.sh" "otros/Balance_recibe_$caso"
+        run_with_timeout "correr-epa-chc.sh" "otros/Balance_recibe_$caso"
     done
 fi
 
