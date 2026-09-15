@@ -22,6 +22,14 @@ def preparar_contrato(ruta_archivo, ruta_salidas):
     return ruta_archivo_preparado
 
 
+def _firma_funcion(json_funcion):
+    """Firma para deduplicar overrides: nombre + tipos de los parámetros."""
+    tipos = tuple(
+        parametro.get("typeDescriptions", {}).get("typeString", "")
+        for parametro in json_funcion["parameters"]["parameters"]
+    )
+    return (json_funcion["name"], tipos)
+
 
 def obtener_arbol_sintactico_funciones(ruta_al_archivo, guardar_ast = False):
     json_ast = subprocess.run(
@@ -32,15 +40,50 @@ def obtener_arbol_sintactico_funciones(ruta_al_archivo, guardar_ast = False):
     json_ast = json.loads(json_ast)  # Recuperar estructura
     if guardar_ast:
         json.dump(json_ast, open(f"{ruta_al_archivo}.ast.json", 'w'), indent=2)
-    
+
+    contratos_por_id = {
+        nodo["id"]: nodo
+        for nodo in json_ast["nodes"]
+        if nodo["nodeType"] == "ContractDefinition"
+    }
     json_contrato = json_ast["nodes"][-1]
     assert(json_contrato["nodeType"] == "ContractDefinition")
-    
-    return [nodo for nodo in json_contrato["nodes"] if nodo["nodeType"] == "FunctionDefinition"]
 
+    # Recorrer la linearización C3 (del más derivado al más base) para que los
+    # métodos heredados entren al alfabeto.
+    linearizacion = json_contrato.get("linearizedBaseContracts", [json_contrato["id"]])
+
+    funciones = []
+    firmas_vistas = set()
+    for id_contrato in linearizacion:
+        contrato = contratos_por_id.get(id_contrato)
+        if contrato is None:
+            continue  # Base definida fuera del archivo: no hay AST para abstraer
+        for nodo in contrato["nodes"]:
+            if nodo["nodeType"] != "FunctionDefinition":
+                continue
+            # Los constructores de las bases no son parte del alfabeto; el del
+            # último contrato ya fue convertido en _constructor_ por el preparador.
+            if nodo.get("kind") == "constructor":
+                continue
+            # Métodos sin cuerpo (interfaces / abstract) no se pueden abstraer.
+            if not nodo.get("implemented", True):
+                continue
+            # Al ir del más derivado al más base, el override gana y la base se descarta.
+            firma = _firma_funcion(nodo)
+            if firma in firmas_vistas:
+                continue
+            firmas_vistas.add(firma)
+            funciones.append(nodo)
+
+    return funciones
 
 
 def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
+    ids_parametros = {
+        parametro["id"]
+        for parametro in json_funcion["parameters"]["parameters"]
+    }
     requerimientos = []
     for json_declaracion in json_funcion["body"]["statements"]:
         # Solo mirar seguidilla de "require"s al inicio de la función
@@ -54,10 +97,10 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
             break
         
         # Extraer condición
-        ubicacion_condicion = json_declaracion["expression"]["arguments"][0]["src"]
+        ubicacion_condicion = json_condicion["src"]
         fuente_require = fragmento_fuente(ubicacion_condicion, texto_de_archivo)
         requerimientos.append(f"({fuente_require})")
-    
+
     precondicion = " && ".join(requerimientos)
     print(requerimientos)
     return precondicion if precondicion != "" else "true || true" # Solo true rompe Echidna (Slither): assert((true) && true)) rompe, assert(true && true)) no
