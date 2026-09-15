@@ -6,15 +6,16 @@ Precondiciones externas: precondiciones/smartpulse/EPXCrowdsale.json
   SetupCrowdsale: (!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))
   buy: (tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock))
   checkGoalReached: isCrowdSaleSetup
-  refund: ((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueArray.length != 0))
+  refund: ((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0))
   t: true
-  invariante: admin != address(0x0) && owner != address(0x0) && admin == owner && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup)
+  invariante: construido && admin != address(0x0) && owner != address(0x0) && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)
 
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciónes encontradas:
@@ -29,1264 +30,1314 @@ Funciónes encontradas:
     && (tokensRemaining > 0))
  (es pagable)
 
- Función: beneficiaryMultiSigWithdraw(uint256 _amount)
- Precondición: (areFundsReleasedToBeneficiary && (amountRaisedInWei >= fundingMinCapInWei))
-
  Función: checkGoalReached()
  Precondición: ((isCrowdSaleSetup)) && (isCrowdSaleSetup)
 
  Función: refund()
- Precondición: ((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueArray.length != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)
+ Precondición: ((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)
     && (isCrowdSaleClosed)
     && (blockNumber > fundingEndBlock)
-    && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueArray.length != 0)
+    && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0)
 
  Función: t()
  Precondición: ((true))
 
- Función: remove(address _valueToFindAndRemove, address[] memory _array)
- Precondición: true || true
-
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
+      CHC SMT: (5 consultas)
         (init) ---_constructor_--> (SetupCrowdsale habilitada)
-        (init) ---_constructor_[¿?]--> (buy habilitada)
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (init) ---_constructor_[¿?]--> (checkGoalReached habilitada)
-        (init) ---_constructor_[¿?]--> (refund habilitada)
         (init) ---_constructor_--> (t habilitada)
-        (2 confirmadas, 0 descartadas, 4 sin decidir)
-      Tiempo consultando: 726.7540469169617
-  Buscando habilitaciones obligadas
-      CHC SMT: (6 consultas)
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale deshabilitada)
-        (init) ---_constructor_--> (buy deshabilitada)
-        (init) ---_constructor_--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (init) ---_constructor_--> (checkGoalReached deshabilitada)
-        (init) ---_constructor_--> (refund deshabilitada)
-        (init) ---_constructor_[¿?]--> (t deshabilitada)
-        (4 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 546.483029127121
-Buscando estados inalcanzables
-      CHC SMT: (64 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array))
-        (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (remove(_valueToFindAndRemove, _array))
-        (1 confirmadas, 0 descartadas, 63 sin decidir)
-      Tiempo consultando: 11465.43305683136
- Consultando transiciones
-      CHC SMT: (64 consultas)
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (refund()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (buy()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (buy()-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array))
-        (init) ---_constructor_[¿?]--> (remove(_valueToFindAndRemove, _array))
-        (1 confirmadas, 0 descartadas, 63 sin decidir)
-      Tiempo consultando: 11410.72108578682
-
-Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---SetupCrowdsale-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (t habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 579.6143276691437
-   SetupCrowdsale siempre deshabilitada
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 89.12311291694641
    buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (t deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.69825100898743
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 224.21040296554565
- Explorando mediante ---buy-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (refund habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 542.1993138790131
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 79.41992902755737
-   beneficiaryMultiSigWithdraw siempre habilitada
-   refund siempre habilitada
+      Tiempo consultando: 5.810329914093018
+   SetupCrowdsale siempre habilitada
+   t siempre habilitada
 Buscando estados inalcanzables
       CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.246560096740723
- Explorando mediante ---beneficiaryMultiSigWithdraw-->
+        (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3359169960021973
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.2059879302978516
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+ Explorando mediante ---SetupCrowdsale-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 577.0898189544678
+      CHC SMT: (5 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (buy habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (t habilitada)
+        (0 confirmadas, 2 descartadas, 3 sin decidir)
+      Tiempo consultando: 37.82755398750305
    SetupCrowdsale siempre deshabilitada
-   checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 196.79889798164368
-   buy siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (buy()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 235.1466100215912
- Explorando mediante ---checkGoalReached-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 700.3540117740631
-   SetupCrowdsale siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 361.0231502056122
-Buscando estados inalcanzables
-      CHC SMT: (3 consultas)
-        (⊤) ---[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 3 sin decidir)
-      Tiempo consultando: 541.0912251472473
- Explorando mediante ---refund-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (refund habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (t habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 741.4767742156982
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (refund deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (t deshabilitada)
-        (0 confirmadas, 1 descartadas, 2 sin decidir)
-      Tiempo consultando: 398.94950699806213
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (buy deshabilitada)
+        (0 confirmadas, 2 descartadas, 1 sin decidir)
+      Tiempo consultando: 16.306100130081177
    checkGoalReached siempre habilitada
+   t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (4 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 4 sin decidir)
-      Tiempo consultando: 543.8608820438385
+      CHC SMT: (2 consultas)
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-t())
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 2.5090110301971436
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 577.7071049213409
+      CHC SMT: (5 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 129.17054915428162
    buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
+   checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
-   t siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (2 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 200.3583369255066
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.585850954055786
    SetupCrowdsale siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (3 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (buy()-checkGoalReached()-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached()-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (0 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 4.772535800933838
+
+Explorando desde (buy()-checkGoalReached()-t())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund habilitada)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t habilitada)
+        (0 confirmadas, 1 descartadas, 4 sin decidir)
+      Tiempo consultando: 191.03404593467712
+   SetupCrowdsale siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy deshabilitada)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached deshabilitada)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund deshabilitada)
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t deshabilitada)
+        (0 confirmadas, 0 descartadas, 4 sin decidir)
+      Tiempo consultando: 39.74397420883179
+Buscando estados inalcanzables
+      CHC SMT: (16 consultas)
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund())
+        (⊤) ---[¿?]--> (refund()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-refund())
+        (⊤) ---[¿?]--> (buy()-t())
+        (⊤) ---[¿?]--> (buy()-refund())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached())
+        (⊤) ---[¿?]--> (t())
+        (⊤) ---[¿?]--> (refund())
+        (⊤) ---[¿?]--> (checkGoalReached())
+        (⊤) ---[¿?]--> (buy())
+        (0 confirmadas, 2 descartadas, 14 sin decidir)
+      Tiempo consultando: 2416.05326294899
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t habilitada)
+        (0 confirmadas, 1 descartadas, 4 sin decidir)
+      Tiempo consultando: 194.5319128036499
+   SetupCrowdsale siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
+        (0 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 19.397812843322754
+   buy siempre habilitada
+   checkGoalReached siempre habilitada
+   t siempre habilitada
 Buscando estados inalcanzables
       CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array))
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
         (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 202.26848483085632
- Explorando mediante ---remove-->
+      Tiempo consultando: 4.647477149963379
+ Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 772.171707868576
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
+      CHC SMT: (5 consultas)
+        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached habilitada)
+        (buy()-checkGoalReached()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 2 descartadas, 3 sin decidir)
+      Tiempo consultando: 129.5252788066864
+   SetupCrowdsale siempre deshabilitada
+   refund siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 3 sin decidir)
-      Tiempo consultando: 541.252876996994
+        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy deshabilitada)
+        (0 confirmadas, 2 descartadas, 1 sin decidir)
+      Tiempo consultando: 10.514539003372192
+   checkGoalReached siempre habilitada
+   t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (7 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 7 sin decidir)
-      Tiempo consultando: 1261.9521670341492
+      CHC SMT: (2 consultas)
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-t())
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 2.527106761932373
  Consultando transiciones
       CHC SMT: (17 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (buy()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 11 descartadas, 6 sin decidir)
-      Tiempo consultando: 2068.861921072006
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-checkGoalReached()-refund()-t())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-refund()-t())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-checkGoalReached()-refund())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund()-t())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-refund())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-t())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-refund())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-checkGoalReached())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached())
+        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy())
+        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy()-checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
+        (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
+        (0 confirmadas, 0 descartadas, 17 sin decidir)
+      Tiempo consultando: 3047.7962849140167
 
-Explorando desde (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---buy-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (SetupCrowdsale habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (t habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 743.8505330085754
-   buy siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (t deshabilitada)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 485.3829939365387
-   SetupCrowdsale siempre habilitada
-   beneficiaryMultiSigWithdraw siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 345.2465789318085
- Explorando mediante ---beneficiaryMultiSigWithdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (SetupCrowdsale habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 770.5708239078522
-   buy siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (SetupCrowdsale deshabilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (0 confirmadas, 1 descartadas, 2 sin decidir)
-      Tiempo consultando: 442.3287320137024
-   checkGoalReached siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (3 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 3 sin decidir)
-      Tiempo consultando: 541.1735551357269
+Explorando desde (checkGoalReached()-t())
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 470.40738010406494
+      CHC SMT: (5 consultas)
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy habilitada)
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t habilitada)
+        (0 confirmadas, 1 descartadas, 4 sin decidir)
+      Tiempo consultando: 299.51166796684265
    SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-Buscando estados inalcanzables
- Explorando mediante ---refund-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 737.3825249671936
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (checkGoalReached deshabilitada)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 360.435182094574
-   beneficiaryMultiSigWithdraw siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 361.19769859313965
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 635.3185591697693
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.70004320144653
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.0163540840149
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (t habilitada)
-        (0 confirmadas, 2 descartadas, 4 sin decidir)
-      Tiempo consultando: 881.4398109912872
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (4 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale deshabilitada)
-        (0 confirmadas, 3 descartadas, 1 sin decidir)
-      Tiempo consultando: 279.1386408805847
-   buy siempre habilitada
-   beneficiaryMultiSigWithdraw siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 360.98042392730713
- Consultando transiciones
-      CHC SMT: (9 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 6 descartadas, 3 sin decidir)
-      Tiempo consultando: 1029.1851840019226
-
-Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---SetupCrowdsale-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 688.3063268661499
-   buy siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (SetupCrowdsale deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (0 confirmadas, 1 descartadas, 2 sin decidir)
-      Tiempo consultando: 408.38690090179443
-   checkGoalReached siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (3 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 3 sin decidir)
-      Tiempo consultando: 541.6260039806366
- Explorando mediante ---beneficiaryMultiSigWithdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (refund habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 583.1175003051758
-   SetupCrowdsale siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (buy deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 1 descartadas, 2 sin decidir)
-      Tiempo consultando: 443.7304608821869
-   beneficiaryMultiSigWithdraw siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 361.00597500801086
- Explorando mediante ---checkGoalReached-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 2 descartadas, 4 sin decidir)
-      Tiempo consultando: 889.9475409984589
-   SetupCrowdsale siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (4 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
         (0 confirmadas, 2 descartadas, 2 sin decidir)
-      Tiempo consultando: 515.2618408203125
-   beneficiaryMultiSigWithdraw siempre habilitada
+      Tiempo consultando: 11.738033056259155
+   checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (4 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 0 descartadas, 4 sin decidir)
-      Tiempo consultando: 721.5518069267273
- Explorando mediante ---refund-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 673.1348648071289
-   SetupCrowdsale siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 137.91659998893738
-   buy siempre habilitada
-   checkGoalReached siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.00477290153503
+      CHC SMT: (3 consultas)
+        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-t())
+        (0 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 42.71225905418396
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (checkGoalReached()-t()) ---t[¿?]--> (buy habilitada)
+        (checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached habilitada)
+        (checkGoalReached()-t()) ---t[¿?]--> (refund habilitada)
+        (checkGoalReached()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 1 descartadas, 4 sin decidir)
+      Tiempo consultando: 193.994952917099
+   SetupCrowdsale siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (checkGoalReached()-t()) ---t[¿?]--> (buy deshabilitada)
+        (checkGoalReached()-t()) ---t[¿?]--> (refund deshabilitada)
+        (0 confirmadas, 2 descartadas, 2 sin decidir)
+      Tiempo consultando: 14.523238897323608
+   checkGoalReached siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (3 consultas)
+        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-t())
+        (0 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 42.53838801383972
+ Consultando transiciones
       CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 621.1619372367859
-   beneficiaryMultiSigWithdraw siempre deshabilitada
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
+        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
+        (checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-refund()-t())
+        (checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
+        (checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
+        (0 confirmadas, 1 descartadas, 5 sin decidir)
+      Tiempo consultando: 322.3599708080292
+
+Explorando desde (buy()-checkGoalReached()-refund()-t())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.262904167175293
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
    t siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (SetupCrowdsale deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
-        (0 confirmadas, 1 descartadas, 2 sin decidir)
-      Tiempo consultando: 486.4081778526306
-   buy siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (4 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 2 descartadas, 2 sin decidir)
-      Tiempo consultando: 485.60426902770996
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund habilitada)
-        (0 confirmadas, 2 descartadas, 4 sin decidir)
-      Tiempo consultando: 808.9045016765594
-   buy siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (4 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale deshabilitada)
-        (0 confirmadas, 3 descartadas, 1 sin decidir)
-      Tiempo consultando: 250.0830488204956
-   beneficiaryMultiSigWithdraw siempre habilitada
-   checkGoalReached siempre habilitada
-   refund siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 340.15675687789917
- Consultando transiciones
-      CHC SMT: (13 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 8 descartadas, 5 sin decidir)
-      Tiempo consultando: 1273.6353929042816
-
-Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---SetupCrowdsale-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (refund habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (t habilitada)
-        (0 confirmadas, 1 descartadas, 5 sin decidir)
-      Tiempo consultando: 917.81369805336
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (5 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (SetupCrowdsale deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 668.4109628200531
-   buy siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (8 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 0 descartadas, 8 sin decidir)
-      Tiempo consultando: 1281.3207082748413
- Explorando mediante ---buy-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (refund habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 538.4435231685638
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 209.06623005867004
-   SetupCrowdsale siempre habilitada
-   refund siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 20.888248205184937
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 506.6378610134125
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.347063064575195
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
+   t siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.04489517211914
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 38.882587909698486
  Explorando mediante ---refund-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (refund habilitada)
-        (0 confirmadas, 2 descartadas, 4 sin decidir)
-      Tiempo consultando: 847.8505930900574
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.635179996490479
    SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
    t siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (4 consultas)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 175.56279873847961
-   buy siempre habilitada
-   beneficiaryMultiSigWithdraw siempre habilitada
-   checkGoalReached siempre habilitada
-   refund siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.82393789291382
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (refund habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 691.0977931022644
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.587039947509766
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
    checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
    t siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 175.61616492271423
-   refund siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.7206630706787
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund habilitada)
-        (0 confirmadas, 1 descartadas, 5 sin decidir)
-      Tiempo consultando: 1018.9196610450745
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (5 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 753.6784017086029
-   SetupCrowdsale siempre habilitada
-   checkGoalReached siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (6 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 1082.7979879379272
  Consultando transiciones
-      CHC SMT: (16 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (buy()-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 13 descartadas, 3 sin decidir)
-      Tiempo consultando: 1234.2445821762085
 
-Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---SetupCrowdsale-->
+Explorando desde (checkGoalReached()-refund()-t())
+ Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (refund habilitada)
-        (0 confirmadas, 2 descartadas, 4 sin decidir)
-      Tiempo consultando: 814.8712301254272
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (4 consultas)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 216.46506595611572
-   SetupCrowdsale siempre habilitada
-   buy siempre habilitada
-   checkGoalReached siempre habilitada
-   refund siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.69984006881714
- Explorando mediante ---buy-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (refund habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (t habilitada)
-        (0 confirmadas, 1 descartadas, 5 sin decidir)
-      Tiempo consultando: 984.3554828166962
-   SetupCrowdsale siempre deshabilitada
+      CHC SMT: (5 consultas)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale habilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy habilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t habilitada)
+        (0 confirmadas, 0 descartadas, 5 sin decidir)
+      Tiempo consultando: 420.62917613983154
   Buscando habilitaciones obligadas
       CHC SMT: (5 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (buy deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (checkGoalReached deshabilitada)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 692.8054792881012
-   refund siempre habilitada
-   t siempre habilitada
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale deshabilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
+        (0 confirmadas, 0 descartadas, 5 sin decidir)
+      Tiempo consultando: 467.8058707714081
 Buscando estados inalcanzables
-      CHC SMT: (8 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 0 descartadas, 8 sin decidir)
-      Tiempo consultando: 1443.128485918045
- Explorando mediante ---beneficiaryMultiSigWithdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (refund habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 512.6825749874115
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 45.812835931777954
-   refund siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.7163209915161
+      CHC SMT: (28 consultas)
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-t())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund())
+        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached())
+        (⊤) ---[¿?]--> (refund()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-refund())
+        (⊤) ---[¿?]--> (buy()-t())
+        (⊤) ---[¿?]--> (buy()-refund())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy())
+        (⊤) ---[¿?]--> (t())
+        (⊤) ---[¿?]--> (refund())
+        (⊤) ---[¿?]--> (checkGoalReached())
+        (⊤) ---[¿?]--> (buy())
+        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock))
+        (0 confirmadas, 0 descartadas, 28 sin decidir)
+      Tiempo consultando: 5029.87557387352
  Explorando mediante ---refund-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (SetupCrowdsale habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 519.0502898693085
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
+      CHC SMT: (5 consultas)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (SetupCrowdsale habilitada)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (buy habilitada)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund habilitada)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t habilitada)
+        (0 confirmadas, 0 descartadas, 5 sin decidir)
+      Tiempo consultando: 902.183413028717
   Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---refund[¿?]--> (SetupCrowdsale deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.7874608039856
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.63095784187317
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (refund habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 697.4289939403534
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 340.344358921051
-   beneficiaryMultiSigWithdraw siempre habilitada
+      CHC SMT: (5 consultas)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (SetupCrowdsale deshabilitada)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (buy deshabilitada)
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund deshabilitada)
+        (0 confirmadas, 2 descartadas, 3 sin decidir)
+      Tiempo consultando: 616.3982651233673
    checkGoalReached siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.418428897857666
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 678.1254992485046
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 259.9561011791229
-   SetupCrowdsale siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.7214059829712
- Consultando transiciones
-      CHC SMT: (12 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (buy()-refund()-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 7 descartadas, 5 sin decidir)
-      Tiempo consultando: 1450.467707157135
-
-Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---SetupCrowdsale-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (buy habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 521.3263220787048
-   SetupCrowdsale siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---SetupCrowdsale[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.9725387096405
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 171.87456583976746
- Explorando mediante ---buy-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---buy[¿?]--> (t habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 441.5092759132385
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 141.3131251335144
-   beneficiaryMultiSigWithdraw siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.735004901886
- Explorando mediante ---beneficiaryMultiSigWithdraw-->
+      CHC SMT: (7 consultas)
+        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (⊤) ---[¿?]--> (checkGoalReached()-t())
+        (0 confirmadas, 4 descartadas, 3 sin decidir)
+      Tiempo consultando: 480.1197772026062
+ Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (refund habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 715.8733530044556
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
+      CHC SMT: (5 consultas)
+        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached habilitada)
+        (checkGoalReached()-refund()-t()) ---t[¿?]--> (refund habilitada)
+        (checkGoalReached()-refund()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 2 descartadas, 3 sin decidir)
+      Tiempo consultando: 365.63189697265625
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 83.38681697845459
-   SetupCrowdsale siempre habilitada
-   buy siempre habilitada
+      Tiempo consultando: 11.221330881118774
+   checkGoalReached siempre habilitada
    refund siempre habilitada
+   t siempre habilitada
 Buscando estados inalcanzables
       CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-remove(_valueToFindAndRemove, _array))
+        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.65394568443298
+      Tiempo consultando: 10.72430682182312
+ Consultando transiciones
+      CHC SMT: (33 consultas)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy()-checkGoalReached()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy()-checkGoalReached()-refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy()-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy()-refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy()-checkGoalReached())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy())
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock))
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-refund()-t())
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (buy()-checkGoalReached()-t())
+        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-t())
+        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached()-refund()-t())
+        (0 confirmadas, 0 descartadas, 33 sin decidir)
+      Tiempo consultando: 5951.363139152527
+
+Explorando desde (buy()-checkGoalReached()-refund())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.402822971343994
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 531.5816118717194
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.906336069107056
    SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.86704683303833
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (refund()-t())
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (refund()-t()) ---refund[¿?]--> (SetupCrowdsale habilitada)
+        (refund()-t()) ---refund[¿?]--> (t habilitada)
+        (0 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 663.6948058605194
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 33.3699791431427
-   beneficiaryMultiSigWithdraw siempre habilitada
+      Tiempo consultando: 21.924000024795532
+   SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.66944980621338
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 448.7048349380493
+      CHC SMT: (5 consultas)
+        (refund()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 4 descartadas, 1 sin decidir)
+      Tiempo consultando: 389.25301003456116
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 95.01686310768127
+      Tiempo consultando: 2.914437770843506
    t siempre habilitada
 Buscando estados inalcanzables
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (refund habilitada)
-        (0 confirmadas, 2 descartadas, 4 sin decidir)
-      Tiempo consultando: 767.5765600204468
-   SetupCrowdsale siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (4 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (0 confirmadas, 3 descartadas, 1 sin decidir)
-      Tiempo consultando: 491.62478280067444
-   buy siempre habilitada
-   checkGoalReached siempre habilitada
-   refund siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 361.20750617980957
- Consultando transiciones
-      CHC SMT: (5 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-remove(_valueToFindAndRemove, _array)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t()) ---remove[¿?]--> (buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 654.052875995636
-
-Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array))
- Explorando mediante ---SetupCrowdsale-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---SetupCrowdsale[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---SetupCrowdsale[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---SetupCrowdsale[¿?]--> (t habilitada)
-        (0 confirmadas, 3 descartadas, 3 sin decidir)
-      Tiempo consultando: 622.7078189849854
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---SetupCrowdsale[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 332.9117181301117
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (2 consultas)
-        (⊤) ---[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 121.35329008102417
- Explorando mediante ---buy-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---buy[¿?]--> (buy habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 377.69062900543213
-   SetupCrowdsale siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
       CHC SMT: (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---buy[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.74961590766907
-Buscando estados inalcanzables
- Explorando mediante ---beneficiaryMultiSigWithdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 598.1852722167969
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-Buscando estados inalcanzables
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.390821933746338
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.443480968475342
+
+Explorando desde (checkGoalReached()-refund())
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---checkGoalReached[¿?]--> (buy habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 504.94236993789673
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.656054019927979
    SetupCrowdsale siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
+   buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
    t siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---checkGoalReached[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.95976400375366
 Buscando estados inalcanzables
  Explorando mediante ---refund-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---refund[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---refund[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 645.505627155304
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.098346948623657
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
-   refund siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---refund[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 213.60904717445374
-   checkGoalReached siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.71475386619568
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---remove[¿?]--> (refund habilitada)
-        (0 confirmadas, 5 descartadas, 1 sin decidir)
-      Tiempo consultando: 480.5589780807495
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-   beneficiaryMultiSigWithdraw siempre deshabilitada
    checkGoalReached siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---remove[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.74307298660278
-Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (refund()-remove(_valueToFindAndRemove, _array))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.70932626724243
- Consultando transiciones
-      CHC SMT: (4 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-beneficiaryMultiSigWithdraw(_amount)-buy()-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)) ---SetupCrowdsale[¿?]--> (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-remove(_valueToFindAndRemove, _array)-t())
-        (0 confirmadas, 3 descartadas, 1 sin decidir)
-      Tiempo consultando: 306.70046162605286
-
-Explorando desde (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---beneficiaryMultiSigWithdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---beneficiaryMultiSigWithdraw[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 739.0504012107849
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
    refund siempre deshabilitada
    t siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 99.3014349937439
-   beneficiaryMultiSigWithdraw siempre habilitada
-   checkGoalReached siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (buy()-t())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 242.52711391448975
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 55.74648594856262
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (buy()-refund())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.594485998153687
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.255349159240723
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (buy()-checkGoalReached())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.790629148483276
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
 Buscando estados inalcanzables
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (buy habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (beneficiaryMultiSigWithdraw habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 1082.135829925537
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.270601034164429
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (6 consultas)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale deshabilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (beneficiaryMultiSigWithdraw deshabilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
-        (beneficiaryMultiSigWithdraw(_amount)-checkGoalReached()-refund()-remove(_valueToFindAndRemove, _array)-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
-        (0 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 1082.342269897461
 Buscando estados inalcanzables
-      CHC SMT: (51 consultas)
+ Consultando transiciones
+
+Explorando desde (t())
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 95.26898407936096
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (refund())
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.43999981880188
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (checkGoalReached())
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.700624704360962
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (buy())
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.333231925964355
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.637839794158936
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.262670040130615
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.620282173156738
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.34191608428955
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.535169124603271
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.79914379119873
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.144308805465698
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.631441831588745
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.962396144866943
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.5020170211792
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.570152044296265
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.300034999847412
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.202709913253784
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.337851762771606
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.77316403388977
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.624537229537964
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.116547107696533
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.49266004562378
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.097973108291626
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.069839000701904
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.469419002532959
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---SetupCrowdsale[¿?]--> (t habilitada)
+        (0 confirmadas, 4 descartadas, 1 sin decidir)
+      Tiempo consultando: 435.6662209033966
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.4567039012908936
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund[¿?]--> (SetupCrowdsale habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund[¿?]--> (buy habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund[¿?]--> (checkGoalReached habilitada)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund[¿?]--> (t habilitada)
+        (0 confirmadas, 1 descartadas, 4 sin decidir)
+      Tiempo consultando: 761.054850101471
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund[¿?]--> (checkGoalReached deshabilitada)
+        (0 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 392.3368902206421
+   SetupCrowdsale siempre habilitada
+   buy siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.191170930862427
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 4 descartadas, 1 sin decidir)
+      Tiempo consultando: 287.8745107650757
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.866745948791504
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.668818950653076
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.794233798980713
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.307706117630005
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.279303789138794
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.174772024154663
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.25040316581726
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 75.69890594482422
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 70.54246997833252
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 213.6739330291748
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.768399000167847
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.819898843765259
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.767451047897339
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.096073865890503
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.909233093261719
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.205008268356323
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.6958167552948
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.250306129455566
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.349165916442871
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---checkGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.174374103546143
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy())
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.666610956192017
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---buy-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.472335815429688
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock))
+ Explorando mediante ---SetupCrowdsale-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.752329111099243
+   SetupCrowdsale siempre deshabilitada
+   buy siempre deshabilitada
+   checkGoalReached siempre deshabilitada
+   refund siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+
+
+Tiempo (segundos): 25896.49615573883
+Digrafo guardado en resultados/smartpulse/corregidos/EPXCrowdsale_optimizando/abstraccion.dot[.pdf]

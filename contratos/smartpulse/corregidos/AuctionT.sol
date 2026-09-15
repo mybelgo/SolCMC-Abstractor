@@ -1,3 +1,9 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/AuctionTime_Fix.sol
+
+// bugs:
+// 1. Auction can never end
+// 2. highest bidder can never be refunded their highest bid
+
 contract Auction {
     uint auctionStart;
     uint biddingTime;
@@ -5,15 +11,12 @@ contract Auction {
 
     bool ended = false;
     address payable highestBidder = payable(address(0x0));
-    address payable A = payable(address(0x0));
     uint highestBid = 0;
     mapping(address => uint) pendingReturns;
-    address[] pendingReturnsArray = new address[](0);
-    address[] auxArray;
     uint pendingReturnsCount = 0;
     uint blockNumber;
 
-    constructor(uint _auctionStart, uint _biddingTime, address payable _beneficiary, address payable payable_a,  uint _blockNumber) public {
+    constructor(uint _auctionStart, uint _biddingTime, address payable _beneficiary,  uint _blockNumber) public {
         auctionStart = _auctionStart;
         biddingTime = _biddingTime;
         beneficiary = _beneficiary;
@@ -30,42 +33,29 @@ contract Auction {
                 revert();
             }
             else {
-                pendingReturns[highestBidder] += highestBid;
-                pendingReturnsCount = 2;
-                if (highestBidder != address(0x0)) {
-                    pendingReturnsArray.push(highestBidder);
+                if (highestBidder != address(0x0) && pendingReturns[highestBidder] == 0) {
+                    pendingReturnsCount += 1;
                 }
+                pendingReturns[highestBidder] += highestBid;
                 highestBidder = payable(msg.sender);
                 highestBid = msg.value;
             }
         }
-        // t();
+        t();
     }
 
     function Withdraw() public {
-        if(pendingReturns[msg.sender] != 0 && pendingReturnsArray.length != 0) {
+        if(pendingReturns[msg.sender] != 0 && pendingReturnsCount > 0) {
             uint pr = pendingReturns[msg.sender];
             pendingReturns[msg.sender] = 0;
-            pendingReturnsCount = pendingReturnsCount - 1;
-            pendingReturnsArray = remove(msg.sender, pendingReturnsArray);
-            //msg.sender.transfer(pr);  
+            pendingReturnsCount -= 1;
+            //msg.sender.transfer(pr);
+            t();
         }
         else {
             revert();
         }
-        // t();
-    }
-
-    function remove(address _valueToFindAndRemove, address[] memory _array) public returns(address[] memory) {
-
-        auxArray = new address[](0); 
-
-        for (uint i = 0; i < _array.length; i++){
-             if(_array[i] != _valueToFindAndRemove) 
-                auxArray.push(_array[i]);
-        }
-
-        return auxArray;
+        
     }
 
     function AuctionEnd() public {
@@ -79,7 +69,7 @@ contract Auction {
             ended = true;
             //beneficiary.transfer(highestBid);
         }
-        // t();
+        t();
     }
 
     function t() public {

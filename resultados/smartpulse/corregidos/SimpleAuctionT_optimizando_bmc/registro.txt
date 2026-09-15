@@ -4,34 +4,31 @@ Ruta archivos salidas: resultados/smartpulse/corregidos/SimpleAuctionT_optimizan
 
 Precondiciones externas: precondiciones/smartpulse/SimpleAuctionT.json
   bid: time <= (auctionStart + biddingTime)
-  withdraw: pendingReturnsArray.length != 0
+  withdraw: pendingReturnsCount > 0
   auctionEnd: !ended && time >= (auctionStart + biddingTime)
   t: true
-  invariante: beneficiary != address(0x0) && (highestBidder != address(0x0) || pendingReturnsCount == 0) && (!ended || time >= auctionStart + biddingTime)
 
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciónes encontradas:
  Función: bid()
- Precondición: ((time <= (auctionStart + biddingTime)) && (beneficiary != address(0x0) && (highestBidder != address(0x0) || pendingReturnsCount == 0) && (!ended || time >= auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)) && (msg.value > highestBid)
+ Precondición: ((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)) && (msg.value > highestBid)
  (es pagable)
 
  Función: withdraw()
- Precondición: ((pendingReturnsArray.length != 0) && (beneficiary != address(0x0) && (highestBidder != address(0x0) || pendingReturnsCount == 0) && (!ended || time >= auctionStart + biddingTime))) && (pendingReturnsArray.length != 0)
+ Precondición: ((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)
 
  Función: auctionEnd()
- Precondición: ((!ended && time >= (auctionStart + biddingTime)) && (beneficiary != address(0x0) && (highestBidder != address(0x0) || pendingReturnsCount == 0) && (!ended || time >= auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)
-
- Función: remove(address _valueToFindAndRemove, address[] memory _array)
- Precondición: true || true
+ Precondición: ((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)
 
  Función: t()
- Precondición: ((true) && (beneficiary != address(0x0) && (highestBidder != address(0x0) || pendingReturnsCount == 0) && (!ended || time >= auctionStart + biddingTime)))
+ Precondición: ((true))
 
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -41,431 +38,309 @@ Explorando desde (init)
         (init) ---_constructor_--> (auctionEnd habilitada)
         (init) ---_constructor_--> (t habilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.47577595710754395
+      Tiempo consultando: 0.13092303276062012
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
         (init) ---_constructor_--> (bid deshabilitada)
         (init) ---_constructor_--> (auctionEnd deshabilitada)
-        (init) ---_constructor_--> (t deshabilitada)
-        (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4205329418182373
-Buscando estados inalcanzables
-      BMC: (8 consultas)
-        (⊤) -----> (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) -----> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) -----> (bid()-remove(_valueToFindAndRemove, _array)-t())
-        (⊤) -----> (remove(_valueToFindAndRemove, _array)-t())
-        (⊤) -----> (remove(_valueToFindAndRemove, _array))
-        (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6059978008270264
- Consultando transiciones
-      BMC: (5 consultas)
-        (init) ---_constructor_--> (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_--> (bid()-remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_--> (remove(_valueToFindAndRemove, _array)-t())
-        (init) ---_constructor_--> (remove(_valueToFindAndRemove, _array))
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4939138889312744
-
-Explorando desde (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---bid-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (withdraw habilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (auctionEnd habilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (t habilitada)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3815648555755615
-   bid siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (3 consultas)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (withdraw deshabilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (auctionEnd deshabilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (t deshabilitada)
-        (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.30365920066833496
-Buscando estados inalcanzables
-      BMC: (4 consultas)
-        (⊤) -----> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (⊤) -----> (remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2138500213623047
- Explorando mediante ---auctionEnd-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---auctionEnd--> (bid habilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---auctionEnd--> (t habilitada)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.27640199661254883
-   withdraw siempre deshabilitada
-   auctionEnd siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17258596420288086
-   bid siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (bid habilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (auctionEnd habilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3425450325012207
-   withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (3 consultas)
-        (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3193671703338623
-   bid siempre habilitada
-   auctionEnd siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd habilitada)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2771170139312744
-   bid siempre deshabilitada
-   withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17596197128295898
-   auctionEnd siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      BMC: (8 consultas)
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (remove(_valueToFindAndRemove, _array))
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---auctionEnd--> (bid()-remove(_valueToFindAndRemove, _array)-t())
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t())
-        (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (6 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2244641780853271
-
-Explorando desde (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---auctionEnd-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---auctionEnd--> (t habilitada)
-        (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.28246402740478516
-   bid siempre deshabilitada
-   withdraw siempre deshabilitada
-   auctionEnd siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12391996383666992
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (auctionEnd habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.33533215522766113
-   bid siempre deshabilitada
-   withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19442987442016602
-   auctionEnd siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.27550411224365234
-   bid siempre deshabilitada
-   withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1697978973388672
-   auctionEnd siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      BMC: (3 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---auctionEnd--> (remove(_valueToFindAndRemove, _array)-t())
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4092831611633301
-
-Explorando desde (bid()-remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---bid-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (withdraw habilitada)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (t habilitada)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3873562812805176
-   bid siempre deshabilitada
-   auctionEnd siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (2 consultas)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (withdraw deshabilitada)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (t deshabilitada)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2304821014404297
-Buscando estados inalcanzables
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (bid habilitada)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8103270530700684
-   withdraw siempre deshabilitada
-   auctionEnd siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.26226305961608887
-   bid siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (bid habilitada)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd habilitada)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3138706684112549
-   withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (3 consultas)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (bid deshabilitada)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2433929443359375
+      Tiempo consultando: 0.11989712715148926
+   t siempre habilitada
+Buscando estados inalcanzables
+      BMC: (4 consultas)
+        (⊤) -----> (auctionEnd()-bid()-t())
+        (⊤) -----> (auctionEnd()-t())
+        (⊤) -----> (bid()-t())
+        (⊤) -----> (t())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11000299453735352
+ Consultando transiciones
+      BMC: (4 consultas)
+        (init) ---_constructor_--> (auctionEnd()-bid()-t())
+        (init) ---_constructor_--> (auctionEnd()-t())
+        (init) ---_constructor_--> (bid()-t())
+        (init) ---_constructor_--> (t())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1915428638458252
+
+Explorando desde (auctionEnd()-bid()-t())
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (auctionEnd()-bid()-t()) ---bid--> (withdraw habilitada)
+        (auctionEnd()-bid()-t()) ---bid--> (auctionEnd habilitada)
+        (auctionEnd()-bid()-t()) ---bid--> (t habilitada)
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.19539713859558105
+   bid siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (auctionEnd()-bid()-t()) ---bid--> (withdraw deshabilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15479397773742676
+   auctionEnd siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (auctionEnd()-t()-withdraw())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07470083236694336
+ Explorando mediante ---auctionEnd-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (auctionEnd()-bid()-t()) ---auctionEnd--> (bid habilitada)
+        (auctionEnd()-bid()-t()) ---auctionEnd--> (t habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12727999687194824
+   withdraw siempre deshabilitada
+   auctionEnd siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09103918075561523
+   bid siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (auctionEnd()-bid()-t()) ---t--> (auctionEnd habilitada)
+        (auctionEnd()-bid()-t()) ---t--> (t habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11527705192565918
+   bid siempre deshabilitada
+   withdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08956098556518555
+   auctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (8 consultas)
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (remove(_valueToFindAndRemove, _array)-t())
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---bid--> (remove(_valueToFindAndRemove, _array))
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---remove--> (bid()-remove(_valueToFindAndRemove, _array)-t())
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd()-bid()-remove(_valueToFindAndRemove, _array)-t())
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (bid()-remove(_valueToFindAndRemove, _array)-t())
-        (bid()-remove(_valueToFindAndRemove, _array)-t()) ---t--> (remove(_valueToFindAndRemove, _array)-t())
-        (7 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.122389793395996
+      BMC: (4 consultas)
+        (auctionEnd()-bid()-t()) ---bid--> (auctionEnd()-t()-withdraw())
+        (auctionEnd()-bid()-t()) ---bid--> (auctionEnd()-t())
+        (auctionEnd()-bid()-t()) ---auctionEnd--> (bid()-t())
+        (auctionEnd()-bid()-t()) ---t--> (auctionEnd()-t())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.22820305824279785
 
-Explorando desde (remove(_valueToFindAndRemove, _array)-t())
- Explorando mediante ---remove-->
+Explorando desde (auctionEnd()-t())
+ Explorando mediante ---auctionEnd-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()) ---remove--> (t habilitada)
+        (auctionEnd()-t()) ---auctionEnd--> (t habilitada)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3478548526763916
+      Tiempo consultando: 0.12068891525268555
    bid siempre deshabilitada
    withdraw siempre deshabilitada
    auctionEnd siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14006400108337402
+      Tiempo consultando: 0.07335186004638672
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd habilitada)
-        (remove(_valueToFindAndRemove, _array)-t()) ---t--> (t habilitada)
+        (auctionEnd()-t()) ---t--> (auctionEnd habilitada)
+        (auctionEnd()-t()) ---t--> (t habilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.28292131423950195
+      Tiempo consultando: 0.1478099822998047
    bid siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd deshabilitada)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17435598373413086
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08963704109191895
+   auctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (3 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()) ---remove--> (remove(_valueToFindAndRemove, _array)-t())
-        (remove(_valueToFindAndRemove, _array)-t()) ---t--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (remove(_valueToFindAndRemove, _array)-t()) ---t--> (remove(_valueToFindAndRemove, _array)-t())
-        (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4217689037322998
+      BMC: (2 consultas)
+        (auctionEnd()-t()) ---auctionEnd--> (t())
+        (auctionEnd()-t()) ---t--> (auctionEnd()-t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10931992530822754
 
-Explorando desde (remove(_valueToFindAndRemove, _array))
- Explorando mediante ---remove-->
+Explorando desde (bid()-t())
+ Explorando mediante ---bid-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3566291332244873
+        (bid()-t()) ---bid--> (withdraw habilitada)
+        (bid()-t()) ---bid--> (t habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.19239330291748047
    bid siempre deshabilitada
-   withdraw siempre deshabilitada
    auctionEnd siempre deshabilitada
-   t siempre deshabilitada
   Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (bid()-t()) ---bid--> (withdraw deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12594890594482422
+   t siempre habilitada
+Buscando estados inalcanzables
+      BMC: (1 consultas)
+        (⊤) -----> (t()-withdraw())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07187199592590332
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (bid()-t()) ---t--> (bid habilitada)
+        (bid()-t()) ---t--> (auctionEnd habilitada)
+        (bid()-t()) ---t--> (t habilitada)
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11768794059753418
+   withdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (3 consultas)
+        (bid()-t()) ---t--> (bid deshabilitada)
+        (bid()-t()) ---t--> (auctionEnd deshabilitada)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10435914993286133
+   t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (1 consultas)
-        (remove(_valueToFindAndRemove, _array)) ---remove--> (remove(_valueToFindAndRemove, _array))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.20747709274291992
+      BMC: (6 consultas)
+        (bid()-t()) ---bid--> (t()-withdraw())
+        (bid()-t()) ---bid--> (t())
+        (bid()-t()) ---t--> (auctionEnd()-bid()-t())
+        (bid()-t()) ---t--> (bid()-t())
+        (bid()-t()) ---t--> (t())
+        (5 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.26894617080688477
 
-Explorando desde (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw())
+Explorando desde (t())
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (4 consultas)
+        (t()) ---t--> (auctionEnd habilitada)
+        (t()) ---t--> (t habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12199687957763672
+   bid siempre deshabilitada
+   withdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (t()) ---t--> (auctionEnd deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08459901809692383
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (2 consultas)
+        (t()) ---t--> (auctionEnd()-t())
+        (t()) ---t--> (t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10767889022827148
+
+Explorando desde (auctionEnd()-t()-withdraw())
  Explorando mediante ---withdraw-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (withdraw habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (auctionEnd habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (t habilitada)
+        (auctionEnd()-t()-withdraw()) ---withdraw--> (withdraw habilitada)
+        (auctionEnd()-t()-withdraw()) ---withdraw--> (auctionEnd habilitada)
+        (auctionEnd()-t()-withdraw()) ---withdraw--> (t habilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6252071857452393
+      Tiempo consultando: 0.14973902702331543
    bid siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (withdraw deshabilitada)
+        (auctionEnd()-t()-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5025017261505127
+      Tiempo consultando: 0.15493297576904297
    auctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---auctionEnd-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---auctionEnd--> (withdraw habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---auctionEnd--> (t habilitada)
+        (auctionEnd()-t()-withdraw()) ---auctionEnd--> (withdraw habilitada)
+        (auctionEnd()-t()-withdraw()) ---auctionEnd--> (t habilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2984278202056885
+      Tiempo consultando: 0.12045097351074219
    bid siempre deshabilitada
    auctionEnd siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.18348908424377441
+      Tiempo consultando: 0.08931922912597656
    withdraw siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---remove--> (withdraw habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---remove--> (auctionEnd habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---remove--> (t habilitada)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3713538646697998
-   bid siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (3 consultas)
-        (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2749021053314209
-   withdraw siempre habilitada
-   auctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (withdraw habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (auctionEnd habilitada)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (t habilitada)
+        (auctionEnd()-t()-withdraw()) ---t--> (withdraw habilitada)
+        (auctionEnd()-t()-withdraw()) ---t--> (auctionEnd habilitada)
+        (auctionEnd()-t()-withdraw()) ---t--> (t habilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2886209487915039
+      Tiempo consultando: 0.11833381652832031
    bid siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2243518829345703
+      Tiempo consultando: 0.1062619686126709
    withdraw siempre habilitada
    auctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (5 consultas)
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t())
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---auctionEnd--> (remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---remove--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9297211170196533
+      BMC: (4 consultas)
+        (auctionEnd()-t()-withdraw()) ---withdraw--> (auctionEnd()-t()-withdraw())
+        (auctionEnd()-t()-withdraw()) ---withdraw--> (auctionEnd()-t())
+        (auctionEnd()-t()-withdraw()) ---auctionEnd--> (t()-withdraw())
+        (auctionEnd()-t()-withdraw()) ---t--> (auctionEnd()-t()-withdraw())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.18700218200683594
 
-Explorando desde (remove(_valueToFindAndRemove, _array)-t()-withdraw())
+Explorando desde (t()-withdraw())
  Explorando mediante ---withdraw-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (withdraw habilitada)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (t habilitada)
+        (t()-withdraw()) ---withdraw--> (withdraw habilitada)
+        (t()-withdraw()) ---withdraw--> (t habilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6186628341674805
+      Tiempo consultando: 0.1529991626739502
    bid siempre deshabilitada
    auctionEnd siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (withdraw deshabilitada)
+        (t()-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3617892265319824
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---remove-->
-  Buscando habilitaciones impedidas
-      BMC: (4 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---remove--> (withdraw habilitada)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---remove--> (t habilitada)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3442041873931885
-   bid siempre deshabilitada
-   auctionEnd siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC: (2 consultas)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1978440284729004
-   withdraw siempre habilitada
+      Tiempo consultando: 0.10316991806030273
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       BMC: (4 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (withdraw habilitada)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (auctionEnd habilitada)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (t habilitada)
+        (t()-withdraw()) ---t--> (withdraw habilitada)
+        (t()-withdraw()) ---t--> (auctionEnd habilitada)
+        (t()-withdraw()) ---t--> (t habilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.278947114944458
+      Tiempo consultando: 0.11737799644470215
    bid siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (auctionEnd deshabilitada)
+        (t()-withdraw()) ---t--> (auctionEnd deshabilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22535490989685059
+      Tiempo consultando: 0.10258364677429199
    withdraw siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (5 consultas)
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---withdraw--> (remove(_valueToFindAndRemove, _array)-t())
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---remove--> (remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (auctionEnd()-remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (remove(_valueToFindAndRemove, _array)-t()-withdraw()) ---t--> (remove(_valueToFindAndRemove, _array)-t()-withdraw())
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9348080158233643
+      BMC: (4 consultas)
+        (t()-withdraw()) ---withdraw--> (t()-withdraw())
+        (t()-withdraw()) ---withdraw--> (t())
+        (t()-withdraw()) ---t--> (auctionEnd()-t()-withdraw())
+        (t()-withdraw()) ---t--> (t()-withdraw())
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.18291306495666504
 
 
-Tiempo (segundos): 19.48186993598938
+Tiempo (segundos): 4.9843668937683105
 Digrafo guardado en resultados/smartpulse/corregidos/SimpleAuctionT_optimizando_bmc/abstraccion.dot[.pdf]

@@ -1,3 +1,9 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/EscrowVault.sol
+
+// Part of https://etherscan.io/address/0x30b149e87fc634faaca4e46a807a04357b0816d7#code
+
+
+
 /**
  * @title SafeMath
  * @dev Math operations with safety checks that throw on error
@@ -210,6 +216,13 @@ contract EscrowVault is Ownable {
 		require(!construido);
 		_constructor_(_superOwner, _beneficiary);
 		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 6
+	}
+
+	function consulta_7(address _superOwner, address payable _beneficiary, address newOwner) consulta public {
+		// (init) ---_constructor_--> (transferOwnership habilitada)
+		require(!construido);
+		_constructor_(_superOwner, _beneficiary);
+		assert(!(((true))));  // Consulta 7
 	}
 
 	bool consultado = false;

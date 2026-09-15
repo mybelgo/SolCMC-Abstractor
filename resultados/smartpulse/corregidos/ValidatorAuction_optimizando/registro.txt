@@ -3,24 +3,24 @@ Ruta archivo contrato: contratos/smartpulse/corregidos/ValidatorAuction.sol
 Ruta archivos salidas: resultados/smartpulse/corregidos/ValidatorAuction_optimizando
 
 Precondiciones externas: precondiciones/smartpulse/ValidatorAuction.json
-  bid: ((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
+  bid: (countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
   startAuction: depositLocker.initialized() && auctionState == AuctionState.Deployed
   depositBids: auctionState == AuctionState.DepositPending
-  closeAuction: ((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
+  closeAuction: ((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
   addToWhitelist: auctionState == AuctionState.Deployed
-  withdrawA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA)
-  withdrawNoA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1))
+  withdraw: countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed)
 
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciónes encontradas:
  Función: bid()
- Precondición: ((((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays)
+ Precondición: (((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays)
  (es pagable)
 
  Función: startAuction()
@@ -30,215 +30,498 @@ Funciónes encontradas:
  Precondición: ((auctionState == AuctionState.DepositPending))
 
  Función: closeAuction()
- Precondición: ((((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (bidders.length < maximalNumberOfParticipants)
+ Precondición: ((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants)
 
  Función: addToWhitelist(address[] memory addressesToWhitelist)
  Precondición: ((auctionState == AuctionState.Deployed))
 
- Función: withdrawA()
- Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA))) && (((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed))) && (biddersArray.length > 0 && hasA && msg.sender == A)
-
- Función: withdrawNoA()
- Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1)))) && (((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed) && bids[msg.sender] > 0)) && (biddersArray.length > 0 && (!hasA || biddersArray.length > 1)  && msg.sender != A)
-
- Función: withdrawAfterAuctionEnded()
- Precondición: true || true
-
- Función: withdrawAfterAuctionFailed()
- Precondición: (bids[msg.sender] > 0)
-
- Función: transitionToDepositPending()
- Precondición: true || true
-
- Función: remove(address _valueToFindAndRemove, address[] memory _array)
- Precondición: true || true
-
- Función: transitionToAuctionFailed()
- Precondición: true || true
+ Función: withdraw()
+ Precondición: ((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||
+                auctionState == AuctionState.Failed) && (countBidders > 0)
 
  Función: t()
+ Precondición: true || true
+
+ Función: transferOwnership(address newOwner)
  Precondición: true || true
 
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
-      CHC SMT: (8 consultas)
-        (init) ---_constructor_[¿?]--> (bid habilitada)
-        (init) ---_constructor_--> (startAuction habilitada)
-        (init) ---_constructor_[¿?]--> (depositBids habilitada)
-        (init) ---_constructor_[¿?]--> (closeAuction habilitada)
-        (init) ---_constructor_--> (addToWhitelist habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawA habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawNoA habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawAfterAuctionFailed habilitada)
-        (2 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 1119.610310792923
+      CHC SMT: (6 consultas)
+Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_optimizando/consultas/desde-init-deshabilitadas-mediante-_constructor_-1-s.sol --model-checker-targets assert --model-checker-engine chc --model-checker-show-unproved --model-checker-timeout 180000
+        (0 confirmadas, 0 descartadas, 6 sin decidir)
+      Tiempo consultando: 0.0315399169921875
   Buscando habilitaciones obligadas
-      CHC SMT: (8 consultas)
+      CHC SMT: (6 consultas)
 Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_optimizando/consultas/desde-init-habilitadas-mediante-_constructor_-1-s.sol --model-checker-targets assert --model-checker-engine chc --model-checker-show-unproved --model-checker-timeout 180000
-
-Ruta archivo contrato: contratos/smartpulse/corregidos/ValidatorAuction.sol
-Ruta archivos salidas: resultados/smartpulse/corregidos/ValidatorAuction_optimizando
-
-Precondiciones externas: precondiciones/smartpulse/ValidatorAuction.json
-  bid: ((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
-  startAuction: depositLocker.initialized() && auctionState == AuctionState.Deployed
-  depositBids: auctionState == AuctionState.DepositPending
-  closeAuction: ((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
-  addToWhitelist: auctionState == AuctionState.Deployed
-  withdrawA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA)
-  withdrawNoA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1))
-
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Utilizar estados predefinidos: no
-
-Funciónes encontradas:
- Función: bid()
- Precondición: ((((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays)
- (es pagable)
-
- Función: startAuction()
- Precondición: ((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized())
-
- Función: depositBids()
- Precondición: ((auctionState == AuctionState.DepositPending))
-
- Función: closeAuction()
- Precondición: ((((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (bidders.length < maximalNumberOfParticipants)
-
- Función: addToWhitelist(address[] memory addressesToWhitelist)
- Precondición: ((auctionState == AuctionState.Deployed))
-
- Función: withdrawA()
- Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA))) && (((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed))) && (biddersArray.length > 0 && hasA && msg.sender == A)
-
- Función: withdrawNoA()
- Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1)))) && (((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed) && bids[msg.sender] > 0)) && (biddersArray.length > 0 && (!hasA || biddersArray.length > 1)  && msg.sender != A)
-
- Función: withdrawAfterAuctionEnded()
- Precondición: true || true
-
- Función: withdrawAfterAuctionFailed()
- Precondición: (bids[msg.sender] > 0)
-
- Función: transitionToDepositPending()
- Precondición: true || true
-
- Función: remove(address _valueToFindAndRemove, address[] memory _array)
- Precondición: true || true
-
- Función: transitionToAuctionFailed()
- Precondición: true || true
-
- Función: t()
- Precondición: true || true
-
-Explorando desde (init)
- Explorando mediante ---_constructor_-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (8 consultas)
-        (init) ---_constructor_[¿?]--> (bid habilitada)
-        (init) ---_constructor_--> (startAuction habilitada)
-        (init) ---_constructor_[¿?]--> (depositBids habilitada)
-        (init) ---_constructor_[¿?]--> (closeAuction habilitada)
-        (init) ---_constructor_--> (addToWhitelist habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawA habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawNoA habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawAfterAuctionFailed habilitada)
-        (2 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 1119.4770040512085
-  Buscando habilitaciones obligadas
-      CHC SMT: (8 consultas)
-Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_optimizando/consultas/desde-init-habilitadas-mediante-_constructor_-1-s.sol --model-checker-targets assert --model-checker-engine chc --model-checker-show-unproved --model-checker-timeout 180000
-
-Ruta archivo contrato: contratos/smartpulse/corregidos/ValidatorAuction.sol
-Ruta archivos salidas: resultados/smartpulse/corregidos/ValidatorAuction_optimizando
-
-Precondiciones externas: precondiciones/smartpulse/ValidatorAuction.json
-  bid: ((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
-  startAuction: depositLocker.initialized() && auctionState == AuctionState.Deployed
-  depositBids: auctionState == AuctionState.DepositPending
-  closeAuction: ((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)
-  addToWhitelist: auctionState == AuctionState.Deployed
-  withdrawA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA)
-  withdrawNoA: ((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1))
-
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Utilizar estados predefinidos: no
-
-Funciónes encontradas:
- Función: bid()
- Precondición: ((((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays)
- (es pagable)
-
- Función: startAuction()
- Precondición: ((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized())
-
- Función: depositBids()
- Precondición: ((auctionState == AuctionState.DepositPending))
-
- Función: closeAuction()
- Precondición: ((((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (bidders.length < maximalNumberOfParticipants)
-
- Función: addToWhitelist(address[] memory addressesToWhitelist)
- Precondición: ((auctionState == AuctionState.Deployed))
-
- Función: withdrawA()
- Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA))) && (((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed))) && (biddersArray.length > 0 && hasA && msg.sender == A)
-
- Función: withdrawNoA()
- Precondición: ((((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1)))) && (((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed) && bids[msg.sender] > 0)) && (biddersArray.length > 0 && (!hasA || biddersArray.length > 1)  && msg.sender != A)
-
- Función: withdrawAfterAuctionEnded()
- Precondición: true || true
-
- Función: withdrawAfterAuctionFailed()
- Precondición: (bids[msg.sender] > 0)
-
- Función: transitionToDepositPending()
- Precondición: true || true
-
- Función: remove(address _valueToFindAndRemove, address[] memory _array)
- Precondición: true || true
-
- Función: transitionToAuctionFailed()
- Precondición: true || true
-
- Función: t()
- Precondición: true || true
-
-Explorando desde (init)
- Explorando mediante ---_constructor_-->
-  Buscando habilitaciones impedidas
-      CHC SMT: (8 consultas)
-        (init) ---_constructor_[¿?]--> (bid habilitada)
-        (init) ---_constructor_--> (startAuction habilitada)
-        (init) ---_constructor_[¿?]--> (depositBids habilitada)
-        (init) ---_constructor_[¿?]--> (closeAuction habilitada)
-        (init) ---_constructor_--> (addToWhitelist habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawA habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawNoA habilitada)
-        (init) ---_constructor_[¿?]--> (withdrawAfterAuctionFailed habilitada)
-        (2 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 1045.1792860031128
-  Buscando habilitaciones obligadas
-      CHC SMT: (8 consultas)
-Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_optimizando/consultas/desde-init-habilitadas-mediante-_constructor_-1-s.sol --model-checker-targets assert --model-checker-engine chc --model-checker-show-unproved --model-checker-timeout 180000
-        (0 confirmadas, 0 descartadas, 8 sin decidir)
-      Tiempo consultando: 267.41222405433655
+        (0 confirmadas, 0 descartadas, 6 sin decidir)
+      Tiempo consultando: 0.03180289268493652
 Buscando estados inalcanzables
-      CHC SMT: (256 consultas)
+      CHC SMT: (64 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-closeAuction()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-closeAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-closeAuction()-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (closeAuction()-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (closeAuction()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-closeAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (closeAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (bid()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (t()-transferOwnership(newOwner))
+        (0 confirmadas, 0 descartadas, 64 sin decidir)
+      Tiempo consultando: 11703.038623094559
+ Consultando transiciones
+      CHC SMT: (64 consultas)
+Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_optimizando/consultas/desde-init-1-s.sol --model-checker-targets assert --model-checker-engine chc --model-checker-show-unproved --model-checker-timeout 180000
+        (0 confirmadas, 0 descartadas, 64 sin decidir)
+      Tiempo consultando: 0.34862709045410156
+
+Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+ Explorando mediante ---bid-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 1013.5278260707855
+   bid siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (depositBids deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (closeAuction deshabilitada)
+        (0 confirmadas, 2 descartadas, 2 sin decidir)
+      Tiempo consultando: 472.7245740890503
+   startAuction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (4 consultas)
+        (⊤) ---[¿?]--> (closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 4 sin decidir)
+      Tiempo consultando: 721.9438118934631
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 1 descartadas, 5 sin decidir)
+      Tiempo consultando: 881.5300722122192
+   addToWhitelist siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (bid deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (closeAuction deshabilitada)
+        (0 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 692.7209529876709
+   startAuction siempre habilitada
+   depositBids siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (4 consultas)
+        (⊤) ---[¿?]--> (bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 4 sin decidir)
+      Tiempo consultando: 725.7421188354492
+ Explorando mediante ---depositBids-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 841.8911929130554
+   startAuction siempre deshabilitada
+   closeAuction siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (depositBids deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (addToWhitelist deshabilitada)
+        (0 confirmadas, 2 descartadas, 2 sin decidir)
+      Tiempo consultando: 598.4440150260925
+   bid siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (4 consultas)
+        (⊤) ---[¿?]--> (bid()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 2 descartadas, 2 sin decidir)
+      Tiempo consultando: 647.6247751712799
+ Explorando mediante ---closeAuction-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 4 descartadas, 2 sin decidir)
+      Tiempo consultando: 808.8918118476868
+   bid siempre deshabilitada
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 513.7210710048676
+   addToWhitelist siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 26.29061794281006
+ Explorando mediante ---addToWhitelist-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 921.2951147556305
+   depositBids siempre deshabilitada
+   addToWhitelist siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (closeAuction deshabilitada)
+        (0 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 396.7367820739746
+   bid siempre habilitada
+   startAuction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (2 consultas)
+        (⊤) ---[¿?]--> (bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 361.68156385421753
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (addToWhitelist habilitada)
+        (0 confirmadas, 3 descartadas, 3 sin decidir)
+      Tiempo consultando: 696.0392827987671
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+   withdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (3 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (bid deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (startAuction deshabilitada)
+        (0 confirmadas, 1 descartadas, 2 sin decidir)
+      Tiempo consultando: 1033.166165113449
+   addToWhitelist siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (4 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) -----> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner))
+        (⊤) -----> (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner))
+        (2 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 245.00474405288696
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 6771.545200109482
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (closeAuction deshabilitada)
+        (0 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 407.9263479709625
+   startAuction siempre habilitada
+   addToWhitelist siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (2 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 361.2933838367462
+ Explorando mediante ---transferOwnership-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership[¿?]--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership[¿?]--> (addToWhitelist habilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 922.7469890117645
+   closeAuction siempre deshabilitada
+   withdraw siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership[¿?]--> (startAuction deshabilitada)
+        (0 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 400.58057594299316
+   bid siempre habilitada
+   depositBids siempre habilitada
+   addToWhitelist siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (2 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-t()-transferOwnership(newOwner))
+        (0 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 228.6175820827484
+ Consultando transiciones
+      CHC SMT: (20 consultas)
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---bid[¿?]--> (startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (bid()-depositBids()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (bid()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner))
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner))
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner))
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner))
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-t()-transferOwnership(newOwner))
+        (0 confirmadas, 0 descartadas, 20 sin decidir)
+      Tiempo consultando: 3613.99196600914
+
+Explorando desde (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+ Explorando mediante ---startAuction-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 918.8160810470581
+   startAuction siempre deshabilitada
+   closeAuction siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (depositBids deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction[¿?]--> (withdraw deshabilitada)
+        (0 confirmadas, 2 descartadas, 2 sin decidir)
+      Tiempo consultando: 519.7533178329468
+   bid siempre habilitada
+   addToWhitelist siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (2 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-t()-transferOwnership(newOwner))
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner))
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 202.79677510261536
+ Explorando mediante ---depositBids-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 0 descartadas, 6 sin decidir)
+      Tiempo consultando: 1082.3734781742096
+  Buscando habilitaciones obligadas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (bid deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (depositBids deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (closeAuction deshabilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids[¿?]--> (addToWhitelist deshabilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 1000.3576331138611
+   startAuction siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (16 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 16 sin decidir)
+      Tiempo consultando: 2888.47043299675
+ Explorando mediante ---closeAuction-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 2 descartadas, 4 sin decidir)
+      Tiempo consultando: 956.6194136142731
+   bid siempre deshabilitada
+   depositBids siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction[¿?]--> (closeAuction deshabilitada)
+        (0 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 379.6779372692108
+   startAuction siempre habilitada
+   addToWhitelist siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (2 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 360.99603509902954
+ Explorando mediante ---addToWhitelist-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 3 descartadas, 3 sin decidir)
+      Tiempo consultando: 743.5854489803314
+   startAuction siempre deshabilitada
+   depositBids siempre deshabilitada
+   closeAuction siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (3 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist[¿?]--> (addToWhitelist deshabilitada)
+        (0 confirmadas, 2 descartadas, 1 sin decidir)
+      Tiempo consultando: 286.4995970726013
+   bid siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 33.40129208564758
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (bid habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 1 descartadas, 5 sin decidir)
+      Tiempo consultando: 976.6818377971649
+   depositBids siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw[¿?]--> (bid deshabilitada)
+        (0 confirmadas, 4 descartadas, 1 sin decidir)
+      Tiempo consultando: 534.7554647922516
+   startAuction siempre habilitada
+   closeAuction siempre habilitada
+   addToWhitelist siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 170.0260591506958
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (startAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (depositBids habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (closeAuction habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (addToWhitelist habilitada)
+        (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 1 descartadas, 5 sin decidir)
+      Tiempo consultando: 985.3834869861603
+   bid siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 433.0108058452606
+   startAuction siempre habilitada
+   depositBids siempre habilitada
+   closeAuction siempre habilitada
+   addToWhitelist siempre habilitada
+   withdraw siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (addToWhitelist(addressesToWhitelist)-closeAuction()-depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 180.89170598983765
+ Explorando mediante ---transferOwnership-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (6 consultas)

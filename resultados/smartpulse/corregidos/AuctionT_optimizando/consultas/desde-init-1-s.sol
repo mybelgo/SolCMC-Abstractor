@@ -1,3 +1,9 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/AuctionTime_Fix.sol
+
+// bugs:
+// 1. Auction can never end
+// 2. highest bidder can never be refunded their highest bid
+
 contract Auction {
     uint auctionStart;
     uint biddingTime;
@@ -5,20 +11,15 @@ contract Auction {
 
     bool ended;
     address payable highestBidder;
-    address payable A;
     uint highestBid;
     mapping(address => uint) pendingReturns;
-    address[] pendingReturnsArray;
-    address[] auxArray;
     uint pendingReturnsCount;
     uint blockNumber;
 
-    function _constructor_(uint _auctionStart, uint _biddingTime, address payable _beneficiary, address payable payable_a,  uint _blockNumber) el_constructor public {
+    function _constructor_(uint _auctionStart, uint _biddingTime, address payable _beneficiary,  uint _blockNumber) el_constructor public {
 		ended = false;
 		highestBidder = payable(address(0x0));
-		A = payable(address(0x0));
 		highestBid = 0;
-		pendingReturnsArray = new address[](0);
 		pendingReturnsCount = 0;
         auctionStart = _auctionStart;
         biddingTime = _biddingTime;
@@ -36,42 +37,29 @@ contract Auction {
                 revert();
             }
             else {
-                pendingReturns[highestBidder] += highestBid;
-                pendingReturnsCount = 2;
-                if (highestBidder != address(0x0)) {
-                    pendingReturnsArray.push(highestBidder);
+                if (highestBidder != address(0x0) && pendingReturns[highestBidder] == 0) {
+                    pendingReturnsCount += 1;
                 }
+                pendingReturns[highestBidder] += highestBid;
                 highestBidder = payable(msg.sender);
                 highestBid = msg.value;
             }
         }
-        // t();
+        t();
     }
 
     function Withdraw() fue_construido  public {
-        if(pendingReturns[msg.sender] != 0 && pendingReturnsArray.length != 0) {
+        if(pendingReturns[msg.sender] != 0 && pendingReturnsCount > 0) {
             uint pr = pendingReturns[msg.sender];
             pendingReturns[msg.sender] = 0;
-            pendingReturnsCount = pendingReturnsCount - 1;
-            pendingReturnsArray = remove(msg.sender, pendingReturnsArray);
-            //msg.sender.transfer(pr);  
+            pendingReturnsCount -= 1;
+            //msg.sender.transfer(pr);
+            t();
         }
         else {
             revert();
         }
-        // t();
-    }
-
-    function remove(address _valueToFindAndRemove, address[] memory _array) fue_construido  public returns(address[] memory) {
-
-        auxArray = new address[](0); 
-
-        for (uint i = 0; i < _array.length; i++){
-             if(_array[i] != _valueToFindAndRemove) 
-                auxArray.push(_array[i]);
-        }
-
-        return auxArray;
+        
     }
 
     function AuctionEnd() fue_construido  public {
@@ -85,7 +73,7 @@ contract Auction {
             ended = true;
             //beneficiary.transfer(highestBid);
         }
-        // t();
+        t();
     }
 
     function t() fue_construido  public {
@@ -96,18 +84,18 @@ contract Auction {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint _auctionStart, uint _biddingTime, address payable _beneficiary, address payable payable_a, uint _blockNumber, address _valueToFindAndRemove, address[] memory _array) consulta public {
-		// (init) ---_constructor_--> (Bid()-remove(_valueToFindAndRemove, _array)-t())
+	function consulta_0(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd()-t())
 		require(!construido);
-		_constructor_(_auctionStart, _biddingTime, _beneficiary, payable_a, _blockNumber);
-		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (true || true) && (true || true) && (!((((ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsArray.length != 0))))));  // Consulta 0
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((true))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0))))));  // Consulta 0
 	}
 
-	function consulta_1(uint _auctionStart, uint _biddingTime, address payable _beneficiary, address payable payable_a, uint _blockNumber, address _valueToFindAndRemove, address[] memory _array) consulta public {
-		// (init) ---_constructor_--> (remove(_valueToFindAndRemove, _array)-t())
+	function consulta_1(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (Bid()-t())
 		require(!construido);
-		_constructor_(_auctionStart, _biddingTime, _beneficiary, payable_a, _blockNumber);
-		assert(!((true || true) && (true || true) && (!((((ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsArray.length != 0))))));  // Consulta 1
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0))))));  // Consulta 1
 	}
 
 	bool consultado = false;

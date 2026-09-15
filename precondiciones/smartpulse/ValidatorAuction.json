@@ -1,9 +1,8 @@
 {
-    "bid": "((bidders.length < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time >= startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)",
+    "bid": "(countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)",
     "startAuction": "depositLocker.initialized() && auctionState == AuctionState.Deployed",
     "depositBids": "auctionState == AuctionState.DepositPending",
-    "closeAuction": "((bidders.length < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)",
+    "closeAuction": "((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started)",
     "addToWhitelist": "auctionState == AuctionState.Deployed",
-    "withdrawA": "((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && hasA)",
-    "withdrawNoA": "((auctionState == AuctionState.Ended || auctionState == AuctionState.Failed) && biddersArray.length > 0 && (!hasA || biddersArray.length > 1))"
+    "withdraw": "countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed)"
 }
