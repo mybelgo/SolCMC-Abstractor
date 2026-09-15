@@ -19,7 +19,7 @@ contract HelloBlockchain {
     }
 
     // call this function to send a request
-    function SendRequest(uint requestMessageCode) public
+    function SendRequest(uint requestMessageCode) fue_construido  public
     {
         if (Requestor != msg.sender)
         {
@@ -31,7 +31,7 @@ contract HelloBlockchain {
     }
 
     // call this function to send a response
-    function SendResponse(uint responseMessageCode) public
+    function SendResponse(uint responseMessageCode) fue_construido  public
     {
         Responder = msg.sender;
 
@@ -44,11 +44,11 @@ contract HelloBlockchain {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint messageCode) consulta public {
+	function consulta_0(uint messageCode, uint requestMessageCode) consulta public {
 		// (init) ---_constructor_--> (SendRequest deshabilitada)
 		require(!construido);
 		_constructor_(messageCode);
-		assert(!(!((State == StateType.Respond))));  // Consulta 0
+		assert(!(!(((State == StateType.Respond)))));  // Consulta 0
 	}
 
 	bool consultado = false;

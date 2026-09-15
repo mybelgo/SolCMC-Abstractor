@@ -41,7 +41,7 @@ contract RefrigeratedTransportation {
         ComplianceDetail = ComplianceDetailEnum.NA;
     }
 
-    function IngestTelemetry(int humidity, int temperature, int timestamp) public
+    function IngestTelemetry(int humidity, int temperature, int timestamp) fue_construido  public
     {
         if (Device != msg.sender)
         {
@@ -71,7 +71,7 @@ contract RefrigeratedTransportation {
         }
     }
 
-    function TransferResponsibility(address newCounterparty) public
+    function TransferResponsibility(address newCounterparty) fue_construido  public
     {
         if ( InitiatingCounterparty != msg.sender && Counterparty != msg.sender )
         {
@@ -93,7 +93,7 @@ contract RefrigeratedTransportation {
 
     }
 
-    function Complete() public
+    function Complete() fue_construido  public
     {
         if (Owner != msg.sender && SupplyChainOwner != msg.sender)
         {
@@ -109,25 +109,25 @@ contract RefrigeratedTransportation {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature) consulta public {
+	function consulta_0(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature, int humidity, int temperature, int timestamp) consulta public {
 		// (init) ---_constructor_--> (IngestTelemetry habilitada)
 		require(!construido);
 		_constructor_(device, supplyChainOwner, supplyChainObserver, minHumidity, maxHumidity, minTemperature, maxTemperature);
-		assert(!((State != StateType.Completed && State != StateType.OutOfCompliance)));  // Consulta 0
+		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance))));  // Consulta 0
 	}
 
-	function consulta_1(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature) consulta public {
+	function consulta_1(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature, address newCounterparty) consulta public {
 		// (init) ---_constructor_--> (TransferResponsibility habilitada)
 		require(!construido);
 		_constructor_(device, supplyChainOwner, supplyChainObserver, minHumidity, maxHumidity, minTemperature, maxTemperature);
-		assert(!((State != StateType.Completed && State != StateType.OutOfCompliance)));  // Consulta 1
+		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance))));  // Consulta 1
 	}
 
 	function consulta_2(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature) consulta public {
 		// (init) ---_constructor_--> (Complete habilitada)
 		require(!construido);
 		_constructor_(device, supplyChainOwner, supplyChainObserver, minHumidity, maxHumidity, minTemperature, maxTemperature);
-		assert(!((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)));  // Consulta 2
+		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))));  // Consulta 2
 	}
 
 	bool consultado = false;

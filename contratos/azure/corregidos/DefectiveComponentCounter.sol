@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/DefectiveComponentCounter_fixed.sol
+
 contract DefectiveComponentCounter {
 
      //Set of States
@@ -26,6 +28,12 @@ contract DefectiveComponentCounter {
             revert();
         }
 
+        //FIX: Add precondition
+        if (State == StateType.ComputeTotal)
+        {
+            revert();
+        }
+
         // calculate total for only the first 12 values, in case more than 12 are entered
         for (uint i = 0; i < 12; i++)
         {
@@ -36,7 +44,8 @@ contract DefectiveComponentCounter {
     }
 
     // add the required getter function for array DefectiveComponentsCount
-    function GetDefectiveComponentsCount() public returns (int[12] memory) {
+    function GetDefectiveComponentsCount() internal view returns (int[12] memory) {
         return DefectiveComponentsCount;
     }
+
 }

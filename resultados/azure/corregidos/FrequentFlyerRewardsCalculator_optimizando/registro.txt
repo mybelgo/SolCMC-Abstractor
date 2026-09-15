@@ -2,52 +2,63 @@
 Ruta archivo contrato: contratos/azure/corregidos/FrequentFlyerRewardsCalculator.sol
 Ruta archivos salidas: resultados/azure/corregidos/FrequentFlyerRewardsCalculator_optimizando
 
+Precondiciones externas: precondiciones/azure/FrequentFlyerRewardsCalculator.json
+  AddMiles: true
+
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Verificar invariante: no
 Utilizar estados predefinidos: no
-Precondiciones externas: precondiciones/azure/FrequentFlyerRewardsCalculator.json
 
 Funciónes encontradas:
  Función: AddMiles(int[] memory miles)
- Precondición: true || true
-
- Función: ComputeTotalRewards()
- Precondición: true || true
+ Precondición: ((true))
 
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (AddMiles habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.36252474784851074
   Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14628911018371582
+   AddMiles siempre habilitada
 Buscando estados inalcanzables
       CHC SMT: (1 consultas)
-        (⊤) -----> (AddMiles(miles)-ComputeTotalRewards())
+        (⊤) -----> (AddMiles(miles))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2564060688018799
+      Tiempo consultando: 0.2774200439453125
  Consultando transiciones
       CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (AddMiles(miles)-ComputeTotalRewards())
+        (init) ---_constructor_--> (AddMiles(miles))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.33274292945861816
+      Tiempo consultando: 0.3499157428741455
 
-Explorando desde (AddMiles(miles)-ComputeTotalRewards())
+Explorando desde (AddMiles(miles))
  Explorando mediante ---AddMiles-->
   Buscando habilitaciones impedidas
+      CHC SMT: (1 consultas)
+        (AddMiles(miles)) ---AddMiles--> (AddMiles habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7345490455627441
   Buscando habilitaciones obligadas
-Buscando estados inalcanzables
- Explorando mediante ---ComputeTotalRewards-->
-  Buscando habilitaciones impedidas
-  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3016698360443115
+   AddMiles siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT: (2 consultas)
-        (AddMiles(miles)-ComputeTotalRewards()) ---AddMiles--> (AddMiles(miles)-ComputeTotalRewards())
-        (AddMiles(miles)-ComputeTotalRewards()) ---ComputeTotalRewards--> (AddMiles(miles)-ComputeTotalRewards())
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0015339851379395
+      CHC SMT: (1 consultas)
+        (AddMiles(miles)) ---AddMiles--> (AddMiles(miles))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7425429821014404
 
 
-Tiempo (segundos): 1.5947651863098145
+Tiempo (segundos): 2.920342206954956
 Digrafo guardado en resultados/azure/corregidos/FrequentFlyerRewardsCalculator_optimizando/abstraccion.dot[.pdf]

@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/DigitalLocker_fixed.sol
+
 contract DigitalLocker {
     enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
     address Owner;
@@ -32,13 +34,16 @@ contract DigitalLocker {
             revert();
         }
 
+        //FIX: Add precondition
+        require(State == StateType.Requested);
+
         BankAgent = msg.sender;
 
         LockerStatus = LockerStatusEnum.Pending;
         State = StateType.DocumentReview;
     }
 
-    function RejectApplication(uint rejectionReason) internal
+    function RejectApplication(uint rejectionReason) public
     {
         if (BankAgent != msg.sender)
         {
@@ -57,6 +62,10 @@ contract DigitalLocker {
             revert();
         }
 
+        //FIX: Add precondition
+        require(State == StateType.DocumentReview);
+
+
         LockerStatus = LockerStatusEnum.Approved;
         ImageCode = imageCode;
         LockerIdentifier = lockerIdentifier;
@@ -69,6 +78,9 @@ contract DigitalLocker {
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.AvailableToShare);
 
         ThirdPartyRequestor = thirdPartyRequestor;
         CurrentAuthorizedUser = ThirdPartyRequestor;
@@ -86,6 +98,9 @@ contract DigitalLocker {
             revert();
         }
 
+        //FIX: Add precondition
+        require(State == StateType.SharingRequestPending);
+
         CurrentAuthorizedUser = ThirdPartyRequestor;
         State = StateType.SharingWithThirdParty;
     }
@@ -96,6 +111,9 @@ contract DigitalLocker {
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.SharingRequestPending);
 
         LockerStatus = LockerStatusEnum.Available;
         CurrentAuthorizedUser = address(0);
@@ -109,6 +127,9 @@ contract DigitalLocker {
             revert();
         }
 
+        //FIX: Add precondition
+        require(State == StateType.AvailableToShare);
+
         ThirdPartyRequestor = msg.sender;
         HasIntendedPurpose = true;
         State = StateType.SharingRequestPending;
@@ -116,10 +137,14 @@ contract DigitalLocker {
 
     function ReleaseLockerAccess() public
     {
+
         if (CurrentAuthorizedUser != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.SharingWithThirdParty);
 
         LockerStatus = LockerStatusEnum.Available;
         ThirdPartyRequestor = address(0);
@@ -135,6 +160,9 @@ contract DigitalLocker {
             revert();
         }
 
+        //FIX: Add precondition
+        require(State == StateType.SharingWithThirdParty);
+
         LockerStatus = LockerStatusEnum.Available;
         CurrentAuthorizedUser = address(0);
         State = StateType.AvailableToShare;
@@ -146,6 +174,11 @@ contract DigitalLocker {
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State != StateType.Requested &&
+                State != StateType.DocumentReview &&
+                State != StateType.Terminated);
 
         CurrentAuthorizedUser = address(0);
         State = StateType.Terminated;

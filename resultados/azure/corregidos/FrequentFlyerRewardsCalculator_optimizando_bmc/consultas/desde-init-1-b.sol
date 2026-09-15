@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/FrequentFlyerRewardsCalculator.sol
+
 contract FrequentFlyerRewardsCalculator {
      //Set of States
     enum StateType {SetFlyerAndReward, MilesAdded}
@@ -23,7 +25,7 @@ contract FrequentFlyerRewardsCalculator {
     }
 
     // call this function to add miles
-    function AddMiles(int[] memory miles) public
+    function AddMiles(int[] memory miles) fue_construido  public
     {
         if (Flyer != msg.sender)
         {
@@ -40,7 +42,7 @@ contract FrequentFlyerRewardsCalculator {
         State = StateType.MilesAdded;
     }
 
-    function ComputeTotalRewards() internal
+    function ComputeTotalRewards() fue_construido  internal
     {
         // make length uint compatible
         uint milesLength = uint(Miles.length);
@@ -51,7 +53,7 @@ contract FrequentFlyerRewardsCalculator {
         }
     }
 
-    function GetMiles() internal view returns (uint[] memory) {
+    function GetMiles() fue_construido  internal view returns (uint[] memory) {
         return Miles;
     }
 
@@ -59,11 +61,11 @@ contract FrequentFlyerRewardsCalculator {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address flyer, int rewardsPerMile) consulta public {
-		// (init) ---_constructor_--> (AddMiles(miles)-ComputeTotalRewards())
+	function consulta_0(address flyer, int rewardsPerMile, int[] memory miles) consulta public {
+		// (init) ---_constructor_--> (AddMiles(miles))
 		require(!construido);
 		_constructor_(flyer, rewardsPerMile);
-		assert(!((true || true) && (true || true)));  // Consulta 0
+		assert(!((((true)))));  // Consulta 0
 	}
 
 	bool consultado = false;

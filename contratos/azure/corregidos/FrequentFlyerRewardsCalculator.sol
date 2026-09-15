@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/FrequentFlyerRewardsCalculator.sol
+
 contract FrequentFlyerRewardsCalculator {
      //Set of States
     enum StateType {SetFlyerAndReward, MilesAdded}

@@ -18,7 +18,7 @@ contract RoomThermostat {
         State = StateType.Created;
     }
 
-    function StartThermostat() public
+    function StartThermostat() fue_construido  public
     {
         if (Installer != msg.sender)
         {
@@ -28,7 +28,7 @@ contract RoomThermostat {
         State = StateType.InUse;
     }
 
-    function SetTargetTemperature(int targetTemperature) public
+    function SetTargetTemperature(int targetTemperature) fue_construido  public
     {
         if (User != msg.sender)
         {
@@ -37,7 +37,7 @@ contract RoomThermostat {
         TargetTemperature = targetTemperature;
     }
 
-    function SetMode(ModeEnum mode) public
+    function SetMode(ModeEnum mode) fue_construido  public
     {
         if (User != msg.sender)
         {
@@ -54,7 +54,7 @@ contract RoomThermostat {
 		// (init) ---_constructor_--> (StartThermostat deshabilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);
-		assert(!(!((State == StateType.Created))));  // Consulta 0
+		assert(!(!(((State == StateType.Created)))));  // Consulta 0
 	}
 
 	bool consultado = false;

@@ -2,26 +2,28 @@
 Ruta archivo contrato: contratos/azure/corregidos/RoomThermostat.sol
 Ruta archivos salidas: resultados/azure/corregidos/RoomThermostat_optimizando_bmc
 
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Utilizar estados predefinidos: no
 Precondiciones externas: precondiciones/azure/RoomThermostat.json
   StartThermostat: State == StateType.Created
   SetTargetTemperature: State == StateType.InUse
   SetMode: State == StateType.InUse
 
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
 Funciónes encontradas:
  Función: StartThermostat()
- Precondición: (State == StateType.Created)
+ Precondición: ((State == StateType.Created))
 
  Función: SetTargetTemperature(int targetTemperature)
- Precondición: (State == StateType.InUse)
+ Precondición: ((State == StateType.InUse))
 
  Función: SetMode(ModeEnum mode)
- Precondición: (State == StateType.InUse)
+ Precondición: ((State == StateType.InUse))
 
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -29,24 +31,24 @@ Explorando desde (init)
       BMC: (3 consultas)
         (init) ---_constructor_--> (StartThermostat habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07291412353515625
+      Tiempo consultando: 0.08053326606750488
    SetTargetTemperature siempre deshabilitada
    SetMode siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05836987495422363
+      Tiempo consultando: 0.06183505058288574
    StartThermostat siempre habilitada
 Buscando estados inalcanzables
       BMC: (1 consultas)
         (⊤) -----> (StartThermostat())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.059072017669677734
+      Tiempo consultando: 0.06387090682983398
  Consultando transiciones
       BMC: (1 consultas)
         (init) ---_constructor_--> (StartThermostat())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08311295509338379
+      Tiempo consultando: 0.06641697883605957
 
 Explorando desde (StartThermostat())
  Explorando mediante ---StartThermostat-->
@@ -55,24 +57,24 @@ Explorando desde (StartThermostat())
         (StartThermostat()) ---StartThermostat--> (SetTargetTemperature habilitada)
         (StartThermostat()) ---StartThermostat--> (SetMode habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06832218170166016
+      Tiempo consultando: 0.07851910591125488
    StartThermostat siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06164097785949707
+      Tiempo consultando: 0.08905696868896484
    SetTargetTemperature siempre habilitada
    SetMode siempre habilitada
 Buscando estados inalcanzables
       BMC: (1 consultas)
         (⊤) -----> (SetMode(mode)-SetTargetTemperature(targetTemperature))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.058512210845947266
+      Tiempo consultando: 0.0559992790222168
  Consultando transiciones
       BMC: (1 consultas)
         (StartThermostat()) ---StartThermostat--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06214189529418945
+      Tiempo consultando: 0.0657491683959961
 
 Explorando desde (SetMode(mode)-SetTargetTemperature(targetTemperature))
  Explorando mediante ---SetTargetTemperature-->
@@ -81,12 +83,12 @@ Explorando desde (SetMode(mode)-SetTargetTemperature(targetTemperature))
         (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetTargetTemperature habilitada)
         (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07041788101196289
+      Tiempo consultando: 0.0781559944152832
    StartThermostat siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06325197219848633
+      Tiempo consultando: 0.06981229782104492
    SetTargetTemperature siempre habilitada
    SetMode siempre habilitada
 Buscando estados inalcanzables
@@ -96,12 +98,12 @@ Buscando estados inalcanzables
         (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetTargetTemperature habilitada)
         (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0736551284790039
+      Tiempo consultando: 0.08164191246032715
    StartThermostat siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06189393997192383
+      Tiempo consultando: 0.06556487083435059
    SetTargetTemperature siempre habilitada
    SetMode siempre habilitada
 Buscando estados inalcanzables
@@ -110,8 +112,8 @@ Buscando estados inalcanzables
         (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
         (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06789207458496094
+      Tiempo consultando: 0.08097386360168457
 
 
-Tiempo (segundos): 0.8705930709838867
+Tiempo (segundos): 0.9482848644256592
 Digrafo guardado en resultados/azure/corregidos/RoomThermostat_optimizando_bmc/abstraccion.dot[.pdf]

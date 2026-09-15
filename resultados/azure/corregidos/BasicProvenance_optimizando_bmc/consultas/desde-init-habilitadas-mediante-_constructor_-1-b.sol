@@ -20,7 +20,7 @@ contract BasicProvenance {
         State = StateType.Created;
     }
 
-    function TransferResponsibility(address newCounterparty) public
+    function TransferResponsibility(address newCounterparty) fue_construido  public
     {
         if (Counterparty != msg.sender)
         {
@@ -36,7 +36,7 @@ contract BasicProvenance {
         Counterparty = newCounterparty;
     }
 
-    function Complete() public
+    function Complete() fue_construido  public
     {
         if (SupplyChainOwner != msg.sender)
         {
@@ -52,11 +52,11 @@ contract BasicProvenance {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address supplyChainOwner, address supplyChainObserver) consulta public {
+	function consulta_0(address supplyChainOwner, address supplyChainObserver, address newCounterparty) consulta public {
 		// (init) ---_constructor_--> (TransferResponsibility deshabilitada)
 		require(!construido);
 		_constructor_(supplyChainOwner, supplyChainObserver);
-		assert(!(!((State != StateType.Completed))));  // Consulta 0
+		assert(!(!(((State != StateType.Completed)))));  // Consulta 0
 	}
 
 	bool consultado = false;

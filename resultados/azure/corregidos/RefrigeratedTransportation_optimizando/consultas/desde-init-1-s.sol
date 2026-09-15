@@ -41,7 +41,7 @@ contract RefrigeratedTransportation {
         ComplianceDetail = ComplianceDetailEnum.NA;
     }
 
-    function IngestTelemetry(int humidity, int temperature, int timestamp) public
+    function IngestTelemetry(int humidity, int temperature, int timestamp) fue_construido  public
     {
         if (Device != msg.sender)
         {
@@ -71,7 +71,7 @@ contract RefrigeratedTransportation {
         }
     }
 
-    function TransferResponsibility(address newCounterparty) public
+    function TransferResponsibility(address newCounterparty) fue_construido  public
     {
         if ( InitiatingCounterparty != msg.sender && Counterparty != msg.sender )
         {
@@ -93,7 +93,7 @@ contract RefrigeratedTransportation {
 
     }
 
-    function Complete() public
+    function Complete() fue_construido  public
     {
         if (Owner != msg.sender && SupplyChainOwner != msg.sender)
         {
@@ -109,11 +109,11 @@ contract RefrigeratedTransportation {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature) consulta public {
+	function consulta_0(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature, int humidity, int temperature, int timestamp, address newCounterparty) consulta public {
 		// (init) ---_constructor_--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
 		require(!construido);
 		_constructor_(device, supplyChainOwner, supplyChainObserver, minHumidity, maxHumidity, minTemperature, maxTemperature);
-		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance)) && ((State != StateType.Completed && State != StateType.OutOfCompliance)) && (!((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));  // Consulta 0
+		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))))));  // Consulta 0
 	}
 
 	bool consultado = false;

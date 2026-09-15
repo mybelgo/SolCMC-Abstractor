@@ -18,7 +18,7 @@ contract RoomThermostat {
         State = StateType.Created;
     }
 
-    function StartThermostat() public
+    function StartThermostat() fue_construido  public
     {
         if (Installer != msg.sender)
         {
@@ -28,7 +28,7 @@ contract RoomThermostat {
         State = StateType.InUse;
     }
 
-    function SetTargetTemperature(int targetTemperature) public
+    function SetTargetTemperature(int targetTemperature) fue_construido  public
     {
         if (User != msg.sender)
         {
@@ -37,7 +37,7 @@ contract RoomThermostat {
         TargetTemperature = targetTemperature;
     }
 
-    function SetMode(ModeEnum mode) public
+    function SetMode(ModeEnum mode) fue_construido  public
     {
         if (User != msg.sender)
         {
@@ -54,21 +54,21 @@ contract RoomThermostat {
 		// (init) ---_constructor_--> (StartThermostat habilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);
-		assert(!((State == StateType.Created)));  // Consulta 0
+		assert(!(((State == StateType.Created))));  // Consulta 0
 	}
 
-	function consulta_1(address thermostatInstaller, address thermostatUser) consulta public {
+	function consulta_1(address thermostatInstaller, address thermostatUser, int targetTemperature) consulta public {
 		// (init) ---_constructor_--> (SetTargetTemperature habilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);
-		assert(!((State == StateType.InUse)));  // Consulta 1
+		assert(!(((State == StateType.InUse))));  // Consulta 1
 	}
 
-	function consulta_2(address thermostatInstaller, address thermostatUser) consulta public {
+	function consulta_2(address thermostatInstaller, address thermostatUser, ModeEnum mode) consulta public {
 		// (init) ---_constructor_--> (SetMode habilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);
-		assert(!((State == StateType.InUse)));  // Consulta 2
+		assert(!(((State == StateType.InUse))));  // Consulta 2
 	}
 
 	bool consultado = false;

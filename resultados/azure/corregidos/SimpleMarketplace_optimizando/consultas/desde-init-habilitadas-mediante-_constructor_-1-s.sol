@@ -19,7 +19,7 @@ contract SimpleMarketplace {
         State = StateType.ItemAvailable;
     }
 
-    function MakeOffer(int offerPrice) public
+    function MakeOffer(int offerPrice) fue_construido  public
     {
         if (offerPrice == 0)
         {
@@ -36,7 +36,7 @@ contract SimpleMarketplace {
         State = StateType.OfferPlaced;
     }
 
-    function Reject() public
+    function Reject() fue_construido  public
     {
         if (InstanceOwner != msg.sender)
         {
@@ -47,7 +47,7 @@ contract SimpleMarketplace {
         State = StateType.ItemAvailable;
     }
 
-    function AcceptOffer() public
+    function AcceptOffer() fue_construido  public
     {
         if ( msg.sender != InstanceOwner )
         {
@@ -61,11 +61,11 @@ contract SimpleMarketplace {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(int price) consulta public {
+	function consulta_0(int price, int offerPrice) consulta public {
 		// (init) ---_constructor_--> (MakeOffer deshabilitada)
 		require(!construido);
 		_constructor_(price);
-		assert(!(!((State == StateType.ItemAvailable))));  // Consulta 0
+		assert(!(!(((State == StateType.ItemAvailable)))));  // Consulta 0
 	}
 
 	bool consultado = false;
