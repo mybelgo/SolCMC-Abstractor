@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/DigitalLocker_fixed.sol
+
 contract DigitalLocker {
     enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
     address Owner;
@@ -41,7 +43,7 @@ contract DigitalLocker {
         State = StateType.DocumentReview;
     }
 
-    function RejectApplication(uint rejectionReason) fue_construido  public
+    function RejectApplication(uint rejectionReason) fue_construido  internal
     {
         if (BankAgent != msg.sender)
         {
@@ -186,11 +188,11 @@ contract DigitalLocker {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address bankAgent, uint rejectionReason, address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier, uint imageCode) consulta public {
-		// (init) ---_constructor_--> (BeginReviewProcess()-RejectApplication(rejectionReason))
+	function consulta_0(address bankAgent, address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier, uint imageCode) consulta public {
+		// (init) ---_constructor_--> (BeginReviewProcess())
 		require(!construido);
 		_constructor_(bankAgent);
-		assert(!((((State == StateType.Requested))) && (((true))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated)))) && (!(((State == StateType.DocumentReview))))));  // Consulta 0
+		assert(!((((State == StateType.Requested))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated)))) && (!(((State == StateType.DocumentReview))))));  // Consulta 0
 	}
 
 	bool consultado = false;

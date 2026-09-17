@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/DigitalLocker_fixed.sol
+
 contract DigitalLocker {
     enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
     address Owner;
@@ -41,7 +43,7 @@ contract DigitalLocker {
         State = StateType.DocumentReview;
     }
 
-    function RejectApplication(uint rejectionReason) fue_construido  public
+    function RejectApplication(uint rejectionReason) fue_construido  internal
     {
         if (BankAgent != msg.sender)
         {
@@ -191,13 +193,6 @@ contract DigitalLocker {
 		require(!construido);
 		_constructor_(bankAgent);
 		assert(!(!(((State == StateType.Requested)))));  // Consulta 0
-	}
-
-	function consulta_1(address bankAgent, uint rejectionReason) consulta public {
-		// (init) ---_constructor_--> (RejectApplication deshabilitada)
-		require(!construido);
-		_constructor_(bankAgent);
-		assert(!(!(((true)))));  // Consulta 1
 	}
 
 	bool consultado = false;

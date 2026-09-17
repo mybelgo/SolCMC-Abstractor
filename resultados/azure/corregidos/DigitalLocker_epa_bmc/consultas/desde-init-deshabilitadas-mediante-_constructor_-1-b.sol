@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/DigitalLocker_fixed.sol
+
 contract DigitalLocker {
     enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
     address Owner;
@@ -41,7 +43,7 @@ contract DigitalLocker {
         State = StateType.DocumentReview;
     }
 
-    function RejectApplication(uint rejectionReason) fue_construido  public
+    function RejectApplication(uint rejectionReason) fue_construido  internal
     {
         if (BankAgent != msg.sender)
         {
@@ -193,67 +195,60 @@ contract DigitalLocker {
 		assert(!(((State == StateType.Requested))));  // Consulta 0
 	}
 
-	function consulta_1(address bankAgent, uint rejectionReason) consulta public {
-		// (init) ---_constructor_--> (RejectApplication habilitada)
-		require(!construido);
-		_constructor_(bankAgent);
-		assert(!(((true))));  // Consulta 1
-	}
-
-	function consulta_2(address bankAgent, uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_1(address bankAgent, uint lockerIdentifier, uint imageCode) consulta public {
 		// (init) ---_constructor_--> (UploadDocuments habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
-		assert(!(((State == StateType.DocumentReview))));  // Consulta 2
+		assert(!(((State == StateType.DocumentReview))));  // Consulta 1
 	}
 
-	function consulta_3(address bankAgent, address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+	function consulta_2(address bankAgent, address thirdPartyRequestor, uint expirationTimestamp) consulta public {
 		// (init) ---_constructor_--> (ShareWithThirdParty habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
-		assert(!(((State == StateType.AvailableToShare))));  // Consulta 3
+		assert(!(((State == StateType.AvailableToShare))));  // Consulta 2
+	}
+
+	function consulta_3(address bankAgent) consulta public {
+		// (init) ---_constructor_--> (AcceptSharingRequest habilitada)
+		require(!construido);
+		_constructor_(bankAgent);
+		assert(!(((State == StateType.SharingRequestPending))));  // Consulta 3
 	}
 
 	function consulta_4(address bankAgent) consulta public {
-		// (init) ---_constructor_--> (AcceptSharingRequest habilitada)
+		// (init) ---_constructor_--> (RejectSharingRequest habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
 		assert(!(((State == StateType.SharingRequestPending))));  // Consulta 4
 	}
 
 	function consulta_5(address bankAgent) consulta public {
-		// (init) ---_constructor_--> (RejectSharingRequest habilitada)
-		require(!construido);
-		_constructor_(bankAgent);
-		assert(!(((State == StateType.SharingRequestPending))));  // Consulta 5
-	}
-
-	function consulta_6(address bankAgent) consulta public {
 		// (init) ---_constructor_--> (RequestLockerAccess habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
-		assert(!(((State == StateType.AvailableToShare))));  // Consulta 6
+		assert(!(((State == StateType.AvailableToShare))));  // Consulta 5
+	}
+
+	function consulta_6(address bankAgent) consulta public {
+		// (init) ---_constructor_--> (ReleaseLockerAccess habilitada)
+		require(!construido);
+		_constructor_(bankAgent);
+		assert(!(((State == StateType.SharingWithThirdParty))));  // Consulta 6
 	}
 
 	function consulta_7(address bankAgent) consulta public {
-		// (init) ---_constructor_--> (ReleaseLockerAccess habilitada)
+		// (init) ---_constructor_--> (RevokeAccessFromThirdParty habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
 		assert(!(((State == StateType.SharingWithThirdParty))));  // Consulta 7
 	}
 
 	function consulta_8(address bankAgent) consulta public {
-		// (init) ---_constructor_--> (RevokeAccessFromThirdParty habilitada)
-		require(!construido);
-		_constructor_(bankAgent);
-		assert(!(((State == StateType.SharingWithThirdParty))));  // Consulta 8
-	}
-
-	function consulta_9(address bankAgent) consulta public {
 		// (init) ---_constructor_--> (Terminate habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
-		assert(!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))));  // Consulta 9
+		assert(!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))));  // Consulta 8
 	}
 
 	bool consultado = false;
