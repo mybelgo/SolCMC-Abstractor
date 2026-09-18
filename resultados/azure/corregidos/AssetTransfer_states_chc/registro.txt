@@ -33,15 +33,6 @@ Ruta estados predefinidos: estados-predefinidos/azure/AssetTransfer.json
  Estado: Terminated
    Condición: State == StateType.Terminated
 
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
-  Verificar estados completos: sí
-  Verificar estados disjuntos: sí
 Precondiciones externas: precondiciones/azure/AssetTransfer.json
   Terminate: State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted
   Modify: State == StateType.Active
@@ -54,46 +45,57 @@ Precondiciones externas: precondiciones/azure/AssetTransfer.json
   MarkAppraised: State == StateType.PendingInspection || State == StateType.Inspected
   MarkInspected: State == StateType.PendingInspection || State == StateType.Appraised
 
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
 Funciónes encontradas:
  Función: Terminate()
- Precondición: (State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted)
+ Precondición: ((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))
 
  Función: Modify(uint256 price)
- Precondición: (State == StateType.Active)
+ Precondición: ((State == StateType.Active))
 
  Función: MakeOffer(address inspector, address appraiser, uint256 offerPrice)
- Precondición: (State == StateType.Active)
+ Precondición: ((State == StateType.Active))
 
  Función: AcceptOffer()
- Precondición: (State == StateType.OfferPlaced)
+ Precondición: ((State == StateType.OfferPlaced))
 
  Función: Reject()
- Precondición: (State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)
+ Precondición: ((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted))
 
  Función: Accept()
- Precondición: (State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)
+ Precondición: ((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))
 
  Función: ModifyOffer(uint256 offerPrice)
- Precondición: (State == StateType.OfferPlaced)
+ Precondición: ((State == StateType.OfferPlaced))
 
  Función: RescindOffer()
- Precondición: (State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)
+ Precondición: ((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))
 
  Función: MarkAppraised()
- Precondición: (State == StateType.PendingInspection || State == StateType.Inspected)
+ Precondición: ((State == StateType.PendingInspection || State == StateType.Inspected))
 
  Función: MarkInspected()
- Precondición: (State == StateType.PendingInspection || State == StateType.Appraised)
+ Precondición: ((State == StateType.PendingInspection || State == StateType.Appraised))
 
 Verificando estados completos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.36768579483032227
+      Tiempo consultando: 0.40348196029663086
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3720057010650635
+      Tiempo consultando: 0.3779749870300293
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -101,7 +103,7 @@ Explorando desde (init)
       CHC SMT: (10 consultas)
         (init) ---_constructor_--> (Active)
         (1 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.3944520950317383
+      Tiempo consultando: 2.826894760131836
 
 Explorando desde (Active)
  Buscando funciones impedidas
@@ -110,7 +112,7 @@ Explorando desde (Active)
         (Active) -----> (Modify habilitada)
         (Active) -----> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8190200328826904
+      Tiempo consultando: 2.845590114593506
   AcceptOffer no puede ser invocada
   Reject no puede ser invocada
   Accept no puede ser invocada
@@ -127,13 +129,13 @@ Explorando desde (Active)
         (Active) ---Modify--> (Active)
         (Active) ---MakeOffer--> (OfferPlaced)
         (3 confirmadas, 27 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.82361388206482
+      Tiempo consultando: 13.813044786453247
 
 Explorando desde (Terminated)
  Buscando funciones impedidas
       CHC SMT: (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7452878952026367
+      Tiempo consultando: 1.9133920669555664
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -151,11 +153,11 @@ Explorando desde (OfferPlaced)
       CHC SMT: (10 consultas)
         (OfferPlaced) -----> (Terminate habilitada)
         (OfferPlaced) -----> (AcceptOffer habilitada)
-        (OfferPlaced) -----> (Reject habilitada)
+        (OfferPlaced) ---[¿?]--> (Reject habilitada)
         (OfferPlaced) -----> (ModifyOffer habilitada)
-        (OfferPlaced) -----> (RescindOffer habilitada)
-        (5 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 577.2689030170441
+        (OfferPlaced) ---[¿?]--> (RescindOffer habilitada)
+        (3 confirmadas, 5 descartadas, 2 sin decidir)
+      Tiempo consultando: 761.0733649730682
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   Accept no puede ser invocada
@@ -168,24 +170,24 @@ Explorando desde (OfferPlaced)
  Explorando mediante ---RescindOffer-->
  Consultando transiciones
       CHC SMT: (50 consultas)
-        (OfferPlaced) ---Terminate--> (Terminated)
+        (OfferPlaced) ---Terminate[¿?]--> (Terminated)
         (OfferPlaced) ---AcceptOffer[¿?]--> (PendingInspection)
         (OfferPlaced) ---Reject[¿?]--> (Active)
-        (OfferPlaced) ---ModifyOffer[¿?]--> (OfferPlaced)
+        (OfferPlaced) ---ModifyOffer--> (OfferPlaced)
         (OfferPlaced) ---RescindOffer[¿?]--> (Active)
         (1 confirmadas, 45 descartadas, 4 sin decidir)
-      Tiempo consultando: 968.3252260684967
+      Tiempo consultando: 972.6776471138
 
 Explorando desde (PendingInspection)
  Buscando funciones impedidas
       CHC SMT: (10 consultas)
         (PendingInspection) -----> (Terminate habilitada)
-        (PendingInspection) -----> (Reject habilitada)
+        (PendingInspection) ---[¿?]--> (Reject habilitada)
         (PendingInspection) -----> (RescindOffer habilitada)
         (PendingInspection) -----> (MarkAppraised habilitada)
         (PendingInspection) -----> (MarkInspected habilitada)
-        (5 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 386.02914786338806
+        (4 confirmadas, 5 descartadas, 1 sin decidir)
+      Tiempo consultando: 667.5749068260193
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -204,7 +206,7 @@ Explorando desde (PendingInspection)
         (PendingInspection) ---MarkAppraised[¿?]--> (Appraised)
         (PendingInspection) ---MarkInspected[¿?]--> (Inspected)
         (0 confirmadas, 45 descartadas, 5 sin decidir)
-      Tiempo consultando: 925.0834062099457
+      Tiempo consultando: 926.0345590114594
 
 Explorando desde (Appraised)
  Buscando funciones impedidas
@@ -212,9 +214,9 @@ Explorando desde (Appraised)
         (Appraised) ---[¿?]--> (Terminate habilitada)
         (Appraised) -----> (Reject habilitada)
         (Appraised) -----> (RescindOffer habilitada)
-        (Appraised) -----> (MarkInspected habilitada)
-        (3 confirmadas, 6 descartadas, 1 sin decidir)
-      Tiempo consultando: 444.756236076355
+        (Appraised) ---[¿?]--> (MarkInspected habilitada)
+        (2 confirmadas, 6 descartadas, 2 sin decidir)
+      Tiempo consultando: 558.8646619319916
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -232,17 +234,17 @@ Explorando desde (Appraised)
         (Appraised) ---RescindOffer[¿?]--> (Active)
         (Appraised) ---MarkInspected[¿?]--> (NotionalAcceptance)
         (0 confirmadas, 36 descartadas, 4 sin decidir)
-      Tiempo consultando: 736.31582903862
+      Tiempo consultando: 736.8688378334045
 
 Explorando desde (Inspected)
  Buscando funciones impedidas
       CHC SMT: (10 consultas)
-        (Inspected) ---[¿?]--> (Terminate habilitada)
-        (Inspected) -----> (Reject habilitada)
+        (Inspected) -----> (Terminate habilitada)
+        (Inspected) ---[¿?]--> (Reject habilitada)
         (Inspected) -----> (RescindOffer habilitada)
         (Inspected) ---[¿?]--> (MarkAppraised habilitada)
         (2 confirmadas, 6 descartadas, 2 sin decidir)
-      Tiempo consultando: 566.2422981262207
+      Tiempo consultando: 712.329018831253
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -260,7 +262,7 @@ Explorando desde (Inspected)
         (Inspected) ---RescindOffer[¿?]--> (Active)
         (Inspected) ---MarkAppraised[¿?]--> (NotionalAcceptance)
         (0 confirmadas, 36 descartadas, 4 sin decidir)
-      Tiempo consultando: 736.1448431015015
+      Tiempo consultando: 737.1380999088287
 
 Explorando desde (NotionalAcceptance)
  Buscando funciones impedidas
@@ -270,7 +272,7 @@ Explorando desde (NotionalAcceptance)
         (NotionalAcceptance) ---[¿?]--> (Accept habilitada)
         (NotionalAcceptance) -----> (RescindOffer habilitada)
         (3 confirmadas, 6 descartadas, 1 sin decidir)
-      Tiempo consultando: 560.1144359111786
+      Tiempo consultando: 563.9118411540985
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -290,7 +292,7 @@ Explorando desde (NotionalAcceptance)
         (NotionalAcceptance) ---Accept[¿?]--> (SellerAccepted)
         (NotionalAcceptance) ---RescindOffer[¿?]--> (Active)
         (0 confirmadas, 34 descartadas, 6 sin decidir)
-      Tiempo consultando: 1096.6581208705902
+      Tiempo consultando: 1097.001275062561
 
 Explorando desde (BuyerAccepted)
  Buscando funciones impedidas
@@ -299,7 +301,7 @@ Explorando desde (BuyerAccepted)
         (BuyerAccepted) ---[¿?]--> (Reject habilitada)
         (BuyerAccepted) ---[¿?]--> (Accept habilitada)
         (0 confirmadas, 7 descartadas, 3 sin decidir)
-      Tiempo consultando: 542.2590157985687
+      Tiempo consultando: 542.2610433101654
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -317,15 +319,15 @@ Explorando desde (BuyerAccepted)
         (BuyerAccepted) ---Accept[¿?]--> (BuyerAccepted)
         (BuyerAccepted) ---Accept[¿?]--> (Accepted)
         (0 confirmadas, 26 descartadas, 4 sin decidir)
-      Tiempo consultando: 730.5589969158173
+      Tiempo consultando: 730.7114181518555
 
 Explorando desde (SellerAccepted)
  Buscando funciones impedidas
       CHC SMT: (10 consultas)
-        (SellerAccepted) -----> (Accept habilitada)
+        (SellerAccepted) ---[¿?]--> (Accept habilitada)
         (SellerAccepted) ---[¿?]--> (RescindOffer habilitada)
-        (1 confirmadas, 8 descartadas, 1 sin decidir)
-      Tiempo consultando: 382.60064697265625
+        (0 confirmadas, 8 descartadas, 2 sin decidir)
+      Tiempo consultando: 362.2088339328766
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -342,13 +344,13 @@ Explorando desde (SellerAccepted)
         (SellerAccepted) ---Accept[¿?]--> (Accepted)
         (SellerAccepted) ---RescindOffer[¿?]--> (Active)
         (0 confirmadas, 17 descartadas, 3 sin decidir)
-      Tiempo consultando: 546.0037641525269
+      Tiempo consultando: 546.050528049469
 
 Explorando desde (Accepted)
  Buscando funciones impedidas
       CHC SMT: (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7727501392364502
+      Tiempo consultando: 1.9187099933624268
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -362,5 +364,5 @@ Explorando desde (Accepted)
  Consultando transiciones
 
 
-Tiempo (segundos): 9222.690238952637
+Tiempo (segundos): 9938.839677810669
 Digrafo guardado en resultados/azure/corregidos/AssetTransfer_states_chc/abstraccion.dot[.pdf]

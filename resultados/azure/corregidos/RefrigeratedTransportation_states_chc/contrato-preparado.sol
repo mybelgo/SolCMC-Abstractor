@@ -41,7 +41,7 @@ contract RefrigeratedTransportation {
         ComplianceDetail = ComplianceDetailEnum.NA;
     }
 
-    function IngestTelemetry(int humidity, int temperature, int timestamp) public
+    function IngestTelemetry(int humidity, int temperature, int timestamp) fue_construido  public
     {
         if (Device != msg.sender)
         {
@@ -71,7 +71,7 @@ contract RefrigeratedTransportation {
         }
     }
 
-    function TransferResponsibility(address newCounterparty) public
+    function TransferResponsibility(address newCounterparty) fue_construido  public
     {
         if ( InitiatingCounterparty != msg.sender && Counterparty != msg.sender )
         {
@@ -93,7 +93,7 @@ contract RefrigeratedTransportation {
 
     }
 
-    function Complete() public
+    function Complete() fue_construido  public
     {
         if (Owner != msg.sender && SupplyChainOwner != msg.sender)
         {

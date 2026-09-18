@@ -18,7 +18,7 @@ contract RoomThermostat {
         State = StateType.Created;
     }
 
-    function StartThermostat() public
+    function StartThermostat() fue_construido  public
     {
         if (Installer != msg.sender)
         {
@@ -28,7 +28,7 @@ contract RoomThermostat {
         State = StateType.InUse;
     }
 
-    function SetTargetTemperature(int targetTemperature) public
+    function SetTargetTemperature(int targetTemperature) fue_construido  public
     {
         if (User != msg.sender)
         {
@@ -37,7 +37,7 @@ contract RoomThermostat {
         TargetTemperature = targetTemperature;
     }
 
-    function SetMode(ModeEnum mode) public
+    function SetMode(ModeEnum mode) fue_construido  public
     {
         if (User != msg.sender)
         {
@@ -53,19 +53,19 @@ contract RoomThermostat {
 	function consulta_0() consulta public {
 		// (Created) -----> (StartThermostat habilitada)
 		require(State == StateType.Created);
-		assert(!((State == StateType.Created)));  // Consulta 0
+		assert(!(((State == StateType.Created))));  // Consulta 0
 	}
 
-	function consulta_1() consulta public {
+	function consulta_1(int targetTemperature) consulta public {
 		// (Created) -----> (SetTargetTemperature habilitada)
 		require(State == StateType.Created);
-		assert(!((State == StateType.InUse)));  // Consulta 1
+		assert(!(((State == StateType.InUse))));  // Consulta 1
 	}
 
-	function consulta_2() consulta public {
+	function consulta_2(ModeEnum mode) consulta public {
 		// (Created) -----> (SetMode habilitada)
 		require(State == StateType.Created);
-		assert(!((State == StateType.InUse)));  // Consulta 2
+		assert(!(((State == StateType.InUse))));  // Consulta 2
 	}
 
 	bool consultado = false;

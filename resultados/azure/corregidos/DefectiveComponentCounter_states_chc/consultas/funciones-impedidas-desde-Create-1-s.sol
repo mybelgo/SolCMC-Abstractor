@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/DefectiveComponentCounter_fixed.sol
+
 contract DefectiveComponentCounter {
 
      //Set of States
@@ -19,9 +21,15 @@ contract DefectiveComponentCounter {
     }
 
     // call this function to send a request
-    function ComputeTotal() public
+    function ComputeTotal() fue_construido  public
     {
         if (Manufacturer != msg.sender)
+        {
+            revert();
+        }
+
+        //FIX: Add precondition
+        if (State == StateType.ComputeTotal)
         {
             revert();
         }
@@ -36,9 +44,10 @@ contract DefectiveComponentCounter {
     }
 
     // add the required getter function for array DefectiveComponentsCount
-    function GetDefectiveComponentsCount() public returns (int[12] memory) {
+    function GetDefectiveComponentsCount() fue_construido  internal view returns (int[12] memory) {
         return DefectiveComponentsCount;
     }
+
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
@@ -47,13 +56,7 @@ contract DefectiveComponentCounter {
 	function consulta_0() consulta public {
 		// (Create) -----> (ComputeTotal habilitada)
 		require(State == StateType.Create);
-		assert(!((State != StateType.ComputeTotal)));  // Consulta 0
-	}
-
-	function consulta_1() consulta public {
-		// (Create) -----> (GetDefectiveComponentsCount habilitada)
-		require(State == StateType.Create);
-		assert(!(true || true));  // Consulta 1
+		assert(!(((State != StateType.ComputeTotal))));  // Consulta 0
 	}
 
 	bool consultado = false;

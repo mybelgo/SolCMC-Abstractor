@@ -16,7 +16,7 @@ contract AssetTransfer {
         State = StateType.Active;
     }
 
-    function Terminate() public
+    function Terminate() fue_construido  public
     {
         if (InstanceOwner != msg.sender)
         {
@@ -26,7 +26,7 @@ contract AssetTransfer {
         State = StateType.Terminated;
     }
 
-    function Modify(uint256 price) public
+    function Modify(uint256 price) fue_construido  public
     {
         if (InstanceOwner != msg.sender)
         {
@@ -36,7 +36,7 @@ contract AssetTransfer {
         AskingPrice = price;
     }
 
-    function MakeOffer(address inspector, address appraiser, uint256 offerPrice) public
+    function MakeOffer(address inspector, address appraiser, uint256 offerPrice) fue_construido  public
     {
         if (inspector == address(0x0) || appraiser == address(0x0) || offerPrice == 0)
         {
@@ -55,7 +55,7 @@ contract AssetTransfer {
         State = StateType.OfferPlaced;
     }
 
-    function AcceptOffer() public
+    function AcceptOffer() fue_construido  public
     {
         if (InstanceOwner != msg.sender)
         {
@@ -65,7 +65,7 @@ contract AssetTransfer {
         State = StateType.PendingInspection;
     }
 
-    function Reject() public
+    function Reject() fue_construido  public
     {
         if (InstanceOwner != msg.sender)
         {
@@ -76,7 +76,7 @@ contract AssetTransfer {
         State = StateType.Active;
     }
 
-    function Accept() public
+    function Accept() fue_construido  public
     {
         if (msg.sender != InstanceBuyer && msg.sender != InstanceOwner)
         {
@@ -121,7 +121,7 @@ contract AssetTransfer {
         }
     }
 
-    function ModifyOffer(uint256 offerPrice) public
+    function ModifyOffer(uint256 offerPrice) fue_construido  public
     {
         if (InstanceBuyer != msg.sender || offerPrice == 0)
         {
@@ -131,7 +131,7 @@ contract AssetTransfer {
         OfferPrice = offerPrice;
     }
 
-    function RescindOffer() public
+    function RescindOffer() fue_construido  public
     {
         if (InstanceBuyer != msg.sender)
         {
@@ -143,7 +143,7 @@ contract AssetTransfer {
         State = StateType.Active;
     }
 
-    function MarkAppraised() public
+    function MarkAppraised() fue_construido  public
     {
         if (InstanceAppraiser != msg.sender)
         {
@@ -160,7 +160,7 @@ contract AssetTransfer {
         }
     }
 
-    function MarkInspected() public
+    function MarkInspected() fue_construido  public
     {
         if (InstanceInspector != msg.sender)
         {

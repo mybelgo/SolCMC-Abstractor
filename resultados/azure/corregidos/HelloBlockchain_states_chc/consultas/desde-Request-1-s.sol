@@ -19,7 +19,7 @@ contract HelloBlockchain {
     }
 
     // call this function to send a request
-    function SendRequest(uint requestMessageCode) public
+    function SendRequest(uint requestMessageCode) fue_construido  public
     {
         if (Requestor != msg.sender)
         {
@@ -31,7 +31,7 @@ contract HelloBlockchain {
     }
 
     // call this function to send a response
-    function SendResponse(uint responseMessageCode) public
+    function SendResponse(uint responseMessageCode) fue_construido  public
     {
         Responder = msg.sender;
 

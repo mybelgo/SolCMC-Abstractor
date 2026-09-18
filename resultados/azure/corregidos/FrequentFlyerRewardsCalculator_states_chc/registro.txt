@@ -9,33 +9,33 @@ Ruta estados predefinidos: estados-predefinidos/azure/FrequentFlyerRewardsCalcul
  Estado: MilesAdded
    Condición: State == StateType.MilesAdded
 
+Precondiciones externas: precondiciones/azure/FrequentFlyerRewardsCalculator.json
+  AddMiles: true
+
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
-Precondiciones externas: precondiciones/azure/FrequentFlyerRewardsCalculator.json
 
 Funciónes encontradas:
  Función: AddMiles(int[] memory miles)
- Precondición: true || true
-
- Función: ComputeTotalRewards()
- Precondición: true || true
+ Precondición: ((true))
 
 Verificando estados completos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13727211952209473
+      Tiempo consultando: 0.13135004043579102
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13292503356933594
+      Tiempo consultando: 0.13930583000183105
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -43,40 +43,34 @@ Explorando desde (init)
       CHC SMT: (2 consultas)
         (init) ---_constructor_--> (SetFlyerAndReward)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3817110061645508
+      Tiempo consultando: 0.4015021324157715
 
 Explorando desde (SetFlyerAndReward)
  Buscando funciones impedidas
-      CHC SMT: (2 consultas)
+      CHC SMT: (1 consultas)
         (SetFlyerAndReward) -----> (AddMiles habilitada)
-        (SetFlyerAndReward) -----> (ComputeTotalRewards habilitada)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.46933984756469727
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2786109447479248
  Explorando mediante ---AddMiles-->
- Explorando mediante ---ComputeTotalRewards-->
  Consultando transiciones
-      CHC SMT: (4 consultas)
-        (SetFlyerAndReward) ---AddMiles--> (MilesAdded)
-        (SetFlyerAndReward) ---ComputeTotalRewards--> (SetFlyerAndReward)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.129612684249878
+      CHC SMT: (2 consultas)
+        (SetFlyerAndReward) ---AddMiles[¿?]--> (MilesAdded)
+        (0 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.3525700569152832
 
 Explorando desde (MilesAdded)
  Buscando funciones impedidas
-      CHC SMT: (2 consultas)
+      CHC SMT: (1 consultas)
         (MilesAdded) -----> (AddMiles habilitada)
-        (MilesAdded) -----> (ComputeTotalRewards habilitada)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2276968955993652
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8911609649658203
  Explorando mediante ---AddMiles-->
- Explorando mediante ---ComputeTotalRewards-->
  Consultando transiciones
-      CHC SMT: (4 consultas)
+      CHC SMT: (2 consultas)
         (MilesAdded) ---AddMiles--> (MilesAdded)
-        (MilesAdded) ---ComputeTotalRewards--> (MilesAdded)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.2794408798217773
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.436856985092163
 
 
-Tiempo (segundos): 5.763041973114014
+Tiempo (segundos): 3.6369500160217285
 Digrafo guardado en resultados/azure/corregidos/FrequentFlyerRewardsCalculator_states_chc/abstraccion.dot[.pdf]

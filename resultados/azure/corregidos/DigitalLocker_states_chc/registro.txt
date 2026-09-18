@@ -21,17 +21,9 @@ Ruta estados predefinidos: estados-predefinidos/azure/DigitalLocker.json
  Estado: Terminated
    Condición: State == StateType.Terminated
 
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
-  Verificar estados completos: sí
-  Verificar estados disjuntos: sí
 Precondiciones externas: precondiciones/azure/DigitalLocker.json
   BeginReviewProcess: State == StateType.Requested
+  RejectApplication: true
   UploadDocuments: State == StateType.DocumentReview
   ShareWithThirdParty: State == StateType.AvailableToShare
   AcceptSharingRequest: State == StateType.SharingRequestPending
@@ -41,46 +33,54 @@ Precondiciones externas: precondiciones/azure/DigitalLocker.json
   RevokeAccessFromThirdParty: State == StateType.SharingWithThirdParty
   Terminate: State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated
 
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
 Funciónes encontradas:
  Función: BeginReviewProcess()
- Precondición: (State == StateType.Requested)
-
- Función: RejectApplication(uint rejectionReason)
- Precondición: true || true
+ Precondición: ((State == StateType.Requested))
 
  Función: UploadDocuments(uint lockerIdentifier, uint imageCode)
- Precondición: (State == StateType.DocumentReview)
+ Precondición: ((State == StateType.DocumentReview))
 
  Función: ShareWithThirdParty(address thirdPartyRequestor, uint expirationTimestamp)
- Precondición: (State == StateType.AvailableToShare)
+ Precondición: ((State == StateType.AvailableToShare))
 
  Función: AcceptSharingRequest()
- Precondición: (State == StateType.SharingRequestPending)
+ Precondición: ((State == StateType.SharingRequestPending))
 
  Función: RejectSharingRequest()
- Precondición: (State == StateType.SharingRequestPending)
+ Precondición: ((State == StateType.SharingRequestPending))
 
  Función: RequestLockerAccess()
- Precondición: (State == StateType.AvailableToShare)
+ Precondición: ((State == StateType.AvailableToShare))
 
  Función: ReleaseLockerAccess()
- Precondición: (State == StateType.SharingWithThirdParty)
+ Precondición: ((State == StateType.SharingWithThirdParty))
 
  Función: RevokeAccessFromThirdParty()
- Precondición: (State == StateType.SharingWithThirdParty)
+ Precondición: ((State == StateType.SharingWithThirdParty))
 
  Función: Terminate()
- Precondición: (State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated)
+ Precondición: ((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))
 
 Verificando estados completos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25980067253112793
+      Tiempo consultando: 0.27104926109313965
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25376319885253906
+      Tiempo consultando: 0.27614808082580566
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -88,15 +88,14 @@ Explorando desde (init)
       CHC SMT: (6 consultas)
         (init) ---_constructor_--> (Requested)
         (1 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1813361644744873
+      Tiempo consultando: 1.2172672748565674
 
 Explorando desde (Requested)
  Buscando funciones impedidas
-      CHC SMT: (10 consultas)
+      CHC SMT: (9 consultas)
         (Requested) -----> (BeginReviewProcess habilitada)
-        (Requested) -----> (RejectApplication habilitada)
-        (2 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.1616299152374268
+        (1 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7775821685791016
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
   AcceptSharingRequest no puede ser invocada
@@ -106,21 +105,18 @@ Explorando desde (Requested)
   RevokeAccessFromThirdParty no puede ser invocada
   Terminate no puede ser invocada
  Explorando mediante ---BeginReviewProcess-->
- Explorando mediante ---RejectApplication-->
  Consultando transiciones
-      CHC SMT: (12 consultas)
+      CHC SMT: (6 consultas)
         (Requested) ---BeginReviewProcess--> (DocumentReview)
-        (Requested) ---RejectApplication--> (DocumentReview)
-        (2 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.4579520225524902
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.363001823425293
 
 Explorando desde (DocumentReview)
  Buscando funciones impedidas
-      CHC SMT: (10 consultas)
-        (DocumentReview) -----> (RejectApplication habilitada)
+      CHC SMT: (9 consultas)
         (DocumentReview) -----> (UploadDocuments habilitada)
-        (2 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.701185703277588
+        (1 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.536647081375122
   BeginReviewProcess no puede ser invocada
   ShareWithThirdParty no puede ser invocada
   AcceptSharingRequest no puede ser invocada
@@ -129,105 +125,93 @@ Explorando desde (DocumentReview)
   ReleaseLockerAccess no puede ser invocada
   RevokeAccessFromThirdParty no puede ser invocada
   Terminate no puede ser invocada
- Explorando mediante ---RejectApplication-->
  Explorando mediante ---UploadDocuments-->
  Consultando transiciones
-      CHC SMT: (12 consultas)
-        (DocumentReview) ---RejectApplication--> (DocumentReview)
+      CHC SMT: (6 consultas)
         (DocumentReview) ---UploadDocuments--> (AvailableToShare)
-        (2 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.43678903579712
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.3091418743133545
 
 Explorando desde (AvailableToShare)
  Buscando funciones impedidas
-      CHC SMT: (10 consultas)
-        (AvailableToShare) -----> (RejectApplication habilitada)
+      CHC SMT: (9 consultas)
         (AvailableToShare) -----> (ShareWithThirdParty habilitada)
         (AvailableToShare) -----> (RequestLockerAccess habilitada)
         (AvailableToShare) -----> (Terminate habilitada)
-        (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.22143006324768
+        (3 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 26.870649099349976
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   AcceptSharingRequest no puede ser invocada
   RejectSharingRequest no puede ser invocada
   ReleaseLockerAccess no puede ser invocada
   RevokeAccessFromThirdParty no puede ser invocada
- Explorando mediante ---RejectApplication-->
  Explorando mediante ---ShareWithThirdParty-->
  Explorando mediante ---RequestLockerAccess-->
  Explorando mediante ---Terminate-->
  Consultando transiciones
-      CHC SMT: (24 consultas)
-        (AvailableToShare) ---RejectApplication--> (DocumentReview)
+      CHC SMT: (18 consultas)
         (AvailableToShare) ---ShareWithThirdParty--> (SharingWithThirdParty)
         (AvailableToShare) ---RequestLockerAccess--> (SharingRequestPending)
         (AvailableToShare) ---Terminate--> (Terminated)
-        (4 confirmadas, 20 descartadas, 0 sin decidir)
-      Tiempo consultando: 389.4696388244629
+        (3 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 337.1953420639038
 
 Explorando desde (SharingWithThirdParty)
  Buscando funciones impedidas
-      CHC SMT: (10 consultas)
-        (SharingWithThirdParty) -----> (RejectApplication habilitada)
+      CHC SMT: (9 consultas)
         (SharingWithThirdParty) -----> (ReleaseLockerAccess habilitada)
         (SharingWithThirdParty) -----> (RevokeAccessFromThirdParty habilitada)
         (SharingWithThirdParty) -----> (Terminate habilitada)
-        (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.648627996444702
+        (3 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 33.94197988510132
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
   AcceptSharingRequest no puede ser invocada
   RejectSharingRequest no puede ser invocada
   RequestLockerAccess no puede ser invocada
- Explorando mediante ---RejectApplication-->
  Explorando mediante ---ReleaseLockerAccess-->
  Explorando mediante ---RevokeAccessFromThirdParty-->
  Explorando mediante ---Terminate-->
  Consultando transiciones
-      CHC SMT: (24 consultas)
-        (SharingWithThirdParty) ---RejectApplication--> (DocumentReview)
+      CHC SMT: (18 consultas)
         (SharingWithThirdParty) ---ReleaseLockerAccess--> (AvailableToShare)
         (SharingWithThirdParty) ---RevokeAccessFromThirdParty--> (AvailableToShare)
-        (SharingWithThirdParty) ---Terminate[¿?]--> (Terminated)
-        (3 confirmadas, 20 descartadas, 1 sin decidir)
-      Tiempo consultando: 646.1542840003967
+        (SharingWithThirdParty) ---Terminate--> (Terminated)
+        (3 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 386.02667903900146
 
 Explorando desde (SharingRequestPending)
  Buscando funciones impedidas
-      CHC SMT: (10 consultas)
-        (SharingRequestPending) -----> (RejectApplication habilitada)
+      CHC SMT: (9 consultas)
         (SharingRequestPending) -----> (AcceptSharingRequest habilitada)
         (SharingRequestPending) -----> (RejectSharingRequest habilitada)
         (SharingRequestPending) -----> (Terminate habilitada)
-        (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.819528341293335
+        (3 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 38.93068480491638
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
   RequestLockerAccess no puede ser invocada
   ReleaseLockerAccess no puede ser invocada
   RevokeAccessFromThirdParty no puede ser invocada
- Explorando mediante ---RejectApplication-->
  Explorando mediante ---AcceptSharingRequest-->
  Explorando mediante ---RejectSharingRequest-->
  Explorando mediante ---Terminate-->
  Consultando transiciones
-      CHC SMT: (24 consultas)
-        (SharingRequestPending) ---RejectApplication--> (DocumentReview)
+      CHC SMT: (18 consultas)
         (SharingRequestPending) ---AcceptSharingRequest--> (SharingWithThirdParty)
         (SharingRequestPending) ---RejectSharingRequest--> (AvailableToShare)
         (SharingRequestPending) ---Terminate--> (Terminated)
-        (4 confirmadas, 20 descartadas, 0 sin decidir)
-      Tiempo consultando: 444.81640696525574
+        (3 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 440.9444229602814
 
 Explorando desde (Terminated)
  Buscando funciones impedidas
-      CHC SMT: (10 consultas)
-        (Terminated) -----> (RejectApplication habilitada)
-        (1 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.074543237686157
+      CHC SMT: (9 consultas)
+        (0 confirmadas, 9 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7182767391204834
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
@@ -237,13 +221,8 @@ Explorando desde (Terminated)
   ReleaseLockerAccess no puede ser invocada
   RevokeAccessFromThirdParty no puede ser invocada
   Terminate no puede ser invocada
- Explorando mediante ---RejectApplication-->
  Consultando transiciones
-      CHC SMT: (6 consultas)
-        (Terminated) ---RejectApplication--> (DocumentReview)
-        (1 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4652130603790283
 
 
-Tiempo (segundos): 1556.1424057483673
+Tiempo (segundos): 1279.3972427845001
 Digrafo guardado en resultados/azure/corregidos/DigitalLocker_states_chc/abstraccion.dot[.pdf]

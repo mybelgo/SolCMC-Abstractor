@@ -1,3 +1,5 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/DigitalLocker_fixed.sol
+
 contract DigitalLocker {
     enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
     address Owner;
@@ -22,7 +24,7 @@ contract DigitalLocker {
         BankAgent = bankAgent;
     }
 
-    function BeginReviewProcess() public
+    function BeginReviewProcess() fue_construido  public
     {
         /* Need to update, likely with registry to confirm sender is agent
         Also need to add a function to re-assign the agent.
@@ -32,13 +34,16 @@ contract DigitalLocker {
             revert();
         }
 
+        //FIX: Add precondition
+        require(State == StateType.Requested);
+
         BankAgent = msg.sender;
 
         LockerStatus = LockerStatusEnum.Pending;
         State = StateType.DocumentReview;
     }
 
-    function RejectApplication(uint rejectionReason) internal
+    function RejectApplication(uint rejectionReason) fue_construido  internal
     {
         if (BankAgent != msg.sender)
         {
@@ -50,12 +55,16 @@ contract DigitalLocker {
         State = StateType.DocumentReview;
     }
 
-    function UploadDocuments(uint lockerIdentifier, uint imageCode) public
+    function UploadDocuments(uint lockerIdentifier, uint imageCode) fue_construido  public
     {
         if (BankAgent != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.DocumentReview);
+
 
         LockerStatus = LockerStatusEnum.Approved;
         ImageCode = imageCode;
@@ -63,12 +72,15 @@ contract DigitalLocker {
         State = StateType.AvailableToShare;
     }
 
-    function ShareWithThirdParty(address thirdPartyRequestor, uint expirationTimestamp) public
+    function ShareWithThirdParty(address thirdPartyRequestor, uint expirationTimestamp) fue_construido  public
     {
         if (Owner != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.AvailableToShare);
 
         ThirdPartyRequestor = thirdPartyRequestor;
         CurrentAuthorizedUser = ThirdPartyRequestor;
@@ -79,47 +91,60 @@ contract DigitalLocker {
         State = StateType.SharingWithThirdParty;
     }
 
-    function AcceptSharingRequest() public
+    function AcceptSharingRequest() fue_construido  public
     {
         if (Owner != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.SharingRequestPending);
 
         CurrentAuthorizedUser = ThirdPartyRequestor;
         State = StateType.SharingWithThirdParty;
     }
 
-    function RejectSharingRequest() public
+    function RejectSharingRequest() fue_construido  public
     {
         if (Owner != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.SharingRequestPending);
 
         LockerStatus = LockerStatusEnum.Available;
         CurrentAuthorizedUser = address(0);
         State = StateType.AvailableToShare;
     }
 
-    function RequestLockerAccess() public
+    function RequestLockerAccess() fue_construido  public
     {
         if (Owner == msg.sender)
         {
             revert();
         }
 
+        //FIX: Add precondition
+        require(State == StateType.AvailableToShare);
+
         ThirdPartyRequestor = msg.sender;
         HasIntendedPurpose = true;
         State = StateType.SharingRequestPending;
     }
 
-    function ReleaseLockerAccess() public
+    function ReleaseLockerAccess() fue_construido  public
     {
+
         if (CurrentAuthorizedUser != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.SharingWithThirdParty);
 
         LockerStatus = LockerStatusEnum.Available;
         ThirdPartyRequestor = address(0);
@@ -128,24 +153,32 @@ contract DigitalLocker {
         State = StateType.AvailableToShare;
     }
     
-    function RevokeAccessFromThirdParty() public
+    function RevokeAccessFromThirdParty() fue_construido  public
     {
         if (Owner != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State == StateType.SharingWithThirdParty);
 
         LockerStatus = LockerStatusEnum.Available;
         CurrentAuthorizedUser = address(0);
         State = StateType.AvailableToShare;
     }
 
-    function Terminate() public
+    function Terminate() fue_construido  public
     {
         if (Owner != msg.sender)
         {
             revert();
         }
+
+        //FIX: Add precondition
+        require(State != StateType.Requested &&
+                State != StateType.DocumentReview &&
+                State != StateType.Terminated);
 
         CurrentAuthorizedUser = address(0);
         State = StateType.Terminated;
@@ -158,61 +191,55 @@ contract DigitalLocker {
 	function consulta_0() consulta public {
 		// (SharingWithThirdParty) -----> (BeginReviewProcess habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.Requested)));  // Consulta 0
+		assert(!(((State == StateType.Requested))));  // Consulta 0
 	}
 
-	function consulta_1() consulta public {
-		// (SharingWithThirdParty) -----> (RejectApplication habilitada)
-		require(State == StateType.SharingWithThirdParty);
-		assert(!(true || true));  // Consulta 1
-	}
-
-	function consulta_2() consulta public {
+	function consulta_1(uint lockerIdentifier, uint imageCode) consulta public {
 		// (SharingWithThirdParty) -----> (UploadDocuments habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.DocumentReview)));  // Consulta 2
+		assert(!(((State == StateType.DocumentReview))));  // Consulta 1
+	}
+
+	function consulta_2(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+		// (SharingWithThirdParty) -----> (ShareWithThirdParty habilitada)
+		require(State == StateType.SharingWithThirdParty);
+		assert(!(((State == StateType.AvailableToShare))));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
-		// (SharingWithThirdParty) -----> (ShareWithThirdParty habilitada)
+		// (SharingWithThirdParty) -----> (AcceptSharingRequest habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.AvailableToShare)));  // Consulta 3
+		assert(!(((State == StateType.SharingRequestPending))));  // Consulta 3
 	}
 
 	function consulta_4() consulta public {
-		// (SharingWithThirdParty) -----> (AcceptSharingRequest habilitada)
+		// (SharingWithThirdParty) -----> (RejectSharingRequest habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.SharingRequestPending)));  // Consulta 4
+		assert(!(((State == StateType.SharingRequestPending))));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
-		// (SharingWithThirdParty) -----> (RejectSharingRequest habilitada)
+		// (SharingWithThirdParty) -----> (RequestLockerAccess habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.SharingRequestPending)));  // Consulta 5
+		assert(!(((State == StateType.AvailableToShare))));  // Consulta 5
 	}
 
 	function consulta_6() consulta public {
-		// (SharingWithThirdParty) -----> (RequestLockerAccess habilitada)
+		// (SharingWithThirdParty) -----> (ReleaseLockerAccess habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.AvailableToShare)));  // Consulta 6
+		assert(!(((State == StateType.SharingWithThirdParty))));  // Consulta 6
 	}
 
 	function consulta_7() consulta public {
-		// (SharingWithThirdParty) -----> (ReleaseLockerAccess habilitada)
+		// (SharingWithThirdParty) -----> (RevokeAccessFromThirdParty habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.SharingWithThirdParty)));  // Consulta 7
+		assert(!(((State == StateType.SharingWithThirdParty))));  // Consulta 7
 	}
 
 	function consulta_8() consulta public {
-		// (SharingWithThirdParty) -----> (RevokeAccessFromThirdParty habilitada)
-		require(State == StateType.SharingWithThirdParty);
-		assert(!((State == StateType.SharingWithThirdParty)));  // Consulta 8
-	}
-
-	function consulta_9() consulta public {
 		// (SharingWithThirdParty) -----> (Terminate habilitada)
 		require(State == StateType.SharingWithThirdParty);
-		assert(!((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated)));  // Consulta 9
+		assert(!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))));  // Consulta 8
 	}
 
 	bool consultado = false;

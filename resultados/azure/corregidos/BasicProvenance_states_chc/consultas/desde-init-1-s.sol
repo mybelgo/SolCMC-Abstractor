@@ -20,7 +20,7 @@ contract BasicProvenance {
         State = StateType.Created;
     }
 
-    function TransferResponsibility(address newCounterparty) public
+    function TransferResponsibility(address newCounterparty) fue_construido  public
     {
         if (Counterparty != msg.sender)
         {
@@ -36,7 +36,7 @@ contract BasicProvenance {
         Counterparty = newCounterparty;
     }
 
-    function Complete() public
+    function Complete() fue_construido  public
     {
         if (SupplyChainOwner != msg.sender)
         {

@@ -19,7 +19,7 @@ contract SimpleMarketplace {
         State = StateType.ItemAvailable;
     }
 
-    function MakeOffer(int offerPrice) public
+    function MakeOffer(int offerPrice) fue_construido  public
     {
         if (offerPrice == 0)
         {
@@ -36,7 +36,7 @@ contract SimpleMarketplace {
         State = StateType.OfferPlaced;
     }
 
-    function Reject() public
+    function Reject() fue_construido  public
     {
         if (InstanceOwner != msg.sender)
         {
@@ -47,7 +47,7 @@ contract SimpleMarketplace {
         State = StateType.ItemAvailable;
     }
 
-    function AcceptOffer() public
+    function AcceptOffer() fue_construido  public
     {
         if ( msg.sender != InstanceOwner )
         {

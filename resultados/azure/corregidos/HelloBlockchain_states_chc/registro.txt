@@ -9,35 +9,37 @@ Ruta estados predefinidos: estados-predefinidos/azure/HelloBlockchain.json
  Estado: Respond
    Condición: State == StateType.Respond
 
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
-Precondiciones externas: precondiciones/azure/HelloBlockchain.json
-  SendRequest: State == StateType.Respond
-  SendResponse: State == StateType.Request
 
 Funciónes encontradas:
  Función: SendRequest(uint requestMessageCode)
- Precondición: (State == StateType.Respond)
+ Precondición: ((State == StateType.Respond))
 
  Función: SendResponse(uint responseMessageCode)
- Precondición: (State == StateType.Request)
+ Precondición: ((State == StateType.Request))
 
 Verificando estados completos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10604500770568848
+      Tiempo consultando: 0.1288149356842041
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1131889820098877
+      Tiempo consultando: 0.11461305618286133
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -45,36 +47,36 @@ Explorando desde (init)
       CHC SMT: (2 consultas)
         (init) ---_constructor_--> (Respond)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5039489269256592
+      Tiempo consultando: 0.33144402503967285
 
 Explorando desde (Respond)
  Buscando funciones impedidas
       CHC SMT: (2 consultas)
         (Respond) -----> (SendRequest habilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4144120216369629
+      Tiempo consultando: 0.5235080718994141
   SendResponse no puede ser invocada
  Explorando mediante ---SendRequest-->
  Consultando transiciones
       CHC SMT: (2 consultas)
         (Respond) ---SendRequest--> (Request)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5047628879547119
+      Tiempo consultando: 0.4450678825378418
 
 Explorando desde (Request)
  Buscando funciones impedidas
       CHC SMT: (2 consultas)
         (Request) -----> (SendResponse habilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.27913498878479004
+      Tiempo consultando: 0.30029988288879395
   SendRequest no puede ser invocada
  Explorando mediante ---SendResponse-->
  Consultando transiciones
       CHC SMT: (2 consultas)
         (Request) ---SendResponse--> (Respond)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.33565688133239746
+      Tiempo consultando: 0.6674489974975586
 
 
-Tiempo (segundos): 2.263259172439575
+Tiempo (segundos): 2.5166149139404297
 Digrafo guardado en resultados/azure/corregidos/HelloBlockchain_states_chc/abstraccion.dot[.pdf]

@@ -9,34 +9,33 @@ Ruta estados predefinidos: estados-predefinidos/azure/DefectiveComponentCounter.
  Estado: ComputeTotal
    Condición: State == StateType.ComputeTotal
 
+Precondiciones externas: precondiciones/azure/DefectiveComponentCounter.json
+  ComputeTotal: State != StateType.ComputeTotal
+
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
-Precondiciones externas: precondiciones/azure/DefectiveComponentCounter.json
-  ComputeTotal: State != StateType.ComputeTotal
 
 Funciónes encontradas:
  Función: ComputeTotal()
- Precondición: (State != StateType.ComputeTotal)
-
- Función: GetDefectiveComponentsCount()
- Precondición: true || true
+ Precondición: ((State != StateType.ComputeTotal))
 
 Verificando estados completos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11346983909606934
+      Tiempo consultando: 0.10833215713500977
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12822699546813965
+      Tiempo consultando: 0.11191177368164062
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -44,38 +43,29 @@ Explorando desde (init)
       CHC SMT: (2 consultas)
         (init) ---_constructor_--> (Create)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5181350708007812
+      Tiempo consultando: 0.36838197708129883
 
 Explorando desde (Create)
  Buscando funciones impedidas
-      CHC SMT: (2 consultas)
+      CHC SMT: (1 consultas)
         (Create) -----> (ComputeTotal habilitada)
-        (Create) -----> (GetDefectiveComponentsCount habilitada)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.43802714347839355
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.25244688987731934
  Explorando mediante ---ComputeTotal-->
- Explorando mediante ---GetDefectiveComponentsCount-->
  Consultando transiciones
-      CHC SMT: (4 consultas)
-        (Create) ---ComputeTotal--> (ComputeTotal)
-        (Create) ---GetDefectiveComponentsCount--> (Create)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9446678161621094
+      CHC SMT: (2 consultas)
+        (Create) ---ComputeTotal[¿?]--> (ComputeTotal)
+        (0 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.5572381019592285
 
 Explorando desde (ComputeTotal)
  Buscando funciones impedidas
-      CHC SMT: (2 consultas)
-        (ComputeTotal) -----> (GetDefectiveComponentsCount habilitada)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.972470998764038
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10854101181030273
   ComputeTotal no puede ser invocada
- Explorando mediante ---GetDefectiveComponentsCount-->
  Consultando transiciones
-      CHC SMT: (2 consultas)
-        (ComputeTotal) ---GetDefectiveComponentsCount--> (ComputeTotal)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9699766635894775
 
 
-Tiempo (segundos): 8.091233968734741
+Tiempo (segundos): 1.5120940208435059
 Digrafo guardado en resultados/azure/corregidos/DefectiveComponentCounter_states_chc/abstraccion.dot[.pdf]
