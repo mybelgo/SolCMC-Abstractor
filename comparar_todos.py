@@ -198,7 +198,7 @@ def main():
         nombre = f"{contrato}__{modo}_{motor}__vs__{stem}.txt"
         destino = os.path.join(SALIDA, nombre)
         proc = subprocess.run(
-            [sys.executable, COMPARADOR, dot, contraparte],
+            [sys.executable, COMPARADOR, dot, contraparte, "--modo", modo],
             capture_output=True, text=True,
         )
         with open(destino, "w", encoding="utf-8") as f:

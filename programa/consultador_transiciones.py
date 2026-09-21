@@ -190,6 +190,37 @@ def _merge_params(*param_strings):
     return ', '.join(result)
 
 
+def _nombres_de_parametros(param_string):
+    """{nombre, ...} de una lista "tipo nombre, tipo nombre, ..."."""
+    return {p.split()[-1] for p in [x.strip() for x in param_string.split(',')] if p}
+
+
+def _renombrar_parametros_colisionantes(parametros_estado, condición_estado, nombres_prohibidos):
+    """Renombra los parámetros del estado de llegada que coincidan por nombre con
+    los de f_t, para que el solver no los trate como la misma variable que la
+    usada en la llamada. Solo se compara contra f_t, no contra el estado de
+    partida: si f_t es una función no relacionada, el nombre debe seguir atado
+    al mismo testigo, o se introduce incertidumbre espuria."""
+    if not parametros_estado:
+        return parametros_estado, condición_estado
+    nuevos_parametros = []
+    nueva_condición = condición_estado
+    for p in [x.strip() for x in parametros_estado.split(',')]:
+        if not p:
+            continue
+        tipo, _, nombre = p.rpartition(' ')
+        if not tipo:
+            nuevos_parametros.append(p)
+            continue
+        if nombre in nombres_prohibidos:
+            nuevo_nombre = f"{nombre}_destino"
+            nueva_condición = re.sub(rf'\b{re.escape(nombre)}\b', nuevo_nombre, nueva_condición)
+            nuevos_parametros.append(f"{tipo} {nuevo_nombre}")
+        else:
+            nuevos_parametros.append(p)
+    return ', '.join(nuevos_parametros), nueva_condición
+
+
 def generar_funcion_de_consulta(indice, transicion):
     e_p = transicion.estado_partida
     e_l = transicion.estado_llegada
@@ -198,15 +229,21 @@ def generar_funcion_de_consulta(indice, transicion):
     es_pagable = (f_t is not None and f_t.es_pagable) or "msg.value" in e_p.condición or "msg.value" in e_l.condición
     modifican = "consulta public" + (" payable" if es_pagable else "") + (" balancear" if usa_balance() else "")
     parametros_ft = "" if f_t is None else f_t.argumentos_con_tipos
-    parametros = _merge_params(parametros_ft, e_p.parámetros, e_l.parámetros)
+
+    nombres_prohibidos = _nombres_de_parametros(parametros_ft)
+    parámetros_e_l, condición_e_l = _renombrar_parametros_colisionantes(
+        e_l.parámetros, e_l.condición, nombres_prohibidos)
+
+    parametros = _merge_params(parametros_ft, e_p.parámetros, parámetros_e_l)
     signatura = "\n\tfunction consulta_"+str(indice)+"("+parametros+") "+ modifican+" {"
     dibujitos = "\n\t\t// ("+e_p.nombre+") ---"+("" if f_t is None else f_t.nombre)+"--> ("+e_l.nombre+")"
     condicion = "\n\t\trequire("+e_p.condición.replace("\n"," ")+");"
     ejecucion = "" if f_t is None else "\n\t\t"+f_t.nombre+"("+f_t.argumentos_sin_tipos+");"
-    verificar = "\n\t\tassert(!("+e_l.condición.replace("\n"," ")+"));  // Consulta "+str(indice)
+    verificar = "\n\t\tassert(!("+condición_e_l.replace("\n"," ")+"));  // Consulta "+str(indice)
     clausurar = "\n\t}\n"
     
     return signatura + dibujitos + condicion + ejecucion + verificar + clausurar
+
 
 def imprimir_transicion(transicion, incertidumbre):
     e_p_n = transicion.estado_partida.nombre

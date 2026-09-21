@@ -102,6 +102,19 @@ def label_a_conjunto(label, insensible=False):
     return frozenset(metodos)
 
 
+def label_a_identidad_estado(label, insensible=False):
+    """Identidad de un nodo en modo 'states': el label es un nombre semántico
+    único (no una lista de métodos), así que se usa tal cual, sin partirlo por
+    '(' ni tokenizarlo. Mismos casos especiales que label_a_conjunto."""
+    crudo = label.strip()
+    if crudo == "init":
+        return INIT
+    if crudo == "Vacio":
+        return frozenset()
+    nombre = crudo.lower() if insensible else crudo
+    return frozenset({nombre}) if nombre else frozenset()
+
+
 # --------------------------------------------------------------------------- #
 # Parser de digrafos estilo Graphviz (.dot y .epa)
 # --------------------------------------------------------------------------- #
@@ -211,7 +224,11 @@ class Digrafo:
         self.avisos = []
 
 
-def parsear(ruta, insensible=False):
+def parsear(ruta, insensible=False, modo="epa"):
+    """modo='epa': identidad de nodo = conjunto de métodos (partiendo labels por
+    '(', ';', newline). modo='states': identidad de nodo = el label completo,
+    sin partir (son nombres semánticos únicos, no listas de métodos)."""
+    identidad_nodo = label_a_conjunto if modo == "epa" else label_a_identidad_estado
     with open(ruta, "r", encoding="utf-8") as f:
         texto = f.read()
 
@@ -259,7 +276,7 @@ def parsear(ruta, insensible=False):
             # nombre vacío es válido y su identidad es el conjunto vacío (= Vacio).
             # La identidad viene del label; si no hay label, usar el nombre.
             base = label if label is not None else nombre
-            ident = label_a_conjunto(base, insensible)
+            ident = identidad_nodo(base, insensible)
             previa = g.id_por_nombre.get(nombre)
             if previa is not None and previa != ident:
                 g.avisos.append(
@@ -463,11 +480,18 @@ def main(argv=None):
         action="store_true",
         help="tratar los nombres de método sin distinguir mayúsculas",
     )
+    p.add_argument(
+        "--modo",
+        choices=["epa", "states"],
+        default="epa",
+        help="'epa' (default): identidad de nodo = conjunto de métodos habilitados. "
+             "'states': identidad de nodo = nombre semántico completo, sin partir por '('.",
+    )
     args = p.parse_args(argv)
 
     try:
-        ga = parsear(args.A, insensible=args.insensible_mayusculas)
-        gb = parsear(args.B, insensible=args.insensible_mayusculas)
+        ga = parsear(args.A, insensible=args.insensible_mayusculas, modo=args.modo)
+        gb = parsear(args.B, insensible=args.insensible_mayusculas, modo=args.modo)
     except (FileNotFoundError, IsADirectoryError, PermissionError) as e:
         print(f"Error: no se pudo leer un archivo: {e}", file=sys.stderr)
         return 2
