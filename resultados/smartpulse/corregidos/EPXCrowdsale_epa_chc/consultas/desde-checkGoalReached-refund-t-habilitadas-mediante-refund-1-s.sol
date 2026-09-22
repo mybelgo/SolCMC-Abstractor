@@ -307,17 +307,10 @@ contract EPXCrowdsale is owned, safeMath {
 	}
 
 	function consulta_3(uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public payable {
-		// (checkGoalReached()-refund()-t()) ---refund--> (refund deshabilitada)
-		require((((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0)) && (((true))) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (!(msg.value == 0)     /* && (msg.data.length == 0) */     && (blockNumber <= fundingEndBlock)     && (blockNumber >= fundingStartBlock)     && (tokensRemaining > 0)))));
-		refund();
-		assert(!(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0))));  // Consulta 3
-	}
-
-	function consulta_4(uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public payable {
 		// (checkGoalReached()-refund()-t()) ---refund--> (t deshabilitada)
 		require((((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0)) && (((true))) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (!(msg.value == 0)     /* && (msg.data.length == 0) */     && (blockNumber <= fundingEndBlock)     && (blockNumber >= fundingStartBlock)     && (tokensRemaining > 0)))));
 		refund();
-		assert(!(!(((true)))));  // Consulta 4
+		assert(!(!(((true)))));  // Consulta 3
 	}
 
 	bool consultado = false;

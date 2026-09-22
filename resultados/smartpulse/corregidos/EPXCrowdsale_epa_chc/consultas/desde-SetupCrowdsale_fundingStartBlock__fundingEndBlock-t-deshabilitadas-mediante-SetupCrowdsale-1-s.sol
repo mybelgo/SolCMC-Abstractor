@@ -285,7 +285,7 @@ contract EPXCrowdsale is owned, safeMath {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public payable {
+	function consulta_0(uint256 _fundingStartBlock, uint256 _fundingEndBlock, uint256 _fundingStartBlock_destino, uint256 _fundingEndBlock_destino) consulta public payable {
 		// (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (SetupCrowdsale habilitada)
 		require(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((true))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (!(msg.value == 0)     /* && (msg.data.length == 0) */     && (blockNumber <= fundingEndBlock)     && (blockNumber >= fundingStartBlock)     && (tokensRemaining > 0)))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0))));
 		SetupCrowdsale(_fundingStartBlock, _fundingEndBlock);
