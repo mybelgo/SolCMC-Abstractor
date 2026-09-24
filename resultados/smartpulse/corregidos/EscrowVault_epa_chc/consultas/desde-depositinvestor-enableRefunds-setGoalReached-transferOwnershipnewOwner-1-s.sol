@@ -169,7 +169,7 @@ contract EscrowVault is Ownable {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address investor, address newOwner, uint256 _amount) consulta public payable {
+	function consulta_0(address investor, address newOwner, uint256 _amount, address investor_destino) consulta public payable {
 		// (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
 		require(((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((state == State.Active)) && (state == State.Active)) && (((state == State.Active)) && (state == State.Active)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))));
 		deposit(investor);
@@ -197,7 +197,7 @@ contract EscrowVault is Ownable {
 		assert(!((((state == State.Refunding)) && (state == State.Refunding)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached)))));  // Consulta 3
 	}
 
-	function consulta_4(address newOwner, address investor, uint256 _amount) consulta public {
+	function consulta_4(address newOwner, address investor, uint256 _amount, address newOwner_destino) consulta public {
 		// (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
 		require(((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((state == State.Active)) && (state == State.Active)) && (((state == State.Active)) && (state == State.Active)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))));
 		transferOwnership(newOwner);

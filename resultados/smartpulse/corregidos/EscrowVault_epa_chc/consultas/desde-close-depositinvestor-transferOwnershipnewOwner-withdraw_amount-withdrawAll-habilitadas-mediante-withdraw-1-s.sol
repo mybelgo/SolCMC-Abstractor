@@ -176,11 +176,11 @@ contract EscrowVault is Ownable {
 		assert(!(!((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached))));  // Consulta 0
 	}
 
-	function consulta_1(uint256 _amount, address investor, address newOwner) consulta public {
+	function consulta_1(uint256 _amount, address investor, address newOwner, uint256 _amount_destino) consulta public {
 		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdraw deshabilitada)
 		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((true))) && (((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
 		withdraw(_amount);
-		assert(!(!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))));  // Consulta 1
+		assert(!(!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount_destino <= address(this).balance &&  _amount_destino > 0))));  // Consulta 1
 	}
 
 	function consulta_2(uint256 _amount, address investor, address newOwner) consulta public {

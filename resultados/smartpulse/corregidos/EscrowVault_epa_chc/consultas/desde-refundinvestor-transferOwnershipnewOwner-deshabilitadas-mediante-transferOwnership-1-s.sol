@@ -218,7 +218,7 @@ contract EscrowVault is Ownable {
 		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 6
 	}
 
-	function consulta_7(address newOwner, address payable investor, uint256 _amount) consulta public {
+	function consulta_7(address newOwner, address payable investor, uint256 _amount, address newOwner_destino) consulta public {
 		// (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
 		require((((state == State.Refunding)) && (state == State.Refunding)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))));
 		transferOwnership(newOwner);
