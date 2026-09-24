@@ -30,7 +30,7 @@ def sanitizar_nombre(nombre):
 
 
 def generar_abstraccion():
-    global ruta_contrato_preparado, motores
+    global ruta_contrato_preparado, motores, aislar_consultas
     
     # Procesar argumentos de entrada
     ruta_archivo_contrato = sys.argv[1]
@@ -53,6 +53,7 @@ def generar_abstraccion():
     usar_invariante = "--usar-invariante" in sys.argv
     verificar_invariante = usar_invariante and "--verificar-invariante" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
+    aislar_consultas = "--aislar-consultas" in sys.argv
     motores = [('s', 180)]
     if "--motores" in sys.argv:
         motores = []
@@ -90,6 +91,7 @@ def generar_abstraccion():
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
     registro(f"Buscar habilitación impedida: {'sí' if buscar_habilitación_impedida else 'no'}")
     registro(f"Buscar precondición tautológica: {'sí' if buscar_precondición_tautológica else 'no'}")
+    registro(f"Aislar consultas (CHC/BMC): {'sí' if aislar_consultas else 'no'}")
     registro(f"Verificar invariante: {'sí' if verificar_invariante else 'no'}")
     registro(f"Utilizar estados predefinidos: {'sí' if utilizar_estados_predefinidos else 'no'}")
     if utilizar_estados_predefinidos:
@@ -186,7 +188,7 @@ def generar_abstraccion():
                         función_asociada[estado_función] = función
                         consultas.append(Transición(estado_partida, estado_función, None))
                     respuestas = consultar_transiciones(ruta_contrato_preparado, consultas,
-                        f"funciones-impedidas-desde-{sanitizar_nombre(estado_partida.nombre)}", motores)
+                        f"funciones-impedidas-desde-{sanitizar_nombre(estado_partida.nombre)}", motores, aislar_consultas)
                     
                     for consulta in consultas:
                         if respuestas[consulta] is False:
@@ -255,7 +257,7 @@ def generar_abstraccion():
             registro(" Consultando transiciones")
             transiciones_respondidas_nuevas = consultar_transiciones(
                 ruta_contrato_preparado, transiciones_propuestas_desde_estado,
-                f"desde-{sanitizar_nombre(estado_partida.nombre)}", motores)
+                f"desde-{sanitizar_nombre(estado_partida.nombre)}", motores, aislar_consultas)
             
             transiciones_respondidas.update(transiciones_respondidas_nuevas)
             
@@ -271,7 +273,7 @@ def generar_abstraccion():
     # MB: no se utiliza en "states_chc" ni en "epa_chc"
     if not generación_explorativa:
         transiciones_respondidas = consultar_transiciones(
-                ruta_contrato_preparado, transiciones_propuestas, "consultas_simultaneas", motores)
+                ruta_contrato_preparado, transiciones_propuestas, "consultas_simultaneas", motores, aislar_consultas)
     
     # Tomar tiempo y guardar medición
     tiempo_final = time.time() - tiempo_inicial
@@ -381,7 +383,7 @@ def f_buscar_habilitación_impedida(estado_partida, función_transición, funcio
         consultas.append(Transición(estado_partida, estado, función_transición))
     respuestas = consultar_transiciones(
         ruta_contrato_preparado, consultas,
-        f"desde-{sanitizar_nombre(estado_partida.nombre)}-deshabilitadas-mediante-{función_transición.nombre}", motores)
+        f"desde-{sanitizar_nombre(estado_partida.nombre)}-deshabilitadas-mediante-{función_transición.nombre}", motores, aislar_consultas)
     for consulta in consultas:
         if respuestas[consulta] is False:
             siempre_deshabilitadas.append(función_asociada[consulta.estado_llegada])
@@ -400,7 +402,7 @@ def f_buscar_habilitación_obligada(estado_partida, función_transición, funcio
         consultas.append(Transición(estado_partida, estado, función_transición))
     respuestas = consultar_transiciones(
         ruta_contrato_preparado, consultas,
-        f"desde-{sanitizar_nombre(estado_partida.nombre)}-habilitadas-mediante-{función_transición.nombre}", motores)
+        f"desde-{sanitizar_nombre(estado_partida.nombre)}-habilitadas-mediante-{función_transición.nombre}", motores, aislar_consultas)
     for consulta in consultas:
         if respuestas[consulta] is False:
             siempre_habilitadas.append(función_asociada[consulta.estado_llegada])
@@ -423,7 +425,7 @@ def f_buscar_estados_inalcanzables(estados_candidatos, nombre_archivo):
         elif estado not in inalcanzables_refutados:
             consultas.append(Transición(estado_tautológico, estado, None))
     
-    respuestas = consultar_transiciones(ruta_contrato_preparado, consultas, f"{nombre_archivo}", motores)
+    respuestas = consultar_transiciones(ruta_contrato_preparado, consultas, f"{nombre_archivo}", motores, aislar_consultas)
     
     for consulta in consultas:
         if respuestas[consulta] is False:
@@ -453,7 +455,7 @@ def f_verificar_invariante(funciones_originales, función_constructora, invarian
     consultas = [Transición(Estado("init", "!construido"), estado_violada, función_constructora)]
     consultas += [Transición(estado_invariante, estado_violada, f) for f in funciones_originales]
     respuestas = consultar_transiciones(
-        ruta_contrato_preparado, consultas, "invariante", motores)
+        ruta_contrato_preparado, consultas, "invariante", motores, aislar_consultas)
 
     rotas = [c for c in consultas if respuestas[c] is True]
     indecisas = [c for c in consultas if respuestas[c] is None]
@@ -474,7 +476,7 @@ def f_verificar_estados_completos(estados_predefinidos, invariante="true"):
     estado_partida = estado_tautológico if invariante == "true" else Estado("⊤ ∧ inv", invariante)
     consulta = Transición(estado_partida, estado_complemento, None)
     respuesta = consultar_transiciones(
-        ruta_contrato_preparado, [consulta], "estados-completos", motores)[consulta]
+        ruta_contrato_preparado, [consulta], "estados-completos", motores, aislar_consultas)[consulta]
     if respuesta is False:
         registro(" Todo estado concreto alcanzable está contemplado")
     else:
@@ -489,7 +491,7 @@ def f_verificar_estados_disjuntos(estados_predefinidos):
     estado_superpuestos = Estado("superposición", condición_superpuestos)
     consulta = Transición(estado_tautológico, estado_superpuestos, None)
     respuesta = consultar_transiciones(
-        ruta_contrato_preparado, [consulta], "estados-disjuntos", motores)[consulta]
+        ruta_contrato_preparado, [consulta], "estados-disjuntos", motores, aislar_consultas)[consulta]
     if respuesta is None:
         registro(" No se logró decidir")
     if respuesta is False:

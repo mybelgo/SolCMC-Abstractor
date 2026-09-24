@@ -1,4 +1,4 @@
-import subprocess, re, sys, time, hashlib
+import subprocess, re, sys, os, time, hashlib
 from preparador_contratos import usa_balance
 
 _MAX_NOMBRE_CONSULTA = 200  # leave room for index/engine suffixes and stay under 255-byte macOS limit
@@ -9,7 +9,7 @@ def _truncar_nombre(nombre):
     hash_suffix = hashlib.md5(nombre.encode()).hexdigest()[:8]
     return nombre[:_MAX_NOMBRE_CONSULTA - 9] + '-' + hash_suffix
 
-def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores=[('s', 180)]):
+def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores=[('s', 180)], aislar_consultas=False):
     if len(transiciones_propuestas) == 0: return {}
     ruta_archivos_salidas = sys.argv[2]
     nombre_archivo_consulta = _truncar_nombre(nombre_archivo_consulta)
@@ -18,27 +18,75 @@ def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_ar
     respuestas = { t:None for t in transiciones_propuestas }
     transiciones_inciertas = transiciones_propuestas
     tiempo_inicial = time.time()
-    
+
     for (índice, (motor, tiempo)) in enumerate(motores):
         # Generar archivo que incluye consultas
         ruta = f"{ruta_archivo_consulta[:-4]}-{índice+1}-{motor}.sol"
         archivo_consulta = open(ruta, 'w')
         archivo_consulta.write(extender_contrato_con_consultas(ruta_archivo_base, transiciones_inciertas))
         archivo_consulta.close()
-        
+
         # Realizar consultas
-        if motor == "s": #sol-cmc
+        if motor in ("s", "b") and aislar_consultas:
+            respuestas.update(consultar_transiciones_aisladas(motor, transiciones_inciertas, ruta, tiempo))
+        elif motor == "s": #sol-cmc
             respuestas.update(consultar_transiciones_chc_smt(transiciones_inciertas, ruta, tiempo))
-        if motor == "b": #sol-bmc
+        elif motor == "b": #sol-bmc
             respuestas.update(consultar_transiciones_bmc(transiciones_inciertas, ruta, tiempo))
-        if motor == "e": #echidna
+        elif motor == "e": #echidna
             respuestas.update(consultar_transiciones_echidna(transiciones_inciertas, ruta, tiempo))
-        
+
         transiciones_inciertas = [t for t in respuestas if respuestas[t] is None]
         if not transiciones_inciertas: break
-    
+
     registro(f"      Tiempo consultando: {time.time() - tiempo_inicial}")
     return respuestas
+
+
+_PATRON_FUNCION_CONSULTA = re.compile(r'[ \t]*function consulta_(\d+)\(.*?\n[ \t]*\}\n', re.DOTALL)
+
+def _aislar_consulta_unica(contenido, índice):
+    """Copia de `contenido` donde solo consulta_{índice} queda activa: el resto de las
+    consulta_N se comentan línea a línea (no en bloque, porque los require() ya
+    contienen comentarios /* */ inline que romperían un /* */ envolvente). La consulta
+    que se mantiene se renumera a consulta_0 para reutilizar el parseo por índice de
+    consultar_transiciones_chc_smt/bmc sobre una lista de un solo elemento."""
+    def comentar_si_no_es(m):
+        i = int(m.group(1))
+        texto = m.group(0)
+        if i == índice:
+            return texto
+        return '\n'.join(('// ' + línea if línea.strip() else línea) for línea in texto.split('\n'))
+    aislado = _PATRON_FUNCION_CONSULTA.sub(comentar_si_no_es, contenido)
+    aislado = re.sub(rf'\bconsulta_{índice}\b', 'consulta_0', aislado)
+    # El parseo de resultados (consultar_transiciones_chc_smt/bmc) indexa por la
+    # última palabra de la línea "// Consulta N", que es un marcador de texto
+    # separado del identificador consulta_N y no lo toca el reemplazo anterior.
+    return re.sub(rf'// Consulta {índice}\b', '// Consulta 0', aislado)
+
+
+def consultar_transiciones_aisladas(motor, transiciones_propuestas, ruta_archivo_consulta, temporizador):
+    """Como consultar_transiciones_chc_smt/bmc, pero invoca el solver una vez por
+    consulta (comentando las demás) en vez de agruparlas todas en un único archivo.
+    El motor CHC infiere un único invariante de contrato para todas las funciones
+    públicas del archivo, así que agregar más consulta_N puede degradar la
+    precisión/timeout de las demás consultas del mismo archivo (ver CHC-vs-BMC.md)."""
+    if len(transiciones_propuestas) == 0: return {}
+    nombre_motor = "CHC SMT" if motor == "s" else "BMC"
+    registro(f"      {nombre_motor} aislado: ({len(transiciones_propuestas)} consultas, una por vez)")
+    consultar_una = consultar_transiciones_chc_smt if motor == "s" else consultar_transiciones_bmc
+    contenido_agrupado = open(ruta_archivo_consulta).read()
+
+    consultas_respondidas = {}
+    for índice, transición in enumerate(transiciones_propuestas):
+        ruta_aislada = f"{ruta_archivo_consulta[:-4]}-q{índice}.sol"
+        with open(ruta_aislada, 'w') as archivo:
+            archivo.write(_aislar_consulta_unica(contenido_agrupado, índice))
+        consultas_respondidas.update(consultar_una([transición], ruta_aislada, temporizador))
+        os.remove(ruta_aislada)
+
+    imprimir_resumen_respuestas(consultas_respondidas)
+    return consultas_respondidas
 
 
 def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consulta, temporizador):
