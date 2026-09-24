@@ -267,11 +267,11 @@ contract RefundEscrow {
 		assert(!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)));  // Consulta 4
 	}
 
-	function consulta_5(address payable payee, address recipient, address refundee) consulta public {
+	function consulta_5(address payable payee, address recipient, address refundee, address payable payee_destino) consulta public {
 		// (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (withdraw habilitada)
 		require((((true))) && (((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)) && (!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))));
 		withdraw(payee);
-		assert(!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)));  // Consulta 5
+		assert(!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee_destino)) && (depositsCount > 0) && (_deposits[payee_destino] > 0)));  // Consulta 5
 	}
 
 	bool consultado = false;
