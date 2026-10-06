@@ -67,18 +67,18 @@ contract CrowdfundingBase {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address payable _owner, uint _max_block, uint _goal, uint _blockNumber) consulta public {
+	function consulta_0(address payable _owner, uint _max_block, uint _goal, uint _blockNumber, address _direccionTestigo) consulta public {
 		// (init) ---_constructor_--> (Donate deshabilitada)
 		require(!construido);
 		_constructor_(_owner, _max_block, _goal, _blockNumber);
-		assert(!(!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))));  // Consulta 0
+		assert(!(!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [_direccionTestigo] == 0))));  // Consulta 0
 	}
 
-	function consulta_1(address payable _owner, uint _max_block, uint _goal, uint _blockNumber) consulta public {
+	function consulta_1(address payable _owner, uint _max_block, uint _goal, uint _blockNumber, address _direccionTestigo) consulta public {
 		// (init) ---_constructor_--> (GetFunds deshabilitada)
 		require(!construido);
 		_constructor_(_owner, _max_block, _goal, _blockNumber);
-		assert(!(!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));  // Consulta 1
+		assert(!(!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (_direccionTestigo == owner) && (goal <= balance))));  // Consulta 1
 	}
 
 	function consulta_2(address payable _owner, uint _max_block, uint _goal, uint _blockNumber) consulta public {

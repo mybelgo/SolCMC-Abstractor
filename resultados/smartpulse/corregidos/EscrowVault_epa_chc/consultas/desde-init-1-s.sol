@@ -169,11 +169,11 @@ contract EscrowVault is Ownable {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address _superOwner, address payable _beneficiary, address investor, address newOwner, uint256 _amount) consulta public {
+	function consulta_0(address _superOwner, address payable _beneficiary, address investor, address newOwner, uint256 _amount, address _direccionTestigo) consulta public {
 		// (init) ---_constructor_--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
 		require(!construido);
 		_constructor_(_superOwner, _beneficiary);
-		assert(!(((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((state == State.Active)) && (state == State.Active)) && (((state == State.Active)) && (state == State.Active)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached)))));  // Consulta 0
+		assert(!(((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((state == State.Active)) && (state == State.Active)) && (((state == State.Active)) && (state == State.Active)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.GoalReached)) && (_direccionTestigo == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached)))));  // Consulta 0
 	}
 
 	bool consultado = false;

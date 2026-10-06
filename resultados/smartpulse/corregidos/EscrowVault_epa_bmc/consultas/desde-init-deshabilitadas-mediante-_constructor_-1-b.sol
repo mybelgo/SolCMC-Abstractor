@@ -183,11 +183,11 @@ contract EscrowVault is Ownable {
 		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 1
 	}
 
-	function consulta_2(address _superOwner, address payable _beneficiary, uint256 _amount) consulta public {
+	function consulta_2(address _superOwner, address payable _beneficiary, uint256 _amount, address _direccionTestigo) consulta public {
 		// (init) ---_constructor_--> (withdraw habilitada)
 		require(!construido);
 		_constructor_(_superOwner, _beneficiary);
-		assert(!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)));  // Consulta 2
+		assert(!(((state == State.GoalReached)) && (_direccionTestigo == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)));  // Consulta 2
 	}
 
 	function consulta_3(address _superOwner, address payable _beneficiary) consulta public {

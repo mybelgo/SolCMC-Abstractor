@@ -306,11 +306,11 @@ contract EPXCrowdsale is owned, safeMath {
 		assert(!(((isCrowdSaleSetup)) && (isCrowdSaleSetup)));  // Consulta 2
 	}
 
-	function consulta_3(uint256 _blockNumber) consulta public {
+	function consulta_3(uint256 _blockNumber, address _direccionTestigo) consulta public {
 		// (init) ---_constructor_--> (refund habilitada)
 		require(!construido);
 		_constructor_(_blockNumber);
-		assert(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0)));  // Consulta 3
+		assert(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[_direccionTestigo] > 0) && usersEPXfundValueCount > 0)));  // Consulta 3
 	}
 
 	function consulta_4(uint256 _blockNumber) consulta public {

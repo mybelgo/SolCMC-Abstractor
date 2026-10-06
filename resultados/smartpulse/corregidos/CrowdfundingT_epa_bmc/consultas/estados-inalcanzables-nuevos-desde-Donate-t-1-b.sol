@@ -67,16 +67,28 @@ contract CrowdfundingBase {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0() consulta public {
-		// (⊤) -----> (Donate()-dummy_balanceGTZero()-t())
+	function consulta_0(address _direccionTestigo) consulta public {
+		// (⊤) -----> (Claim()-Donate()-GetFunds()-t())
 		require(true);
-		assert(!(((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0)) && (((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance)))));  // Consulta 0
+		assert(!(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[_direccionTestigo] > 0 && !funded) && (goal > balance) && (countBackers > 0)) && ((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [_direccionTestigo] == 0)) && ((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (_direccionTestigo == owner) && (goal <= balance)) && (((true))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 0
 	}
 
-	function consulta_1() consulta public {
-		// (⊤) -----> (dummy_balanceGTZero()-t())
+	function consulta_1(address _direccionTestigo) consulta public {
+		// (⊤) -----> (Claim()-GetFunds()-t())
 		require(true);
-		assert(!((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance)))));  // Consulta 1
+		assert(!(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[_direccionTestigo] > 0 && !funded) && (goal > balance) && (countBackers > 0)) && ((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (_direccionTestigo == owner) && (goal <= balance)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [_direccionTestigo] == 0))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 1
+	}
+
+	function consulta_2(address _direccionTestigo) consulta public {
+		// (⊤) -----> (Claim()-Donate()-t())
+		require(true);
+		assert(!(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[_direccionTestigo] > 0 && !funded) && (goal > balance) && (countBackers > 0)) && ((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [_direccionTestigo] == 0)) && (((true))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (_direccionTestigo == owner) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 2
+	}
+
+	function consulta_3(address _direccionTestigo) consulta public {
+		// (⊤) -----> (Claim()-t())
+		require(true);
+		assert(!(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[_direccionTestigo] > 0 && !funded) && (goal > balance) && (countBackers > 0)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [_direccionTestigo] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (_direccionTestigo == owner) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 3
 	}
 
 	bool consultado = false;

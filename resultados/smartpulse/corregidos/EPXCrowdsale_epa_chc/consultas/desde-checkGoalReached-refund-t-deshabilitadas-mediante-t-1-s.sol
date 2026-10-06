@@ -306,11 +306,11 @@ contract EPXCrowdsale is owned, safeMath {
 		assert(!(((isCrowdSaleSetup)) && (isCrowdSaleSetup)));  // Consulta 2
 	}
 
-	function consulta_3(uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public payable {
+	function consulta_3(uint256 _fundingStartBlock, uint256 _fundingEndBlock, address _direccionTestigo) consulta public payable {
 		// (checkGoalReached()-refund()-t()) ---t--> (refund habilitada)
 		require((((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0)) && (((true))) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (!(msg.value == 0)     /* && (msg.data.length == 0) */     && (blockNumber <= fundingEndBlock)     && (blockNumber >= fundingStartBlock)     && (tokensRemaining > 0)))));
 		t();
-		assert(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[msg.sender] > 0) && usersEPXfundValueCount > 0)));  // Consulta 3
+		assert(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[_direccionTestigo] > 0) && usersEPXfundValueCount > 0)));  // Consulta 3
 	}
 
 	function consulta_4(uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public payable {

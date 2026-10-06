@@ -67,18 +67,25 @@ contract CrowdfundingBase {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0() consulta public {
-		// (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (dummy_balanceGTZero deshabilitada)
+	function consulta_0(address _direccionTestigo) consulta public {
+		// (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim deshabilitada)
 		require(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0)) && (((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
 		Claim();
-		assert(!(!(((balance > 0)) && (balance > 0))));  // Consulta 0
+		assert(!(!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[_direccionTestigo] > 0 && !funded) && (goal > balance) && (countBackers > 0))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
+		// (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (dummy_balanceGTZero deshabilitada)
+		require(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0)) && (((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
+		Claim();
+		assert(!(!(((balance > 0)) && (balance > 0))));  // Consulta 1
+	}
+
+	function consulta_2() consulta public {
 		// (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t deshabilitada)
 		require(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0)) && (((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
 		Claim();
-		assert(!(!(((true)))));  // Consulta 1
+		assert(!(!(((true)))));  // Consulta 2
 	}
 
 	bool consultado = false;
