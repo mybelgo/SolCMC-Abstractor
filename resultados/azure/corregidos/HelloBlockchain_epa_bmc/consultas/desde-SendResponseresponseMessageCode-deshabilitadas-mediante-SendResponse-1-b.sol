@@ -51,7 +51,7 @@ contract HelloBlockchain {
 		assert(!(((State == StateType.Respond))));  // Consulta 0
 	}
 
-	function consulta_1(uint responseMessageCode, uint requestMessageCode) consulta public {
+	function consulta_1(uint responseMessageCode, uint requestMessageCode, uint responseMessageCode_destino) consulta public {
 		// (SendResponse(responseMessageCode)) ---SendResponse--> (SendResponse habilitada)
 		require((((State == StateType.Request))) && (!(((State == StateType.Respond)))));
 		SendResponse(responseMessageCode);

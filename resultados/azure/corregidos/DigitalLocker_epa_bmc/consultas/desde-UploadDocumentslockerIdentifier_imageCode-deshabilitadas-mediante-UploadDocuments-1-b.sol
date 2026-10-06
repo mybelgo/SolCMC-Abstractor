@@ -195,7 +195,7 @@ contract DigitalLocker {
 		assert(!(((State == StateType.Requested))));  // Consulta 0
 	}
 
-	function consulta_1(uint lockerIdentifier, uint imageCode, address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+	function consulta_1(uint lockerIdentifier, uint imageCode, address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier_destino, uint imageCode_destino) consulta public {
 		// (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (UploadDocuments habilitada)
 		require((((State == StateType.DocumentReview))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated)))));
 		UploadDocuments(lockerIdentifier, imageCode);

@@ -116,7 +116,7 @@ contract RefrigeratedTransportation {
 		assert(!(!(((State != StateType.Completed && State != StateType.OutOfCompliance)))));  // Consulta 0
 	}
 
-	function consulta_1(address newCounterparty, int humidity, int temperature, int timestamp) consulta public {
+	function consulta_1(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility deshabilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);

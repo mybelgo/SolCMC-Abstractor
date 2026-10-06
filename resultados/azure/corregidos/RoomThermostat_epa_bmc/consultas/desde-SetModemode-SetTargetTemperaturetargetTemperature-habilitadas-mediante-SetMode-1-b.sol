@@ -57,7 +57,7 @@ contract RoomThermostat {
 		assert(!(!(((State == StateType.InUse)))));  // Consulta 0
 	}
 
-	function consulta_1(ModeEnum mode, int targetTemperature) consulta public {
+	function consulta_1(ModeEnum mode, int targetTemperature, ModeEnum mode_destino) consulta public {
 		// (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode deshabilitada)
 		require((((State == StateType.InUse))) && (((State == StateType.InUse))) && (!(((State == StateType.Created)))));
 		SetMode(mode);
