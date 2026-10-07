@@ -1,0 +1,120 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/RoomThermostat.sol
+Ruta archivos salidas: resultados/azure/corregidos/RoomThermostat_epa_chc_sin_aislar
+
+Precondiciones externas: precondiciones/azure/RoomThermostat.json
+  StartThermostat: State == StateType.Created
+  SetTargetTemperature: State == StateType.InUse
+  SetMode: State == StateType.InUse
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: StartThermostat()
+ Precondición: ((State == StateType.Created))
+
+ Función: SetTargetTemperature(int targetTemperature)
+ Precondición: ((State == StateType.InUse))
+
+ Función: SetMode(ModeEnum mode)
+ Precondición: ((State == StateType.InUse))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (init) ---_constructor_--> (StartThermostat habilitada)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4446258544921875
+   SetTargetTemperature siempre deshabilitada
+   SetMode siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13033723831176758
+   StartThermostat siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (StartThermostat())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.28351807594299316
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (StartThermostat())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.32935094833374023
+
+Explorando desde (StartThermostat())
+ Explorando mediante ---StartThermostat-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (StartThermostat()) ---StartThermostat--> (SetTargetTemperature habilitada)
+        (StartThermostat()) ---StartThermostat--> (SetMode habilitada)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8594670295715332
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.19408702850341797
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6920182704925537
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (StartThermostat()) ---StartThermostat--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.555474042892456
+
+Explorando desde (SetMode(mode)-SetTargetTemperature(targetTemperature))
+ Explorando mediante ---SetTargetTemperature-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetTargetTemperature habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode habilitada)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0146830081939697
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.19159507751464844
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---SetMode-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (3 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetTargetTemperature habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode habilitada)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.024711847305298
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.19223904609680176
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (2 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.109334945678711
+
+
+Tiempo (segundos): 10.032644987106323
+Digrafo guardado en resultados/azure/corregidos/RoomThermostat_epa_chc_sin_aislar/abstraccion.dot[.pdf]
