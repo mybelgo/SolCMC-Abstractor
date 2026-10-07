@@ -1,0 +1,23 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()" [label="close()\ndeposit(investor)\ntransferOwnership(newOwner)\nwithdraw(_amount)\nwithdrawAll()"]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()" [label="close()\ndeposit(investor)\ntransferOwnership(newOwner)\nwithdrawAll()"]
+	"deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)" [label="deposit(investor)\nenableRefunds()\nsetGoalReached()\ntransferOwnership(newOwner)"]
+	"refund(investor)-transferOwnership(newOwner)" [label="refund(investor)\ntransferOwnership(newOwner)"]
+	"transferOwnership(newOwner)" [label="transferOwnership(newOwner)"]
+	init -> "deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)" [label=constructor fontsize=10]
+	"deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)" -> "deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)" [label="deposit(investor)\ntransferOwnership(newOwner)" fontsize=10]
+	"deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)" -> "close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()" [label="setGoalReached()" fontsize=10]
+	"deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)" -> "close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()" [label="setGoalReached()" fontsize=10]
+	"deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)" -> "refund(investor)-transferOwnership(newOwner)" [label="enableRefunds()" fontsize=10]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()" -> "close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()" [label="deposit(investor)\nwithdraw(_amount)\nwithdrawAll()[¿?]\ntransferOwnership(newOwner)[¿?]" fontsize=10]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()" -> "close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()" [label="deposit(investor)[¿?]\nwithdraw(_amount)[¿?]\nwithdrawAll()\ntransferOwnership(newOwner)" fontsize=10]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()" -> "transferOwnership(newOwner)" [label="close()[¿?]" fontsize=10]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()" -> "close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()" [label="deposit(investor)\nwithdrawAll()\ntransferOwnership(newOwner)" fontsize=10]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()" -> "close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()" [label="deposit(investor)\nwithdrawAll()[¿?]\ntransferOwnership(newOwner)[¿?]" fontsize=10]
+	"close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()" -> "transferOwnership(newOwner)" [label="close()" fontsize=10]
+	"refund(investor)-transferOwnership(newOwner)" -> "refund(investor)-transferOwnership(newOwner)" [label="refund(investor)\ntransferOwnership(newOwner)" fontsize=10]
+	"transferOwnership(newOwner)" -> "transferOwnership(newOwner)" [label="transferOwnership(newOwner)" fontsize=10]
+}

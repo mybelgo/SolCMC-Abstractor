@@ -1,0 +1,497 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/EscrowVault.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/EscrowVault_epa_chc_sin_aislar
+
+Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
+  deposit: (state == State.Active || state == State.GoalReached)
+  setGoalReached: state == State.Active
+  withdraw: state == State.GoalReached
+  withdrawAll: state == State.GoalReached
+  close: state == State.GoalReached
+  enableRefunds: state == State.Active
+  refund: state == State.Refunding
+  transferOwnership: true
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: deposit(address investor)
+ Precondición: (((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)
+ (es pagable)
+
+ Función: setGoalReached()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: withdraw(uint256 _amount)
+ Precondición: ((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
+
+ Función: withdrawAll()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: close()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: enableRefunds()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: refund(address payable investor)
+ Precondición: ((state == State.Refunding)) && (state == State.Refunding)
+
+ Función: transferOwnership(address newOwner)
+ Precondición: ((true))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (init) ---_constructor_--> (deposit habilitada)
+        (init) ---_constructor_--> (setGoalReached habilitada)
+        (init) ---_constructor_--> (enableRefunds habilitada)
+        (init) ---_constructor_--> (transferOwnership habilitada)
+        (4 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.17257285118103
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7001426219940186
+   deposit siempre habilitada
+   setGoalReached siempre habilitada
+   enableRefunds siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6355628967285156
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7245690822601318
+
+Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (setGoalReached habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (enableRefunds habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (transferOwnership habilitada)
+        (4 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 91.03186798095703
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9119668006896973
+   deposit siempre habilitada
+   setGoalReached siempre habilitada
+   enableRefunds siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---setGoalReached-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (deposit habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (withdraw habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (withdrawAll habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (transferOwnership habilitada)
+        (5 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 18.760353088378906
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.839293956756592
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (2 consultas)
+        (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.6220619678497314
+ Explorando mediante ---enableRefunds-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (refund habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (transferOwnership habilitada)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.832354068756104
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.46367597579956055
+   refund siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (refund(investor)-transferOwnership(newOwner))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.044680118560791
+ Explorando mediante ---transferOwnership-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (setGoalReached habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (enableRefunds habilitada)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
+        (4 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.796041011810303
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8368158340454102
+   deposit siempre habilitada
+   setGoalReached siempre habilitada
+   enableRefunds siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (5 consultas)
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (refund(investor)-transferOwnership(newOwner))
+        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 48.326659202575684
+
+Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (deposit habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit[¿?]--> (withdraw habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit[¿?]--> (withdrawAll habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit[¿?]--> (close habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit[¿?]--> (transferOwnership habilitada)
+        (1 confirmadas, 3 descartadas, 4 sin decidir)
+      Tiempo consultando: 1252.5745182037354
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 224.44058227539062
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdraw-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (deposit habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw[¿?]--> (withdraw habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw[¿?]--> (withdrawAll habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (transferOwnership habilitada)
+        (3 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 869.973730802536
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 28.22641110420227
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawAll-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdraw habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdrawAll habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll[¿?]--> (transferOwnership habilitada)
+        (4 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 532.7106318473816
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.382766723632812
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---close-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---close--> (transferOwnership habilitada)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.74201512336731
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.36260104179382324
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT: (1 consultas)
+        (⊤) -----> (transferOwnership(newOwner))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.4261021614074707
+ Explorando mediante ---transferOwnership-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (deposit habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (withdraw habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (withdrawAll habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (close habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
+        (5 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 123.83672595024109
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 48.537044048309326
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (9 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit[¿?]--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw[¿?]--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll[¿?]--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---close[¿?]--> (transferOwnership(newOwner))
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership[¿?]--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (4 confirmadas, 0 descartadas, 5 sin decidir)
+      Tiempo consultando: 2117.76517701149
+
+Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+ Explorando mediante ---deposit-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit[¿?]--> (deposit habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (withdraw habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit[¿?]--> (withdrawAll habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit[¿?]--> (close habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit[¿?]--> (transferOwnership habilitada)
+        (1 confirmadas, 3 descartadas, 4 sin decidir)
+      Tiempo consultando: 1265.9606111049652
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 45.9802508354187
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---withdrawAll-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll[¿?]--> (withdraw habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (withdrawAll habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (close habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (transferOwnership habilitada)
+        (4 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 624.0188307762146
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 40.330069065093994
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---close-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---close[¿?]--> (transferOwnership habilitada)
+        (0 confirmadas, 7 descartadas, 1 sin decidir)
+      Tiempo consultando: 302.90372586250305
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.37471795082092285
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---transferOwnership-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (deposit habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (withdraw habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (withdrawAll habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (close habilitada)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
+        (5 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 224.26350116729736
+   setGoalReached siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (5 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (withdraw deshabilitada)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.467447996139526
+   deposit siempre habilitada
+   withdrawAll siempre habilitada
+   close siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (7 consultas)
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll[¿?]--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---close--> (transferOwnership(newOwner))
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
+        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership[¿?]--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
+        (5 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 937.7622752189636
+
+Explorando desde (refund(investor)-transferOwnership(newOwner))
+ Explorando mediante ---refund-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (refund(investor)-transferOwnership(newOwner)) ---refund[¿?]--> (refund habilitada)
+        (refund(investor)-transferOwnership(newOwner)) ---refund[¿?]--> (transferOwnership habilitada)
+        (0 confirmadas, 6 descartadas, 2 sin decidir)
+      Tiempo consultando: 603.7365810871124
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8233089447021484
+   refund siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---transferOwnership-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund habilitada)
+        (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 74.88236427307129
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5044848918914795
+   refund siempre habilitada
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (2 consultas)
+        (refund(investor)-transferOwnership(newOwner)) ---refund--> (refund(investor)-transferOwnership(newOwner))
+        (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund(investor)-transferOwnership(newOwner))
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.201418876647949
+
+Explorando desde (transferOwnership(newOwner))
+ Explorando mediante ---transferOwnership-->
+  Buscando habilitaciones impedidas
+      CHC SMT: (8 consultas)
+        (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 83.5402901172638
+   deposit siempre deshabilitada
+   setGoalReached siempre deshabilitada
+   withdraw siempre deshabilitada
+   withdrawAll siempre deshabilitada
+   close siempre deshabilitada
+   enableRefunds siempre deshabilitada
+   refund siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3505818843841553
+   transferOwnership siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT: (1 consultas)
+        (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership(newOwner))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.8117833137512207
+
+
+Tiempo (segundos): 9633.642285108566
+Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_epa_chc_sin_aislar/abstraccion.dot[.pdf]
