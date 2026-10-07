@@ -48,9 +48,11 @@ ALIAS = {
 # Ambiguos sin decidir (ya no quedan: todos resueltos por el usuario).
 DIFICILES = set()
 
-# Sufijo de carpeta -> (modo, motor).
+# Sufijo de carpeta -> (modo, motor). '_epa_chc_sin_aislar' debe listarse antes
+# de que se la confunda con '_epa_chc' (no colisionan: endswith es exacto).
 _SUFIJOS = {
     "_epa_bmc": ("epa", "bmc"),
+    "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
     "_states_chc": ("states", "chc"),
@@ -105,6 +107,12 @@ def tiempo_de(ruta_dot):
         return float(open(ruta_tiempo).read().strip())
     except (OSError, ValueError):
         return None
+
+
+def formato_es(x, decimales=2):
+    """Formatea un número con separador decimal ',' y de miles '.' (es-AR/es-ES)."""
+    s = f"{x:,.{decimales}f}"
+    return s.replace(",", "§").replace(".", ",").replace("§", ".")
 
 
 def alfabeto(ruta):
@@ -179,9 +187,13 @@ def main():
     sin_contraparte = {}  # modo -> {contrato, ...}
     pendientes = {}       # (modo, contrato) -> (mejor, empatados, siguientes)
     hermanas = {}         # contrato -> (stem_elegido, [hermanas])
+    rutas_epa_chc = {}    # (categoria, contrato) -> {"chc": ruta_dot, "chc_sin_aislar": ruta_dot}
 
     for categoria, contrato, modo, motor, dot in dots:
         contrapartes = contrapartes_por_modo[modo]
+
+        if modo == "epa" and motor in ("chc", "chc_sin_aislar"):
+            rutas_epa_chc.setdefault((categoria, contrato), {})[motor] = dot
 
         if contrato in DIFICILES:
             clave_pend = (modo, contrato)
@@ -221,6 +233,30 @@ def main():
             if h:
                 hermanas[contrato] = (stem, h)
 
+    # Comparación directa (sin PASCo) entre epa_chc aislando y epa_chc sin aislar,
+    # para los contratos que tengan ambas variantes corridas.
+    aislar_vs_sin_aislar = {}  # (categoria, contrato) -> veredicto
+    for (categoria, contrato), rutas in rutas_epa_chc.items():
+        if "chc" not in rutas or "chc_sin_aislar" not in rutas:
+            continue
+        nombre = f"{contrato}__epa_chc_aislando_vs_sin_aislar.txt"
+        destino = os.path.join(SALIDA, nombre)
+        proc = subprocess.run(
+            [sys.executable, COMPARADOR, rutas["chc"], rutas["chc_sin_aislar"], "--modo", "epa"],
+            capture_output=True, text=True,
+        )
+        with open(destino, "w", encoding="utf-8") as f:
+            f.write(proc.stdout)
+            if proc.stderr.strip():
+                f.write("\n--- stderr ---\n" + proc.stderr)
+        if proc.returncode == 0:
+            veredicto = "MISMO ✔"
+        elif proc.returncode == 1:
+            veredicto = "DISTINTOS ✘"
+        else:
+            veredicto = "ERROR (código %d)" % proc.returncode
+        aislar_vs_sin_aislar[(categoria, contrato)] = veredicto
+
     # ------------------------------------------------------------------ MARKDOWN
     L = []
     L.append("# Resumen de comparaciones")
@@ -238,16 +274,30 @@ def main():
             contratos_clave = resultados[clave]
             L.append(f"## {categoria} — {titulo}")
             L.append("")
-            L.append(f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) | {titulo} CHC | Tiempo (s) |")
-            L.append("|---|---|---|---|---|---|---|")
+            if modo == "epa":
+                L.append(f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) "
+                          f"| {titulo} CHC (aislando) | Tiempo (s) "
+                          f"| {titulo} CHC (sin aislar) | Tiempo (s) | Aislando vs sin aislar |")
+                L.append("|---|---|---|---|---|---|---|---|---|---|")
+            else:
+                L.append(f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) | {titulo} CHC | Tiempo (s) |")
+                L.append("|---|---|---|---|---|---|---|")
             for contrato in sorted(contratos_clave):
                 d = contratos_clave[contrato]
                 v_bmc, t_bmc = d.get("bmc", ("—", None))
                 v_chc, t_chc = d.get("chc", ("—", None))
-                t_bmc_s = f"{t_bmc:.2f}" if t_bmc is not None else "—"
-                t_chc_s = f"{t_chc:.2f}" if t_chc is not None else "—"
-                L.append(f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} | {v_chc} | {t_chc_s} |")
-                total_comparaciones += ("bmc" in d) + ("chc" in d)
+                t_bmc_s = formato_es(t_bmc) if t_bmc is not None else "—"
+                t_chc_s = formato_es(t_chc) if t_chc is not None else "—"
+                if modo == "epa":
+                    v_chc_sa, t_chc_sa = d.get("chc_sin_aislar", ("—", None))
+                    t_chc_sa_s = formato_es(t_chc_sa) if t_chc_sa is not None else "—"
+                    v_aislar = aislar_vs_sin_aislar.get((categoria, contrato), "—")
+                    L.append(f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} "
+                              f"| {v_chc} | {t_chc_s} | {v_chc_sa} | {t_chc_sa_s} | {v_aislar} |")
+                    total_comparaciones += ("bmc" in d) + ("chc" in d) + ("chc_sin_aislar" in d)
+                else:
+                    L.append(f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} | {v_chc} | {t_chc_s} |")
+                    total_comparaciones += ("bmc" in d) + ("chc" in d)
             L.append("")
             L.append(f"Total: {len(contratos_clave)}")
             L.append("")
@@ -288,6 +338,9 @@ def main():
     L.append("- Contraparte clara = Fixed si existe, si no la base; ALIAS ya decididos.")
     L.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), sin distinguir mayúsculas.")
     L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
+    L.append("- 'CHC (aislando)' = carpeta `_epa_chc` (`--aislar-consultas`); 'CHC (sin aislar)' = "
+              "carpeta `_epa_chc_sin_aislar`. 'Aislando vs sin aislar' compara esos dos .dot entre sí "
+              "(no contra PASCo); el .txt queda en `comparaciones/<contrato>__epa_chc_aislando_vs_sin_aislar.txt`.")
 
     with open(os.path.join(SALIDA, "RESUMEN.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
