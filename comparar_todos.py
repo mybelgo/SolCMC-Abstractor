@@ -3,10 +3,12 @@
 """
 comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
 (variantes epa_chc/epa_bmc contra el .epa de PASCo, y states_chc/states_bmc
-contra el .states de PASCo), saltando las carpetas k_1, y deja un RESUMEN.md
-con tablas por categoría (Azure / SmartPulse / Otros) y modo (epa / states),
-incluyendo el tiempo (tiempo.txt) de cada corrida. Cada comparación individual
-queda también en comparaciones/ como .txt.
+contra el .states de PASCo; 'states' solo se reporta para Azure), saltando las
+carpetas k_1, y deja un RESUMEN.md con tablas por categoría (Azure / SmartPulse
+/ Otros) y modo (epa / states), incluyendo el tiempo (tiempo.txt) de cada
+corrida y, para CHC, la comparación directa entre la variante 'aislando'
+(--aislar-consultas) y 'sin aislar'. Cada comparación individual queda también
+en comparaciones/ como .txt.
 
 Política de emparejamiento (UNA sola contraparte por contrato, por modo):
   - CONTRAPARTE CLARA: si existe la Fixed en PASCo (stem + 'Fixed') se compara
@@ -48,13 +50,14 @@ ALIAS = {
 # Ambiguos sin decidir (ya no quedan: todos resueltos por el usuario).
 DIFICILES = set()
 
-# Sufijo de carpeta -> (modo, motor). '_epa_chc_sin_aislar' debe listarse antes
-# de que se la confunda con '_epa_chc' (no colisionan: endswith es exacto).
+# Sufijo de carpeta -> (modo, motor). Las variantes '..._sin_aislar' deben listarse
+# antes que su prefijo corto (no colisionan: endswith es exacto).
 _SUFIJOS = {
     "_epa_bmc": ("epa", "bmc"),
     "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
+    "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
     "_states_chc": ("states", "chc"),
 }
 
@@ -76,7 +79,8 @@ def _pasco_por_extension(extension):
 def dots_repo():
     """(categoria, contrato, modo, motor, ruta_dot) para las variantes
     epa_chc/epa_bmc/states_chc/states_bmc. categoria ∈ {Azure, SmartPulse, Otros}
-    según la carpeta. Ignora respaldos históricos ('corrida_previa*')."""
+    según la carpeta. Ignora respaldos históricos ('corrida_previa*'). 'states'
+    solo se reporta para Azure."""
     salida = []
     base = os.path.join(REPO, "resultados")
     for raiz, dirs, files in os.walk(base):
@@ -95,6 +99,8 @@ def dots_repo():
                 categoria = "SmartPulse"
             else:
                 categoria = "Otros"
+            if modo == "states" and categoria != "Azure":
+                break
             salida.append((categoria, contrato, modo, motor, os.path.join(raiz, "abstraccion.dot")))
             break
     return sorted(salida)
@@ -187,13 +193,13 @@ def main():
     sin_contraparte = {}  # modo -> {contrato, ...}
     pendientes = {}       # (modo, contrato) -> (mejor, empatados, siguientes)
     hermanas = {}         # contrato -> (stem_elegido, [hermanas])
-    rutas_epa_chc = {}    # (categoria, contrato) -> {"chc": ruta_dot, "chc_sin_aislar": ruta_dot}
+    rutas_chc = {}        # (modo, categoria, contrato) -> {"chc": ruta_dot, "chc_sin_aislar": ruta_dot}
 
     for categoria, contrato, modo, motor, dot in dots:
         contrapartes = contrapartes_por_modo[modo]
 
-        if modo == "epa" and motor in ("chc", "chc_sin_aislar"):
-            rutas_epa_chc.setdefault((categoria, contrato), {})[motor] = dot
+        if motor in ("chc", "chc_sin_aislar"):
+            rutas_chc.setdefault((modo, categoria, contrato), {})[motor] = dot
 
         if contrato in DIFICILES:
             clave_pend = (modo, contrato)
@@ -233,16 +239,16 @@ def main():
             if h:
                 hermanas[contrato] = (stem, h)
 
-    # Comparación directa (sin PASCo) entre epa_chc aislando y epa_chc sin aislar,
-    # para los contratos que tengan ambas variantes corridas.
-    aislar_vs_sin_aislar = {}  # (categoria, contrato) -> veredicto
-    for (categoria, contrato), rutas in rutas_epa_chc.items():
+    # Comparación directa (sin PASCo) entre chc aislando y chc sin aislar, para
+    # los contratos (epa o states) que tengan ambas variantes corridas.
+    aislar_vs_sin_aislar = {}  # (modo, categoria, contrato) -> veredicto
+    for (modo, categoria, contrato), rutas in rutas_chc.items():
         if "chc" not in rutas or "chc_sin_aislar" not in rutas:
             continue
-        nombre = f"{contrato}__epa_chc_aislando_vs_sin_aislar.txt"
+        nombre = f"{contrato}__{modo}_chc_aislando_vs_sin_aislar.txt"
         destino = os.path.join(SALIDA, nombre)
         proc = subprocess.run(
-            [sys.executable, COMPARADOR, rutas["chc"], rutas["chc_sin_aislar"], "--modo", "epa"],
+            [sys.executable, COMPARADOR, rutas["chc"], rutas["chc_sin_aislar"], "--modo", modo],
             capture_output=True, text=True,
         )
         with open(destino, "w", encoding="utf-8") as f:
@@ -255,14 +261,14 @@ def main():
             veredicto = "DISTINTOS ✘"
         else:
             veredicto = "ERROR (código %d)" % proc.returncode
-        aislar_vs_sin_aislar[(categoria, contrato)] = veredicto
+        aislar_vs_sin_aislar[(modo, categoria, contrato)] = veredicto
 
     # ------------------------------------------------------------------ MARKDOWN
     L = []
     L.append("# Resumen de comparaciones")
     L.append("")
     L.append("Este repo (`epa_BMC` / `epa_CHC` / `states_BMC` / `states_CHC`) vs PASCo "
-             "`.epa` / `.states` (sin `k_1`).")
+             "`.epa` / `.states`.")
     L.append("")
 
     total_comparaciones = 0
@@ -274,30 +280,22 @@ def main():
             contratos_clave = resultados[clave]
             L.append(f"## {categoria} — {titulo}")
             L.append("")
-            if modo == "epa":
-                L.append(f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) "
-                          f"| {titulo} CHC (aislando) | Tiempo (s) "
-                          f"| {titulo} CHC (sin aislar) | Tiempo (s) | Aislando vs sin aislar |")
-                L.append("|---|---|---|---|---|---|---|---|---|---|")
-            else:
-                L.append(f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) | {titulo} CHC | Tiempo (s) |")
-                L.append("|---|---|---|---|---|---|---|")
+            L.append(f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) "
+                      f"| {titulo} CHC (aislando) | Tiempo (s) "
+                      f"| {titulo} CHC (sin aislar) | Tiempo (s) | Aislando vs sin aislar |")
+            L.append("|---|---|---|---|---|---|---|---|---|---|")
             for contrato in sorted(contratos_clave):
                 d = contratos_clave[contrato]
                 v_bmc, t_bmc = d.get("bmc", ("—", None))
                 v_chc, t_chc = d.get("chc", ("—", None))
                 t_bmc_s = formato_es(t_bmc) if t_bmc is not None else "—"
                 t_chc_s = formato_es(t_chc) if t_chc is not None else "—"
-                if modo == "epa":
-                    v_chc_sa, t_chc_sa = d.get("chc_sin_aislar", ("—", None))
-                    t_chc_sa_s = formato_es(t_chc_sa) if t_chc_sa is not None else "—"
-                    v_aislar = aislar_vs_sin_aislar.get((categoria, contrato), "—")
-                    L.append(f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} "
-                              f"| {v_chc} | {t_chc_s} | {v_chc_sa} | {t_chc_sa_s} | {v_aislar} |")
-                    total_comparaciones += ("bmc" in d) + ("chc" in d) + ("chc_sin_aislar" in d)
-                else:
-                    L.append(f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} | {v_chc} | {t_chc_s} |")
-                    total_comparaciones += ("bmc" in d) + ("chc" in d)
+                v_chc_sa, t_chc_sa = d.get("chc_sin_aislar", ("—", None))
+                t_chc_sa_s = formato_es(t_chc_sa) if t_chc_sa is not None else "—"
+                v_aislar = aislar_vs_sin_aislar.get((modo, categoria, contrato), "—")
+                L.append(f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} "
+                          f"| {v_chc} | {t_chc_s} | {v_chc_sa} | {t_chc_sa_s} | {v_aislar} |")
+                total_comparaciones += ("bmc" in d) + ("chc" in d) + ("chc_sin_aislar" in d)
             L.append("")
             L.append(f"Total: {len(contratos_clave)}")
             L.append("")
@@ -338,9 +336,10 @@ def main():
     L.append("- Contraparte clara = Fixed si existe, si no la base; ALIAS ya decididos.")
     L.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), sin distinguir mayúsculas.")
     L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
-    L.append("- 'CHC (aislando)' = carpeta `_epa_chc` (`--aislar-consultas`); 'CHC (sin aislar)' = "
-              "carpeta `_epa_chc_sin_aislar`. 'Aislando vs sin aislar' compara esos dos .dot entre sí "
-              "(no contra PASCo); el .txt queda en `comparaciones/<contrato>__epa_chc_aislando_vs_sin_aislar.txt`.")
+    L.append("- 'states' solo se reporta para Azure (SmartPulse/Otros no tienen estados predefinidos).")
+    L.append("- 'CHC (aislando)' = carpeta `..._chc` (`--aislar-consultas`); 'CHC (sin aislar)' = "
+              "carpeta `..._chc_sin_aislar`. 'Aislando vs sin aislar' compara esos dos .dot entre sí "
+              "(no contra PASCo); el .txt queda en `comparaciones/<contrato>__<modo>_chc_aislando_vs_sin_aislar.txt`.")
 
     with open(os.path.join(SALIDA, "RESUMEN.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
