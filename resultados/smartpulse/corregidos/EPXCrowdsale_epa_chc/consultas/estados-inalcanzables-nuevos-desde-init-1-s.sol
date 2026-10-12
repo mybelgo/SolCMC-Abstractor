@@ -285,10 +285,10 @@ contract EPXCrowdsale is owned, safeMath {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 _fundingStartBlock, uint256 _fundingEndBlock, address _direccionTestigo) consulta public payable {
+	function consulta_0(uint256 _fundingStartBlock, uint256 _fundingEndBlock, address _direccionTestigo) consulta public {
 		// (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
 		require(true);
-		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((true))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (!(msg.value == 0)     /* && (msg.data.length == 0) */     && (blockNumber <= fundingEndBlock)     && (blockNumber >= fundingStartBlock)     && (tokensRemaining > 0)))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[_direccionTestigo] > 0) && usersEPXfundValueCount > 0)))));  // Consulta 0
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((true))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[_direccionTestigo] > 0) && usersEPXfundValueCount > 0)))));  // Consulta 0
 	}
 
 	bool consultado = false;

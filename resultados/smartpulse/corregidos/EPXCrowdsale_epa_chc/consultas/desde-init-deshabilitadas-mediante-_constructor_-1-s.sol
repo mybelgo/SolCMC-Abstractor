@@ -292,11 +292,11 @@ contract EPXCrowdsale is owned, safeMath {
 		assert(!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))));  // Consulta 0
 	}
 
-	function consulta_1(uint256 _blockNumber) consulta public payable {
+	function consulta_1(uint256 _blockNumber) consulta public {
 		// (init) ---_constructor_--> (buy habilitada)
 		require(!construido);
 		_constructor_(_blockNumber);
-		assert(!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (!(msg.value == 0)     /* && (msg.data.length == 0) */     && (blockNumber <= fundingEndBlock)     && (blockNumber >= fundingStartBlock)     && (tokensRemaining > 0))));  // Consulta 1
+		assert(!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)));  // Consulta 1
 	}
 
 	function consulta_2(uint256 _blockNumber) consulta public {
