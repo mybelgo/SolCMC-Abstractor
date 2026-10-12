@@ -111,6 +111,28 @@ def _condicion_depende_solo_de_parametros(json_condicion, ids_parametros):
     return referencia_parametro
 
 
+def _referencia_msg_value(nodo):
+    if isinstance(nodo, dict):
+        if (nodo.get("nodeType") == "MemberAccess" and nodo.get("memberName") == "value"
+                and nodo.get("expression", {}).get("name") == "msg"):
+            return True
+        return any(_referencia_msg_value(valor) for valor in nodo.values())
+    if isinstance(nodo, list):
+        return any(_referencia_msg_value(elemento) for elemento in nodo)
+    return False
+
+
+def _conjuntos_de_una_conjuncion(json_condicion):
+    # Los paréntesis son un TupleExpression de un componente: se desenvuelven para ver el &&.
+    if (json_condicion.get("nodeType") == "TupleExpression" and not json_condicion.get("isInlineArray")
+            and len(json_condicion.get("components") or []) == 1 and json_condicion["components"][0]):
+        return _conjuntos_de_una_conjuncion(json_condicion["components"][0])
+    if json_condicion.get("nodeType") == "BinaryOperation" and json_condicion.get("operator") == "&&":
+        return (_conjuntos_de_una_conjuncion(json_condicion["leftExpression"])
+                + _conjuntos_de_una_conjuncion(json_condicion["rightExpression"]))
+    return [json_condicion]
+
+
 def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
     ids_parametros = {
         parametro["id"]
@@ -133,6 +155,15 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
         # "deshabilitados" espurios al negar la precondición.
         json_condicion = json_declaracion["expression"]["arguments"][0]
         if _condicion_depende_solo_de_parametros(json_condicion, ids_parametros):
+            continue
+
+        # La habilitación es ∃ msg.value. guarda; negarla con msg.value libre deja
+        # "deshabilitado" satisfacible solo por el valor y rompe las transiciones.
+        conjuntos = _conjuntos_de_una_conjuncion(json_condicion)
+        if any(_referencia_msg_value(c) for c in conjuntos):
+            for c in conjuntos:
+                if not _referencia_msg_value(c):
+                    requerimientos.append(f"({fragmento_fuente(c['src'], texto_de_archivo)})")
             continue
 
         # Extraer condición
