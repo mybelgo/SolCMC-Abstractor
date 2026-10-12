@@ -160,10 +160,10 @@ contract SimpleAuction {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0() consulta public payable {
-		// (⊤) -----> (auctionEnd()-t()-withdraw())
+	function consulta_0() consulta public {
+		// (⊤) -----> (auctionEnd()-bid()-t()-withdraw())
 		require(true);
-		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((true))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)) && (msg.value > highestBid)))));  // Consulta 0
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((true))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));  // Consulta 0
 	}
 
 	bool consultado = false;
