@@ -30,7 +30,7 @@ def sanitizar_nombre(nombre):
 
 
 def generar_abstraccion():
-    global ruta_contrato_preparado, motores, aislar_consultas
+    global ruta_contrato_preparado, motores, aislar_consultas, invariante_activa
     
     # Procesar argumentos de entrada
     ruta_archivo_contrato = sys.argv[1]
@@ -83,6 +83,7 @@ def generar_abstraccion():
     
     # Solo conjugarla en los estados requiere estados predefinidos; los otros usos no
     invariante = precondiciones_externas.get("invariante", "true") if usar_invariante else "true"
+    invariante_activa = invariante
     if utilizar_estados_predefinidos and invariante != "true":
         estados_predefinidos = [Estado(e.nombre, f"({e.condición}) && ({invariante})", e.parámetros) for e in estados_predefinidos]
     
@@ -418,13 +419,15 @@ estado_tautológico = Estado("⊤", "true")
 def f_buscar_estados_inalcanzables(estados_candidatos, nombre_archivo):
     registro("Buscando estados inalcanzables")
     
+    # Las precondiciones llevan la invariante conjugada: partir de ⊤ haría satisfacible ∅ con estados que la violan.
+    estado_partida = estado_tautológico if invariante_activa == "true" else Estado("⊤ ∧ inv", invariante_activa)
     inalcanzables = []
     consultas = []
     for estado in estados_candidatos:
         if estado in inalcanzables_validados:
             inalcanzables.append(estado)
         elif estado not in inalcanzables_refutados:
-            consultas.append(Transición(estado_tautológico, estado, None))
+            consultas.append(Transición(estado_partida, estado, None))
     
     respuestas = consultar_transiciones(ruta_contrato_preparado, consultas, f"{nombre_archivo}", motores, aislar_consultas)
     
