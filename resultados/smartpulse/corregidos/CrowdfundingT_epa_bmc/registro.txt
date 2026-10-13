@@ -20,14 +20,14 @@ Utilizar estados predefinidos: no
 
 Funciónes encontradas:
  Función: Donate()
- Precondición: (((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0)
+ Precondición: (((max_block >= blockNumber))) && (max_block >= blockNumber)
  (es pagable)
 
  Función: GetFunds()
- Precondición: (((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance)
+ Precondición: (((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)
 
  Función: Claim()
- Precondición: (((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0)
+ Precondición: (((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0)
 
  Función: dummy_balanceGTZero()
  Precondición: ((balance > 0)) && (balance > 0)
@@ -43,7 +43,7 @@ Explorando desde (init)
         (init) ---_constructor_--> (GetFunds habilitada)
         (init) ---_constructor_--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14147686958312988
+      Tiempo consultando: 0.14443302154541016
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -51,7 +51,7 @@ Explorando desde (init)
         (init) ---_constructor_--> (Donate deshabilitada)
         (init) ---_constructor_--> (GetFunds deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12529778480529785
+      Tiempo consultando: 0.1063840389251709
    t siempre habilitada
 Buscando estados inalcanzables
       BMC: (4 consultas)
@@ -59,14 +59,14 @@ Buscando estados inalcanzables
         (⊤) -----> (Donate()-t())
         (⊤) -----> (t())
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12388992309570312
+      Tiempo consultando: 0.10776114463806152
  Consultando transiciones
       BMC: (3 consultas)
         (init) ---_constructor_--> (GetFunds()-t())
         (init) ---_constructor_--> (Donate()-t())
         (init) ---_constructor_--> (t())
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.18720626831054688
+      Tiempo consultando: 0.1728510856628418
 
 Explorando desde (GetFunds()-t())
  Explorando mediante ---GetFunds-->
@@ -75,15 +75,15 @@ Explorando desde (GetFunds()-t())
         (GetFunds()-t()) ---GetFunds--> (GetFunds habilitada)
         (GetFunds()-t()) ---GetFunds--> (t habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.18218588829040527
+      Tiempo consultando: 0.16399288177490234
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
-        (GetFunds()-t()) ---GetFunds--> (GetFunds deshabilitada)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1021730899810791
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10040497779846191
+   GetFunds siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -92,25 +92,23 @@ Buscando estados inalcanzables
         (GetFunds()-t()) ---t--> (GetFunds habilitada)
         (GetFunds()-t()) ---t--> (t habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1539933681488037
+      Tiempo consultando: 0.1532878875732422
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
-        (GetFunds()-t()) ---t--> (GetFunds deshabilitada)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09960508346557617
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09101080894470215
+   GetFunds siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (4 consultas)
+      BMC: (2 consultas)
         (GetFunds()-t()) ---GetFunds--> (GetFunds()-t())
-        (GetFunds()-t()) ---GetFunds--> (t())
         (GetFunds()-t()) ---t--> (GetFunds()-t())
-        (GetFunds()-t()) ---t--> (t())
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23507905006408691
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12443304061889648
 
 Explorando desde (Donate()-t())
  Explorando mediante ---Donate-->
@@ -120,22 +118,21 @@ Explorando desde (Donate()-t())
         (Donate()-t()) ---Donate--> (dummy_balanceGTZero habilitada)
         (Donate()-t()) ---Donate--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21937203407287598
+      Tiempo consultando: 0.20280122756958008
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (Donate()-t()) ---Donate--> (Donate deshabilitada)
         (Donate()-t()) ---Donate--> (dummy_balanceGTZero deshabilitada)
-        (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15710210800170898
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13596487045288086
+   Donate siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      BMC: (2 consultas)
+      BMC: (1 consultas)
         (⊤) -----> (Donate()-dummy_balanceGTZero()-t())
-        (⊤) -----> (dummy_balanceGTZero()-t())
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08946514129638672
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07167696952819824
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       BMC: (5 consultas)
@@ -144,7 +141,7 @@ Buscando estados inalcanzables
         (Donate()-t()) ---t--> (Claim habilitada)
         (Donate()-t()) ---t--> (t habilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15499496459960938
+      Tiempo consultando: 0.1416928768157959
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (4 consultas)
@@ -152,54 +149,46 @@ Buscando estados inalcanzables
         (Donate()-t()) ---t--> (GetFunds deshabilitada)
         (Donate()-t()) ---t--> (Claim deshabilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14463090896606445
+      Tiempo consultando: 0.13138890266418457
    t siempre habilitada
 Buscando estados inalcanzables
       BMC: (4 consultas)
         (⊤) -----> (Claim()-t())
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1183619499206543
+      Tiempo consultando: 0.10656619071960449
  Consultando transiciones
-      BMC: (8 consultas)
+      BMC: (6 consultas)
         (Donate()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
-        (Donate()-t()) ---Donate--> (dummy_balanceGTZero()-t())
         (Donate()-t()) ---Donate--> (Donate()-t())
-        (Donate()-t()) ---Donate--> (t())
         (Donate()-t()) ---t--> (Claim()-t())
         (Donate()-t()) ---t--> (GetFunds()-t())
         (Donate()-t()) ---t--> (Donate()-t())
         (Donate()-t()) ---t--> (t())
-        (8 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.457291841506958
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2805659770965576
 
 Explorando desde (t())
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       BMC: (5 consultas)
-        (t()) ---t--> (Donate habilitada)
-        (t()) ---t--> (GetFunds habilitada)
-        (t()) ---t--> (Claim habilitada)
         (t()) ---t--> (t habilitada)
-        (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16688203811645508
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1399250030517578
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (4 consultas)
-        (t()) ---t--> (Donate deshabilitada)
-        (t()) ---t--> (GetFunds deshabilitada)
-        (t()) ---t--> (Claim deshabilitada)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1517958641052246
+      BMC: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07088184356689453
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (4 consultas)
-        (t()) ---t--> (Claim()-t())
-        (t()) ---t--> (GetFunds()-t())
-        (t()) ---t--> (Donate()-t())
+      BMC: (1 consultas)
         (t()) ---t--> (t())
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21555805206298828
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0913851261138916
 
 Explorando desde (Donate()-dummy_balanceGTZero()-t())
  Explorando mediante ---Donate-->
@@ -209,14 +198,14 @@ Explorando desde (Donate()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (dummy_balanceGTZero habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21393895149230957
+      Tiempo consultando: 0.18313193321228027
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (Donate deshabilitada)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1353759765625
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1344890594482422
+   Donate siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -227,14 +216,14 @@ Buscando estados inalcanzables
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1533958911895752
+      Tiempo consultando: 0.16271328926086426
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate deshabilitada)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11078906059265137
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10194611549377441
+   Donate siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -247,95 +236,40 @@ Buscando estados inalcanzables
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15505123138427734
+      Tiempo consultando: 0.13454318046569824
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Donate deshabilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (GetFunds deshabilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Claim deshabilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15198397636413574
+      Tiempo consultando: 0.14171314239501953
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      BMC: (6 consultas)
+      BMC: (7 consultas)
         (⊤) -----> (Claim()-dummy_balanceGTZero()-t())
         (⊤) -----> (GetFunds()-dummy_balanceGTZero()-t())
-        (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.157073974609375
+        (⊤) -----> (dummy_balanceGTZero()-t())
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13495206832885742
  Consultando transiciones
-      BMC: (8 consultas)
+      BMC: (6 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate()-dummy_balanceGTZero()-t())
-        (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (GetFunds()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Donate()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (8 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4100821018218994
-
-Explorando desde (dummy_balanceGTZero()-t())
- Explorando mediante ---dummy_balanceGTZero-->
-  Buscando habilitaciones impedidas
-      BMC: (5 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate habilitada)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds habilitada)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim habilitada)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1557459831237793
-  Buscando habilitaciones obligadas
-      BMC: (5 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate deshabilitada)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds deshabilitada)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim deshabilitada)
-        (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1495070457458496
-   dummy_balanceGTZero siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      BMC: (5 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Donate habilitada)
-        (dummy_balanceGTZero()-t()) ---t--> (GetFunds habilitada)
-        (dummy_balanceGTZero()-t()) ---t--> (Claim habilitada)
-        (dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
-        (dummy_balanceGTZero()-t()) ---t--> (t habilitada)
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16034293174743652
-  Buscando habilitaciones obligadas
-      BMC: (5 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Donate deshabilitada)
-        (dummy_balanceGTZero()-t()) ---t--> (GetFunds deshabilitada)
-        (dummy_balanceGTZero()-t()) ---t--> (Claim deshabilitada)
-        (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16159510612487793
-   dummy_balanceGTZero siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      BMC: (8 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim()-dummy_balanceGTZero()-t())
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds()-dummy_balanceGTZero()-t())
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate()-dummy_balanceGTZero()-t())
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
-        (dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
-        (dummy_balanceGTZero()-t()) ---t--> (GetFunds()-dummy_balanceGTZero()-t())
-        (dummy_balanceGTZero()-t()) ---t--> (Donate()-dummy_balanceGTZero()-t())
-        (dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (8 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.362109899520874
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.25804805755615234
 
 Explorando desde (Claim()-t())
  Explorando mediante ---Claim-->
   Buscando habilitaciones impedidas
       BMC: (5 consultas)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22667789459228516
+      Tiempo consultando: 0.1991710662841797
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
@@ -345,30 +279,29 @@ Explorando desde (Claim()-t())
 Buscando estados inalcanzables
       BMC: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07634735107421875
+      Tiempo consultando: 0.07464814186096191
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       BMC: (5 consultas)
         (Claim()-t()) ---t--> (Claim habilitada)
         (Claim()-t()) ---t--> (t habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15620899200439453
+      Tiempo consultando: 0.13270998001098633
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
-        (Claim()-t()) ---t--> (Claim deshabilitada)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0985100269317627
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09819293022155762
+   Claim siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (2 consultas)
+      BMC: (1 consultas)
         (Claim()-t()) ---t--> (Claim()-t())
-        (Claim()-t()) ---t--> (t())
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1363668441772461
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0877230167388916
 
 Explorando desde (Claim()-dummy_balanceGTZero()-t())
  Explorando mediante ---Claim-->
@@ -378,7 +311,7 @@ Explorando desde (Claim()-dummy_balanceGTZero()-t())
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (dummy_balanceGTZero habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23051714897155762
+      Tiempo consultando: 0.1968069076538086
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -386,7 +319,7 @@ Explorando desde (Claim()-dummy_balanceGTZero()-t())
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim deshabilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (dummy_balanceGTZero deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1536729335784912
+      Tiempo consultando: 0.1492319107055664
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---dummy_balanceGTZero-->
@@ -396,14 +329,14 @@ Buscando estados inalcanzables
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15176796913146973
+      Tiempo consultando: 0.13575196266174316
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim deshabilitada)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11220288276672363
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11210012435913086
+   Claim siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -414,29 +347,27 @@ Buscando estados inalcanzables
         (Claim()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15187311172485352
+      Tiempo consultando: 0.13958120346069336
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---t--> (Claim deshabilitada)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1144862174987793
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1005411148071289
+   Claim siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (8 consultas)
+      BMC: (6 consultas)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim()-dummy_balanceGTZero()-t())
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (dummy_balanceGTZero()-t())
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim()-t())
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t())
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim()-dummy_balanceGTZero()-t())
-        (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
         (Claim()-dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
-        (Claim()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (8 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4687988758087158
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3336648941040039
 
 Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
  Explorando mediante ---GetFunds-->
@@ -445,7 +376,7 @@ Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (GetFunds habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (t habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16881608963012695
+      Tiempo consultando: 0.15517497062683105
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
@@ -453,7 +384,7 @@ Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
       BMC: (2 consultas)
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (GetFunds deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10329604148864746
+      Tiempo consultando: 0.08818411827087402
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---dummy_balanceGTZero-->
@@ -463,14 +394,14 @@ Buscando estados inalcanzables
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15586304664611816
+      Tiempo consultando: 0.1357707977294922
    Donate siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds deshabilitada)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11519694328308105
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10252499580383301
+   GetFunds siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -481,28 +412,68 @@ Buscando estados inalcanzables
         (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1539766788482666
+      Tiempo consultando: 0.1561131477355957
    Donate siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (3 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (GetFunds deshabilitada)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11466002464294434
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11612629890441895
+   GetFunds siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (6 consultas)
+      BMC: (4 consultas)
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (GetFunds()-t())
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (t())
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds()-dummy_balanceGTZero()-t())
-        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
         (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (GetFunds()-dummy_balanceGTZero()-t())
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.34885597229003906
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.18967914581298828
+
+Explorando desde (dummy_balanceGTZero()-t())
+ Explorando mediante ---dummy_balanceGTZero-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
+        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13666272163391113
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0841989517211914
+   dummy_balanceGTZero siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      BMC: (5 consultas)
+        (dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
+        (dummy_balanceGTZero()-t()) ---t--> (t habilitada)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13783574104309082
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC: (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10261297225952148
+   dummy_balanceGTZero siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC: (2 consultas)
+        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
+        (dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12125992774963379
 
 
-Tiempo (segundos): 8.987574100494385
+Tiempo (segundos): 7.124036073684692
 Digrafo guardado en resultados/smartpulse/corregidos/CrowdfundingT_epa_bmc/abstraccion.dot[.pdf]
