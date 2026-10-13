@@ -155,14 +155,14 @@ def _condicion_depende_solo_de_parametros(json_condicion, ids_parametros):
     return referencia_parametro
 
 
-def _referencia_msg_value(nodo):
+def _referencia_msg_value_o_sender(nodo):
     if isinstance(nodo, dict):
-        if (nodo.get("nodeType") == "MemberAccess" and nodo.get("memberName") == "value"
+        if (nodo.get("nodeType") == "MemberAccess" and nodo.get("memberName") in ("value", "sender")
                 and nodo.get("expression", {}).get("name") == "msg"):
             return True
-        return any(_referencia_msg_value(valor) for valor in nodo.values())
+        return any(_referencia_msg_value_o_sender(valor) for valor in nodo.values())
     if isinstance(nodo, list):
-        return any(_referencia_msg_value(elemento) for elemento in nodo)
+        return any(_referencia_msg_value_o_sender(elemento) for elemento in nodo)
     return False
 
 
@@ -201,12 +201,12 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
         if _condicion_depende_solo_de_parametros(json_condicion, ids_parametros):
             continue
 
-        # La habilitación es ∃ msg.value. guarda; negarla con msg.value libre deja
-        # "deshabilitado" satisfacible solo por el valor y rompe las transiciones.
+        # La habilitación es ∃ msg.value / ∃ msg.sender. guarda; negarla con ese valor atado a la
+        # transacción deja "deshabilitado" satisfacible solo por el valor o el emisor.
         conjuntos = _conjuntos_de_una_conjuncion(json_condicion)
-        if any(_referencia_msg_value(c) for c in conjuntos):
+        if any(_referencia_msg_value_o_sender(c) for c in conjuntos):
             for c in conjuntos:
-                if not _referencia_msg_value(c):
+                if not _referencia_msg_value_o_sender(c):
                     requerimientos.append(f"({fragmento_fuente(c['src'], texto_de_archivo)})")
             continue
 

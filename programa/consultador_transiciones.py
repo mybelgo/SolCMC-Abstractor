@@ -269,18 +269,6 @@ def _renombrar_parametros_colisionantes(parametros_estado, condición_estado, no
     return ', '.join(nuevos_parametros), nueva_condición
 
 
-def _sustituir_msg_sender_por_testigo(condición):
-    """estado_llegada es una propiedad existencial sobre algún address del contrato,
-    no del caller de f_t. Dejarla atada al mismo msg.sender la restringe al mismo
-    caller, casi siempre falso apenas la función toca su propia entrada de un mapping.
-    Se sustituye por una dirección testigo fresca, sin pérdida: el solver puede igual
-    elegir la misma si hace falta.
-    """
-    if "msg.sender" not in condición:
-        return condición, None
-    return re.sub(r'\bmsg\.sender\b', '_direccionTestigo', condición), "address _direccionTestigo"
-
-
 def generar_funcion_de_consulta(indice, transicion):
     e_p = transicion.estado_partida
     e_l = transicion.estado_llegada
@@ -293,9 +281,8 @@ def generar_funcion_de_consulta(indice, transicion):
     nombres_prohibidos = _nombres_de_parametros(parametros_ft)
     parámetros_e_l, condición_e_l = _renombrar_parametros_colisionantes(
         e_l.parámetros, e_l.condición, nombres_prohibidos)
-    condición_e_l, parametro_testigo = _sustituir_msg_sender_por_testigo(condición_e_l)
 
-    parametros = _merge_params(parametros_ft, e_p.parámetros, parámetros_e_l, parametro_testigo or "")
+    parametros = _merge_params(parametros_ft, e_p.parámetros, parámetros_e_l)
     signatura = "\n\tfunction consulta_"+str(indice)+"("+parametros+") "+ modifican+" {"
     dibujitos = "\n\t\t// ("+e_p.nombre+") ---"+("" if f_t is None else f_t.nombre)+"--> ("+e_l.nombre+")"
     condicion = "\n\t\trequire("+e_p.condición.replace("\n"," ")+");"
