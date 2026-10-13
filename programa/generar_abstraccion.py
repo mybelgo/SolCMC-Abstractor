@@ -103,7 +103,8 @@ def generar_abstraccion():
     
     
     # Adecuar contrato a abstraer y extraer información de funciones
-    ruta_contrato_preparado = preparar_contrato(ruta_archivo_contrato, ruta_archivos_salidas)
+    ruta_contrato_preparado = preparar_contrato(ruta_archivo_contrato, ruta_archivos_salidas,
+        valores_por_defecto=any(m[0] == 'b' for m in motores))
     funciones = obtener_funciones_mutadadoras(ruta_contrato_preparado, guardar_ast)
     if precondiciones_externas:
         funciones = aplicar_precondiciones_externas(funciones, precondiciones_externas, usar_invariante)

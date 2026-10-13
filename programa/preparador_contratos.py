@@ -9,7 +9,7 @@ def buscar_inicio_ultimo_contrato(texto):
     return matches[-1].start() if matches else texto.rfind("contract ")
 
 
-def preparar_contrato(ruta_archivo, ruta_salidas):
+def preparar_contrato(ruta_archivo, ruta_salidas, valores_por_defecto=False):
     ruta_archivo_preparado = f"{ruta_salidas}/contrato-preparado.sol"
     archivo_preparado = open(ruta_archivo_preparado, 'w')
     archivo_preparado.write(
@@ -18,8 +18,59 @@ def preparar_contrato(ruta_archivo, ruta_salidas):
         convertir_constuctor_en_funcion_comun(
             open(ruta_archivo).read())))#)
     archivo_preparado.close()
+
+    if valores_por_defecto:
+        asignar_valores_por_defecto_en_constructor(ruta_archivo_preparado)
     
     return ruta_archivo_preparado
+
+
+def _cargar_ast(ruta_al_archivo, guardar_ast=False):
+    json_ast = subprocess.run(
+        ['solc', '--ast-compact-json', ruta_al_archivo],
+        capture_output = True, text = True, check = True
+    ).stdout
+    json_ast = ''.join(json_ast.splitlines()[4:])  # Recortar encabezado
+    json_ast = json.loads(json_ast)  # Recuperar estructura
+    if guardar_ast:
+        json.dump(json_ast, open(f"{ruta_al_archivo}.ast.json", 'w'), indent=2)
+    return json_ast
+
+
+def asignar_valores_por_defecto_en_constructor(ruta_archivo_preparado):
+    """BMC deja el storage libre antes de _constructor_: una variable de estado que el
+    constructor no asigna puede valer cualquier cosa, y en la cadena vale su default.
+    Se resetea con `delete` en el modificador el_constructor, antes del cuerpo."""
+    json_ast = _cargar_ast(ruta_archivo_preparado)
+    contratos_por_id = {n["id"]: n for n in json_ast["nodes"] if n["nodeType"] == "ContractDefinition"}
+    json_contrato = json_ast["nodes"][-1]
+    nombres = []
+    for id_contrato in json_contrato.get("linearizedBaseContracts", [json_contrato["id"]]):
+        contrato = contratos_por_id.get(id_contrato)
+        if contrato is None:
+            continue
+        for nodo in contrato["nodes"]:
+            if nodo["nodeType"] != "VariableDeclaration" or not nodo.get("stateVariable"):
+                continue
+            if nodo.get("mutability") != "mutable" or nodo.get("value") is not None:
+                continue
+            if (nodo.get("typeName") or {}).get("nodeType") == "Mapping":
+                continue
+            if nodo.get("visibility") == "private" and id_contrato != json_contrato["id"]:
+                continue  # No accesible desde el contrato derivado
+            nombres.append(nodo["name"])
+    if not nombres:
+        return
+
+    texto = open(ruta_archivo_preparado).read()
+    # En el modificador y no en el cuerpo: otros modificadores del constructor (onlyOwner) se
+    # ejecutan antes que el cuerpo y deben ver los defaults, no storage libre.
+    coincidencia = re.search(r'modifier el_constructor \{ require\(!construido\); construido = true;', texto)
+    if coincidencia is None:
+        return
+    reseteos = ''.join(f" delete {nombre};" for nombre in nombres)
+    texto = texto[:coincidencia.end()] + reseteos + texto[coincidencia.end():]
+    open(ruta_archivo_preparado, 'w').write(texto)
 
 
 def _firma_funcion(json_funcion):
@@ -32,14 +83,7 @@ def _firma_funcion(json_funcion):
 
 
 def obtener_arbol_sintactico_funciones(ruta_al_archivo, guardar_ast = False):
-    json_ast = subprocess.run(
-        ['solc', '--ast-compact-json', ruta_al_archivo],
-        capture_output = True, text = True, check = True
-    ).stdout
-    json_ast = ''.join(json_ast.splitlines()[4:])  # Recortar encabezado
-    json_ast = json.loads(json_ast)  # Recuperar estructura
-    if guardar_ast:
-        json.dump(json_ast, open(f"{ruta_al_archivo}.ast.json", 'w'), indent=2)
+    json_ast = _cargar_ast(ruta_al_archivo, guardar_ast)
 
     contratos_por_id = {
         nodo["id"]: nodo
