@@ -59,7 +59,7 @@ contract SimpleMarketplace {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete InstanceOwner; delete AskingPrice; delete State; delete InstanceBuyer; delete OfferPrice; _; }
 
 	function consulta_0(int offerPrice) consulta public {
 		// (⊤) -----> ()

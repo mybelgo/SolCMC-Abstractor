@@ -42,7 +42,7 @@ contract HelloBlockchain {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete State; delete Requestor; delete Responder; delete RequestMessageCode; delete ResponseMessageCode; _; }
 
 	function consulta_0(uint messageCode, uint requestMessageCode, uint responseMessageCode) consulta public {
 		// (init) ---_constructor_--> (SendRequest(requestMessageCode))

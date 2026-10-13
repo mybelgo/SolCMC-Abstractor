@@ -48,7 +48,7 @@ contract RoomThermostat {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete State; delete Installer; delete User; delete TargetTemperature; delete Mode; _; }
 
 	function consulta_0(ModeEnum mode, int targetTemperature) consulta public {
 		// (⊤) -----> (SetMode(mode)-SetTargetTemperature(targetTemperature))

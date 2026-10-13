@@ -50,5 +50,5 @@ contract BasicProvenance {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete State; delete InitiatingCounterparty; delete Counterparty; delete PreviousCounterparty; delete SupplyChainOwner; delete SupplyChainObserver; _; }
 }

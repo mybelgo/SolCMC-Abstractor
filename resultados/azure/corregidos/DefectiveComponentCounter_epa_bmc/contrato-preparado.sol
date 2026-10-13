@@ -51,5 +51,5 @@ contract DefectiveComponentCounter {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete State; delete Manufacturer; delete DefectiveComponentsCount; delete Total; _; }
 }

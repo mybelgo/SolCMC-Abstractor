@@ -107,7 +107,7 @@ contract RefrigeratedTransportation {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete State; delete Owner; delete InitiatingCounterparty; delete Counterparty; delete PreviousCounterparty; delete Device; delete SupplyChainOwner; delete SupplyChainObserver; delete MinHumidity; delete MaxHumidity; delete MinTemperature; delete MaxTemperature; delete ComplianceSensorType; delete ComplianceSensorReading; delete ComplianceStatus; delete ComplianceDetail; delete LastSensorUpdateTimestamp; _; }
 
 	function consulta_0(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry deshabilitada)

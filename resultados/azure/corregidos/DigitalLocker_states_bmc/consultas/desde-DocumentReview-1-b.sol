@@ -186,7 +186,7 @@ contract DigitalLocker {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete Owner; delete BankAgent; delete LockerIdentifier; delete CurrentAuthorizedUser; delete ExpirationTimestamp; delete ImageCode; delete ThirdPartyRequestor; delete HasIntendedPurpose; delete LockerStatus; delete RejectionReasonCode; delete State; _; }
 
 	function consulta_0(uint lockerIdentifier, uint imageCode) consulta public {
 		// (DocumentReview) ---UploadDocuments--> (Requested)

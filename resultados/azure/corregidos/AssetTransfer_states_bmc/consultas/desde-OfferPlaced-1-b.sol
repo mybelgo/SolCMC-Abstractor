@@ -179,7 +179,7 @@ contract AssetTransfer {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete InstanceOwner; delete AskingPrice; delete State; delete InstanceBuyer; delete OfferPrice; delete InstanceInspector; delete InstanceAppraiser; _; }
 
 	function consulta_0() consulta public {
 		// (OfferPlaced) ---Terminate--> (Active)
