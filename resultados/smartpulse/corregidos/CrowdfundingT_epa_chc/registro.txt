@@ -20,14 +20,14 @@ Utilizar estados predefinidos: no
 
 Funciónes encontradas:
  Función: Donate()
- Precondición: (((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0)
+ Precondición: (((max_block >= blockNumber))) && (max_block >= blockNumber)
  (es pagable)
 
  Función: GetFunds()
- Precondición: (((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance)
+ Precondición: (((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)
 
  Función: Claim()
- Precondición: (((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0)
+ Precondición: (((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0)
 
  Función: dummy_balanceGTZero()
  Precondición: ((balance > 0)) && (balance > 0)
@@ -53,7 +53,7 @@ Explorando desde (init)
         (init) ---_constructor_--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8350059986114502
+      Tiempo consultando: 1.5515851974487305
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -67,7 +67,7 @@ Explorando desde (init)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7508139610290527
+      Tiempo consultando: 1.011389970779419
    t siempre habilitada
 Buscando estados inalcanzables
       CHC SMT aislado: (4 consultas, una por vez)
@@ -83,7 +83,7 @@ Buscando estados inalcanzables
         (⊤) -----> (t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.579045057296753
+      Tiempo consultando: 2.365586996078491
  Consultando transiciones
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
@@ -96,7 +96,7 @@ Buscando estados inalcanzables
         (init) ---_constructor_--> (t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8674087524414062
+      Tiempo consultando: 1.264305830001831
 
 Explorando desde (GetFunds()-t())
  Explorando mediante ---GetFunds-->
@@ -115,19 +115,19 @@ Explorando desde (GetFunds()-t())
         (GetFunds()-t()) ---GetFunds--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.033500909805298
+      Tiempo consultando: 1.9560906887054443
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (GetFunds()-t()) ---GetFunds--> (GetFunds deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5924208164215088
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3916149139404297
+   GetFunds siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -146,37 +146,31 @@ Buscando estados inalcanzables
         (GetFunds()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.0670461654663086
+      Tiempo consultando: 1.924292802810669
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (GetFunds()-t()) ---t--> (GetFunds deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5877659320831299
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3910069465637207
+   GetFunds siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC SMT aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (GetFunds()-t()) ---GetFunds--> (GetFunds()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (GetFunds()-t()) ---GetFunds--> (t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (GetFunds()-t()) ---t--> (GetFunds()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (GetFunds()-t()) ---t--> (t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.326483964920044
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0200538635253906
 
 Explorando desde (Donate()-t())
  Explorando mediante ---Donate-->
@@ -196,32 +190,29 @@ Explorando desde (Donate()-t())
         (Donate()-t()) ---Donate--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.12012791633606
+      Tiempo consultando: 6.635962247848511
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (Donate()-t()) ---Donate--> (Donate deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (Donate()-t()) ---Donate--> (dummy_balanceGTZero deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.3951141834259033
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3968701362609863
+   Donate siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) -----> (Donate()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.9489240646362305
+      Tiempo consultando: 1.5496580600738525
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       CHC SMT aislado: (5 consultas, una por vez)
@@ -239,7 +230,7 @@ Buscando estados inalcanzables
         (Donate()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.77134108543396
+      Tiempo consultando: 3.648966073989868
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -253,22 +244,17 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.733264923095703
+      Tiempo consultando: 1.2268190383911133
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (7 consultas, una por vez)
+      CHC SMT aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Donate()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (Donate()-t()) ---Donate--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (Donate()-t()) ---Donate--> (Donate()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (Donate()-t()) ---t--> (GetFunds()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -278,8 +264,8 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (Donate()-t()) ---t--> (t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (6 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 229.6945517063141
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.206284761428833
 
 Explorando desde (t())
  Explorando mediante ---t-->
@@ -288,55 +274,35 @@ Explorando desde (t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (t()) ---t--> (GetFunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (t()) ---t[¿?]--> (Claim habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 304.4030830860138
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3158869743347168
    Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (t()) ---t--> (GetFunds deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (t()) ---t--> (Claim deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.806668996810913
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1854560375213623
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (Claim()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 301.1643397808075
  Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (t()) ---t[¿?]--> (Claim()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (t()) ---t--> (GetFunds()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (t()) ---t--> (t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 305.5848870277405
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1433930397033691
 
 Explorando desde (Donate()-dummy_balanceGTZero()-t())
  Explorando mediante ---Donate-->
@@ -356,21 +322,21 @@ Explorando desde (Donate()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.03849196434021
+      Tiempo consultando: 7.517537832260132
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (Donate deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate[¿?]--> (dummy_balanceGTZero deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 302.5434739589691
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.793470859527588
+   Donate siempre habilitada
+   dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---dummy_balanceGTZero-->
@@ -390,20 +356,20 @@ Buscando estados inalcanzables
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.1293792724609375
+      Tiempo consultando: 5.701093912124634
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.6556320190429688
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5763521194458008
+   Donate siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -426,7 +392,7 @@ Buscando estados inalcanzables
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.755002975463867
+      Tiempo consultando: 9.218626260757446
   Buscando habilitaciones obligadas
       CHC SMT aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
@@ -443,11 +409,11 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.942911148071289
+      Tiempo consultando: 6.935805082321167
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (6 consultas, una por vez)
+      CHC SMT aislado: (7 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -462,26 +428,18 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (⊤) -----> (GetFunds()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.116153955459595
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (dummy_balanceGTZero()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (2 confirmadas, 4 descartadas, 1 sin decidir)
+      Tiempo consultando: 305.72857689857483
  Consultando transiciones
-      CHC SMT aislado: (10 consultas, una por vez)
+      CHC SMT aislado: (6 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate[¿?]--> (Donate()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
@@ -493,196 +451,9 @@ Buscando estados inalcanzables
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Donate()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (8 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 395.31103682518005
-
-Explorando desde (dummy_balanceGTZero()-t())
- Explorando mediante ---dummy_balanceGTZero-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.958765983581543
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 11.489232301712036
-   dummy_balanceGTZero siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Donate habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (GetFunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Claim habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 15.462635040283203
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Donate deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (GetFunds deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Claim deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.719017028808594
-   dummy_balanceGTZero siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (GetFunds()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (Donate()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (8 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 218.3808832168579
-
-Explorando desde (Claim()-t())
- Explorando mediante ---Claim-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1133029460906982
-   Donate siempre deshabilitada
-   GetFunds siempre deshabilitada
-   Claim siempre deshabilitada
-   dummy_balanceGTZero siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19870996475219727
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (Claim habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 3 descartadas, 2 sin decidir)
-      Tiempo consultando: 602.5381200313568
-   Donate siempre deshabilitada
-   GetFunds siempre deshabilitada
-   dummy_balanceGTZero siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (Claim deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 301.4031229019165
-   t siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (Claim()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 300.98130202293396
- Consultando transiciones
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (Claim()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 601.7602188587189
+        (5 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.188199758529663
 
 Explorando desde (Claim()-dummy_balanceGTZero()-t())
  Explorando mediante ---Claim-->
@@ -702,7 +473,7 @@ Explorando desde (Claim()-dummy_balanceGTZero()-t())
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 93.43416690826416
+      Tiempo consultando: 26.90350317955017
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -716,15 +487,18 @@ Explorando desde (Claim()-dummy_balanceGTZero()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.360069990158081
+      Tiempo consultando: 8.78817892074585
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (dummy_balanceGTZero()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC SMT: (1 consultas)
         (⊤) ---[¿?]--> (Claim()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 300.9913880825043
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 601.8072247505188
  Explorando mediante ---dummy_balanceGTZero-->
   Buscando habilitaciones impedidas
       CHC SMT aislado: (5 consultas, una por vez)
@@ -742,20 +516,20 @@ Buscando estados inalcanzables
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.15807318687439
+      Tiempo consultando: 7.650593042373657
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.1485602855682373
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5892407894134521
+   Claim siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -776,25 +550,25 @@ Buscando estados inalcanzables
         (Claim()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.081762075424194
+      Tiempo consultando: 7.673003911972046
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---t--> (Claim deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.9785027503967285
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5910181999206543
+   Claim siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT aislado: (6 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -811,16 +585,10 @@ Buscando estados inalcanzables
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (Claim()-dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (6 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 932.5300171375275
+        (4 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 614.5465059280396
 
 Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
  Explorando mediante ---GetFunds-->
@@ -839,7 +607,7 @@ Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.020977020263672
+      Tiempo consultando: 5.782265901565552
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
@@ -851,7 +619,7 @@ Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.6504268646240234
+      Tiempo consultando: 3.3207201957702637
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---dummy_balanceGTZero-->
@@ -871,20 +639,20 @@ Buscando estados inalcanzables
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 11.458616256713867
+      Tiempo consultando: 9.473176002502441
    Donate siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.043750047683716
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5958662033081055
+   GetFunds siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -905,46 +673,199 @@ Buscando estados inalcanzables
         (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.525622129440308
+      Tiempo consultando: 8.833302974700928
    Donate siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC SMT aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (GetFunds deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.540476083755493
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5951921939849854
+   GetFunds siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (6 consultas, una por vez)
+      CHC SMT aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (GetFunds()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds[¿?]--> (t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (dummy_balanceGTZero()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
         (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (GetFunds()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.252656698226929
+
+Explorando desde (dummy_balanceGTZero()-t())
+ Explorando mediante ---dummy_balanceGTZero-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 732.9151289463043
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (dummy_balanceGTZero habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (t habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 602.2107040882111
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3918590545654297
+   dummy_balanceGTZero siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (dummy_balanceGTZero()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.9686670303345
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (5 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (dummy_balanceGTZero()-t()) ---t[¿?]--> (dummy_balanceGTZero habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (dummy_balanceGTZero()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 602.3344161510468
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3787369728088379
+   dummy_balanceGTZero siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (dummy_balanceGTZero()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 301.01461815834045
+ Consultando transiciones
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (dummy_balanceGTZero()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (dummy_balanceGTZero()-t()) ---t[¿?]--> (dummy_balanceGTZero()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 601.8269691467285
+
+Explorando desde (Claim()-t())
+ Explorando mediante ---Claim-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (5 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0083839893341064
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
+   dummy_balanceGTZero siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2077949047088623
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (5 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Claim()-t()) ---t[¿?]--> (Claim habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Claim()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 601.836168050766
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   dummy_balanceGTZero siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3888828754425049
+   Claim siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (Claim()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.8056981563568
+ Consultando transiciones
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (Claim()-t()) ---t[¿?]--> (Claim()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.62333273887634
 
 
-Tiempo (segundos): 6150.642319917679
+Tiempo (segundos): 5305.291063785553
 Digrafo guardado en resultados/smartpulse/corregidos/CrowdfundingT_epa_chc/abstraccion.dot[.pdf]

@@ -9,7 +9,6 @@ Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
   beneficiaryWithdraw: _state == State.Closed && address(this).balance > 0
   withdraw: depositsCount > 0 && _state == State.Refunding
   transferPrimary: true
-  invariante: construido && _beneficiary != address(this)
 
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
@@ -22,23 +21,23 @@ Utilizar estados predefinidos: no
 
 Funciónes encontradas:
  Función: transferPrimary(address recipient)
- Precondición: ((true) && (construido && _beneficiary != address(this)))
+ Precondición: ((true))
 
  Función: deposit(address refundee)
- Precondición: ((_state == State.Active) && (construido && _beneficiary != address(this))) && (_state == State.Active)
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
  (es pagable)
 
  Función: close()
- Precondición: ((_state == State.Active) && (construido && _beneficiary != address(this))) && (_state == State.Active)
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
 
  Función: enableRefunds()
- Precondición: ((_state == State.Active) && (construido && _beneficiary != address(this))) && (_state == State.Active)
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
 
  Función: beneficiaryWithdraw()
- Precondición: ((_state == State.Closed && address(this).balance > 0) && (construido && _beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0)
+ Precondición: ((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)
 
  Función: withdraw(address payable payee)
- Precondición: ((depositsCount > 0 && _state == State.Refunding) && (construido && _beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)
+ Precondición: ((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)
 
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -49,28 +48,27 @@ Explorando desde (init)
         (init) ---_constructor_--> (close habilitada)
         (init) ---_constructor_--> (enableRefunds habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17522096633911133
+      Tiempo consultando: 0.2088301181793213
    beneficiaryWithdraw siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (4 consultas)
-        (init) ---_constructor_--> (transferPrimary deshabilitada)
-        (init) ---_constructor_--> (deposit deshabilitada)
-        (init) ---_constructor_--> (close deshabilitada)
-        (init) ---_constructor_--> (enableRefunds deshabilitada)
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14596891403198242
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1322190761566162
+   transferPrimary siempre habilitada
+   deposit siempre habilitada
+   close siempre habilitada
+   enableRefunds siempre habilitada
 Buscando estados inalcanzables
-      BMC: (16 consultas)
-        (⊤ ∧ inv) -----> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
-        (⊤ ∧ inv) -----> (transferPrimary(recipient))
-        (2 confirmadas, 14 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5292468070983887
+      BMC: (1 consultas)
+        (⊤) -----> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12103915214538574
  Consultando transiciones
-      BMC: (2 consultas)
+      BMC: (1 consultas)
         (init) ---_constructor_--> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19301199913024902
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13597393035888672
 
 Explorando desde (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
  Explorando mediante ---transferPrimary-->
@@ -81,13 +79,13 @@ Explorando desde (close()-deposit(refundee)-enableRefunds()-transferPrimary(reci
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (close habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (enableRefunds habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.336317777633667
+      Tiempo consultando: 0.25782084465026855
    beneficiaryWithdraw siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.26970338821411133
+      Tiempo consultando: 0.18120193481445312
    transferPrimary siempre habilitada
    deposit siempre habilitada
    close siempre habilitada
@@ -101,13 +99,13 @@ Buscando estados inalcanzables
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (close habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (enableRefunds habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.751588821411133
+      Tiempo consultando: 2.293628215789795
    beneficiaryWithdraw siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7125818729400635
+      Tiempo consultando: 1.3835811614990234
    transferPrimary siempre habilitada
    deposit siempre habilitada
    close siempre habilitada
@@ -119,7 +117,7 @@ Buscando estados inalcanzables
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---close--> (transferPrimary habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---close--> (beneficiaryWithdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3171110153198242
+      Tiempo consultando: 0.22279000282287598
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -128,20 +126,21 @@ Buscando estados inalcanzables
       BMC: (2 consultas)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---close--> (beneficiaryWithdraw deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17256402969360352
+      Tiempo consultando: 0.1365349292755127
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
-        (⊤ ∧ inv) -----> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13100910186767578
+      BMC: (2 consultas)
+        (⊤) -----> (beneficiaryWithdraw()-transferPrimary(recipient))
+        (⊤) -----> (transferPrimary(recipient))
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13637614250183105
  Explorando mediante ---enableRefunds-->
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (transferPrimary habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (withdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3159501552581787
+      Tiempo consultando: 0.22874212265014648
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -150,13 +149,13 @@ Buscando estados inalcanzables
       BMC: (2 consultas)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (withdraw deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17517399787902832
+      Tiempo consultando: 0.14018726348876953
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
       BMC: (1 consultas)
-        (⊤ ∧ inv) -----> (transferPrimary(recipient)-withdraw(payee))
+        (⊤) -----> (transferPrimary(recipient)-withdraw(payee))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12995100021362305
+      Tiempo consultando: 0.11066293716430664
  Consultando transiciones
       BMC: (6 consultas)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
@@ -166,7 +165,7 @@ Buscando estados inalcanzables
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (transferPrimary(recipient)-withdraw(payee))
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (transferPrimary(recipient))
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8887989521026611
+      Tiempo consultando: 1.347933053970337
 
 Explorando desde (beneficiaryWithdraw()-transferPrimary(recipient))
  Explorando mediante ---transferPrimary-->
@@ -175,7 +174,7 @@ Explorando desde (beneficiaryWithdraw()-transferPrimary(recipient))
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary--> (transferPrimary habilitada)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary--> (beneficiaryWithdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3384733200073242
+      Tiempo consultando: 0.252244234085083
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -183,7 +182,7 @@ Explorando desde (beneficiaryWithdraw()-transferPrimary(recipient))
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16971802711486816
+      Tiempo consultando: 0.14055705070495605
    transferPrimary siempre habilitada
    beneficiaryWithdraw siempre habilitada
 Buscando estados inalcanzables
@@ -191,25 +190,27 @@ Buscando estados inalcanzables
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (transferPrimary habilitada)
-        (1 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3235819339752197
+        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (beneficiaryWithdraw habilitada)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.24876117706298828
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
-   beneficiaryWithdraw siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1316080093383789
+      BMC: (2 consultas)
+        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (beneficiaryWithdraw deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15263009071350098
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (2 consultas)
+      BMC: (3 consultas)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary--> (beneficiaryWithdraw()-transferPrimary(recipient))
+        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (beneficiaryWithdraw()-transferPrimary(recipient))
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (transferPrimary(recipient))
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.27064990997314453
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.26787805557250977
 
 Explorando desde (transferPrimary(recipient))
  Explorando mediante ---transferPrimary-->
@@ -217,7 +218,7 @@ Explorando desde (transferPrimary(recipient))
       BMC: (6 consultas)
         (transferPrimary(recipient)) ---transferPrimary--> (transferPrimary habilitada)
         (1 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.33430981636047363
+      Tiempo consultando: 0.2443249225616455
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -226,14 +227,14 @@ Explorando desde (transferPrimary(recipient))
   Buscando habilitaciones obligadas
       BMC: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14170289039611816
+      Tiempo consultando: 0.124755859375
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (1 consultas)
         (transferPrimary(recipient)) ---transferPrimary--> (transferPrimary(recipient))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19536590576171875
+      Tiempo consultando: 0.1606299877166748
 
 Explorando desde (transferPrimary(recipient)-withdraw(payee))
  Explorando mediante ---transferPrimary-->
@@ -242,7 +243,7 @@ Explorando desde (transferPrimary(recipient)-withdraw(payee))
         (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary--> (transferPrimary habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary--> (withdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3439061641693115
+      Tiempo consultando: 0.29612207412719727
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -250,7 +251,7 @@ Explorando desde (transferPrimary(recipient)-withdraw(payee))
   Buscando habilitaciones obligadas
       BMC: (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.18148589134216309
+      Tiempo consultando: 0.14843201637268066
    transferPrimary siempre habilitada
    withdraw siempre habilitada
 Buscando estados inalcanzables
@@ -260,7 +261,7 @@ Buscando estados inalcanzables
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (transferPrimary habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (withdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8805298805236816
+      Tiempo consultando: 0.719257116317749
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -269,7 +270,7 @@ Buscando estados inalcanzables
       BMC: (2 consultas)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (withdraw deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.38147997856140137
+      Tiempo consultando: 0.3247809410095215
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -278,8 +279,8 @@ Buscando estados inalcanzables
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (transferPrimary(recipient)-withdraw(payee))
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (transferPrimary(recipient))
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8970720767974854
+      Tiempo consultando: 0.6831622123718262
 
 
-Tiempo (segundos): 13.85898494720459
+Tiempo (segundos): 10.827637910842896
 Digrafo guardado en resultados/smartpulse/corregidos/RefundEscrow_epa_bmc/abstraccion.dot[.pdf]
