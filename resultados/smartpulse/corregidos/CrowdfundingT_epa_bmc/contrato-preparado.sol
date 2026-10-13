@@ -65,5 +65,5 @@ contract CrowdfundingBase {
  
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete owner; delete max_block; delete goal; delete blockNumber; delete countBackers; delete funded; delete balance; _; }
 }

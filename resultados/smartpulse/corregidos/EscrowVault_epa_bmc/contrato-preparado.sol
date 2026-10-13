@@ -167,5 +167,5 @@ contract EscrowVault is Ownable {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete beneficiary; delete superOwner; delete state; delete owner; _; }
 }

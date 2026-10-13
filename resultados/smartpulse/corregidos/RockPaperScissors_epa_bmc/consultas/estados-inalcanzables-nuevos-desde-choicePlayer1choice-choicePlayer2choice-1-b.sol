@@ -77,7 +77,7 @@ contract RockPaperScissors {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete player1; delete player2; delete owner; delete p1Choice; delete p2Choice; delete payoffMatrix; _; }
 
 	function consulta_0(int choice) consulta public {
 		// (⊤) -----> (choicePlayer1(choice))

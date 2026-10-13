@@ -283,5 +283,5 @@ contract EPXCrowdsale is owned, safeMath {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete admin; delete tokenReward; delete initialTokenSupply; delete tokensRemaining; delete beneficiaryWallet; delete amountRaisedInWei; delete fundingMinCapInWei; delete CurrentStatus; delete fundingStartBlock; delete fundingEndBlock; delete blockNumber; delete isCrowdSaleClosed; delete areFundsReleasedToBeneficiary; delete isCrowdSaleSetup; delete usersEPXfundValueCount; delete owner; _; }
 }

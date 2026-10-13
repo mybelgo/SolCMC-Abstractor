@@ -158,7 +158,7 @@ contract SimpleAuction {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete auctionStart; delete biddingTime; delete highestBidder; delete highestBidderA; delete highestBid; delete time; delete pendingReturnsCount; delete ended; delete _beneficiary; delete beneficiary; _; }
 
 	function consulta_0() consulta public {
 		// (t()-withdraw()) ---t--> (bid habilitada)

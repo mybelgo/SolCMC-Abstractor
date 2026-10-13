@@ -65,7 +65,7 @@ contract CrowdfundingBase {
  
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete owner; delete max_block; delete goal; delete blockNumber; delete countBackers; delete funded; delete balance; _; }
 
 	function consulta_0(address _direccionTestigo) consulta public {
 		// (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate habilitada)

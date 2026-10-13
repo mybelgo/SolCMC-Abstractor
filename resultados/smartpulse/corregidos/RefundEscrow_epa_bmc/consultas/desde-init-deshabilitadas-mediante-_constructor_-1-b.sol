@@ -230,7 +230,7 @@ contract RefundEscrow {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete _state; delete _beneficiary; delete _primary; delete depositsCount; _; }
 
 	function consulta_0(address payable beneficiary, address recipient) consulta public {
 		// (init) ---_constructor_--> (transferPrimary habilitada)
