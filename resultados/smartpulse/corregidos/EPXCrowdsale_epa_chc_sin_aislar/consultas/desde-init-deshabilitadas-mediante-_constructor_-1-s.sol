@@ -292,11 +292,11 @@ contract EPXCrowdsale is owned, safeMath {
 		assert(!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))));  // Consulta 0
 	}
 
-	function consulta_1(uint256 _blockNumber) consulta public payable {
+	function consulta_1(uint256 _blockNumber) consulta public {
 		// (init) ---_constructor_--> (buy habilitada)
 		require(!construido);
 		_constructor_(_blockNumber);
-		assert(!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (!(msg.value == 0)     /* && (msg.data.length == 0) */     && (blockNumber <= fundingEndBlock)     && (blockNumber >= fundingStartBlock)     && (tokensRemaining > 0))));  // Consulta 1
+		assert(!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)));  // Consulta 1
 	}
 
 	function consulta_2(uint256 _blockNumber) consulta public {
@@ -306,11 +306,11 @@ contract EPXCrowdsale is owned, safeMath {
 		assert(!(((isCrowdSaleSetup)) && (isCrowdSaleSetup)));  // Consulta 2
 	}
 
-	function consulta_3(uint256 _blockNumber, address _direccionTestigo) consulta public {
+	function consulta_3(uint256 _blockNumber) consulta public {
 		// (init) ---_constructor_--> (refund habilitada)
 		require(!construido);
 		_constructor_(_blockNumber);
-		assert(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && ((amountRaisedInWei < fundingMinCapInWei)     && (isCrowdSaleClosed)     && (blockNumber > fundingEndBlock)     && (usersEPXfundValue[_direccionTestigo] > 0) && usersEPXfundValueCount > 0)));  // Consulta 3
+		assert(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)));  // Consulta 3
 	}
 
 	function consulta_4(uint256 _blockNumber) consulta public {

@@ -67,39 +67,18 @@ contract CrowdfundingBase {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address _direccionTestigo) consulta public {
-		// (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate deshabilitada)
-		require((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
-		dummy_balanceGTZero();
-		assert(!(!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [_direccionTestigo] == 0))));  // Consulta 0
-	}
-
-	function consulta_1(address _direccionTestigo) consulta public {
-		// (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds deshabilitada)
-		require((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
-		dummy_balanceGTZero();
-		assert(!(!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (_direccionTestigo == owner) && (goal <= balance))));  // Consulta 1
-	}
-
-	function consulta_2(address _direccionTestigo) consulta public {
-		// (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim deshabilitada)
-		require((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
-		dummy_balanceGTZero();
-		assert(!(!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[_direccionTestigo] > 0 && !funded) && (goal > balance) && (countBackers > 0))));  // Consulta 2
-	}
-
-	function consulta_3() consulta public {
+	function consulta_0() consulta public {
 		// (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero deshabilitada)
-		require((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
+		require((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))));
 		dummy_balanceGTZero();
-		assert(!(!(((balance > 0)) && (balance > 0))));  // Consulta 3
+		assert(!(!(((balance > 0)) && (balance > 0))));  // Consulta 0
 	}
 
-	function consulta_4() consulta public {
+	function consulta_1() consulta public {
 		// (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t deshabilitada)
-		require((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (backers[msg.sender] > 0 && !funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber) && (backers [msg.sender] == 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (msg.sender == owner) && (goal <= balance))));
+		require((((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))));
 		dummy_balanceGTZero();
-		assert(!(!(((true)))));  // Consulta 4
+		assert(!(!(((true)))));  // Consulta 1
 	}
 
 	bool consultado = false;

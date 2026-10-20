@@ -160,11 +160,11 @@ contract SimpleAuction {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint _time, uint _biddingTime, uint _auctionStart, address _highestBidderA) consulta public payable {
+	function consulta_0(uint _time, uint _biddingTime, uint _auctionStart, address _highestBidderA) consulta public {
 		// (init) ---_constructor_--> (bid habilitada)
 		require(!construido);
 		_constructor_(_time, _biddingTime, _auctionStart, _highestBidderA);
-		assert(!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)) && (msg.value > highestBid)));  // Consulta 0
+		assert(!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))));  // Consulta 0
 	}
 
 	function consulta_1(uint _time, uint _biddingTime, uint _auctionStart, address _highestBidderA) consulta public {
