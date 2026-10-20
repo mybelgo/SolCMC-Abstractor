@@ -11,7 +11,7 @@ done fi
 # Azure states_bmc
 if false;
 then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/azure); do
+	for archivo in $(ls precondiciones/azure); do
     		nombre=$(basename "$archivo" .json)
 		./correr-states-bmc.sh azure/$version/$nombre azure/$nombre azure/$nombre
 	done
@@ -29,7 +29,7 @@ done fi
 # Azure states_chc
 if false;
 then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/azure); do
+	for archivo in $(ls precondiciones/azure); do
     		nombre=$(basename "$archivo" .json)
 		./correr-states-chc.sh azure/$version/$nombre azure/$nombre azure/$nombre
 	done
@@ -48,7 +48,7 @@ done fi
 # Smartpulse states_bmc
 if false;
 then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/smartpulse); do
+	for archivo in $(ls precondiciones/smartpulse); do
     		nombre=$(basename "$archivo" .json)
 		./correr-states-bmc.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
 	done
@@ -66,7 +66,7 @@ done fi
 # Smartpulse states_chc
 if false;
 then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/smartpulse); do
+	for archivo in $(ls precondiciones/smartpulse); do
     		nombre=$(basename "$archivo" .json)
 		./correr-states-chc.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
 	done
