@@ -236,28 +236,28 @@ contract RefundEscrow {
 		// (init) ---_constructor_--> (transferPrimary deshabilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(!(((true)))));  // Consulta 0
+		assert(!(!(((true) && (_beneficiary != address(this))))));  // Consulta 0
 	}
 
 	function consulta_1(address payable beneficiary, address refundee) consulta public {
 		// (init) ---_constructor_--> (deposit deshabilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(!(((_state == State.Active)) && (_state == State.Active))));  // Consulta 1
+		assert(!(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))));  // Consulta 1
 	}
 
 	function consulta_2(address payable beneficiary) consulta public {
 		// (init) ---_constructor_--> (close deshabilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(!(((_state == State.Active)) && (_state == State.Active))));  // Consulta 2
+		assert(!(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))));  // Consulta 2
 	}
 
 	function consulta_3(address payable beneficiary) consulta public {
 		// (init) ---_constructor_--> (enableRefunds deshabilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(!(((_state == State.Active)) && (_state == State.Active))));  // Consulta 3
+		assert(!(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))));  // Consulta 3
 	}
 
 	bool consultado = false;

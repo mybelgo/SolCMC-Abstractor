@@ -236,42 +236,42 @@ contract RefundEscrow {
 		// (init) ---_constructor_--> (transferPrimary habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((true))));  // Consulta 0
+		assert(!(((true) && (_beneficiary != address(this)))));  // Consulta 0
 	}
 
 	function consulta_1(address payable beneficiary, address refundee) consulta public {
 		// (init) ---_constructor_--> (deposit habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((_state == State.Active)) && (_state == State.Active)));  // Consulta 1
+		assert(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)));  // Consulta 1
 	}
 
 	function consulta_2(address payable beneficiary) consulta public {
 		// (init) ---_constructor_--> (close habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((_state == State.Active)) && (_state == State.Active)));  // Consulta 2
+		assert(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)));  // Consulta 2
 	}
 
 	function consulta_3(address payable beneficiary) consulta public {
 		// (init) ---_constructor_--> (enableRefunds habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((_state == State.Active)) && (_state == State.Active)));  // Consulta 3
+		assert(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)));  // Consulta 3
 	}
 
 	function consulta_4(address payable beneficiary) consulta public {
 		// (init) ---_constructor_--> (beneficiaryWithdraw habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)));  // Consulta 4
+		assert(!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0)));  // Consulta 4
 	}
 
 	function consulta_5(address payable beneficiary, address payable payee) consulta public {
 		// (init) ---_constructor_--> (withdraw habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)));  // Consulta 5
+		assert(!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)));  // Consulta 5
 	}
 
 	bool consultado = false;
