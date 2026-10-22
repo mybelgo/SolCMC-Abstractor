@@ -235,6 +235,9 @@ def obtener_funciones_mutadadoras(ruta_al_archivo, guardar_ast = False):
             nombre = json_funcion["name"]
             json_parametros = json_funcion["parameters"]
             parametros_con_tipos = fragmento_fuente(json_parametros["src"], texto_de_archivo)[1:-1]
+            # Los comentarios dentro de la lista se tragarían el resto de la firma al ponerla en una línea
+            parametros_con_tipos = re.sub(r'//[^\n]*|/\*.*?\*/', '', parametros_con_tipos, flags=re.S)
+            parametros_con_tipos = ' '.join(parametros_con_tipos.split())
             parametros_sin_tipos = ', '.join([parameter["name"] for parameter in json_parametros["parameters"]])
             precondicion = obtener_precondicion_funcion(json_funcion, texto_de_archivo)
             es_pagable = json_funcion["stateMutability"] == "payable"
