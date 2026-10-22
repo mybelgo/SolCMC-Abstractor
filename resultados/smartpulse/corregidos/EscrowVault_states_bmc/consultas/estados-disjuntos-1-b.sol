@@ -1,3 +1,9 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/EscrowVault.sol
+
+// Part of https://etherscan.io/address/0x30b149e87fc634faaca4e46a807a04357b0816d7#code
+
+
+
 /**
  * @title SafeMath
  * @dev Math operations with safety checks that throw on error
@@ -161,7 +167,7 @@ contract EscrowVault is Ownable {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete beneficiary; delete superOwner; delete state; delete owner; _; }
 
 	function consulta_0() consulta public {
 		// (⊤) -----> (superposición)

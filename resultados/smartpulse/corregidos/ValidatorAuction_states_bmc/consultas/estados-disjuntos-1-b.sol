@@ -1,3 +1,12 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/ValidatorAuction.sol
+
+/**
+ *Submitted for verification at Etherscan.io on 2019-10-02
+*/
+
+
+
+
 contract Ownable {
     address public owner;
 
@@ -40,7 +49,7 @@ contract DepositLocker is DepositLockerInterface, Ownable {
     address public depositorsProxy;
     uint public releaseTimestamp;
 
-    mapping(address => bool) public canWithdraw;
+    mapping(address => uint) public canWithdraw;
     uint numberOfDepositors = 0;
     uint valuePerDepositor;
     uint time;
@@ -109,10 +118,10 @@ contract DepositLocker is DepositLockerInterface, Ownable {
         onlyDepositorsProxy
     {
         require(
-            canWithdraw[_depositor] == false,
+            canWithdraw[_depositor] == 0,
             "can only register Depositor once"
         );
-        canWithdraw[_depositor] = true;
+        canWithdraw[_depositor] = 1;
         numberOfDepositors += 1;
         time = time + 1;
         // emit DepositorRegistered(_depositor, numberOfDepositors);
@@ -149,9 +158,9 @@ contract DepositLocker is DepositLockerInterface, Ownable {
             time >= releaseTimestamp,
             "The deposit cannot be withdrawn yet."
         );
-        require(canWithdraw[msg.sender], "cannot withdraw from sender");
+        require(canWithdraw[msg.sender] == 1, "cannot withdraw from sender");
 
-        canWithdraw[msg.sender] = false;
+        canWithdraw[msg.sender] = 0;
         time = time + 1;
         //msg.sender.transfer(valuePerDepositor);
         //emit Withdraw(msg.sender, valuePerDepositor);
@@ -167,8 +176,8 @@ contract DepositLocker is DepositLockerInterface, Ownable {
             msg.sender == slasher,
             "Only the slasher can call this function."
         );
-        require(canWithdraw[_depositorToBeSlashed], "cannot slash address");
-        canWithdraw[_depositorToBeSlashed] = false;
+        require(canWithdraw[_depositorToBeSlashed] == 1, "cannot slash address");
+        canWithdraw[_depositorToBeSlashed] = 0;
         time = time + 1;
         //address(0x0).transfer(valuePerDepositor);
         //emit Slash(_depositorToBeSlashed, valuePerDepositor);
@@ -186,42 +195,40 @@ contract ValidatorAuction is Ownable {
     AuctionState public auctionState;
     DepositLocker public depositLocker;
     mapping(address => bool) public whitelist;
+    uint countWhitelist;
     mapping(address => uint) public bids;
-    address[] public bidders;
-    address[] public biddersArray;
+    uint countBidders;
+    uint biddersTotal;
     uint count;
-    address[] auxArray;
-    address A;
-    bool hasA;
     uint public startTime;
     uint public closeTime;
     uint public lowestSlotPrice;
 
-    event BidSubmitted(
-        address bidder,
-        uint bidValue,
-        uint slotPrice,
-        uint timestamp
-    );
-    event AddressWhitelisted(address whitelistedAddress);
-    event AuctionDeployed(
-        uint startPrice,
-        uint auctionDurationInDays,
-        uint minimalNumberOfParticipants,
-        uint maximalNumberOfParticipants
-    );
-    event AuctionStarted(uint startTime);
-    event AuctionDepositPending(
-        uint closeTime,
-        uint lowestSlotPrice,
-        uint totalParticipants
-    );
-    event AuctionEnded(
-        uint closeTime,
-        uint lowestSlotPrice,
-        uint totalParticipants
-    );
-    event AuctionFailed(uint closeTime, uint numberOfBidders);
+    // event BidSubmitted(
+    //     address bidder,
+    //     uint bidValue,
+    //     uint slotPrice,
+    //     uint timestamp
+    // );
+    // event AddressWhitelisted(address whitelistedAddress);
+    // event AuctionDeployed(
+    //     uint startPrice,
+    //     uint auctionDurationInDays,
+    //     uint minimalNumberOfParticipants,
+    //     uint maximalNumberOfParticipants
+    // );
+    // event AuctionStarted(uint startTime);
+    // event AuctionDepositPending(
+    //     uint closeTime,
+    //     uint lowestSlotPrice,
+    //     uint totalParticipants
+    // );
+    // event AuctionEnded(
+    //     uint closeTime,
+    //     uint lowestSlotPrice,
+    //     uint totalParticipants
+    // );
+    // event AuctionFailed(uint closeTime, uint numberOfBidders);
 
     enum AuctionState {
         Deployed,
@@ -246,13 +253,17 @@ contract ValidatorAuction is Ownable {
         uint _maximalNumberOfParticipants,
         DepositLocker _depositLocker,
         uint _time,
-        address _A,
-        uint _lowestPrice
+        // address _A,
+        uint _lowestPrice,
+        uint dloker_releaseTimestamp,
+        address dloker_slasher,
+        address dloker_depositorsProxy,
+        uint dloker_time
     ) el_constructor public {
-		bidders = new address[](0);
-		biddersArray = new address[](0);
+		countWhitelist = 0;
+		countBidders = 0;
+		biddersTotal = 0;
 		count = 0;
-		hasA = false;
         require(
             _auctionDurationInDays >= 0,
             "Duration of auction must be greater than 0"
@@ -295,13 +306,15 @@ contract ValidatorAuction is Ownable {
         );*/
         auctionState = AuctionState.Deployed;
         time = _time;
-        A = _A;
+        //Deposit Locker init
+        depositLocker.init(dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);
+
         t();
     }
 
-    receive() fue_construido  external payable stateIs(AuctionState.Started) {
-        bid();
-    }
+    // receive() fue_construido  external payable stateIs(AuctionState.Started) {
+    //     bid();
+    // }
 
     function bid() fue_construido  public payable stateIs(AuctionState.Started) {
         require(time > startTime, "It is too early to bid.");
@@ -309,37 +322,35 @@ contract ValidatorAuction is Ownable {
             time <= startTime + auctionDurationInDays,
             "Auction has already ended."
         );
-        uint slotPrice = 1;
+        // uint slotPrice = 1; 
+        uint slotPrice = currentPrice();// 
         require(
             msg.value >= slotPrice,
             "Not enough ether was provided for bidding."
         );
-        //require(whitelist[msg.sender] == true, "The sender is not whitelisted.");
-        require(!isSenderContract(), "The sender cannot be a contract.");
+        require(whitelist[msg.sender], "The sender is not whitelisted.");
+        // require(!isSenderContract(), "The sender cannot be a contract.");
         require(
-            bidders.length < maximalNumberOfParticipants,
+            biddersTotal < maximalNumberOfParticipants,
             "The limit of participants has already been reached."
         );
         require(bids[msg.sender] == 0, "The sender has already bid.");
 
+        bids[msg.sender] = msg.value;
+        biddersTotal += 1;
+        countBidders += 1;
+
         if (slotPrice < lowestSlotPrice) {
             lowestSlotPrice = slotPrice;
         }
-        bids[msg.sender] = msg.value;
-        bidders.push(msg.sender);
-        biddersArray.push(msg.sender);
 
         depositLocker.registerDepositor(msg.sender);
         //emit BidSubmitted(msg.sender, msg.value, slotPrice, now);
 
-        if (bidders.length == maximalNumberOfParticipants) {
+        if (biddersTotal == maximalNumberOfParticipants) {
             transitionToDepositPending();
         }
         
-        if (msg.sender == A) {
-            hasA = true;
-        }
-
         t();
     }
 
@@ -357,11 +368,11 @@ contract ValidatorAuction is Ownable {
 
     function depositBids() fue_construido  public stateIs(AuctionState.DepositPending) {
         auctionState = AuctionState.Ended;
-        // depositLocker.deposit.value(lowestSlotPrice * bidders.length)(
-        //     lowestSlotPrice
-        // );
+        depositLocker.deposit{value: lowestSlotPrice * biddersTotal}(
+            lowestSlotPrice
+        );
         t();
-        //emit AuctionEnded(closeTime, lowestSlotPrice, bidders.length);
+        //emit AuctionEnded(closeTime, lowestSlotPrice, biddersTotal);
     }
 
     function closeAuction() fue_construido  public stateIs(AuctionState.Started) {
@@ -369,9 +380,9 @@ contract ValidatorAuction is Ownable {
             time > startTime + auctionDurationInDays,
             "The auction cannot be closed this early."
         );
-        require(bidders.length < maximalNumberOfParticipants);
+        require(biddersTotal < maximalNumberOfParticipants);
 
-        if (bidders.length >= minimalNumberOfParticipants) {
+        if (biddersTotal >= minimalNumberOfParticipants) {
             transitionToDepositPending();
         } else {
             transitionToAuctionFailed();
@@ -385,6 +396,9 @@ contract ValidatorAuction is Ownable {
         stateIs(AuctionState.Deployed)
     {
         for (uint32 i = 0; i < addressesToWhitelist.length; i++) {
+            if (whitelist[addressesToWhitelist[i]] == false) {
+                countWhitelist += 1;
+            }
             whitelist[addressesToWhitelist[i]] = true;
             //emit AddressWhitelisted(addressesToWhitelist[i]);
         }
@@ -392,48 +406,27 @@ contract ValidatorAuction is Ownable {
         t();
     }
 
-    function withdrawA() fue_construido  public {
+    function withdraw() fue_construido  public {
         require(
-            ((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed)),
+            auctionState == AuctionState.Ended ||
+                auctionState == AuctionState.Failed,
             "You cannot withdraw before the auction is ended or it failed."
         );
-
-        require(biddersArray.length > 0 && hasA && msg.sender == A);
+        require(countBidders > 0);
 
         if (auctionState == AuctionState.Ended) {
             withdrawAfterAuctionEnded();
         } else if (auctionState == AuctionState.Failed) {
             withdrawAfterAuctionFailed();
         } else {
-            //require(false); // Should be unreachable
+            // require(false); // Should be unreachable
         }
-        hasA = false;
-        biddersArray = remove(msg.sender, biddersArray);
-        t();
+         t();
     }
 
-        function withdrawNoA() fue_construido  public {
-        require(
-        ((auctionState == AuctionState.Ended ||
-                auctionState == AuctionState.Failed) && bids[msg.sender] > 0),
-            "You cannot withdraw before the auction is ended or it failed."
-        );
-        require(biddersArray.length > 0 && (!hasA || biddersArray.length > 1)  && msg.sender != A);
-
-        if (auctionState == AuctionState.Ended) {
-            withdrawAfterAuctionEnded();
-        } else if (auctionState == AuctionState.Failed) {
-            withdrawAfterAuctionFailed();
-        } else {
-            //require(false); // Should be unreachable
-        }
-        biddersArray = remove(msg.sender, biddersArray);
-        t();
-    }
 
     function currentPrice() fue_construido 
-        public
+        internal
         view
         stateIs(AuctionState.Started)
         returns (uint)
@@ -444,7 +437,7 @@ contract ValidatorAuction is Ownable {
     }
 
     function priceAtElapsedTime(uint secondsSinceStart) fue_construido 
-        public
+        internal
         view
         returns (uint)
     {
@@ -462,21 +455,21 @@ contract ValidatorAuction is Ownable {
         return price;
     }
 
-    function withdrawAfterAuctionEnded() fue_construido  internal stateIs(AuctionState.Ended) {
-        // require(
-        //     bids[msg.sender] > lowestSlotPrice,
-        //     "The sender has nothing to withdraw."
-        // );
+     function withdrawAfterAuctionEnded() fue_construido  internal stateIs(AuctionState.Ended) {
+        require(
+            bids[msg.sender] > lowestSlotPrice,
+            "The sender has nothing to withdraw."
+        );
 
         uint valueToWithdraw = bids[msg.sender] - lowestSlotPrice;
-        // require(valueToWithdraw <= bids[msg.sender]);
+        require(valueToWithdraw <= bids[msg.sender]);
 
         bids[msg.sender] = lowestSlotPrice;
-        // if (lowestSlotPrice == 0) {
-           //biddersArray = remove(msg.sender, biddersArray);
-        // }
+        if (lowestSlotPrice == 0) {
+           countBidders -= 1;
+        }
 
-        //msg.sender.transfer(valueToWithdraw);
+        // msg.sender.transfer(valueToWithdraw);
     }
 
     function withdrawAfterAuctionFailed() fue_construido 
@@ -486,8 +479,8 @@ contract ValidatorAuction is Ownable {
         require(bids[msg.sender] > 0, "The sender has nothing to withdraw.");
 
         uint valueToWithdraw = bids[msg.sender];
-
         bids[msg.sender] = 0;
+        countBidders -= 1;
         //msg.sender.transfer(valueToWithdraw);
     }
 
@@ -498,18 +491,6 @@ contract ValidatorAuction is Ownable {
         auctionState = AuctionState.DepositPending;
         closeTime = time;
         //emit AuctionDepositPending(closeTime, lowestSlotPrice, bidders.length);
-    }
-
-    function remove(address _valueToFindAndRemove, address[] memory _array) fue_construido  private  returns(address[] memory) {
-
-        auxArray = new address[](0); 
-
-        for (uint i = 0; i < _array.length; i++){
-            if(_array[i] != _valueToFindAndRemove)
-                auxArray.push(_array[i]);
-        }
-
-        return auxArray;
     }
 
     function transitionToAuctionFailed() fue_construido 
@@ -538,7 +519,7 @@ contract ValidatorAuction is Ownable {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete auctionDurationInDays; delete startPrice; delete minimalNumberOfParticipants; delete maximalNumberOfParticipants; delete time; delete auctionState; delete depositLocker; delete countWhitelist; delete countBidders; delete biddersTotal; delete count; delete startTime; delete closeTime; delete lowestSlotPrice; delete owner; _; }
 
 	function consulta_0() consulta public {
 		// (⊤) -----> (superposición)

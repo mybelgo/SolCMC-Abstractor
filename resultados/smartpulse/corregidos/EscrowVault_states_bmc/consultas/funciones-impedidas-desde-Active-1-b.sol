@@ -1,3 +1,9 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/EscrowVault.sol
+
+// Part of https://etherscan.io/address/0x30b149e87fc634faaca4e46a807a04357b0816d7#code
+
+
+
 /**
  * @title SafeMath
  * @dev Math operations with safety checks that throw on error
@@ -161,7 +167,7 @@ contract EscrowVault is Ownable {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete beneficiary; delete superOwner; delete state; delete owner; _; }
 
 	function consulta_0(address investor) consulta public {
 		// (Active) -----> (deposit habilitada)
@@ -178,7 +184,7 @@ contract EscrowVault is Ownable {
 	function consulta_2(uint256 _amount) consulta public {
 		// (Active) -----> (withdraw habilitada)
 		require(state == State.Active);
-		assert(!(((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)));  // Consulta 2
+		assert(!(((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
@@ -203,6 +209,12 @@ contract EscrowVault is Ownable {
 		// (Active) -----> (refund habilitada)
 		require(state == State.Active);
 		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 6
+	}
+
+	function consulta_7(address newOwner) consulta public {
+		// (Active) -----> (transferOwnership habilitada)
+		require(state == State.Active);
+		assert(!(((true))));  // Consulta 7
 	}
 
 	bool consultado = false;

@@ -30,6 +30,8 @@ Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
@@ -44,7 +46,7 @@ Funciónes encontradas:
  Precondición: ((state == State.Active)) && (state == State.Active)
 
  Función: withdraw(uint256 _amount)
- Precondición: ((state == State.GoalReached)) && (msg.sender == superOwner) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
 
  Función: withdrawAll()
  Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
@@ -58,32 +60,64 @@ Funciónes encontradas:
  Función: refund(address payable investor)
  Precondición: ((state == State.Refunding)) && (state == State.Refunding)
 
+ Función: transferOwnership(address newOwner)
+ Precondición: ((true))
+
 Verificando estados completos:
+      CHC SMT aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.323718786239624
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.33672499656677246
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
+      CHC SMT aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.32366394996643066
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.33260178565979004
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      CHC SMT: (4 consultas)
+      CHC SMT aislado: (4 consultas, una por vez)
+      CHC SMT: (1 consultas)
         (init) ---_constructor_--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9269051551818848
+      Tiempo consultando: 1.8807439804077148
 
 Explorando desde (Active)
  Buscando funciones impedidas
-      CHC SMT: (7 consultas)
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
         (Active) -----> (deposit habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
         (Active) -----> (setGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
         (Active) -----> (enableRefunds habilitada)
-        (3 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0467119216918945
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Active) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6060359477996826
   withdraw no puede ser invocada
   withdrawAll no puede ser invocada
   close no puede ser invocada
@@ -91,23 +125,74 @@ Explorando desde (Active)
  Explorando mediante ---deposit-->
  Explorando mediante ---setGoalReached-->
  Explorando mediante ---enableRefunds-->
+ Explorando mediante ---transferOwnership-->
  Consultando transiciones
-      CHC SMT: (12 consultas)
-        (Active) ---deposit[¿?]--> (Active)
-        (Active) ---setGoalReached[¿?]--> (GoalReached)
-        (Active) ---enableRefunds[¿?]--> (Refunding)
-        (0 confirmadas, 9 descartadas, 3 sin decidir)
-      Tiempo consultando: 543.0986680984497
+      CHC SMT aislado: (16 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (Active) ---deposit--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Active) ---setGoalReached--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Active) ---enableRefunds--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Active) ---transferOwnership--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 12 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.186905860900879
 
 Explorando desde (GoalReached)
  Buscando funciones impedidas
-      CHC SMT: (7 consultas)
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
         (GoalReached) -----> (deposit habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
         (GoalReached) -----> (withdraw habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
         (GoalReached) -----> (withdrawAll habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
         (GoalReached) -----> (close habilitada)
-        (4 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 78.12669801712036
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (GoalReached) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (5 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.024025917053223
   setGoalReached no puede ser invocada
   enableRefunds no puede ser invocada
   refund no puede ser invocada
@@ -115,21 +200,80 @@ Explorando desde (GoalReached)
  Explorando mediante ---withdraw-->
  Explorando mediante ---withdrawAll-->
  Explorando mediante ---close-->
+ Explorando mediante ---transferOwnership-->
  Consultando transiciones
-      CHC SMT: (16 consultas)
-        (GoalReached) ---deposit[¿?]--> (GoalReached)
-        (GoalReached) ---withdraw[¿?]--> (GoalReached)
-        (GoalReached) ---withdrawAll[¿?]--> (GoalReached)
-        (GoalReached) ---close[¿?]--> (Closed)
-        (0 confirmadas, 12 descartadas, 4 sin decidir)
-      Tiempo consultando: 725.1628301143646
+      CHC SMT aislado: (20 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (GoalReached) ---deposit--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (GoalReached) ---withdraw--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (GoalReached) ---withdrawAll--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (GoalReached) ---close--> (Closed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (GoalReached) ---transferOwnership--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (5 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 25.43764305114746
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
-      CHC SMT: (7 consultas)
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
         (Refunding) -----> (refund habilitada)
-        (1 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 35.31685471534729
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Refunding) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.952587842941284
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -137,17 +281,52 @@ Explorando desde (Refunding)
   close no puede ser invocada
   enableRefunds no puede ser invocada
  Explorando mediante ---refund-->
+ Explorando mediante ---transferOwnership-->
  Consultando transiciones
-      CHC SMT: (4 consultas)
-        (Refunding) ---refund[¿?]--> (Refunding)
-        (0 confirmadas, 3 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.1383798122406
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Refunding) ---refund--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Refunding) ---transferOwnership--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.344209909439087
 
 Explorando desde (Closed)
  Buscando funciones impedidas
-      CHC SMT: (7 consultas)
-        (0 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0364360809326172
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Closed) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.073614120483398
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -155,8 +334,21 @@ Explorando desde (Closed)
   close no puede ser invocada
   enableRefunds no puede ser invocada
   refund no puede ser invocada
+ Explorando mediante ---transferOwnership-->
  Consultando transiciones
+      CHC SMT aislado: (4 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Closed) ---transferOwnership--> (Closed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.6348419189453125
 
 
-Tiempo (segundos): 1567.5130701065063
+Tiempo (segundos): 80.82315611839294
 Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_states_chc/abstraccion.dot[.pdf]

@@ -1,3 +1,9 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/EscrowVault.sol
+
+// Part of https://etherscan.io/address/0x30b149e87fc634faaca4e46a807a04357b0816d7#code
+
+
+
 /**
  * @title SafeMath
  * @dev Math operations with safety checks that throw on error
@@ -273,6 +279,34 @@ contract EscrowVault is Ownable {
 		require(state == State.GoalReached);
 		close();
 		assert(!(state == State.Closed));  // Consulta 15
+	}
+
+	function consulta_16(address newOwner) consulta public {
+		// (GoalReached) ---transferOwnership--> (Active)
+		require(state == State.GoalReached);
+		transferOwnership(newOwner);
+		assert(!(state == State.Active));  // Consulta 16
+	}
+
+	function consulta_17(address newOwner) consulta public {
+		// (GoalReached) ---transferOwnership--> (Refunding)
+		require(state == State.GoalReached);
+		transferOwnership(newOwner);
+		assert(!(state == State.Refunding));  // Consulta 17
+	}
+
+	function consulta_18(address newOwner) consulta public {
+		// (GoalReached) ---transferOwnership--> (GoalReached)
+		require(state == State.GoalReached);
+		transferOwnership(newOwner);
+		assert(!(state == State.GoalReached));  // Consulta 18
+	}
+
+	function consulta_19(address newOwner) consulta public {
+		// (GoalReached) ---transferOwnership--> (Closed)
+		require(state == State.GoalReached);
+		transferOwnership(newOwner);
+		assert(!(state == State.Closed));  // Consulta 19
 	}
 
 	bool consultado = false;
