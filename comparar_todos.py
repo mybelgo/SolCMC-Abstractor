@@ -3,7 +3,7 @@
 """
 comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
 (variantes epa_chc/epa_bmc contra el .epa de PASCo, y states_chc/states_bmc
-contra el .states de PASCo; 'states' solo se reporta para Azure), saltando las
+contra el .states de PASCo; 'states' solo se reporta para Azure y SmartPulse), saltando las
 carpetas k_1, y deja un RESUMEN.md con tablas por categoría (Azure / SmartPulse
 / Otros) y modo (epa / states), incluyendo el tiempo (tiempo.txt) de cada
 corrida y, para CHC, la comparación directa entre la variante 'aislando'
@@ -80,7 +80,7 @@ def dots_repo():
     """(categoria, contrato, modo, motor, ruta_dot) para las variantes
     epa_chc/epa_bmc/states_chc/states_bmc. categoria ∈ {Azure, SmartPulse, Otros}
     según la carpeta. Ignora respaldos históricos ('corrida_previa*'). 'states'
-    solo se reporta para Azure."""
+    solo se reporta para Azure y SmartPulse."""
     salida = []
     base = os.path.join(REPO, "resultados")
     for raiz, dirs, files in os.walk(base):
@@ -99,7 +99,7 @@ def dots_repo():
                 categoria = "SmartPulse"
             else:
                 categoria = "Otros"
-            if modo == "states" and categoria != "Azure":
+            if modo == "states" and categoria not in ("Azure", "SmartPulse"):
                 break
             salida.append((categoria, contrato, modo, motor, os.path.join(raiz, "abstraccion.dot")))
             break
@@ -336,7 +336,7 @@ def main():
     L.append("- Contraparte clara = Fixed si existe, si no la base; ALIAS ya decididos.")
     L.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), sin distinguir mayúsculas.")
     L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
-    L.append("- 'states' solo se reporta para Azure (SmartPulse/Otros no tienen estados predefinidos).")
+    L.append("- 'states' solo se reporta para Azure y SmartPulse (los que tienen estados predefinidos).")
     L.append("- 'CHC (aislando)' = carpeta `..._chc` (`--aislar-consultas`); 'CHC (sin aislar)' = "
               "carpeta `..._chc_sin_aislar`. 'Aislando vs sin aislar' compara esos dos .dot entre sí "
               "(no contra PASCo); el .txt queda en `comparaciones/<contrato>__<modo>_chc_aislando_vs_sin_aislar.txt`.")
