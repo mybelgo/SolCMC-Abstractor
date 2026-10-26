@@ -15,6 +15,7 @@ Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): no
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -49,14 +50,24 @@ Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
-Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_epa_bmc/consultas/desde-init-deshabilitadas-mediante-_constructor_-1-b.sol --model-checker-targets assert --model-checker-engine bmc --model-checker-show-unproved --model-checker-timeout 180000
-        (0 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 0.029480934143066406
+        (init) ---_constructor_--> (bid habilitada)
+        (init) ---_constructor_--> (startAuction habilitada)
+        (init) ---_constructor_--> (depositBids habilitada)
+        (init) ---_constructor_--> (closeAuction habilitada)
+        (init) ---_constructor_--> (addToWhitelist habilitada)
+        (init) ---_constructor_--> (withdraw habilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.525146961212158
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
-Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_epa_bmc/consultas/desde-init-habilitadas-mediante-_constructor_-1-b.sol --model-checker-targets assert --model-checker-engine bmc --model-checker-show-unproved --model-checker-timeout 180000
-        (0 confirmadas, 0 descartadas, 6 sin decidir)
-      Tiempo consultando: 0.030009746551513672
+        (init) ---_constructor_--> (bid deshabilitada)
+        (init) ---_constructor_--> (startAuction deshabilitada)
+        (init) ---_constructor_--> (depositBids deshabilitada)
+        (init) ---_constructor_--> (closeAuction deshabilitada)
+        (init) ---_constructor_--> (addToWhitelist deshabilitada)
+        (init) ---_constructor_--> (withdraw deshabilitada)
+        (6 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.24025297164917
 Buscando estados inalcanzables
       BMC: (64 consultas)
         (⊤) -----> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
@@ -79,19 +90,37 @@ Buscando estados inalcanzables
         (⊤) -----> (bid()-t()-transferOwnership(newOwner))
         (⊤) -----> (t()-transferOwnership(newOwner))
         (19 confirmadas, 45 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.768488883972168
+      Tiempo consultando: 8.757169961929321
  Consultando transiciones
       BMC: (19 consultas)
-Error al invocar: solc resultados/smartpulse/corregidos/ValidatorAuction_epa_bmc/consultas/desde-init-1-b.sol --model-checker-targets assert --model-checker-engine bmc --model-checker-show-unproved --model-checker-timeout 180000
-        (0 confirmadas, 0 descartadas, 19 sin decidir)
-      Tiempo consultando: 0.03166985511779785
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (init) ---_constructor_--> (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (init) ---_constructor_--> (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (init) ---_constructor_--> (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (startAuction()-t()-transferOwnership(newOwner)-withdraw())
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (closeAuction()-startAuction()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (depositBids()-startAuction()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (bid()-startAuction()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (t()-transferOwnership(newOwner)-withdraw())
+        (init) ---_constructor_--> (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (closeAuction()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (depositBids()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (startAuction()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (bid()-t()-transferOwnership(newOwner))
+        (init) ---_constructor_--> (t()-transferOwnership(newOwner))
+        (19 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.94901704788208
 
 Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
  Explorando mediante ---bid-->
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 81.36906385421753
+      Tiempo consultando: 81.15581583976746
    bid siempre deshabilitada
    startAuction siempre deshabilitada
    depositBids siempre deshabilitada
@@ -104,7 +133,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.7132580280303955
+      Tiempo consultando: 3.598572015762329
    bid siempre deshabilitada
    startAuction siempre deshabilitada
    depositBids siempre deshabilitada
@@ -117,7 +146,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.0126893520355225
+      Tiempo consultando: 3.940418004989624
    bid siempre deshabilitada
    startAuction siempre deshabilitada
    depositBids siempre deshabilitada
@@ -133,7 +162,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.666795969009399
+      Tiempo consultando: 7.471216917037964
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -143,7 +172,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.3085644245147705
+      Tiempo consultando: 5.2460691928863525
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -152,7 +181,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.699774980545044
+      Tiempo consultando: 2.7260780334472656
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -161,7 +190,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (bid deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.3685829639434814
+      Tiempo consultando: 2.326035976409912
    withdraw siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
@@ -171,7 +200,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.919739246368408
+      Tiempo consultando: 2.8446929454803467
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -180,7 +209,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.638881206512451
+      Tiempo consultando: 2.4153242111206055
    withdraw siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -199,7 +228,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (startAuction()-t()-transferOwnership(newOwner)-withdraw())
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (t()-transferOwnership(newOwner)-withdraw())
         (13 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 55.845568895339966
+      Tiempo consultando: 53.516566038131714
 
 Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw())
  Explorando mediante ---startAuction-->
@@ -209,7 +238,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transf
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.7208030223846436
+      Tiempo consultando: 3.6117639541625977
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -219,7 +248,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transf
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.0444209575653076
+      Tiempo consultando: 3.0560009479522705
 Buscando estados inalcanzables
  Explorando mediante ---addToWhitelist-->
   Buscando habilitaciones impedidas
@@ -228,7 +257,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.9942939281463623
+      Tiempo consultando: 3.987612724304199
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -237,7 +266,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist--> (bid deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---addToWhitelist--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.3290600776672363
+      Tiempo consultando: 3.1847102642059326
    addToWhitelist siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---withdraw-->
@@ -247,7 +276,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.527202844619751
+      Tiempo consultando: 7.809063196182251
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -257,7 +286,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.395914316177368
+      Tiempo consultando: 5.352734804153442
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -268,7 +297,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7779693603515625
+      Tiempo consultando: 2.658220052719116
    depositBids siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -278,7 +307,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.585226058959961
+      Tiempo consultando: 2.5843520164489746
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -288,7 +317,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.891976833343506
+      Tiempo consultando: 2.8658287525177
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -298,7 +327,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.507416009902954
+      Tiempo consultando: 2.5818727016448975
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (46 consultas)
@@ -349,7 +378,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (46 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 38.97635293006897
+      Tiempo consultando: 38.6833119392395
 
 Explorando desde (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
  Explorando mediante ---startAuction-->
@@ -359,7 +388,7 @@ Explorando desde (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.6491870880126953
+      Tiempo consultando: 3.8070878982543945
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -369,7 +398,7 @@ Explorando desde (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.1504480838775635
+      Tiempo consultando: 3.011821985244751
 Buscando estados inalcanzables
  Explorando mediante ---closeAuction-->
   Buscando habilitaciones impedidas
@@ -379,7 +408,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction--> (depositBids habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction--> (withdraw habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.931958913803101
+      Tiempo consultando: 5.907348155975342
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -389,7 +418,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction--> (depositBids deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---closeAuction--> (withdraw deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.8993449211120605
+      Tiempo consultando: 4.852598190307617
 Buscando estados inalcanzables
  Explorando mediante ---withdraw-->
   Buscando habilitaciones impedidas
@@ -398,7 +427,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.8415207862854
+      Tiempo consultando: 7.5912511348724365
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -408,7 +437,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.260205030441284
+      Tiempo consultando: 5.269837141036987
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -419,7 +448,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7975549697875977
+      Tiempo consultando: 2.678825855255127
    depositBids siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -429,7 +458,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8494629859924316
+      Tiempo consultando: 2.5584189891815186
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -440,7 +469,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.846564292907715
+      Tiempo consultando: 2.861724376678467
    depositBids siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -450,7 +479,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6933159828186035
+      Tiempo consultando: 2.7019028663635254
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (55 consultas)
@@ -510,7 +539,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (55 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 56.503005266189575
+      Tiempo consultando: 55.24580502510071
 
 Explorando desde (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
  Explorando mediante ---startAuction-->
@@ -520,7 +549,7 @@ Explorando desde (depositBids()-startAuction()-t()-transferOwnership(newOwner)-w
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.694215774536133
+      Tiempo consultando: 3.685872793197632
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -530,7 +559,7 @@ Explorando desde (depositBids()-startAuction()-t()-transferOwnership(newOwner)-w
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.032250165939331
+      Tiempo consultando: 3.0779919624328613
 Buscando estados inalcanzables
  Explorando mediante ---depositBids-->
   Buscando habilitaciones impedidas
@@ -542,7 +571,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids--> (addToWhitelist habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.522251605987549
+      Tiempo consultando: 4.051084041595459
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids--> (bid deshabilitada)
@@ -552,7 +581,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids--> (addToWhitelist deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---depositBids--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.474437952041626
+      Tiempo consultando: 4.12197470664978
 Buscando estados inalcanzables
  Explorando mediante ---withdraw-->
   Buscando habilitaciones impedidas
@@ -561,7 +590,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.840096950531006
+      Tiempo consultando: 7.57908296585083
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -571,7 +600,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.5132527351379395
+      Tiempo consultando: 5.324683904647827
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -583,7 +612,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7152249813079834
+      Tiempo consultando: 2.7978408336639404
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (bid deshabilitada)
@@ -593,7 +622,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7102372646331787
+      Tiempo consultando: 2.72365403175354
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -604,7 +633,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.883636951446533
+      Tiempo consultando: 2.8413000106811523
    closeAuction siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -614,7 +643,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.720968008041382
+      Tiempo consultando: 2.823044776916504
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (67 consultas)
@@ -686,14 +715,14 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (67 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 77.94670510292053
+      Tiempo consultando: 76.81508207321167
 
 Explorando desde (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw())
  Explorando mediante ---bid-->
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 81.03867697715759
+      Tiempo consultando: 81.16495418548584
    bid siempre deshabilitada
    startAuction siempre deshabilitada
    depositBids siempre deshabilitada
@@ -706,7 +735,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.549494981765747
+      Tiempo consultando: 3.8008639812469482
    bid siempre deshabilitada
    startAuction siempre deshabilitada
    depositBids siempre deshabilitada
@@ -722,7 +751,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction habilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.5448620319366455
+      Tiempo consultando: 7.482109069824219
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -732,7 +761,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction deshabilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.304996013641357
+      Tiempo consultando: 5.218974828720093
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -741,7 +770,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (startAuction habilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6960439682006836
+      Tiempo consultando: 2.6432929039001465
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -750,7 +779,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (bid deshabilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.319722890853882
+      Tiempo consultando: 2.307126045227051
    withdraw siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
@@ -760,7 +789,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (startAuction habilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7997219562530518
+      Tiempo consultando: 2.742555856704712
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -769,7 +798,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid deshabilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.413762092590332
+      Tiempo consultando: 2.3927788734436035
    withdraw siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -788,7 +817,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (startAuction()-t()-transferOwnership(newOwner)-withdraw())
         (bid()-startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (t()-transferOwnership(newOwner)-withdraw())
         (13 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 52.68979096412659
+      Tiempo consultando: 52.513200759887695
 
 Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner))
  Explorando mediante ---bid-->
@@ -801,7 +830,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 82.28047823905945
+      Tiempo consultando: 82.40663886070251
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (bid deshabilitada)
@@ -811,7 +840,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 83.07452893257141
+      Tiempo consultando: 82.53933811187744
 Buscando estados inalcanzables
  Explorando mediante ---startAuction-->
   Buscando habilitaciones impedidas
@@ -820,7 +849,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.6567819118499756
+      Tiempo consultando: 3.694056987762451
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -830,7 +859,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.0462100505828857
+      Tiempo consultando: 2.9807169437408447
 Buscando estados inalcanzables
  Explorando mediante ---addToWhitelist-->
   Buscando habilitaciones impedidas
@@ -839,7 +868,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.9963598251342773
+      Tiempo consultando: 4.005804061889648
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -848,7 +877,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (bid deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.2390148639678955
+      Tiempo consultando: 3.142216920852661
    addToWhitelist siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -859,7 +888,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.662477970123291
+      Tiempo consultando: 2.697327136993408
    depositBids siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -869,7 +898,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.5179057121276855
+      Tiempo consultando: 2.47805118560791
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -878,7 +907,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8351590633392334
+      Tiempo consultando: 2.802644968032837
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -888,7 +917,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4572222232818604
+      Tiempo consultando: 2.4157803058624268
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (47 consultas)
@@ -940,7 +969,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (addToWhitelist(addressesToWhitelist)-bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (47 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 511.8722150325775
+      Tiempo consultando: 517.9544622898102
 
 Explorando desde (startAuction()-t()-transferOwnership(newOwner)-withdraw())
  Explorando mediante ---startAuction-->
@@ -950,7 +979,7 @@ Explorando desde (startAuction()-t()-transferOwnership(newOwner)-withdraw())
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction habilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.8743789196014404
+      Tiempo consultando: 3.7694551944732666
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -960,7 +989,7 @@ Explorando desde (startAuction()-t()-transferOwnership(newOwner)-withdraw())
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (startAuction deshabilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.0088319778442383
+      Tiempo consultando: 2.936530828475952
 Buscando estados inalcanzables
  Explorando mediante ---withdraw-->
   Buscando habilitaciones impedidas
@@ -969,7 +998,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction habilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.735518932342529
+      Tiempo consultando: 7.613152027130127
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -979,7 +1008,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction deshabilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.3149707317352295
+      Tiempo consultando: 5.18212103843689
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -990,7 +1019,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist habilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6657028198242188
+      Tiempo consultando: 2.665048122406006
    depositBids siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1000,7 +1029,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist deshabilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.5591869354248047
+      Tiempo consultando: 2.592679262161255
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1010,7 +1039,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist habilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.909364938735962
+      Tiempo consultando: 2.813192844390869
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1020,7 +1049,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist deshabilitada)
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.5750892162323
+      Tiempo consultando: 2.470928907394409
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (42 consultas)
@@ -1067,7 +1096,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (startAuction()-t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (42 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 33.482654094696045
+      Tiempo consultando: 33.34676909446716
 
 Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner))
  Explorando mediante ---startAuction-->
@@ -1077,7 +1106,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transf
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.696525812149048
+      Tiempo consultando: 3.6659369468688965
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1087,7 +1116,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transf
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9868900775909424
+      Tiempo consultando: 2.949902057647705
 Buscando estados inalcanzables
  Explorando mediante ---addToWhitelist-->
   Buscando habilitaciones impedidas
@@ -1096,7 +1125,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.068697929382324
+      Tiempo consultando: 3.9242289066314697
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1105,7 +1134,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (bid deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.2133660316467285
+      Tiempo consultando: 3.208425998687744
    addToWhitelist siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -1116,7 +1145,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.698380708694458
+      Tiempo consultando: 2.779867172241211
    depositBids siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1126,7 +1155,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.527985095977783
+      Tiempo consultando: 2.5190463066101074
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1135,7 +1164,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8133010864257812
+      Tiempo consultando: 2.8065006732940674
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1145,7 +1174,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.462718963623047
+      Tiempo consultando: 2.436699151992798
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (28 consultas)
@@ -1178,7 +1207,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (addToWhitelist(addressesToWhitelist)-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (28 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 17.821166038513184
+      Tiempo consultando: 18.19039487838745
 
 Explorando desde (closeAuction()-startAuction()-t()-transferOwnership(newOwner))
  Explorando mediante ---startAuction-->
@@ -1188,7 +1217,7 @@ Explorando desde (closeAuction()-startAuction()-t()-transferOwnership(newOwner))
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.6726129055023193
+      Tiempo consultando: 3.670315980911255
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1198,7 +1227,7 @@ Explorando desde (closeAuction()-startAuction()-t()-transferOwnership(newOwner))
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.0482470989227295
+      Tiempo consultando: 2.9945530891418457
 Buscando estados inalcanzables
  Explorando mediante ---closeAuction-->
   Buscando habilitaciones impedidas
@@ -1208,7 +1237,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (depositBids habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (withdraw habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.9243669509887695
+      Tiempo consultando: 6.014192819595337
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1218,7 +1247,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (depositBids deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (withdraw deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.950523853302002
+      Tiempo consultando: 4.850175857543945
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -1228,7 +1257,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.676476001739502
+      Tiempo consultando: 2.6535110473632812
    depositBids siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1238,7 +1267,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.5406410694122314
+      Tiempo consultando: 2.4764111042022705
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1248,7 +1277,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction habilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9100968837738037
+      Tiempo consultando: 2.8277981281280518
    depositBids siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1258,7 +1287,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction deshabilitada)
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6070590019226074
+      Tiempo consultando: 2.5999038219451904
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (36 consultas)
@@ -1299,7 +1328,7 @@ Buscando estados inalcanzables
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (closeAuction()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (36 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 34.14498805999756
+      Tiempo consultando: 33.80222821235657
 
 Explorando desde (depositBids()-startAuction()-t()-transferOwnership(newOwner))
  Explorando mediante ---startAuction-->
@@ -1309,7 +1338,7 @@ Explorando desde (depositBids()-startAuction()-t()-transferOwnership(newOwner))
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.648556709289551
+      Tiempo consultando: 3.5730957984924316
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1319,7 +1348,7 @@ Explorando desde (depositBids()-startAuction()-t()-transferOwnership(newOwner))
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.013253927230835
+      Tiempo consultando: 3.001692771911621
 Buscando estados inalcanzables
  Explorando mediante ---depositBids-->
   Buscando habilitaciones impedidas
@@ -1331,7 +1360,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---depositBids--> (addToWhitelist habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---depositBids--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.473173141479492
+      Tiempo consultando: 4.154072999954224
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---depositBids--> (bid deshabilitada)
@@ -1341,7 +1370,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---depositBids--> (addToWhitelist deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---depositBids--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.09863805770874
+      Tiempo consultando: 3.9687540531158447
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -1352,7 +1381,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7812488079071045
+      Tiempo consultando: 2.741626262664795
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1362,7 +1391,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6550161838531494
+      Tiempo consultando: 2.5583837032318115
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1372,7 +1401,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (depositBids habilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.892366886138916
+      Tiempo consultando: 2.9236738681793213
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1382,7 +1411,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (depositBids deshabilitada)
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.582322120666504
+      Tiempo consultando: 2.551398992538452
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (47 consultas)
@@ -1434,7 +1463,7 @@ Buscando estados inalcanzables
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (depositBids()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (47 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 48.46530818939209
+      Tiempo consultando: 47.11272192001343
 
 Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner))
  Explorando mediante ---bid-->
@@ -1447,7 +1476,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnersh
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---bid--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 83.9001989364624
+      Tiempo consultando: 81.6760802268982
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---bid--> (bid deshabilitada)
@@ -1457,7 +1486,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnersh
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---bid--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 83.25802898406982
+      Tiempo consultando: 82.18119502067566
 Buscando estados inalcanzables
  Explorando mediante ---addToWhitelist-->
   Buscando habilitaciones impedidas
@@ -1466,7 +1495,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.093204975128174
+      Tiempo consultando: 4.032386064529419
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1475,7 +1504,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (bid deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.1927099227905273
+      Tiempo consultando: 3.225511312484741
    addToWhitelist siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -1487,7 +1516,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7080039978027344
+      Tiempo consultando: 2.7192630767822266
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1497,7 +1526,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8000550270080566
+      Tiempo consultando: 2.6222190856933594
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1508,7 +1537,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.903326988220215
+      Tiempo consultando: 2.831507921218872
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1518,7 +1547,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8621091842651367
+      Tiempo consultando: 2.696460723876953
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (47 consultas)
@@ -1570,7 +1599,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (47 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 519.5080378055573
+      Tiempo consultando: 513.5117297172546
 
 Explorando desde (bid()-startAuction()-t()-transferOwnership(newOwner))
  Explorando mediante ---bid-->
@@ -1583,7 +1612,7 @@ Explorando desde (bid()-startAuction()-t()-transferOwnership(newOwner))
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist habilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 82.41373419761658
+      Tiempo consultando: 81.58830189704895
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (bid deshabilitada)
@@ -1593,13 +1622,13 @@ Explorando desde (bid()-startAuction()-t()-transferOwnership(newOwner))
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist deshabilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---bid--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 82.87313413619995
+      Tiempo consultando: 82.30266880989075
 Buscando estados inalcanzables
  Explorando mediante ---startAuction-->
   Buscando habilitaciones impedidas
       BMC: (6 consultas)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.584235191345215
+      Tiempo consultando: 3.595783233642578
    bid siempre deshabilitada
    startAuction siempre deshabilitada
    depositBids siempre deshabilitada
@@ -1615,7 +1644,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (startAuction habilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.672258138656616
+      Tiempo consultando: 2.7452659606933594
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1625,7 +1654,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (startAuction deshabilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.375286817550659
+      Tiempo consultando: 2.392214059829712
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1633,7 +1662,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid habilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9207189083099365
+      Tiempo consultando: 2.8478169441223145
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -1643,7 +1672,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid deshabilitada)
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction deshabilitada)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.2983009815216064
+      Tiempo consultando: 2.2602341175079346
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (30 consultas)
@@ -1677,7 +1706,7 @@ Buscando estados inalcanzables
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (bid()-startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (29 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 505.48094296455383
+      Tiempo consultando: 498.5587258338928
 
 Explorando desde (t()-transferOwnership(newOwner)-withdraw())
  Explorando mediante ---withdraw-->
@@ -1687,7 +1716,7 @@ Explorando desde (t()-transferOwnership(newOwner)-withdraw())
         (t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction habilitada)
         (t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.695863246917725
+      Tiempo consultando: 7.995023012161255
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
@@ -1697,7 +1726,7 @@ Explorando desde (t()-transferOwnership(newOwner)-withdraw())
         (t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (startAuction deshabilitada)
         (t()-transferOwnership(newOwner)-withdraw()) ---withdraw--> (withdraw deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.357195854187012
+      Tiempo consultando: 5.305308818817139
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -1709,7 +1738,7 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist habilitada)
         (t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7777700424194336
+      Tiempo consultando: 2.734058141708374
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (t()-transferOwnership(newOwner)-withdraw()) ---t--> (bid deshabilitada)
@@ -1719,7 +1748,7 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)-withdraw()) ---t--> (addToWhitelist deshabilitada)
         (t()-transferOwnership(newOwner)-withdraw()) ---t--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8732972145080566
+      Tiempo consultando: 2.801253080368042
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1731,7 +1760,7 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist habilitada)
         (t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.86586594581604
+      Tiempo consultando: 2.8698277473449707
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid deshabilitada)
@@ -1741,7 +1770,7 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (addToWhitelist deshabilitada)
         (t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8803858757019043
+      Tiempo consultando: 2.8547089099884033
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (45 consultas)
@@ -1791,7 +1820,7 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (t()-transferOwnership(newOwner)-withdraw()) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (45 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 32.57024931907654
+      Tiempo consultando: 32.11794710159302
 
 Explorando desde (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner))
  Explorando mediante ---addToWhitelist-->
@@ -1801,7 +1830,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(new
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---addToWhitelist--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.110421180725098
+      Tiempo consultando: 3.991588830947876
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -1810,7 +1839,7 @@ Explorando desde (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(new
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---addToWhitelist--> (bid deshabilitada)
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---addToWhitelist--> (startAuction deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.291376829147339
+      Tiempo consultando: 3.2249529361724854
    addToWhitelist siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -1822,7 +1851,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.699967861175537
+      Tiempo consultando: 2.7334389686584473
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1832,7 +1861,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7149901390075684
+      Tiempo consultando: 2.6331729888916016
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1843,7 +1872,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction habilitada)
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8205618858337402
+      Tiempo consultando: 2.879276990890503
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1853,7 +1882,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction deshabilitada)
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7741823196411133
+      Tiempo consultando: 2.736999988555908
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (28 consultas)
@@ -1886,7 +1915,7 @@ Buscando estados inalcanzables
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (28 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 15.105870008468628
+      Tiempo consultando: 15.254404067993164
 
 Explorando desde (closeAuction()-t()-transferOwnership(newOwner))
  Explorando mediante ---closeAuction-->
@@ -1897,7 +1926,7 @@ Explorando desde (closeAuction()-t()-transferOwnership(newOwner))
         (closeAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (depositBids habilitada)
         (closeAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (withdraw habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.002903938293457
+      Tiempo consultando: 5.954680681228638
    closeAuction siempre deshabilitada
    addToWhitelist siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1907,7 +1936,7 @@ Explorando desde (closeAuction()-t()-transferOwnership(newOwner))
         (closeAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (depositBids deshabilitada)
         (closeAuction()-t()-transferOwnership(newOwner)) ---closeAuction--> (withdraw deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.0037758350372314
+      Tiempo consultando: 4.878726959228516
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -1918,7 +1947,7 @@ Buscando estados inalcanzables
         (closeAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (closeAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7894930839538574
+      Tiempo consultando: 2.734947919845581
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1928,7 +1957,7 @@ Buscando estados inalcanzables
         (closeAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (closeAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.629462718963623
+      Tiempo consultando: 2.6286721229553223
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -1939,7 +1968,7 @@ Buscando estados inalcanzables
         (closeAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction habilitada)
         (closeAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.866820812225342
+      Tiempo consultando: 2.8584787845611572
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -1949,7 +1978,7 @@ Buscando estados inalcanzables
         (closeAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction deshabilitada)
         (closeAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.74626088142395
+      Tiempo consultando: 2.7562592029571533
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (34 consultas)
@@ -1988,7 +2017,7 @@ Buscando estados inalcanzables
         (closeAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (closeAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (34 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 31.348440885543823
+      Tiempo consultando: 30.63201403617859
 
 Explorando desde (depositBids()-t()-transferOwnership(newOwner))
  Explorando mediante ---depositBids-->
@@ -2001,7 +2030,7 @@ Explorando desde (depositBids()-t()-transferOwnership(newOwner))
         (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (addToWhitelist habilitada)
         (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.83394193649292
+      Tiempo consultando: 3.786879062652588
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (bid deshabilitada)
@@ -2011,7 +2040,7 @@ Explorando desde (depositBids()-t()-transferOwnership(newOwner))
         (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (addToWhitelist deshabilitada)
         (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.604875087738037
+      Tiempo consultando: 3.964574098587036
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -2022,7 +2051,7 @@ Buscando estados inalcanzables
         (depositBids()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (depositBids()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.667310953140259
+      Tiempo consultando: 2.7333579063415527
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -2032,7 +2061,7 @@ Buscando estados inalcanzables
         (depositBids()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (depositBids()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.698030948638916
+      Tiempo consultando: 2.6026217937469482
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -2043,7 +2072,7 @@ Buscando estados inalcanzables
         (depositBids()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction habilitada)
         (depositBids()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8843607902526855
+      Tiempo consultando: 2.8417580127716064
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -2053,7 +2082,7 @@ Buscando estados inalcanzables
         (depositBids()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction deshabilitada)
         (depositBids()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7682178020477295
+      Tiempo consultando: 2.7169411182403564
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (43 consultas)
@@ -2101,7 +2130,7 @@ Buscando estados inalcanzables
         (depositBids()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (depositBids()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (43 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 41.79671883583069
+      Tiempo consultando: 41.18553185462952
 
 Explorando desde (startAuction()-t()-transferOwnership(newOwner))
  Explorando mediante ---startAuction-->
@@ -2111,7 +2140,7 @@ Explorando desde (startAuction()-t()-transferOwnership(newOwner))
         (startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction habilitada)
         (startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.6209518909454346
+      Tiempo consultando: 3.6289479732513428
    depositBids siempre deshabilitada
    addToWhitelist siempre deshabilitada
    withdraw siempre deshabilitada
@@ -2121,7 +2150,7 @@ Explorando desde (startAuction()-t()-transferOwnership(newOwner))
         (startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (startAuction deshabilitada)
         (startAuction()-t()-transferOwnership(newOwner)) ---startAuction--> (closeAuction deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9564270973205566
+      Tiempo consultando: 2.9171831607818604
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -2131,7 +2160,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6609997749328613
+      Tiempo consultando: 2.7008960247039795
    depositBids siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -2141,7 +2170,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (startAuction()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4754538536071777
+      Tiempo consultando: 2.4569411277770996
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -2150,7 +2179,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction habilitada)
         (startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (3 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8277220726013184
+      Tiempo consultando: 2.789863109588623
    depositBids siempre deshabilitada
    closeAuction siempre deshabilitada
    withdraw siempre deshabilitada
@@ -2160,7 +2189,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (startAuction deshabilitada)
         (startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4320740699768066
+      Tiempo consultando: 2.4549129009246826
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (24 consultas)
@@ -2189,7 +2218,7 @@ Buscando estados inalcanzables
         (startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (startAuction()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (24 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.986504793167114
+      Tiempo consultando: 12.695461988449097
 
 Explorando desde (bid()-t()-transferOwnership(newOwner))
  Explorando mediante ---bid-->
@@ -2202,7 +2231,7 @@ Explorando desde (bid()-t()-transferOwnership(newOwner))
         (bid()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist habilitada)
         (bid()-t()-transferOwnership(newOwner)) ---bid--> (withdraw habilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 83.47144913673401
+      Tiempo consultando: 83.45158696174622
   Buscando habilitaciones obligadas
       BMC: (6 consultas)
         (bid()-t()-transferOwnership(newOwner)) ---bid--> (bid deshabilitada)
@@ -2212,7 +2241,7 @@ Explorando desde (bid()-t()-transferOwnership(newOwner))
         (bid()-t()-transferOwnership(newOwner)) ---bid--> (addToWhitelist deshabilitada)
         (bid()-t()-transferOwnership(newOwner)) ---bid--> (withdraw deshabilitada)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 83.99998998641968
+      Tiempo consultando: 83.15773916244507
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
@@ -2223,7 +2252,7 @@ Buscando estados inalcanzables
         (bid()-t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (bid()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7416110038757324
+      Tiempo consultando: 2.650243043899536
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -2233,7 +2262,7 @@ Buscando estados inalcanzables
         (bid()-t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (bid()-t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.560512065887451
+      Tiempo consultando: 2.5166189670562744
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -2244,7 +2273,7 @@ Buscando estados inalcanzables
         (bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction habilitada)
         (bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8238608837127686
+      Tiempo consultando: 2.766925096511841
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -2254,7 +2283,7 @@ Buscando estados inalcanzables
         (bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction deshabilitada)
         (bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.691948890686035
+      Tiempo consultando: 2.698509931564331
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (43 consultas)
@@ -2302,7 +2331,7 @@ Buscando estados inalcanzables
         (bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (bid()-t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (43 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 515.4057068824768
+      Tiempo consultando: 514.204470872879
 
 Explorando desde (t()-transferOwnership(newOwner))
  Explorando mediante ---t-->
@@ -2314,7 +2343,7 @@ Explorando desde (t()-transferOwnership(newOwner))
         (t()-transferOwnership(newOwner)) ---t--> (closeAuction habilitada)
         (t()-transferOwnership(newOwner)) ---t--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.760577917098999
+      Tiempo consultando: 2.7895700931549072
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -2324,7 +2353,7 @@ Explorando desde (t()-transferOwnership(newOwner))
         (t()-transferOwnership(newOwner)) ---t--> (closeAuction deshabilitada)
         (t()-transferOwnership(newOwner)) ---t--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.5893497467041016
+      Tiempo consultando: 2.5820789337158203
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
@@ -2335,7 +2364,7 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction habilitada)
         (t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist habilitada)
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.898864984512329
+      Tiempo consultando: 2.882251024246216
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC: (5 consultas)
@@ -2345,7 +2374,7 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)) ---transferOwnership--> (closeAuction deshabilitada)
         (t()-transferOwnership(newOwner)) ---transferOwnership--> (addToWhitelist deshabilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7636709213256836
+      Tiempo consultando: 2.690760374069214
 Buscando estados inalcanzables
  Consultando transiciones
       BMC: (24 consultas)
@@ -2374,8 +2403,8 @@ Buscando estados inalcanzables
         (t()-transferOwnership(newOwner)) ---transferOwnership--> (bid()-t()-transferOwnership(newOwner))
         (t()-transferOwnership(newOwner)) ---transferOwnership--> (t()-transferOwnership(newOwner))
         (24 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.306842803955078
+      Tiempo consultando: 10.257982015609741
 
 
-Tiempo (segundos): 3915.278324842453
+Tiempo (segundos): 3906.7910799980164
 Digrafo guardado en resultados/smartpulse/corregidos/ValidatorAuction_epa_bmc/abstraccion.dot[.pdf]

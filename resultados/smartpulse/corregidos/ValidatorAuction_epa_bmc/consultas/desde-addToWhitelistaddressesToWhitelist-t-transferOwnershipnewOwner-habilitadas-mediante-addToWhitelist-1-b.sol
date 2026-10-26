@@ -519,7 +519,7 @@ contract ValidatorAuction is Ownable {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete auctionDurationInDays; delete startPrice; delete minimalNumberOfParticipants; delete maximalNumberOfParticipants; delete time; delete auctionState; delete depositLocker; delete countWhitelist; delete countBidders; delete biddersTotal; delete count; delete startTime; delete closeTime; delete lowestSlotPrice; delete owner; _; }
 
 	function consulta_0(address[] memory addressesToWhitelist, address newOwner) consulta public {
 		// (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---addToWhitelist--> (bid deshabilitada)
@@ -535,7 +535,7 @@ contract ValidatorAuction is Ownable {
 		assert(!(!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))));  // Consulta 1
 	}
 
-	function consulta_2(address[] memory addressesToWhitelist, address newOwner) consulta public {
+	function consulta_2(address[] memory addressesToWhitelist, address newOwner, address[] memory addressesToWhitelist_destino) consulta public {
 		// (addToWhitelist(addressesToWhitelist)-t()-transferOwnership(newOwner)) ---addToWhitelist--> (addToWhitelist deshabilitada)
 		require((((auctionState == AuctionState.Deployed))) && (true || true) && (true || true) && (!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))) && (!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))) && (!(((auctionState == AuctionState.DepositPending)))) && (!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))) && (!(((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||                 auctionState == AuctionState.Failed) && (countBidders > 0))));
 		addToWhitelist(addressesToWhitelist);

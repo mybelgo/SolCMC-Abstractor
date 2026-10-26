@@ -519,44 +519,44 @@ contract ValidatorAuction is Ownable {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete auctionDurationInDays; delete startPrice; delete minimalNumberOfParticipants; delete maximalNumberOfParticipants; delete time; delete auctionState; delete depositLocker; delete countWhitelist; delete countBidders; delete biddersTotal; delete count; delete startTime; delete closeTime; delete lowestSlotPrice; delete owner; _; }
 
-	function consulta_0(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, // address _A, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
+	function consulta_0(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
 		// (init) ---_constructor_--> (bid habilitada)
 		require(!construido);
 		_constructor_(_startPriceInWei, _auctionDurationInDays, _minimalNumberOfParticipants, _maximalNumberOfParticipants, _depositLocker, _time, _lowestPrice, dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);
 		assert(!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays)));  // Consulta 0
 	}
 
-	function consulta_1(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, // address _A, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
+	function consulta_1(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
 		// (init) ---_constructor_--> (startAuction habilitada)
 		require(!construido);
 		_constructor_(_startPriceInWei, _auctionDurationInDays, _minimalNumberOfParticipants, _maximalNumberOfParticipants, _depositLocker, _time, _lowestPrice, dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);
 		assert(!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized())));  // Consulta 1
 	}
 
-	function consulta_2(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, // address _A, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
+	function consulta_2(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
 		// (init) ---_constructor_--> (depositBids habilitada)
 		require(!construido);
 		_constructor_(_startPriceInWei, _auctionDurationInDays, _minimalNumberOfParticipants, _maximalNumberOfParticipants, _depositLocker, _time, _lowestPrice, dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);
 		assert(!(((auctionState == AuctionState.DepositPending))));  // Consulta 2
 	}
 
-	function consulta_3(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, // address _A, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
+	function consulta_3(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
 		// (init) ---_constructor_--> (closeAuction habilitada)
 		require(!construido);
 		_constructor_(_startPriceInWei, _auctionDurationInDays, _minimalNumberOfParticipants, _maximalNumberOfParticipants, _depositLocker, _time, _lowestPrice, dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);
 		assert(!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants)));  // Consulta 3
 	}
 
-	function consulta_4(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, // address _A, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time, address[] memory addressesToWhitelist) consulta public {
+	function consulta_4(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time, address[] memory addressesToWhitelist) consulta public {
 		// (init) ---_constructor_--> (addToWhitelist habilitada)
 		require(!construido);
 		_constructor_(_startPriceInWei, _auctionDurationInDays, _minimalNumberOfParticipants, _maximalNumberOfParticipants, _depositLocker, _time, _lowestPrice, dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);
 		assert(!(((auctionState == AuctionState.Deployed))));  // Consulta 4
 	}
 
-	function consulta_5(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, // address _A, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
+	function consulta_5(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
 		// (init) ---_constructor_--> (withdraw habilitada)
 		require(!construido);
 		_constructor_(_startPriceInWei, _auctionDurationInDays, _minimalNumberOfParticipants, _maximalNumberOfParticipants, _depositLocker, _time, _lowestPrice, dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);

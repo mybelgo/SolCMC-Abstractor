@@ -519,7 +519,7 @@ contract ValidatorAuction is Ownable {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete auctionDurationInDays; delete startPrice; delete minimalNumberOfParticipants; delete maximalNumberOfParticipants; delete time; delete auctionState; delete depositLocker; delete countWhitelist; delete countBidders; delete biddersTotal; delete count; delete startTime; delete closeTime; delete lowestSlotPrice; delete owner; _; }
 
 	function consulta_0(address[] memory addressesToWhitelist, address newOwner) consulta public {
 		// (addToWhitelist(addressesToWhitelist)-bid()-t()-transferOwnership(newOwner)) ---t--> (bid habilitada)
