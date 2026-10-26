@@ -80,3 +80,33 @@ then for version in corregidos; do
 		./correr-states-chc.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
 	done
 done fi
+
+
+# Otros epa_bmc
+if false;
+then for archivo in $(ls precondiciones); do
+		nombre=$(basename "$archivo" .json)
+	./correr-epa-bmc.sh $nombre $nombre
+done fi
+
+# Otros states_bmc
+if false;
+then for archivo in $(ls estados-predefinidos); do
+		nombre=$(basename "$archivo" .json)
+	./correr-states-bmc.sh $nombre $nombre $nombre
+done fi
+
+# Otros epa_chc
+if false;
+then for archivo in $(ls precondiciones); do
+		nombre=$(basename "$archivo" .json)
+	./correr-epa-chc.sh $nombre $nombre
+done fi
+
+# Otros states_chc
+if false;
+then for archivo in $(ls estados-predefinidos); do
+		nombre=$(basename "$archivo" .json)
+	./correr-states-chc.sh $nombre $nombre $nombre
+done fi
+
