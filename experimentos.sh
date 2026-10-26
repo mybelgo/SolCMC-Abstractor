@@ -35,6 +35,15 @@ then for version in corregidos; do
 	done
 done fi
 
+# Azure epa_chc_explorativo
+if false;
+then for version in corregidos; do
+	for archivo in $(ls precondiciones/azure); do
+    		nombre=$(basename "$archivo" .json)
+		./correr-epa-chc-explorativo.sh azure/$version/$nombre azure/$nombre
+	done
+done fi
+
 
 # Smartpulse epa_bmc
 if false;
