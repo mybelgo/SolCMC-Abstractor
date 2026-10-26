@@ -6,8 +6,7 @@ comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
 contra el .states de PASCo; 'states' solo se reporta para Azure y SmartPulse), saltando las
 carpetas k_1, y deja un RESUMEN.md con tablas por categoría (Azure / SmartPulse
 / Otros) y modo (epa / states), incluyendo el tiempo (tiempo.txt) de cada
-corrida y, para CHC, la comparación directa entre la variante 'aislando'
-(--aislar-consultas) y 'sin aislar'. Cada comparación individual queda también
+corrida. Cada comparación individual queda también
 en comparaciones/ como .txt.
 
 Política de emparejamiento (UNA sola contraparte por contrato, por modo):
@@ -55,6 +54,7 @@ DIFICILES = set()
 _SUFIJOS = {
     "_epa_bmc": ("epa", "bmc"),
     "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
+    "_epa_chc_explorativo": ("epa", "chc_explorativo"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
     "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
@@ -140,6 +140,80 @@ def jaccard(a, b):
     return len(a & b) / len(u) if u else 1.0
 
 
+def transiciones_literales(ruta_dot):
+    """{(origen, método, destino): incierta} tal como figuran en el .dot, sin normalizar
+    nombres; incierta = la etiqueta lleva la marca '[¿?]'."""
+    with open(ruta_dot, encoding="utf-8") as f:
+        texto = cd._quitar_comentarios(f.read())
+    transiciones = {}
+    for s in cd._partir_sentencias(texto):
+        st = s.strip().strip("{").strip("}").strip()
+        idx = cd._indice_flecha(st)
+        if idx == -1:
+            continue
+        origen = cd._quitar_comillas(st[:idx])
+        resto = st[idx + 2:]
+        corte = resto.find("[")
+        destino = cd._quitar_comillas(resto if corte == -1 else resto[:corte])
+        label = cd._extraer_label(cd._porcion_attrs(st)) or ""
+        for tok in cd.dividir_tokens(label):
+            metodo = tok.replace("[¿?]", "").strip()
+            transiciones[(origen, metodo, destino)] = "[¿?]" in tok
+    return transiciones
+
+
+def comparar_literal(dot_a, dot_b, destino, nombre_a, nombre_b):
+    """Compara dos .dot transición por transición (incluida la marca [¿?]), escribe el
+    detalle en destino y devuelve un dict con los conteos."""
+    a = transiciones_literales(dot_a)
+    b = transiciones_literales(dot_b)
+    solo_a = sorted(t for t in a if t not in b)
+    solo_b = sorted(t for t in b if t not in a)
+    cambia = sorted(t for t in a if t in b and a[t] != b[t])
+
+    def fmt(t, incierta):
+        return f"({t[0]}) ---{t[1]}{'[¿?]' if incierta else ''}--> ({t[2]})"
+
+    lineas = [f"A = {dot_a}  ({nombre_a})", f"B = {dot_b}  ({nombre_b})", "",
+              f"Transiciones: A={len(a)}  B={len(b)}",
+              f"Inciertas [¿?]: A={sum(a.values())}  B={sum(b.values())}", ""]
+    for titulo, lista, fuente in [(f"Solo en A ({nombre_a})", solo_a, a),
+                                  (f"Solo en B ({nombre_b})", solo_b, b)]:
+        if lista:
+            lineas.append(f"{titulo}:")
+            lineas += [f"  - {fmt(t, fuente[t])}" for t in lista]
+            lineas.append("")
+    if cambia:
+        lineas.append("Cambia la certeza:")
+        lineas += [f"  - A: {fmt(t, a[t])}   B: {fmt(t, b[t])}" for t in cambia]
+        lineas.append("")
+    igual = not (solo_a or solo_b or cambia)
+    lineas.append("VEREDICTO: " + ("MISMO (literal) ✔" if igual else "DISTINTOS (literal) ✘"))
+    with open(destino, "w", encoding="utf-8") as f:
+        f.write("\n".join(lineas) + "\n")
+    return {"total_a": len(a), "inciertas_a": sum(a.values()),
+            "total_b": len(b), "inciertas_b": sum(b.values()),
+            "solo_a": len(solo_a), "solo_b": len(solo_b), "cambia": len(cambia),
+            "veredicto": "MISMO ✔" if igual else "DISTINTOS ✘"}
+
+
+def correr_comparador(dot_a, dot_b, modo, destino):
+    """Corre comparar_digrafos.py, guarda su salida en destino y devuelve el veredicto."""
+    proc = subprocess.run(
+        [sys.executable, COMPARADOR, dot_a, dot_b, "--modo", modo],
+        capture_output=True, text=True,
+    )
+    with open(destino, "w", encoding="utf-8") as f:
+        f.write(proc.stdout)
+        if proc.stderr.strip():
+            f.write("\n--- stderr ---\n" + proc.stderr)
+    if proc.returncode == 0:
+        return "MISMO ✔"
+    if proc.returncode == 1:
+        return "DISTINTOS ✘"
+    return "ERROR (código %d)" % proc.returncode
+
+
 def elegir_stem(contrato, contrapartes):
     """(stem, tipo) de la ÚNICA contraparte clara, o (None, None).
     tipo ∈ {'alias','Fixed','base'}. Prioridad: ALIAS > Fixed > base."""
@@ -193,13 +267,9 @@ def main():
     sin_contraparte = {}  # modo -> {contrato, ...}
     pendientes = {}       # (modo, contrato) -> (mejor, empatados, siguientes)
     hermanas = {}         # contrato -> (stem_elegido, [hermanas])
-    rutas_chc = {}        # (modo, categoria, contrato) -> {"chc": ruta_dot, "chc_sin_aislar": ruta_dot}
 
     for categoria, contrato, modo, motor, dot in dots:
         contrapartes = contrapartes_por_modo[modo]
-
-        if motor in ("chc", "chc_sin_aislar"):
-            rutas_chc.setdefault((modo, categoria, contrato), {})[motor] = dot
 
         if contrato in DIFICILES:
             clave_pend = (modo, contrato)
@@ -214,21 +284,7 @@ def main():
 
         contraparte = contrapartes[stem]
         nombre = f"{contrato}__{modo}_{motor}__vs__{stem}.txt"
-        destino = os.path.join(SALIDA, nombre)
-        proc = subprocess.run(
-            [sys.executable, COMPARADOR, dot, contraparte, "--modo", modo],
-            capture_output=True, text=True,
-        )
-        with open(destino, "w", encoding="utf-8") as f:
-            f.write(proc.stdout)
-            if proc.stderr.strip():
-                f.write("\n--- stderr ---\n" + proc.stderr)
-        if proc.returncode == 0:
-            veredicto = "MISMO ✔"
-        elif proc.returncode == 1:
-            veredicto = "DISTINTOS ✘"
-        else:
-            veredicto = "ERROR (código %d)" % proc.returncode
+        veredicto = correr_comparador(dot, contraparte, modo, os.path.join(SALIDA, nombre))
 
         clave = (categoria, modo)
         entrada = resultados.setdefault(clave, {}).setdefault(contrato, {"tipo": tipo, "stem": stem})
@@ -239,29 +295,22 @@ def main():
             if h:
                 hermanas[contrato] = (stem, h)
 
-    # Comparación directa (sin PASCo) entre chc aislando y chc sin aislar, para
-    # los contratos (epa o states) que tengan ambas variantes corridas.
-    aislar_vs_sin_aislar = {}  # (modo, categoria, contrato) -> veredicto
-    for (modo, categoria, contrato), rutas in rutas_chc.items():
-        if "chc" not in rutas or "chc_sin_aislar" not in rutas:
-            continue
-        nombre = f"{contrato}__{modo}_chc_aislando_vs_sin_aislar.txt"
-        destino = os.path.join(SALIDA, nombre)
-        proc = subprocess.run(
-            [sys.executable, COMPARADOR, rutas["chc"], rutas["chc_sin_aislar"], "--modo", modo],
-            capture_output=True, text=True,
-        )
-        with open(destino, "w", encoding="utf-8") as f:
-            f.write(proc.stdout)
-            if proc.stderr.strip():
-                f.write("\n--- stderr ---\n" + proc.stderr)
-        if proc.returncode == 0:
-            veredicto = "MISMO ✔"
-        elif proc.returncode == 1:
-            veredicto = "DISTINTOS ✘"
-        else:
-            veredicto = "ERROR (código %d)" % proc.returncode
-        aislar_vs_sin_aislar[(modo, categoria, contrato)] = veredicto
+    # Comparación literal (con [¿?]) entre CHC aislando y sin aislar, sin PASCo.
+    rutas_chc = {}  # (categoria, modo, contrato) -> {motor: ruta_dot}
+    for categoria, contrato, modo, motor, dot in dots:
+        if motor in ("chc", "chc_sin_aislar"):
+            rutas_chc.setdefault((categoria, modo, contrato), {})[motor] = dot
+    aislar_vs_sin_aislar = {}
+    for (categoria, modo, contrato), rutas in sorted(rutas_chc.items()):
+        if "chc" in rutas and "chc_sin_aislar" in rutas:
+            nombre = f"{contrato}__{modo}_chc_aislando_vs_sin_aislar"
+            r = comparar_literal(
+                rutas["chc"], rutas["chc_sin_aislar"], os.path.join(SALIDA, nombre + ".txt"),
+                "aislando", "sin aislar")
+            r["normalizado"] = correr_comparador(
+                rutas["chc"], rutas["chc_sin_aislar"], modo,
+                os.path.join(SALIDA, nombre + "_normalizado.txt"))
+            aislar_vs_sin_aislar[(categoria, modo, contrato)] = r
 
     # ------------------------------------------------------------------ MARKDOWN
     L = []
@@ -278,12 +327,18 @@ def main():
             if clave not in resultados:
                 continue
             contratos_clave = resultados[clave]
+            con_explorativo = any("chc_explorativo" in d for d in contratos_clave.values())
             L.append(f"## {categoria} — {titulo}")
             L.append("")
-            L.append(f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) "
-                      f"| {titulo} CHC (aislando) | Tiempo (s) "
-                      f"| {titulo} CHC (sin aislar) | Tiempo (s) | Aislando vs sin aislar |")
-            L.append("|---|---|---|---|---|---|---|---|---|---|")
+            encabezado = (f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) "
+                          f"| {titulo} CHC (aislando) | Tiempo (s) "
+                          f"| {titulo} CHC (sin aislar) | Tiempo (s) |")
+            separador = "|---|---|---|---|---|---|---|---|---|"
+            if con_explorativo:
+                encabezado += f" {titulo} CHC (explorativo) | Tiempo (s) |"
+                separador += "---|---|"
+            L.append(encabezado)
+            L.append(separador)
             for contrato in sorted(contratos_clave):
                 d = contratos_clave[contrato]
                 v_bmc, t_bmc = d.get("bmc", ("—", None))
@@ -292,13 +347,28 @@ def main():
                 t_chc_s = formato_es(t_chc) if t_chc is not None else "—"
                 v_chc_sa, t_chc_sa = d.get("chc_sin_aislar", ("—", None))
                 t_chc_sa_s = formato_es(t_chc_sa) if t_chc_sa is not None else "—"
-                v_aislar = aislar_vs_sin_aislar.get((modo, categoria, contrato), "—")
-                L.append(f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} "
-                          f"| {v_chc} | {t_chc_s} | {v_chc_sa} | {t_chc_sa_s} | {v_aislar} |")
-                total_comparaciones += ("bmc" in d) + ("chc" in d) + ("chc_sin_aislar" in d)
+                fila = (f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} "
+                        f"| {v_chc} | {t_chc_s} | {v_chc_sa} | {t_chc_sa_s} |")
+                if con_explorativo:
+                    v_exp, t_exp = d.get("chc_explorativo", ("—", None))
+                    t_exp_s = formato_es(t_exp) if t_exp is not None else "—"
+                    fila += f" {v_exp} | {t_exp_s} |"
+                L.append(fila)
+                total_comparaciones += ("bmc" in d) + ("chc" in d) + ("chc_sin_aislar" in d) + ("chc_explorativo" in d)
             L.append("")
             L.append(f"Total: {len(contratos_clave)}")
             L.append("")
+
+    if aislar_vs_sin_aislar:
+        L.append("## CHC aislando vs sin aislar")
+        L.append("")
+        L.append("| Categoría | Modo | Contrato | Inciertas (aislando) | Inciertas (sin aislar) "
+                 "| Literal | Normalizado |")
+        L.append("|---|---|---|---|---|---|---|")
+        for (categoria, modo, contrato), r in aislar_vs_sin_aislar.items():
+            L.append(f"| {categoria} | {modo} | {contrato} | {r['inciertas_a']} | {r['inciertas_b']} "
+                     f"| {r['veredicto']} | {r['normalizado']} |")
+        L.append("")
 
     if pendientes:
         L.append("## Pendientes de decisión")
@@ -338,8 +408,12 @@ def main():
     L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
     L.append("- 'states' solo se reporta para Azure y SmartPulse (los que tienen estados predefinidos).")
     L.append("- 'CHC (aislando)' = carpeta `..._chc` (`--aislar-consultas`); 'CHC (sin aislar)' = "
-              "carpeta `..._chc_sin_aislar`. 'Aislando vs sin aislar' compara esos dos .dot entre sí "
-              "(no contra PASCo); el .txt queda en `comparaciones/<contrato>__<modo>_chc_aislando_vs_sin_aislar.txt`.")
+              "carpeta `..._chc_sin_aislar`.")
+    L.append("- 'CHC aislando vs sin aislar': 'Literal' compara los dos .dot transición por transición "
+              "sin normalizar y conservando la marca `[¿?]` (sin decidir); 'Normalizado' usa el mismo "
+              "criterio que contra PASCo (ignora `[¿?]`). Detalle en "
+              "`comparaciones/<contrato>__<modo>_chc_aislando_vs_sin_aislar[_normalizado].txt`.")
+    L.append("- 'CHC (explorativo)' = carpeta `..._epa_chc_explorativo` (sin optimizaciones de poda; línea de base).")
 
     with open(os.path.join(SALIDA, "RESUMEN.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")
