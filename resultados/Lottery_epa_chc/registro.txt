@@ -1,0 +1,1049 @@
+
+Ruta archivo contrato: contratos/Lottery.sol
+Ruta archivos salidas: resultados/Lottery_epa_chc
+
+Precondiciones externas: precondiciones/Lottery.json
+  join0: status == Status.Join0
+  join1: status == Status.Join1
+  redeem0_nojoin1: status == Status.Join1 && block_number > end_join
+  reveal0: status == Status.Reveal0
+  redeem1_noreveal0: status == Status.Reveal0 && block_number > end_reveal
+  reveal1: status == Status.Reveal1
+  redeem0_noreveal1: status == Status.Reveal1 && block_number > end_reveal
+  win: status == Status.Win
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: join0(bytes32 h)
+ Precondición: ((status == Status.Join0)) && (status==Status.Join0)
+ (es pagable)
+
+ Función: join1(bytes32 h)
+ Precondición: ((status == Status.Join1)) && (status==Status.Join1)
+ (es pagable)
+
+ Función: redeem0_nojoin1()
+ Precondición: ((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)
+
+ Función: reveal0(string memory s)
+ Precondición: ((status == Status.Reveal0)) && (status==Status.Reveal0)
+
+ Función: redeem1_noreveal0()
+ Precondición: ((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)
+
+ Función: reveal1(string memory s)
+ Precondición: ((status == Status.Reveal1)) && (status==Status.Reveal1)
+
+ Función: redeem0_noreveal1()
+ Precondición: ((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)
+
+ Función: win()
+ Precondición: ((status == Status.Win)) && (status==Status.Win)
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (join0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.0166618824005127
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.32167792320251465
+   join0 siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (join0(h))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.706824779510498
+ Consultando transiciones
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (join0(h))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6538288593292236
+
+Explorando desde (join0(h))
+ Explorando mediante ---join0-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join0(h)) ---join0--> (join1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join0(h)) ---join0--> (redeem0_nojoin1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.645630836486816
+   join0 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join0(h)) ---join0--> (redeem0_nojoin1 deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.127768039703369
+   join1 siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (join1(h)-redeem0_nojoin1())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (join1(h))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 29.282440900802612
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (join0(h)) ---_tiempo_--> (join0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.1991822719573975
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.39776015281677246
+   join0 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (join0(h)) ---join0--> (join1(h)-redeem0_nojoin1())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join0(h)) ---join0--> (join1(h))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join0(h)) ---_tiempo_--> (join0(h))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.869563102722168
+
+Explorando desde (join1(h)-redeem0_nojoin1())
+ Explorando mediante ---join1-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 14.8372962474823
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.004163026809692
+   reveal0 siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (redeem1_noreveal0()-reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 16.98021101951599
+ Explorando mediante ---redeem0_nojoin1-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.762556791305542
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> ()
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.4091110229492
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (redeem0_nojoin1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 14.460706949234009
+   join0 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.756159782409668
+   join1 siempre habilitada
+   redeem0_nojoin1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT aislado: (4 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0()-reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 25.960083961486816
+
+Explorando desde (join1(h))
+ Explorando mediante ---join1-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)) ---join1--> (reveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.466612100601196
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3851618766784668
+   reveal0 siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)) ---_tiempo_--> (join1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)) ---_tiempo_--> (redeem0_nojoin1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 25.50197410583496
+   join0 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)) ---_tiempo_--> (redeem0_nojoin1 deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.937226295471191
+   join1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (join1(h)) ---join1--> (reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (join1(h)) ---_tiempo_--> (join1(h))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.81209397315979
+
+Explorando desde (redeem1_noreveal0()-reveal0(s))
+ Explorando mediante ---reveal0-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (redeem0_noreveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 44.153820276260376
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6967947483062744
+   reveal1 siempre habilitada
+   redeem0_noreveal1 siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 19.42068099975586
+ Explorando mediante ---redeem1_noreveal0-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.9366934299468994
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> ()
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.4073188304901
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 24.89854884147644
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7149398326873779
+   reveal0 siempre habilitada
+   redeem1_noreveal0 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 31.093385934829712
+
+Explorando desde (reveal0(s))
+ Explorando mediante ---reveal0-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal0(s)) ---reveal0--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.804591178894043
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3572380542755127
+   reveal1 siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 63.372957944869995
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 59.82903289794922
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 25.83212399482727
+   reveal0 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (reveal0(s)) ---reveal0--> (reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal0(s)) ---_tiempo_--> (reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 22.215643167495728
+
+Explorando desde ()
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.0668067932128906
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> ()
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.39345026016235
+ Consultando transiciones
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        () ---_tiempo_--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 22.119625091552734
+
+Explorando desde (redeem0_noreveal1()-reveal1(s))
+ Explorando mediante ---reveal1-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 7 descartadas, 1 sin decidir)
+      Tiempo consultando: 5.634454727172852
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3852238655090332
+   win siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 16.279701948165894
+ Explorando mediante ---redeem0_noreveal1-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.8261568546295166
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> ()
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.4595057964325
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 84.44440388679504
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7758669853210449
+   reveal1 siempre habilitada
+   redeem0_noreveal1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 153.0928189754486
+
+Explorando desde (reveal1(s))
+ Explorando mediante ---reveal1-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal1(s)) ---reveal1[¿?]--> (win habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 7 descartadas, 1 sin decidir)
+      Tiempo consultando: 3.6711812019348145
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3513197898864746
+   win siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 14.65469217300415
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 63.02575898170471
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 26.48085308074951
+   reveal1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (reveal1(s)) ---reveal1[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 28.660297870635986
+
+Explorando desde (win())
+ Explorando mediante ---win-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6715872287750244
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> ()
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 300.4224760532379
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      CHC SMT aislado: (8 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (win()) ---_tiempo_[¿?]--> (win habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 7 descartadas, 1 sin decidir)
+      Tiempo consultando: 4.799554824829102
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3511350154876709
+   win siempre habilitada
+Buscando estados inalcanzables
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 14.963925123214722
+ Consultando transiciones
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (win()) ---win[¿?]--> ()
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (win()) ---_tiempo_[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 304.9048070907593
+
+
+Tiempo (segundos): 2754.737205028534
+Digrafo guardado en resultados/Lottery_epa_chc/abstraccion.dot[.pdf]
