@@ -54,7 +54,7 @@ def generar_abstraccion():
     verificar_invariante = usar_invariante and "--verificar-invariante" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
     aislar_consultas = "--aislar-consultas" in sys.argv
-    motores = [('s', 180)]
+    motores = [('s', 300)]
     if "--motores" in sys.argv:
         motores = []
         i = sys.argv.index("--motores")+1

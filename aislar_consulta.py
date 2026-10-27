@@ -32,7 +32,7 @@ def main():
     ap.add_argument('--guardar', action='store_true', help='no borrar el archivo generado al finalizar')
     ap.add_argument('--correr', action='store_true', help='invocar solc directamente sobre el archivo generado')
     ap.add_argument('--motor', choices=['chc', 'bmc'], default='chc')
-    ap.add_argument('--timeout', type=int, default=180000, help='--model-checker-timeout en ms')
+    ap.add_argument('--timeout', type=int, default=300000, help='--model-checker-timeout en ms')
     args = ap.parse_args()
 
     contenido = open(args.archivo).read()
