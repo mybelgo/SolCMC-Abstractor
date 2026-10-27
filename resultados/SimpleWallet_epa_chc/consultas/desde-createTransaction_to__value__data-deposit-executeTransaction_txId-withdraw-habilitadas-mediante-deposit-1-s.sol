@@ -1,6 +1,7 @@
+// https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
+
 // SPDX-License-Identifier: MIT
 // Adapted from https://solidity-by-example.org/app/multi-sig-wallet/
-// Source: https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
 
 pragma solidity ^0.8.0;
 

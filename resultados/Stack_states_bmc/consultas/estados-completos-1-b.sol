@@ -40,11 +40,11 @@ contract Stack {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete size; delete limit; delete State; _; }
 
 	function consulta_0() consulta public {
-		// (⊤) -----> (complemento)
-		require(true);
+		// (⊤ ∧ inv) -----> (complemento)
+		require(limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit));
 		assert(!(0 + (((State == StateType.Empty) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)))?1:0) + (((State == StateType.Normal) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)))?1:0) + (((State == StateType.Full) && (limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)))?1:0) == 0));  // Consulta 0
 	}
 

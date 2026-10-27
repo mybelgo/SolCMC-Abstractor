@@ -1,6 +1,7 @@
+// https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
+
 // SPDX-License-Identifier: MIT
 // Adapted from https://solidity-by-example.org/app/multi-sig-wallet/
-// Source: https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
 
 pragma solidity ^0.8.0;
 
@@ -80,11 +81,11 @@ contract SimpleWallet{
 		assert(!(((true))));  // Consulta 1
 	}
 
-	function consulta_2(uint _txId, address _to, uint _value, bytes memory _data) consulta public {
+	function consulta_2(uint _txId, address _to, uint _value, bytes memory _data, uint _txId_destino) consulta public {
 		// (createTransaction(_to, _value, _data)-deposit()-executeTransaction(_txId)-withdraw()) ---executeTransaction--> (executeTransaction habilitada)
 		require((((true))) && (((true))) && (((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed)) && (((true))));
 		executeTransaction(_txId);
-		assert(!(((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed)));  // Consulta 2
+		assert(!(((_txId_destino < transactions.length && !transactions[_txId_destino].executed && transactions[_txId_destino].value < address(this).balance)) && (_txId_destino < transactions.length) && (!transactions[_txId_destino].executed)));  // Consulta 2
 	}
 
 	function consulta_3(uint _txId, address _to, uint _value, bytes memory _data) consulta public {

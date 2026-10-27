@@ -1,6 +1,7 @@
+// https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
+
 // SPDX-License-Identifier: MIT
 // Adapted from https://solidity-by-example.org/app/multi-sig-wallet/
-// Source: https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
 
 pragma solidity ^0.8.0;
 
@@ -64,7 +65,7 @@ contract SimpleWallet{
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete transactions; delete owner; _; }
 
 	function consulta_0(address payable _owner) consulta public {
 		// (init) ---_constructor_--> (deposit deshabilitada)
@@ -80,18 +81,11 @@ contract SimpleWallet{
 		assert(!(!(((true)))));  // Consulta 1
 	}
 
-	function consulta_2(address payable _owner, uint _txId) consulta public {
-		// (init) ---_constructor_--> (executeTransaction deshabilitada)
-		require(!construido);
-		_constructor_(_owner);
-		assert(!(!(((_txId < transactions.length && !transactions[_txId].executed && transactions[_txId].value < address(this).balance)) && (_txId < transactions.length) && (!transactions[_txId].executed))));  // Consulta 2
-	}
-
-	function consulta_3(address payable _owner) consulta public {
+	function consulta_2(address payable _owner) consulta public {
 		// (init) ---_constructor_--> (withdraw deshabilitada)
 		require(!construido);
 		_constructor_(_owner);
-		assert(!(!(((true)))));  // Consulta 3
+		assert(!(!(((true)))));  // Consulta 2
 	}
 
 	bool consultado = false;

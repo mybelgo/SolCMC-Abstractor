@@ -1,3 +1,5 @@
+// https://docs.soliditylang.org/en/v0.8.13/solidity-by-example.html#safe-remote-purchase
+
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.4;
 contract Purchase {
@@ -122,5 +124,5 @@ contract Purchase {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete value; delete seller; delete buyer; delete state; _; }
 }

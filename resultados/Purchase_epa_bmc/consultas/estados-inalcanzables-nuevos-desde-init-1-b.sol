@@ -1,3 +1,5 @@
+// https://docs.soliditylang.org/en/v0.8.13/solidity-by-example.html#safe-remote-purchase
+
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.4;
 contract Purchase {
@@ -122,102 +124,12 @@ contract Purchase {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete value; delete seller; delete buyer; delete state; _; }
 
 	function consulta_0() consulta public {
-		// (⊤) -----> (abort()-confirmPurchase()-confirmReceived()-refundSeller())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Created))) && (((state == State.Locked))) && (((state == State.Release)))));  // Consulta 0
-	}
-
-	function consulta_1() consulta public {
-		// (⊤) -----> (confirmPurchase()-confirmReceived()-refundSeller())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Locked))) && (((state == State.Release))) && (!(((state == State.Created))))));  // Consulta 1
-	}
-
-	function consulta_2() consulta public {
-		// (⊤) -----> (abort()-confirmReceived()-refundSeller())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Locked))) && (((state == State.Release))) && (!(((state == State.Created))))));  // Consulta 2
-	}
-
-	function consulta_3() consulta public {
-		// (⊤) -----> (abort()-confirmPurchase()-refundSeller())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Created))) && (((state == State.Release))) && (!(((state == State.Locked))))));  // Consulta 3
-	}
-
-	function consulta_4() consulta public {
-		// (⊤) -----> (abort()-confirmPurchase()-confirmReceived())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Created))) && (((state == State.Locked))) && (!(((state == State.Release))))));  // Consulta 4
-	}
-
-	function consulta_5() consulta public {
-		// (⊤) -----> (confirmReceived()-refundSeller())
-		require(true);
-		assert(!((((state == State.Locked))) && (((state == State.Release))) && (!(((state == State.Created)))) && (!(((state == State.Created))))));  // Consulta 5
-	}
-
-	function consulta_6() consulta public {
-		// (⊤) -----> (confirmPurchase()-refundSeller())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Release))) && (!(((state == State.Created)))) && (!(((state == State.Locked))))));  // Consulta 6
-	}
-
-	function consulta_7() consulta public {
-		// (⊤) -----> (confirmPurchase()-confirmReceived())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Locked))) && (!(((state == State.Created)))) && (!(((state == State.Release))))));  // Consulta 7
-	}
-
-	function consulta_8() consulta public {
-		// (⊤) -----> (abort()-refundSeller())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Release))) && (!(((state == State.Created)))) && (!(((state == State.Locked))))));  // Consulta 8
-	}
-
-	function consulta_9() consulta public {
-		// (⊤) -----> (abort()-confirmReceived())
-		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Locked))) && (!(((state == State.Created)))) && (!(((state == State.Release))))));  // Consulta 9
-	}
-
-	function consulta_10() consulta public {
 		// (⊤) -----> (abort()-confirmPurchase())
 		require(true);
-		assert(!((((state == State.Created))) && (((state == State.Created))) && (!(((state == State.Locked)))) && (!(((state == State.Release))))));  // Consulta 10
-	}
-
-	function consulta_11() consulta public {
-		// (⊤) -----> (refundSeller())
-		require(true);
-		assert(!((((state == State.Release))) && (!(((state == State.Created)))) && (!(((state == State.Created)))) && (!(((state == State.Locked))))));  // Consulta 11
-	}
-
-	function consulta_12() consulta public {
-		// (⊤) -----> (confirmReceived())
-		require(true);
-		assert(!((((state == State.Locked))) && (!(((state == State.Created)))) && (!(((state == State.Created)))) && (!(((state == State.Release))))));  // Consulta 12
-	}
-
-	function consulta_13() consulta public {
-		// (⊤) -----> (confirmPurchase())
-		require(true);
-		assert(!((((state == State.Created))) && (!(((state == State.Created)))) && (!(((state == State.Locked)))) && (!(((state == State.Release))))));  // Consulta 13
-	}
-
-	function consulta_14() consulta public {
-		// (⊤) -----> (abort())
-		require(true);
-		assert(!((((state == State.Created))) && (!(((state == State.Created)))) && (!(((state == State.Locked)))) && (!(((state == State.Release))))));  // Consulta 14
-	}
-
-	function consulta_15() consulta public {
-		// (⊤) -----> ()
-		require(true);
-		assert(!((!(((state == State.Created)))) && (!(((state == State.Created)))) && (!(((state == State.Locked)))) && (!(((state == State.Release))))));  // Consulta 15
+		assert(!((((state == State.Created))) && (((state == State.Created))) && (!(((state == State.Locked)))) && (!(((state == State.Release))))));  // Consulta 0
 	}
 
 	bool consultado = false;

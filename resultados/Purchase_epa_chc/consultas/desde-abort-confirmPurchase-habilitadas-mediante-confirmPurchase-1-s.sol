@@ -1,3 +1,5 @@
+// https://docs.soliditylang.org/en/v0.8.13/solidity-by-example.html#safe-remote-purchase
+
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.4;
 contract Purchase {

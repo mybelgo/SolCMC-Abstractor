@@ -1,3 +1,5 @@
+// https://docs.soliditylang.org/en/v0.8.13/solidity-by-example.html#safe-remote-purchase
+
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.4;
 contract Purchase {
@@ -122,7 +124,7 @@ contract Purchase {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete value; delete seller; delete buyer; delete state; _; }
 
 	function consulta_0() consulta public payable {
 		// (init) ---_constructor_--> (abort deshabilitada)
@@ -136,20 +138,6 @@ contract Purchase {
 		require(!construido);
 		_constructor_();
 		assert(!(!(((state == State.Created)))));  // Consulta 1
-	}
-
-	function consulta_2() consulta public payable {
-		// (init) ---_constructor_--> (confirmReceived deshabilitada)
-		require(!construido);
-		_constructor_();
-		assert(!(!(((state == State.Locked)))));  // Consulta 2
-	}
-
-	function consulta_3() consulta public payable {
-		// (init) ---_constructor_--> (refundSeller deshabilitada)
-		require(!construido);
-		_constructor_();
-		assert(!(!(((state == State.Release)))));  // Consulta 3
 	}
 
 	bool consultado = false;

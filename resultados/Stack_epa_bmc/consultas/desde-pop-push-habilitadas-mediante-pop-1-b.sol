@@ -40,7 +40,7 @@ contract Stack {
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete size; delete limit; delete State; _; }
 
 	function consulta_0() consulta public {
 		// (pop()-push()) ---pop--> (push deshabilitada)

@@ -1,6 +1,7 @@
+// https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
+
 // SPDX-License-Identifier: MIT
 // Adapted from https://solidity-by-example.org/app/multi-sig-wallet/
-// Source: https://github.com/blockchain-unica/rosetta-smart-contracts/blob/main/contracts/simple_wallet/ethereum/solidity/simple_wallet.sol 
 
 pragma solidity ^0.8.0;
 
@@ -64,7 +65,7 @@ contract SimpleWallet{
 
 	bool construido = false;
 	modifier fue_construido { require(construido); _; }
-	modifier el_constructor { require(!construido); construido = true; _; }
+	modifier el_constructor { require(!construido); construido = true; delete transactions; delete owner; _; }
 
 	function consulta_0(address _to, uint _value, bytes memory _data, uint _txId) consulta public {
 		// (createTransaction(_to, _value, _data)-deposit()-withdraw()) ---withdraw--> (deposit deshabilitada)
