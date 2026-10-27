@@ -2,12 +2,11 @@
 # -*- coding: utf-8 -*-
 """
 comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
-(variantes epa_chc/epa_bmc contra el .epa de PASCo, y states_chc/states_bmc
-contra el .states de PASCo; 'states' solo se reporta para Azure y SmartPulse), saltando las
-carpetas k_1, y deja un RESUMEN.md con tablas por categoría (Azure / SmartPulse
-/ Otros) y modo (epa / states), incluyendo el tiempo (tiempo.txt) de cada
-corrida. Cada comparación individual queda también
-en comparaciones/ como .txt.
+(variantes epa_* contra el .epa de PASCo y states_* contra el .states de PASCo),
+saltando las carpetas k_1, y deja un RESUMEN.md con una única tabla (benchmark,
+modo, contrato, veredicto y tiempo de cada variante), incluyendo los contratos
+sin contraparte en PASCo (solo con sus tiempos). Cada comparación individual
+queda también en comparaciones/ como .txt.
 
 Política de emparejamiento (UNA sola contraparte por contrato, por modo):
   - CONTRAPARTE CLARA: si existe la Fixed en PASCo (stem + 'Fixed') se compara
@@ -16,7 +15,7 @@ Política de emparejamiento (UNA sola contraparte por contrato, por modo):
   - DIFÍCIL / AMBIGUO: contratos sin nombre exacto y con varias contrapartes de
     alfabeto idéntico. NO se comparan: se listan con sus candidatos para decidir
     luego cuál usar.
-  - SIN CONTRAPARTE: no hay archivo razonable en PASCo; se listan aparte.
+  - SIN CONTRAPARTE: no hay archivo razonable en PASCo; van a la tabla solo con tiempos.
 Además, de cada contrato que SÍ se compara se auto-detectan 'hermanas' (otras
 contrapartes con el mismo alfabeto) para poder revisarlas.
 """
@@ -77,10 +76,9 @@ def _pasco_por_extension(extension):
 
 
 def dots_repo():
-    """(categoria, contrato, modo, motor, ruta_dot) para las variantes
-    epa_chc/epa_bmc/states_chc/states_bmc. categoria ∈ {Azure, SmartPulse, Otros}
-    según la carpeta. Ignora respaldos históricos ('corrida_previa*'). 'states'
-    solo se reporta para Azure y SmartPulse."""
+    """(categoria, contrato, modo, motor, ruta_dot) para cada variante de _SUFIJOS.
+    categoria ∈ {Azure, SmartPulse, Otros} según la carpeta. Ignora respaldos
+    históricos ('corrida_previa*')."""
     salida = []
     base = os.path.join(REPO, "resultados")
     for raiz, dirs, files in os.walk(base):
@@ -99,8 +97,6 @@ def dots_repo():
                 categoria = "SmartPulse"
             else:
                 categoria = "Otros"
-            if modo == "states" and categoria not in ("Azure", "SmartPulse"):
-                break
             salida.append((categoria, contrato, modo, motor, os.path.join(raiz, "abstraccion.dot")))
             break
     return sorted(salida)
@@ -262,9 +258,8 @@ def main():
     }
     dots = dots_repo()
 
-    # resultados[(categoria, modo)][contrato] = {"tipo":.., "stem":.., "bmc": (veredicto,tiempo), "chc": (...)}
+    # resultados[(categoria, modo, contrato)] = {"tipo":.., "stem":.., "bmc": (veredicto,tiempo), "chc": (...)}
     resultados = {}
-    sin_contraparte = {}  # modo -> {contrato, ...}
     pendientes = {}       # (modo, contrato) -> (mejor, empatados, siguientes)
     hermanas = {}         # contrato -> (stem_elegido, [hermanas])
 
@@ -277,17 +272,18 @@ def main():
                 pendientes[clave_pend] = candidatos(dot, contrapartes)
             continue
 
+        clave = (categoria, modo, contrato)
         stem, tipo = elegir_stem(contrato, contrapartes)
         if stem is None:
-            sin_contraparte.setdefault(modo, set()).add(contrato)
+            entrada = resultados.setdefault(clave, {"tipo": "—", "stem": "sin contraparte"})
+            entrada[motor] = ("—", tiempo_de(dot))
             continue
 
         contraparte = contrapartes[stem]
         nombre = f"{contrato}__{modo}_{motor}__vs__{stem}.txt"
         veredicto = correr_comparador(dot, contraparte, modo, os.path.join(SALIDA, nombre))
 
-        clave = (categoria, modo)
-        entrada = resultados.setdefault(clave, {}).setdefault(contrato, {"tipo": tipo, "stem": stem})
+        entrada = resultados.setdefault(clave, {"tipo": tipo, "stem": stem})
         entrada[motor] = (veredicto, tiempo_de(dot))
 
         if contrato not in hermanas:
@@ -316,53 +312,37 @@ def main():
     L = []
     L.append("# Resumen de comparaciones")
     L.append("")
-    L.append("Este repo (`epa_BMC` / `epa_CHC` / `states_BMC` / `states_CHC`) vs PASCo "
+    L.append("Variantes de este repo (BMC / CHC aislando / CHC sin aislar / CHC explorativo) vs PASCo "
              "`.epa` / `.states`.")
     L.append("")
 
     total_comparaciones = 0
-    for categoria in ["Azure", "SmartPulse", "Otros"]:
-        for modo, titulo in [("epa", "epa"), ("states", "states")]:
-            clave = (categoria, modo)
-            if clave not in resultados:
-                continue
-            contratos_clave = resultados[clave]
-            con_explorativo = any("chc_explorativo" in d for d in contratos_clave.values())
-            L.append(f"## {categoria} — {titulo}")
-            L.append("")
-            encabezado = (f"| Contrato | Tipo | Contraparte | {titulo} BMC | Tiempo (s) "
-                          f"| {titulo} CHC (aislando) | Tiempo (s) "
-                          f"| {titulo} CHC (sin aislar) | Tiempo (s) |")
-            separador = "|---|---|---|---|---|---|---|---|---|"
-            if con_explorativo:
-                encabezado += f" {titulo} CHC (explorativo) | Tiempo (s) |"
-                separador += "---|---|"
-            L.append(encabezado)
-            L.append(separador)
-            for contrato in sorted(contratos_clave):
-                d = contratos_clave[contrato]
-                v_bmc, t_bmc = d.get("bmc", ("—", None))
-                v_chc, t_chc = d.get("chc", ("—", None))
-                t_bmc_s = formato_es(t_bmc) if t_bmc is not None else "—"
-                t_chc_s = formato_es(t_chc) if t_chc is not None else "—"
-                v_chc_sa, t_chc_sa = d.get("chc_sin_aislar", ("—", None))
-                t_chc_sa_s = formato_es(t_chc_sa) if t_chc_sa is not None else "—"
-                fila = (f"| {contrato} | {d['tipo']} | {d['stem']} | {v_bmc} | {t_bmc_s} "
-                        f"| {v_chc} | {t_chc_s} | {v_chc_sa} | {t_chc_sa_s} |")
-                if con_explorativo:
-                    v_exp, t_exp = d.get("chc_explorativo", ("—", None))
-                    t_exp_s = formato_es(t_exp) if t_exp is not None else "—"
-                    fila += f" {v_exp} | {t_exp_s} |"
-                L.append(fila)
-                total_comparaciones += ("bmc" in d) + ("chc" in d) + ("chc_sin_aislar" in d) + ("chc_explorativo" in d)
-            L.append("")
-            L.append(f"Total: {len(contratos_clave)}")
-            L.append("")
+    orden_categoria = {"Azure": 0, "SmartPulse": 1, "Otros": 2}
+    orden_modo = {"epa": 0, "states": 1}
+    variantes = [("bmc", "BMC"), ("chc", "CHC (aislando)"), ("chc_sin_aislar", "CHC (sin aislar)"),
+                 ("chc_explorativo", "CHC (explorativo)")]
+    encabezado = "| Benchmark | Modo | Contrato | Tipo | Contraparte |"
+    for _, titulo in variantes:
+        encabezado += f" {titulo} | Tiempo (s) |"
+    L.append(encabezado)
+    L.append("|---" * (5 + 2 * len(variantes)) + "|")
+    for clave in sorted(resultados, key=lambda k: (orden_categoria[k[0]], orden_modo[k[1]], k[2])):
+        categoria, modo, contrato = clave
+        d = resultados[clave]
+        fila = f"| {categoria} | {modo} | {contrato} | {d['tipo']} | {d['stem']} |"
+        for motor, _ in variantes:
+            veredicto, tiempo = d.get(motor, ("—", None))
+            tiempo_s = formato_es(tiempo) if tiempo is not None else "—"
+            fila += f" {veredicto} | {tiempo_s} |"
+            if motor in d and d["stem"] != "sin contraparte":
+                total_comparaciones += 1
+        L.append(fila)
+    L.append("")
 
     if aislar_vs_sin_aislar:
         L.append("## CHC aislando vs sin aislar")
         L.append("")
-        L.append("| Categoría | Modo | Contrato | Inciertas (aislando) | Inciertas (sin aislar) "
+        L.append("| Benchmark | Modo | Contrato | Inciertas (aislando) | Inciertas (sin aislar) "
                  "| Literal | Normalizado |")
         L.append("|---|---|---|---|---|---|---|")
         for (categoria, modo, contrato), r in aislar_vs_sin_aislar.items():
@@ -393,20 +373,12 @@ def main():
             L.append(f"- **{contrato}**: elegí '{stem}'; mismo alfabeto que: {', '.join(h)}")
         L.append("")
 
-    if sin_contraparte:
-        L.append("## Sin contraparte en PASCo")
-        L.append("")
-        for modo in sorted(sin_contraparte):
-            contratos_sin = ", ".join(sorted(sin_contraparte[modo]))
-            L.append(f"- **{modo}**: {contratos_sin}")
-        L.append("")
-
     L.append("## Notas")
     L.append("")
     L.append("- Contraparte clara = Fixed si existe, si no la base; ALIAS ya decididos.")
     L.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), sin distinguir mayúsculas.")
     L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
-    L.append("- 'states' solo se reporta para Azure y SmartPulse (los que tienen estados predefinidos).")
+    L.append("- 'sin contraparte': no hay archivo en PASCo; la fila solo informa los tiempos.")
     L.append("- 'CHC (aislando)' = carpeta `..._chc` (`--aislar-consultas`); 'CHC (sin aislar)' = "
               "carpeta `..._chc_sin_aislar`.")
     L.append("- 'CHC aislando vs sin aislar': 'Literal' compara los dos .dot transición por transición "
