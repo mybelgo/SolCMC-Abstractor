@@ -1,0 +1,14 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	Active [label=Active]
+	Closed [label=Closed]
+	Refunding [label=Refunding]
+	init -> Active [label=constructor fontsize=10]
+	Active -> Active [label="transferPrimary(recipient)\ndeposit(refundee)" fontsize=10]
+	Active -> Closed [label="close()" fontsize=10]
+	Active -> Refunding [label="enableRefunds()" fontsize=10]
+	Closed -> Closed [label="transferPrimary(recipient)\nbeneficiaryWithdraw()" fontsize=10]
+	Refunding -> Refunding [label="transferPrimary(recipient)\nwithdraw(payee)[¿?]" fontsize=10]
+}
