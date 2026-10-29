@@ -54,6 +54,7 @@ _SUFIJOS = {
     "_epa_bmc": ("epa", "bmc"),
     "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
     "_epa_chc_explorativo": ("epa", "chc_explorativo"),
+    "_epa_chc_echidna": ("epa", "chc_echidna"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
     "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
@@ -320,7 +321,7 @@ def main():
     orden_categoria = {"Azure": 0, "SmartPulse": 1, "Otros": 2}
     orden_modo = {"epa": 0, "states": 1}
     variantes = [("bmc", "BMC"), ("chc", "CHC (aislando)"), ("chc_sin_aislar", "CHC (sin aislar)"),
-                 ("chc_explorativo", "CHC (explorativo)")]
+                 ("chc_explorativo", "CHC (explorativo)"), ("chc_echidna", "CHC + Echidna")]
     encabezado = "| Benchmark | Modo | Contrato | Tipo | Contraparte |"
     for _, titulo in variantes:
         encabezado += f" {titulo} | Tiempo (s) |"
