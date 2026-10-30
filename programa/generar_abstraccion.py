@@ -1,32 +1,11 @@
-import os, sys, json, re
+import sys, json
 from preparador_contratos import preparar_contrato, obtener_funciones_mutadadoras, aplicar_precondiciones_externas
-from consultador_transiciones import consultar_transiciones, negar, registro, _merge_params
+import consultador_transiciones
+from consultador_transiciones import consultar_transiciones, negar, registro, _merge_params, MOTORES
 from tipos import Estado, Transición
+from utilidades import sanitizar_nombre, reiniciar_carpeta_salidas, filtrar, partes
 import time
 import graphviz
-from itertools import combinations
-
-
-def sanitizar_nombre(nombre):
-    """Convierte un nombre de estado a un formato seguro para nombres de archivo."""
-    nombre = nombre.replace(" && ", "_AND_")
-    nombre = nombre.replace("&&", "_AND_")
-    nombre = nombre.replace(" || ", "_OR_")
-    nombre = nombre.replace("||", "_OR_")
-    nombre = nombre.replace(">=", "GEQ")
-    nombre = nombre.replace("<=", "LEQ")
-    nombre = nombre.replace("!=", "NEQ")
-    nombre = nombre.replace(">", "GT")
-    nombre = nombre.replace("<", "LT")
-    nombre = nombre.replace("==", "EQ")
-    nombre = nombre.replace("=", "EQ")
-    nombre = nombre.replace("!", "NOT_")
-    nombre = nombre.replace("(", "")
-    nombre = nombre.replace(")", "")
-    nombre = nombre.replace(" ", "_")
-    nombre = re.sub(r'[^\w\-.]', '', nombre)
-    return nombre
-
 
 
 def generar_abstraccion():
@@ -35,8 +14,7 @@ def generar_abstraccion():
     # Procesar argumentos de entrada
     ruta_archivo_contrato = sys.argv[1]
     ruta_archivos_salidas = sys.argv[2]
-    try: os.makedirs(f"{ruta_archivos_salidas}/consultas")
-    except FileExistsError: pass
+    reiniciar_carpeta_salidas(ruta_archivos_salidas)
     registro("")
     registro(f"Ruta archivo contrato: {ruta_archivo_contrato}")
     registro(f"Ruta archivos salidas: {ruta_archivos_salidas}")
@@ -59,9 +37,21 @@ def generar_abstraccion():
         motores = []
         i = sys.argv.index("--motores")+1
         while i < len(sys.argv) and not sys.argv[i].startswith("--"):
-            motores.append((str(sys.argv[i]), int(sys.argv[i+1])))
+            motor = sys.argv[i]
+            if motor not in MOTORES:
+                sys.exit(f"--motores: motor desconocido '{motor}'. Válidos: "
+                         + ", ".join(f"{c} ({n})" for c, n in MOTORES.items()))
+            if i+1 >= len(sys.argv) or not sys.argv[i+1].isdigit():
+                sys.exit(f"--motores: falta el timeout en segundos después de '{motor}'")
+            motores.append((motor, int(sys.argv[i+1])))
             i += 2
-    
+        if not motores:
+            sys.exit("--motores: hay que indicar al menos un motor (p.ej. --motores s 180)")
+    # Consultas aisladas en simultáneo. No pasarse de la cantidad de núcleos: el timeout
+    # de solc es en segundos reales y con CPU saturada aparecen "sin decidir" espurios.
+    if "--paralelo" in sys.argv:
+        consultador_transiciones.PARALELO = max(1, int(sys.argv[sys.argv.index("--paralelo")+1]))
+
     if utilizar_estados_predefinidos:
         registro(f"Ruta estados predefinidos: {sys.argv[3]}")
         datos = json.load(open(sys.argv[3]))
@@ -87,12 +77,16 @@ def generar_abstraccion():
     if utilizar_estados_predefinidos and invariante != "true":
         estados_predefinidos = [Estado(e.nombre, f"({e.condición}) && ({invariante})", e.parámetros) for e in estados_predefinidos]
     
+    registro(f"Motores: {' '.join(f'{MOTORES[m]} {t}s' for m, t in motores)}")
     registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
     registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
     registro(f"Buscar habilitación impedida: {'sí' if buscar_habilitación_impedida else 'no'}")
     registro(f"Buscar precondición tautológica: {'sí' if buscar_precondición_tautológica else 'no'}")
     registro(f"Aislar consultas (CHC/BMC): {'sí' if aislar_consultas else 'no'}")
+    if aislar_consultas:
+        registro(f"  Consultas aisladas en paralelo: {consultador_transiciones.PARALELO}")
+    registro(f"Usar invariante: {'sí' if usar_invariante else 'no'}")
     registro(f"Verificar invariante: {'sí' if verificar_invariante else 'no'}")
     registro(f"Utilizar estados predefinidos: {'sí' if utilizar_estados_predefinidos else 'no'}")
     if utilizar_estados_predefinidos:
@@ -362,16 +356,6 @@ def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas):
     dot.render(f"{ruta_archivos_salidas}/abstraccion.dot")
     registro(f"Digrafo guardado en {ruta_archivos_salidas}/abstraccion.dot[.pdf]")
 
-
-
-def filtrar(secuencia_original, elementos_filtrados):
-    return [e for e in secuencia_original if e not in elementos_filtrados]
-
-def partes(secuencia):
-    resultado = []
-    for cardinal in range(len(secuencia)+1):
-        resultado.extend(combinations(secuencia, cardinal))
-    return resultado
 
 
 def f_buscar_habilitación_impedida(estado_partida, función_transición, funciones_objetivo, ruta_contrato_preparado):

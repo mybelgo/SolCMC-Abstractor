@@ -64,22 +64,13 @@ brew install graphviz
 
 ## Para ejecutar todo
 ```
-./experimentos.sh
+./experimentos.sh <benchmark>:<modo> [...]
+# p.ej.
+./experimentos.sh otros:epa_chc otros:states_chc todos:epa_chc_echidna
 ```
-(Editar condiciones del los if para seleccionar el experimento)
-
-#### Manejo de consultas SMT lentas
-
-Algunas consultas SMT pueden tardar mucho tiempo o colgarse. Para esto se creó `experimentos-robusto.sh` que incluye:
-
-- **Timeout automático**: Limita cada análisis a 5 minutos
-- **Mejor logging**: Muestra progreso y resultados de cada contrato
-- **Manejo de errores**: Continúa con el siguiente contrato si uno falla
-
-```bash
-# Usar el script robusto en lugar del original
-./experimentos-robusto.sh
-```
+`benchmark` es `azure`, `smartpulse`, `otros` o `todos`; `modo` es cualquiera de los de `./correr.sh`
+(ver abajo). Cada contrato deja inicio, fin y duración en `resultados/experimentos.log`, y si uno
+falla se sigue con el siguiente.
 
 
 ## Para ejecutar objetivos individuales
@@ -94,11 +85,23 @@ y ejecutar el abstractor:
 
 ## Uso
 
-Correr desde los scripts:
+Correr uno o más modos sobre un contrato:
 ```
-./correr-epa-chc.sh azure/corregidos/HelloBlockchain
+./correr.sh -m epa_chc states_chc azure/corregidos/HelloBlockchain
+./correr.sh -m epa_bmc epa_chc epa_chc_echidna Stack Stack
+./correr.sh -m states_chc Stack Stack Stack
+./correr.sh Casino            # sin -m: epa_chc_echidna
 ```
-Ver experimentos.sh
+Argumentos posicionales: `<contrato> [<precondiciones>] [<estados>]`, relativos a `contratos/`,
+`precondiciones/` y `estados-predefinidos/` y sin extensión. El tercero solo lo usan los modos
+`states_*`. Si se omiten, precondiciones se deriva del contrato quitando `corregidos/` u
+`originales/`, y estados toma el valor de precondiciones.
+
+Modos: `epa_bmc`, `states_bmc`, `epa_chc`, `states_chc`, `epa_chc_300`, `states_chc_300`,
+`epa_chc_secuencial`, `states_chc_secuencial`, `epa_chc_sin_aislar`, `states_chc_sin_aislar`,
+`epa_chc_echidna`, `states_chc_echidna`, `epa_chc_explorativo`. Cada uno escribe en
+`resultados/<contrato>_<modo>`. Los scripts por modo viven en `scripts/` y se parametrizan con
+las variables `AISLAR`, `TIMEOUT`, `PARALELO` y `SUFIJO` (ver `scripts/correr-comun.sh`).
 
 O corer directamente con flags
 ```

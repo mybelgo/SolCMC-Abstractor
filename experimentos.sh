@@ -1,161 +1,63 @@
+#!/bin/bash
+# Corre bloques de experimentos (benchmark completo × modo) delegando en ./correr.sh.
+#
+# Uso: ./experimentos.sh <benchmark>:<modo> [<benchmark>:<modo> ...]
+#   benchmark: azure | smartpulse | otros | todos
+#   modo:      cualquiera de los de ./correr.sh (epa_chc, states_chc, epa_chc_300, epa_chc_secuencial,
+#              epa_chc_sin_aislar, epa_chc_echidna, epa_chc_explorativo, epa_bmc y sus variantes states_*)
+#
+# Ejemplos:
+#   ./experimentos.sh otros:epa_chc otros:states_chc otros:epa_chc_sin_aislar otros:states_chc_sin_aislar
+#   ./experimentos.sh todos:epa_chc todos:states_chc
+#
+# Las variables TIMEOUT / PARALELO / SUFIJO del entorno se respetan (p.ej. PARALELO=4 ./experimentos.sh ...).
+# Cada contrato deja una línea de inicio y fin (con duración y exit) en resultados/experimentos.log.
 
-# Azure epa_bmc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls precondiciones/azure/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-epa-bmc.sh azure/$version/$nombre azure/$nombre
-	done
-done fi
+set -u
+cd "$(dirname "$0")" || exit 1
+LOG=resultados/experimentos.log
+mkdir -p resultados
 
-# Azure states_bmc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/azure/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-states-bmc.sh azure/$version/$nombre azure/$nombre azure/$nombre
-	done
-done fi
+[ $# -gt 0 ] || { sed -n '2,14p' "$0"; exit 1; }
 
-# Azure epa_chc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls precondiciones/azure/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-epa-chc.sh azure/$version/$nombre azure/$nombre
-	done
-done fi
+bitacora() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
 
-# Azure states_chc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/azure/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-states-chc.sh azure/$version/$nombre azure/$nombre azure/$nombre
-	done
-done fi
+# correr_bloque <benchmark> <modo>
+correr_bloque() {
+	local benchmark=$1 modo=$2 carpeta prefijo_contrato
+	case $benchmark in
+		azure|smartpulse) carpeta="$benchmark/"; prefijo_contrato="$benchmark/corregidos/" ;;
+		otros)            carpeta="";            prefijo_contrato="" ;;
+		*) echo "benchmark desconocido: $benchmark"; return 1 ;;
+	esac
 
-# Azure epa_chc_echidna
-if false;
-then for version in corregidos; do
-	for archivo in $(ls precondiciones/azure/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-epa-chc-echidna.sh azure/$version/$nombre azure/$nombre
-	done
-done fi
+	# Los modos states iteran por los estados predefinidos; los epa, por las precondiciones.
+	local origen=precondiciones
+	case $modo in states_*) origen=estados-predefinidos ;; esac
 
-# Azure states_chc_echidna
-if false;
-then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/azure/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-states-chc-echidna.sh azure/$version/$nombre azure/$nombre azure/$nombre
-	done
-done fi
-
-# Azure epa_chc_explorativo
-if false;
-then for version in corregidos; do
-	for archivo in $(ls precondiciones/azure/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-epa-chc-explorativo.sh azure/$version/$nombre azure/$nombre
-	done
-done fi
-
-
-# Smartpulse epa_bmc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls precondiciones/smartpulse/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-epa-bmc.sh smartpulse/$version/$nombre smartpulse/$nombre
-	done
-done fi
-
-# Smartpulse states_bmc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/smartpulse/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-states-bmc.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
-	done
-done fi
-
-# Smartpulse epa_chc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls precondiciones/smartpulse/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-epa-chc.sh smartpulse/$version/$nombre smartpulse/$nombre
-	done
-done fi
-
-# Smartpulse states_chc
-if false;
-then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/smartpulse/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-states-chc.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
-	done
-done fi
-
-# Smartpulse epa_chc_echidna
-if false;
-then for version in corregidos; do
-	for archivo in $(ls precondiciones/smartpulse/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-epa-chc-echidna.sh smartpulse/$version/$nombre smartpulse/$nombre
-	done
-done fi
-
-# Smartpulse states_chc_echidna
-if false;
-then for version in corregidos; do
-	for archivo in $(ls estados-predefinidos/smartpulse/*.json); do
-    		nombre=$(basename "$archivo" .json)
-		./correr-states-chc-echidna.sh smartpulse/$version/$nombre smartpulse/$nombre smartpulse/$nombre
-	done
-done fi
-
-
-# Otros epa_bmc
-if false;
-then for archivo in $(ls precondiciones/*.json); do
+	bitacora "===== bloque $benchmark:$modo"
+	for archivo in $origen/${carpeta}*.json; do
+		[ -e "$archivo" ] || continue
+		local nombre inicio estado
 		nombre=$(basename "$archivo" .json)
-	./correr-epa-bmc.sh $nombre $nombre
-done fi
+		inicio=$(date +%s)
+		bitacora "inicio  $modo ${prefijo_contrato}$nombre"
+		./correr.sh -m "$modo" "${prefijo_contrato}$nombre" "${carpeta}$nombre" "${carpeta}$nombre"
+		estado=$?
+		bitacora "fin     $modo ${prefijo_contrato}$nombre: $(( $(date +%s) - inicio )) s (exit $estado)"
+	done
+}
 
-# Otros states_bmc
-if false;
-then for archivo in $(ls estados-predefinidos/*.json); do
-		nombre=$(basename "$archivo" .json)
-	./correr-states-bmc.sh $nombre $nombre $nombre
-done fi
-
-# Otros epa_chc
-if false;
-then for archivo in $(ls precondiciones/*.json); do
-		nombre=$(basename "$archivo" .json)
-	./correr-epa-chc.sh $nombre $nombre
-done fi
-
-# Otros states_chc
-if false;
-then for archivo in $(ls estados-predefinidos/*.json); do
-		nombre=$(basename "$archivo" .json)
-	./correr-states-chc.sh $nombre $nombre $nombre
-done fi
-
-# Otros epa_chc_echidna
-if false;
-then for archivo in $(ls precondiciones/*.json); do
-		nombre=$(basename "$archivo" .json)
-	./correr-epa-chc-echidna.sh $nombre $nombre
-done fi
-
-# Otros states_chc_echidna
-if false;
-then for archivo in $(ls precondiciones/*.json); do
-		nombre=$(basename "$archivo" .json)
-	./correr-states-chc-echidna.sh $nombre $nombre
-done fi
+for pedido in "$@"; do
+	benchmark=${pedido%%:*}
+	modo=${pedido#*:}
+	if [ "$benchmark" = "$pedido" ] || [ -z "$modo" ]; then
+		echo "argumento inválido (esperaba benchmark:modo): $pedido"; exit 1
+	fi
+	if [ "$benchmark" = todos ]; then
+		for b in azure smartpulse otros; do correr_bloque "$b" "$modo"; done
+	else
+		correr_bloque "$benchmark" "$modo"
+	fi
+done
+bitacora "===== listo"

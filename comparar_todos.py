@@ -52,16 +52,31 @@ DIFICILES = set()
 # antes que su prefijo corto (no colisionan: endswith es exacto).
 _SUFIJOS = {
     "_epa_bmc": ("epa", "bmc"),
+    "_epa_chc_secuencial": ("epa", "chc_secuencial"),
     "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
     "_epa_chc_explorativo": ("epa", "chc_explorativo"),
     "_epa_chc_echidna": ("epa", "chc_echidna"),
     "_epa_chc_300": ("epa", "chc_300"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
+    "_states_chc_secuencial": ("states", "chc_secuencial"),
     "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
     "_states_chc_echidna": ("states", "chc_echidna"),
     "_states_chc_300": ("states", "chc_300"),
     "_states_chc": ("states", "chc"),
+}
+
+
+# Título de cada motor en RESUMEN.md. Los sufijos `_chc` y `_chc_sin_aislar` comparten
+# timeout (180 s, el default de correr-comun.sh); `_chc_300` es la corrida histórica.
+TITULOS = {
+    "bmc": "BMC",
+    "chc_echidna": "Echidna + CHC 180",
+    "chc": "CHC 180",
+    "chc_300": "CHC 300",
+    "chc_secuencial": "CHC 180 (secuencial)",
+    "chc_sin_aislar": "CHC 180 (sin aislar)",
+    "chc_explorativo": "CHC 300 (explorativo)",
 }
 
 
@@ -295,21 +310,25 @@ def main():
             if h:
                 hermanas[contrato] = (stem, h)
 
-    # Comparación literal (con [¿?]) entre CHC 300 aislando y sin aislar (ambos con 300 s), sin PASCo.
+    # Comparación literal (con [¿?]) entre CHC aislando y sin aislar, sin PASCo. La carpeta
+    # `_chc_sin_aislar` se corre con el mismo timeout (180) que `_chc`, así que se empareja
+    # contra `_chc`; si solo existe la histórica `_chc_300`, se usa esa y se anota en la tabla.
     rutas_chc = {}  # (categoria, modo, contrato) -> {motor: ruta_dot}
     for categoria, contrato, modo, motor, dot in dots:
-        if motor in ("chc_300", "chc_sin_aislar"):
+        if motor in ("chc", "chc_300", "chc_sin_aislar"):
             rutas_chc.setdefault((categoria, modo, contrato), {})[motor] = dot
     aislar_vs_sin_aislar = {}
     for (categoria, modo, contrato), rutas in sorted(rutas_chc.items()):
-        if "chc_300" in rutas and "chc_sin_aislar" in rutas:
+        base = "chc" if "chc" in rutas else "chc_300"
+        if base in rutas and "chc_sin_aislar" in rutas:
             nombre = f"{contrato}__{modo}_chc_aislando_vs_sin_aislar"
             r = comparar_literal(
-                rutas["chc_300"], rutas["chc_sin_aislar"], os.path.join(SALIDA, nombre + ".txt"),
+                rutas[base], rutas["chc_sin_aislar"], os.path.join(SALIDA, nombre + ".txt"),
                 "aislando", "sin aislar")
             r["normalizado"] = correr_comparador(
-                rutas["chc_300"], rutas["chc_sin_aislar"], modo,
+                rutas[base], rutas["chc_sin_aislar"], modo,
                 os.path.join(SALIDA, nombre + "_normalizado.txt"))
+            r["base"] = TITULOS[base]
             aislar_vs_sin_aislar[(categoria, modo, contrato)] = r
 
     # ------------------------------------------------------------------ MARKDOWN
@@ -323,9 +342,8 @@ def main():
     total_comparaciones = 0
     orden_categoria = {"Azure": 0, "SmartPulse": 1, "Otros": 2}
     orden_modo = {"epa": 0, "states": 1}
-    variantes = [("bmc", "BMC"), ("chc", "CHC 180"), ("chc_300", "CHC 300"),
-                 ("chc_sin_aislar", "CHC 300 (sin aislar)"), ("chc_explorativo", "CHC 300 (explorativo)"),
-                 ("chc_echidna", "Echidna + CHC 180")]
+    variantes = [(motor, TITULOS[motor]) for motor in
+                 ("bmc", "chc_echidna", "chc", "chc_300", "chc_secuencial", "chc_sin_aislar", "chc_explorativo")]
     encabezado = "| Benchmark | Modo | Contrato | Tipo | Contraparte |"
     for _, titulo in variantes:
         encabezado += f" {titulo} | Tiempo (s) |"
@@ -347,11 +365,11 @@ def main():
     if aislar_vs_sin_aislar:
         L.append("## CHC aislando vs sin aislar")
         L.append("")
-        L.append("| Benchmark | Modo | Contrato | Inciertas (aislando) | Inciertas (sin aislar) "
+        L.append("| Benchmark | Modo | Contrato | Base aislando | Inciertas (aislando) | Inciertas (sin aislar) "
                  "| Literal | Normalizado |")
-        L.append("|---|---|---|---|---|---|---|")
+        L.append("|---|---|---|---|---|---|---|---|")
         for (categoria, modo, contrato), r in aislar_vs_sin_aislar.items():
-            L.append(f"| {categoria} | {modo} | {contrato} | {r['inciertas_a']} | {r['inciertas_b']} "
+            L.append(f"| {categoria} | {modo} | {contrato} | {r['base']} | {r['inciertas_a']} | {r['inciertas_b']} "
                      f"| {r['veredicto']} | {r['normalizado']} |")
         L.append("")
 
@@ -385,7 +403,12 @@ def main():
     L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
     L.append("- 'sin contraparte': no hay archivo en PASCo; la fila solo informa los tiempos.")
     L.append("- 'CHC 180' = carpeta `..._chc` (`--aislar-consultas --motores s 180`, el default); 'CHC 300' = "
-              "carpeta `..._chc_300` (`--motores s 300`); 'CHC 300 (sin aislar)' = carpeta `..._chc_sin_aislar`.")
+              "carpeta `..._chc_300` (`--motores s 300`, histórica); 'CHC 180 (sin aislar)' = carpeta "
+              "`..._chc_sin_aislar` (`AISLAR=0`, mismo timeout que `..._chc`).")
+    L.append("- 'Base aislando' en la tabla aislando vs sin aislar indica contra qué carpeta aislada se comparó "
+              "(`_chc` si existe; si no, la histórica `_chc_300`).")
+    L.append("- 'CHC 180 (secuencial)' = carpeta `..._chc_secuencial` (`PARALELO=1`): control para verificar que "
+              "correr las consultas aisladas en paralelo no cambia el resultado de `..._chc`.")
     L.append("- 'CHC aislando vs sin aislar': 'Literal' compara los dos .dot transición por transición "
               "sin normalizar y conservando la marca `[¿?]` (sin decidir); 'Normalizado' usa el mismo "
               "criterio que contra PASCo (ignora `[¿?]`). Detalle en "

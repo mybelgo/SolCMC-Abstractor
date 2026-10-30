@@ -1,7 +1,18 @@
-import subprocess, re, sys, os, time, hashlib
+import subprocess, re, sys, os, time, hashlib, threading
+from concurrent.futures import ThreadPoolExecutor
 from preparador_contratos import usa_balance
 
 _MAX_NOMBRE_CONSULTA = 200  # leave room for index/engine suffixes and stay under 255-byte macOS limit
+
+# Códigos de --motores <código> <timeout-s> ... y su nombre en el registro.
+MOTORES = {
+    's': 'CHC (solc)',
+    'b': 'BMC (solc)',
+    'e': 'Echidna',
+}
+
+# Invocaciones a solc en simultáneo en consultar_transiciones_aisladas (--paralelo N).
+PARALELO = 1
 
 def _truncar_nombre(nombre):
     if len(nombre) <= _MAX_NOMBRE_CONSULTA:
@@ -71,18 +82,38 @@ def consultar_transiciones_aisladas(motor, transiciones_propuestas, ruta_archivo
     públicas del archivo, así que agregar más consulta_N puede degradar la
     precisión/timeout de las demás consultas del mismo archivo (ver CHC-vs-BMC.md)."""
     if len(transiciones_propuestas) == 0: return {}
-    nombre_motor = "CHC SMT" if motor == "s" else "BMC"
-    registro(f"      {nombre_motor} aislado: ({len(transiciones_propuestas)} consultas, una por vez)")
+    registro(f"      {MOTORES[motor]} aislado: ({len(transiciones_propuestas)} consultas, una por vez)")
     consultar_una = consultar_transiciones_chc_smt if motor == "s" else consultar_transiciones_bmc
     contenido_agrupado = open(ruta_archivo_consulta).read()
 
-    consultas_respondidas = {}
-    for índice, transición in enumerate(transiciones_propuestas):
+    def consultar_aislada(índice_y_transición):
+        índice, transición = índice_y_transición
         ruta_aislada = f"{ruta_archivo_consulta[:-4]}-q{índice}.sol"
         with open(ruta_aislada, 'w') as archivo:
             archivo.write(_aislar_consulta_unica(contenido_agrupado, índice))
-        consultas_respondidas.update(consultar_una([transición], ruta_aislada, temporizador))
+        # El registro se acumula por hilo y lo escribe el principal, para no mezclar consultas.
+        _registro_local.líneas = []
+        try:
+            respuesta = consultar_una([transición], ruta_aislada, temporizador)
+        finally:
+            líneas = _registro_local.líneas
+            _registro_local.líneas = None
         os.remove(ruta_aislada)
+        return respuesta, líneas
+
+    consultas_respondidas = {}
+    trabajos = list(enumerate(transiciones_propuestas))
+    if PARALELO > 1 and len(trabajos) > 1:
+        with ThreadPoolExecutor(max_workers=PARALELO) as ejecutor:
+            resultados = ejecutor.map(consultar_aislada, trabajos)  # conserva el orden por índice
+            for respuesta, líneas in resultados:
+                for línea in líneas: registro(línea)
+                consultas_respondidas.update(respuesta)
+    else:
+        for trabajo in trabajos:
+            respuesta, líneas = consultar_aislada(trabajo)
+            for línea in líneas: registro(línea)
+            consultas_respondidas.update(respuesta)
 
     imprimir_resumen_respuestas(consultas_respondidas)
     return consultas_respondidas
@@ -90,7 +121,7 @@ def consultar_transiciones_aisladas(motor, transiciones_propuestas, ruta_archivo
 
 def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consulta, temporizador):
     if len(transiciones_propuestas) == 0: return {}
-    registro(f"      Echidna: ({len(transiciones_propuestas)} consultas)")
+    registro(f"      {MOTORES['e']}: ({len(transiciones_propuestas)} consultas)")
     
     subproceso = subprocess.Popen(
         ['echidna', ruta_archivo_consulta,
@@ -126,7 +157,7 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
 
 def consultar_transiciones_bmc(transiciones_propuestas, ruta_archivo_consulta, temporizador):
     if len(transiciones_propuestas) == 0: return {}
-    registro(f"      BMC: ({len(transiciones_propuestas)} consultas)")
+    registro(f"      {MOTORES['b']}: ({len(transiciones_propuestas)} consultas)")
     invocación = ['solc', ruta_archivo_consulta,
             "--model-checker-targets", "assert",
             "--model-checker-engine", "bmc",
@@ -167,10 +198,9 @@ def consultar_transiciones_bmc(transiciones_propuestas, ruta_archivo_consulta, t
     return consultas_respondidas
 
 
-# TODO: debug
 def consultar_transiciones_chc_smt(transiciones_propuestas, ruta_archivo_consulta, temporizador):
     if len(transiciones_propuestas) == 0: return {}
-    registro(f"      CHC SMT: ({len(transiciones_propuestas)} consultas)")
+    registro(f"      {MOTORES['s']}: ({len(transiciones_propuestas)} consultas)")
     invocación = ['solc', ruta_archivo_consulta,
             "--model-checker-targets", "assert",
             "--model-checker-engine", "chc",
@@ -318,7 +348,14 @@ def imprimir_resumen_respuestas(respuestas, ignorar_descarte=False):
 def negar(condicion): return f"!({condicion})"
 
 
+_registro_local = threading.local()
+
 def registro(string: str):
+    # Dentro de un hilo de consultar_transiciones_aisladas solo se acumula.
+    líneas = getattr(_registro_local, "líneas", None)
+    if líneas is not None:
+        líneas.append(string)
+        return
     ruta_archivos_salidas = sys.argv[2]
     archivo = open(f"{ruta_archivos_salidas}/registro.txt", "a+")
     archivo.write(string+"\n")
