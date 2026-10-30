@@ -59,6 +59,7 @@ _SUFIJOS = {
     "_states_bmc": ("states", "bmc"),
     "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
     "_states_chc": ("states", "chc"),
+    "_states_chc_echidna": ("states", "chc_echidna"),
 }
 
 

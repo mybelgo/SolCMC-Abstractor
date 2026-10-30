@@ -146,3 +146,16 @@ then for archivo in $(ls estados-predefinidos/*.json); do
 	./correr-states-chc.sh $nombre $nombre $nombre
 done fi
 
+# Otros epa_chc_echidna
+if false;
+then for archivo in $(ls precondiciones/*.json); do
+		nombre=$(basename "$archivo" .json)
+	./correr-epa-chc-echidna.sh $nombre $nombre
+done fi
+
+# Otros states_chc_echidna
+if false;
+then for archivo in $(ls precondiciones/*.json); do
+		nombre=$(basename "$archivo" .json)
+	./correr-states-chc-echidna.sh $nombre $nombre
+done fi
