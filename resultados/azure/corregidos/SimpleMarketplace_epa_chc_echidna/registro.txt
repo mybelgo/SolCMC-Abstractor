@@ -1,0 +1,348 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/SimpleMarketplace.sol
+Ruta archivos salidas: resultados/azure/corregidos/SimpleMarketplace_epa_chc_echidna
+
+Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
+  MakeOffer: State == StateType.ItemAvailable
+  Reject: State == StateType.OfferPlaced
+  AcceptOffer: State == StateType.OfferPlaced
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: MakeOffer(int offerPrice)
+ Precondición: ((State == StateType.ItemAvailable))
+
+ Función: Reject()
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: AcceptOffer()
+ Precondición: ((State == StateType.OfferPlaced))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (init) ---_constructor_--> (MakeOffer habilitada)
+        (init) ---_constructor_[¿?]--> (Reject habilitada)
+        (init) ---_constructor_[¿?]--> (AcceptOffer habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.430760145187378
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2876501083374023
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (MakeOffer(offerPrice))
+        (⊤) -----> (MakeOffer(offerPrice))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.1182148456573486
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (MakeOffer(offerPrice))
+        (init) ---_constructor_--> (MakeOffer(offerPrice))
+        (init) ---_constructor_--> (MakeOffer(offerPrice))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.178246021270752
+
+Explorando desde (MakeOffer(offerPrice))
+ Explorando mediante ---MakeOffer-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (AcceptOffer habilitada)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (Reject habilitada)
+        (MakeOffer(offerPrice)) ---MakeOffer[¿?]--> (MakeOffer habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3771238327026367
+   MakeOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer[¿?]--> (Reject deshabilitada)
+        (MakeOffer(offerPrice)) ---MakeOffer[¿?]--> (AcceptOffer deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.406445026397705
+   Reject siempre habilitada
+   AcceptOffer siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (AcceptOffer()-Reject())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.109818935394287
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (AcceptOffer()-Reject())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2531898021697998
+
+Explorando desde (AcceptOffer()-Reject())
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (AcceptOffer()-Reject()) ---Reject--> (MakeOffer habilitada)
+        (AcceptOffer()-Reject()) ---Reject[¿?]--> (Reject habilitada)
+        (AcceptOffer()-Reject()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4435698986053467
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (AcceptOffer()-Reject()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.262085199356079
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---AcceptOffer-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (AcceptOffer()-Reject()) ---AcceptOffer[¿?]--> (MakeOffer habilitada)
+        (AcceptOffer()-Reject()) ---AcceptOffer[¿?]--> (Reject habilitada)
+        (AcceptOffer()-Reject()) ---AcceptOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5661828517913818
+   MakeOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.119246006011963
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (AcceptOffer()-Reject()) ---AcceptOffer--> ()
+        (AcceptOffer()-Reject()) ---Reject--> (MakeOffer(offerPrice))
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2354156970977783
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 16.79866600036621
+Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_epa_chc_echidna/abstraccion.dot[.pdf]
+
+Ruta archivo contrato: contratos/azure/corregidos/SimpleMarketplace.sol
+Ruta archivos salidas: resultados/azure/corregidos/SimpleMarketplace_epa_chc_echidna
+
+Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
+  MakeOffer: State == StateType.ItemAvailable
+  Reject: State == StateType.OfferPlaced
+  AcceptOffer: State == StateType.OfferPlaced
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: MakeOffer(int offerPrice)
+ Precondición: ((State == StateType.ItemAvailable))
+
+ Función: Reject()
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: AcceptOffer()
+ Precondición: ((State == StateType.OfferPlaced))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (init) ---_constructor_--> (MakeOffer habilitada)
+        (init) ---_constructor_[¿?]--> (Reject habilitada)
+        (init) ---_constructor_[¿?]--> (AcceptOffer habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4646079540252686
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2707149982452393
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (MakeOffer(offerPrice))
+        (⊤) -----> (MakeOffer(offerPrice))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.0921638011932373
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (MakeOffer(offerPrice))
+        (init) ---_constructor_--> (MakeOffer(offerPrice))
+        (init) ---_constructor_--> (MakeOffer(offerPrice))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.1774280071258545
+
+Explorando desde (MakeOffer(offerPrice))
+ Explorando mediante ---MakeOffer-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (AcceptOffer habilitada)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (Reject habilitada)
+        (MakeOffer(offerPrice)) ---MakeOffer[¿?]--> (MakeOffer habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3335938453674316
+   MakeOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer[¿?]--> (Reject deshabilitada)
+        (MakeOffer(offerPrice)) ---MakeOffer[¿?]--> (AcceptOffer deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4047751426696777
+   Reject siempre habilitada
+   AcceptOffer siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (AcceptOffer()-Reject())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.094696044921875
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (AcceptOffer()-Reject())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2010140419006348
+
+Explorando desde (AcceptOffer()-Reject())
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (AcceptOffer()-Reject()) ---Reject--> (MakeOffer habilitada)
+        (AcceptOffer()-Reject()) ---Reject[¿?]--> (Reject habilitada)
+        (AcceptOffer()-Reject()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4327688217163086
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (AcceptOffer()-Reject()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.252530813217163
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---AcceptOffer-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (AcceptOffer()-Reject()) ---AcceptOffer[¿?]--> (MakeOffer habilitada)
+        (AcceptOffer()-Reject()) ---AcceptOffer[¿?]--> (Reject habilitada)
+        (AcceptOffer()-Reject()) ---AcceptOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6193301677703857
+   MakeOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.0942656993865967
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (AcceptOffer()-Reject()) ---AcceptOffer--> ()
+        (AcceptOffer()-Reject()) ---Reject--> (MakeOffer(offerPrice))
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2339940071105957
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 16.68315291404724
+Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_epa_chc_echidna/abstraccion.dot[.pdf]

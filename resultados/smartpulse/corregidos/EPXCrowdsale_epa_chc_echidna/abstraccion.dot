@@ -1,0 +1,21 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	"SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()" [label="SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)\nt()"]
+	"buy()-checkGoalReached()-t()" [label="buy()\ncheckGoalReached()\nt()"]
+	"checkGoalReached()-refund()-t()" [label="checkGoalReached()\nrefund()\nt()"]
+	"checkGoalReached()-t()" [label="checkGoalReached()\nt()"]
+	init -> "SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()" [label=constructor fontsize=10]
+	"SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()" -> "buy()-checkGoalReached()-t()" [label="SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)" fontsize=10]
+	"SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()" -> "checkGoalReached()-t()" [label="SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)" fontsize=10]
+	"SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()" -> "SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()" [label="t()" fontsize=10]
+	"buy()-checkGoalReached()-t()" -> "checkGoalReached()-refund()-t()" [label="buy()[¿?]" fontsize=10]
+	"buy()-checkGoalReached()-t()" -> "buy()-checkGoalReached()-t()" [label="buy()[¿?]\ncheckGoalReached()\nt()" fontsize=10]
+	"buy()-checkGoalReached()-t()" -> "checkGoalReached()-t()" [label="buy()[¿?]\ncheckGoalReached()[¿?]\nt()[¿?]" fontsize=10]
+	"checkGoalReached()-t()" -> "checkGoalReached()-refund()-t()" [label="checkGoalReached()[¿?]" fontsize=10]
+	"checkGoalReached()-t()" -> "checkGoalReached()-t()" [label="checkGoalReached()\nt()" fontsize=10]
+	"checkGoalReached()-t()" -> "buy()-checkGoalReached()-t()" [label="t()[¿?]" fontsize=10]
+	"checkGoalReached()-refund()-t()" -> "checkGoalReached()-refund()-t()" [label="checkGoalReached()[¿?]\nrefund()[¿?]\nt()[¿?]" fontsize=10]
+	"checkGoalReached()-refund()-t()" -> "checkGoalReached()-t()" [label="checkGoalReached()[¿?]\nrefund()[¿?]" fontsize=10]
+}

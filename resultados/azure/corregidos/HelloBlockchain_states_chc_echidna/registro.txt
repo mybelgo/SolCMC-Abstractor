@@ -1,0 +1,118 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/HelloBlockchain.sol
+Ruta archivos salidas: resultados/azure/corregidos/HelloBlockchain_states_chc_echidna
+Ruta estados predefinidos: estados-predefinidos/azure/HelloBlockchain.json
+
+ Estado: Request
+   Condición: State == StateType.Request
+
+ Estado: Respond
+   Condición: State == StateType.Respond
+
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: SendRequest(uint requestMessageCode)
+ Precondición: ((State == StateType.Respond))
+
+ Función: SendResponse(uint responseMessageCode)
+ Precondición: ((State == StateType.Request))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1977860927581787
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2035748958587646
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (init) ---_constructor_--> (Respond)
+        (init) ---_constructor_[¿?]--> (Request)
+        (1 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2695300579071045
+
+Explorando desde (Respond)
+ Buscando funciones impedidas
+      Echidna: (2 consultas)
+        (Respond) -----> (SendRequest habilitada)
+        (Respond) ---[¿?]--> (SendResponse habilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2393152713775635
+  SendResponse no puede ser invocada
+ Explorando mediante ---SendRequest-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (Respond) ---SendRequest--> (Request)
+        (Respond) ---SendRequest[¿?]--> (Respond)
+        (1 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2645900249481201
+
+Explorando desde (Request)
+ Buscando funciones impedidas
+      Echidna: (2 consultas)
+        (Request) -----> (SendResponse habilitada)
+        (Request) ---[¿?]--> (SendRequest habilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.279966115951538
+  SendRequest no puede ser invocada
+ Explorando mediante ---SendResponse-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (Request) ---SendResponse--> (Respond)
+        (Request) ---SendResponse[¿?]--> (Request)
+        (1 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.267714023590088
+
+
+Tiempo (segundos): 8.727521657943726
+Digrafo guardado en resultados/azure/corregidos/HelloBlockchain_states_chc_echidna/abstraccion.dot[.pdf]

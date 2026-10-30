@@ -1,0 +1,390 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/EscrowVault.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/EscrowVault_states_chc_echidna
+Ruta estados predefinidos: estados-predefinidos/smartpulse/EscrowVault.json
+
+ Estado: Active
+   Condición: state == State.Active
+
+ Estado: Refunding
+   Condición: state == State.Refunding
+
+ Estado: GoalReached
+   Condición: state == State.GoalReached
+
+ Estado: Closed
+   Condición: state == State.Closed
+
+Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
+  deposit: (state == State.Active || state == State.GoalReached)
+  setGoalReached: state == State.Active
+  withdraw: state == State.GoalReached
+  withdrawAll: state == State.GoalReached
+  close: state == State.GoalReached
+  enableRefunds: state == State.Active
+  refund: state == State.Refunding
+  transferOwnership: true
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: deposit(address investor)
+ Precondición: (((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)
+ (es pagable)
+
+ Función: setGoalReached()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: withdraw(uint256 _amount)
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
+
+ Función: withdrawAll()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: close()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: enableRefunds()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: refund(address payable investor)
+ Precondición: ((state == State.Refunding)) && (state == State.Refunding)
+
+ Función: transferOwnership(address newOwner)
+ Precondición: ((true))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.488556146621704
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8502871990203857
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (4 consultas)
+        (init) ---_constructor_--> (Active)
+        (init) ---_constructor_[¿?]--> (Refunding)
+        (init) ---_constructor_[¿?]--> (GoalReached)
+        (init) ---_constructor_[¿?]--> (Closed)
+        (1 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3855490684509277
+
+Explorando desde (Active)
+ Buscando funciones impedidas
+      Echidna: (8 consultas)
+        (Active) -----> (setGoalReached habilitada)
+        (Active) -----> (enableRefunds habilitada)
+        (Active) -----> (transferOwnership habilitada)
+        (Active) -----> (deposit habilitada)
+        (Active) ---[¿?]--> (withdraw habilitada)
+        (Active) ---[¿?]--> (withdrawAll habilitada)
+        (Active) ---[¿?]--> (close habilitada)
+        (Active) ---[¿?]--> (refund habilitada)
+        (4 confirmadas, 4 sin decidir)
+      CHC SMT aislado: (4 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5694849491119385
+  withdraw no puede ser invocada
+  withdrawAll no puede ser invocada
+  close no puede ser invocada
+  refund no puede ser invocada
+ Explorando mediante ---deposit-->
+ Explorando mediante ---setGoalReached-->
+ Explorando mediante ---enableRefunds-->
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Echidna: (16 consultas)
+        (Active) ---transferOwnership--> (Active)
+        (Active) ---enableRefunds--> (Refunding)
+        (Active) ---deposit--> (Active)
+        (Active) ---setGoalReached--> (GoalReached)
+        (Active) ---deposit[¿?]--> (Refunding)
+        (Active) ---deposit[¿?]--> (GoalReached)
+        (Active) ---deposit[¿?]--> (Closed)
+        (Active) ---setGoalReached[¿?]--> (Active)
+        (Active) ---setGoalReached[¿?]--> (Refunding)
+        (Active) ---setGoalReached[¿?]--> (Closed)
+        (Active) ---enableRefunds[¿?]--> (Active)
+        (Active) ---enableRefunds[¿?]--> (GoalReached)
+        (Active) ---enableRefunds[¿?]--> (Closed)
+        (Active) ---transferOwnership[¿?]--> (Refunding)
+        (Active) ---transferOwnership[¿?]--> (GoalReached)
+        (Active) ---transferOwnership[¿?]--> (Closed)
+        (4 confirmadas, 12 sin decidir)
+      CHC SMT aislado: (12 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 12 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.803722143173218
+
+Explorando desde (GoalReached)
+ Buscando funciones impedidas
+      Echidna: (8 consultas)
+        (GoalReached) -----> (transferOwnership habilitada)
+        (GoalReached) -----> (withdrawAll habilitada)
+        (GoalReached) -----> (deposit habilitada)
+        (GoalReached) -----> (close habilitada)
+        (GoalReached) -----> (withdraw habilitada)
+        (GoalReached) ---[¿?]--> (setGoalReached habilitada)
+        (GoalReached) ---[¿?]--> (enableRefunds habilitada)
+        (GoalReached) ---[¿?]--> (refund habilitada)
+        (5 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3725297451019287
+  setGoalReached no puede ser invocada
+  enableRefunds no puede ser invocada
+  refund no puede ser invocada
+ Explorando mediante ---deposit-->
+ Explorando mediante ---withdraw-->
+ Explorando mediante ---withdrawAll-->
+ Explorando mediante ---close-->
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Echidna: (20 consultas)
+        (GoalReached) ---transferOwnership--> (GoalReached)
+        (GoalReached) ---withdrawAll--> (GoalReached)
+        (GoalReached) ---close--> (Closed)
+        (GoalReached) ---deposit--> (GoalReached)
+        (GoalReached) ---deposit[¿?]--> (Active)
+        (GoalReached) ---deposit[¿?]--> (Refunding)
+        (GoalReached) ---deposit[¿?]--> (Closed)
+        (GoalReached) ---withdraw[¿?]--> (Active)
+        (GoalReached) ---withdraw[¿?]--> (Refunding)
+        (GoalReached) ---withdraw[¿?]--> (GoalReached)
+        (GoalReached) ---withdraw[¿?]--> (Closed)
+        (GoalReached) ---withdrawAll[¿?]--> (Active)
+        (GoalReached) ---withdrawAll[¿?]--> (Refunding)
+        (GoalReached) ---withdrawAll[¿?]--> (Closed)
+        (GoalReached) ---close[¿?]--> (Active)
+        (GoalReached) ---close[¿?]--> (Refunding)
+        (GoalReached) ---close[¿?]--> (GoalReached)
+        (GoalReached) ---transferOwnership[¿?]--> (Active)
+        (GoalReached) ---transferOwnership[¿?]--> (Refunding)
+        (GoalReached) ---transferOwnership[¿?]--> (Closed)
+        (4 confirmadas, 16 sin decidir)
+      CHC SMT aislado: (16 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (GoalReached) ---withdraw--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.719318866729736
+
+Explorando desde (Refunding)
+ Buscando funciones impedidas
+      Echidna: (8 consultas)
+        (Refunding) -----> (refund habilitada)
+        (Refunding) -----> (transferOwnership habilitada)
+        (Refunding) ---[¿?]--> (deposit habilitada)
+        (Refunding) ---[¿?]--> (setGoalReached habilitada)
+        (Refunding) ---[¿?]--> (withdraw habilitada)
+        (Refunding) ---[¿?]--> (withdrawAll habilitada)
+        (Refunding) ---[¿?]--> (close habilitada)
+        (Refunding) ---[¿?]--> (enableRefunds habilitada)
+        (2 confirmadas, 6 sin decidir)
+      CHC SMT aislado: (6 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.173846960067749
+  deposit no puede ser invocada
+  setGoalReached no puede ser invocada
+  withdraw no puede ser invocada
+  withdrawAll no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+ Explorando mediante ---refund-->
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Echidna: (8 consultas)
+        (Refunding) ---refund--> (Refunding)
+        (Refunding) ---transferOwnership--> (Refunding)
+        (Refunding) ---refund[¿?]--> (Active)
+        (Refunding) ---refund[¿?]--> (GoalReached)
+        (Refunding) ---refund[¿?]--> (Closed)
+        (Refunding) ---transferOwnership[¿?]--> (Active)
+        (Refunding) ---transferOwnership[¿?]--> (GoalReached)
+        (Refunding) ---transferOwnership[¿?]--> (Closed)
+        (2 confirmadas, 6 sin decidir)
+      CHC SMT aislado: (6 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.2400388717651367
+
+Explorando desde (Closed)
+ Buscando funciones impedidas
+      Echidna: (8 consultas)
+        (Closed) -----> (transferOwnership habilitada)
+        (Closed) ---[¿?]--> (deposit habilitada)
+        (Closed) ---[¿?]--> (setGoalReached habilitada)
+        (Closed) ---[¿?]--> (withdraw habilitada)
+        (Closed) ---[¿?]--> (withdrawAll habilitada)
+        (Closed) ---[¿?]--> (close habilitada)
+        (Closed) ---[¿?]--> (enableRefunds habilitada)
+        (Closed) ---[¿?]--> (refund habilitada)
+        (1 confirmadas, 7 sin decidir)
+      CHC SMT aislado: (7 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.475046157836914
+  deposit no puede ser invocada
+  setGoalReached no puede ser invocada
+  withdraw no puede ser invocada
+  withdrawAll no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+  refund no puede ser invocada
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Echidna: (4 consultas)
+        (Closed) ---transferOwnership--> (Closed)
+        (Closed) ---transferOwnership[¿?]--> (Active)
+        (Closed) ---transferOwnership[¿?]--> (Refunding)
+        (Closed) ---transferOwnership[¿?]--> (GoalReached)
+        (1 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3718631267547607
+
+
+Tiempo (segundos): 36.46329402923584
+Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_states_chc_echidna/abstraccion.dot[.pdf]

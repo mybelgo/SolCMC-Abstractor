@@ -1,0 +1,351 @@
+
+Ruta archivo contrato: contratos/Purchase.sol
+Ruta archivos salidas: resultados/Purchase_states_chc_echidna
+Ruta estados predefinidos: estados-predefinidos/Purchase.json
+
+ Estado: Created
+   Condición: state == State.Created
+
+ Estado: Locked
+   Condición: state == State.Locked
+
+ Estado: Release
+   Condición: state == State.Release
+
+ Estado: Inactive
+   Condición: state == State.Inactive
+
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: abort()
+ Precondición: true || true
+
+ Función: confirmPurchase()
+ Precondición: true || true
+ (es pagable)
+
+ Función: confirmReceived()
+ Precondición: true || true
+
+ Función: refundSeller()
+ Precondición: true || true
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6856040954589844
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3413047790527344
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (4 consultas)
+        (init) ---_constructor_--> (Created)
+        (init) ---_constructor_[¿?]--> (Locked)
+        (init) ---_constructor_[¿?]--> (Release)
+        (init) ---_constructor_[¿?]--> (Inactive)
+        (1 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6288318634033203
+
+Explorando desde (Created)
+ Buscando funciones impedidas
+      Echidna: (4 consultas)
+        (Created) -----> (confirmPurchase habilitada)
+        (Created) -----> (confirmReceived habilitada)
+        (Created) -----> (confirmReceived habilitada)
+        (Created) -----> (abort habilitada)
+        (Created) -----> (refundSeller habilitada)
+        (4 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2038569450378418
+ Explorando mediante ---abort-->
+ Explorando mediante ---confirmPurchase-->
+ Explorando mediante ---confirmReceived-->
+ Explorando mediante ---refundSeller-->
+ Consultando transiciones
+      Echidna: (16 consultas)
+        (Created) ---abort--> (Inactive)
+        (Created) ---confirmPurchase--> (Locked)
+        (Created) ---abort[¿?]--> (Created)
+        (Created) ---abort[¿?]--> (Locked)
+        (Created) ---abort[¿?]--> (Release)
+        (Created) ---confirmPurchase[¿?]--> (Created)
+        (Created) ---confirmPurchase[¿?]--> (Release)
+        (Created) ---confirmPurchase[¿?]--> (Inactive)
+        (Created) ---confirmReceived[¿?]--> (Created)
+        (Created) ---confirmReceived[¿?]--> (Locked)
+        (Created) ---confirmReceived[¿?]--> (Release)
+        (Created) ---confirmReceived[¿?]--> (Inactive)
+        (Created) ---refundSeller[¿?]--> (Created)
+        (Created) ---refundSeller[¿?]--> (Locked)
+        (Created) ---refundSeller[¿?]--> (Release)
+        (Created) ---refundSeller[¿?]--> (Inactive)
+        (2 confirmadas, 14 sin decidir)
+      CHC SMT aislado: (14 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 14 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6575019359588623
+
+Explorando desde (Inactive)
+ Buscando funciones impedidas
+      Echidna: (4 consultas)
+        (Inactive) -----> (refundSeller habilitada)
+        (Inactive) -----> (confirmReceived habilitada)
+        (Inactive) -----> (confirmPurchase habilitada)
+        (Inactive) -----> (abort habilitada)
+        (4 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.223116159439087
+ Explorando mediante ---abort-->
+ Explorando mediante ---confirmPurchase-->
+ Explorando mediante ---confirmReceived-->
+ Explorando mediante ---refundSeller-->
+ Consultando transiciones
+      Echidna: (16 consultas)
+        (Inactive) ---abort[¿?]--> (Created)
+        (Inactive) ---abort[¿?]--> (Locked)
+        (Inactive) ---abort[¿?]--> (Release)
+        (Inactive) ---abort[¿?]--> (Inactive)
+        (Inactive) ---confirmPurchase[¿?]--> (Created)
+        (Inactive) ---confirmPurchase[¿?]--> (Locked)
+        (Inactive) ---confirmPurchase[¿?]--> (Release)
+        (Inactive) ---confirmPurchase[¿?]--> (Inactive)
+        (Inactive) ---confirmReceived[¿?]--> (Created)
+        (Inactive) ---confirmReceived[¿?]--> (Locked)
+        (Inactive) ---confirmReceived[¿?]--> (Release)
+        (Inactive) ---confirmReceived[¿?]--> (Inactive)
+        (Inactive) ---refundSeller[¿?]--> (Created)
+        (Inactive) ---refundSeller[¿?]--> (Locked)
+        (Inactive) ---refundSeller[¿?]--> (Release)
+        (Inactive) ---refundSeller[¿?]--> (Inactive)
+        (0 confirmadas, 16 sin decidir)
+      CHC SMT aislado: (16 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 16 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.901691198348999
+
+Explorando desde (Locked)
+ Buscando funciones impedidas
+      Echidna: (4 consultas)
+        (Locked) -----> (refundSeller habilitada)
+        (Locked) -----> (confirmPurchase habilitada)
+        (Locked) -----> (confirmReceived habilitada)
+        (Locked) -----> (abort habilitada)
+        (4 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.6498720645904541
+ Explorando mediante ---abort-->
+ Explorando mediante ---confirmPurchase-->
+ Explorando mediante ---confirmReceived-->
+ Explorando mediante ---refundSeller-->
+ Consultando transiciones
+      Echidna: (16 consultas)
+        (Locked) ---confirmReceived--> (Release)
+        (Locked) ---abort[¿?]--> (Created)
+        (Locked) ---abort[¿?]--> (Locked)
+        (Locked) ---abort[¿?]--> (Release)
+        (Locked) ---abort[¿?]--> (Inactive)
+        (Locked) ---confirmPurchase[¿?]--> (Created)
+        (Locked) ---confirmPurchase[¿?]--> (Locked)
+        (Locked) ---confirmPurchase[¿?]--> (Release)
+        (Locked) ---confirmPurchase[¿?]--> (Inactive)
+        (Locked) ---confirmReceived[¿?]--> (Created)
+        (Locked) ---confirmReceived[¿?]--> (Locked)
+        (Locked) ---confirmReceived[¿?]--> (Inactive)
+        (Locked) ---refundSeller[¿?]--> (Created)
+        (Locked) ---refundSeller[¿?]--> (Locked)
+        (Locked) ---refundSeller[¿?]--> (Release)
+        (Locked) ---refundSeller[¿?]--> (Inactive)
+        (1 confirmadas, 15 sin decidir)
+      CHC SMT aislado: (15 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.718751907348633
+
+Explorando desde (Release)
+ Buscando funciones impedidas
+      Echidna: (4 consultas)
+        (Release) -----> (refundSeller habilitada)
+        (Release) -----> (confirmReceived habilitada)
+        (Release) -----> (abort habilitada)
+        (Release) -----> (confirmPurchase habilitada)
+        (4 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.790931224822998
+ Explorando mediante ---abort-->
+ Explorando mediante ---confirmPurchase-->
+ Explorando mediante ---confirmReceived-->
+ Explorando mediante ---refundSeller-->
+ Consultando transiciones
+      Echidna: (16 consultas)
+        (Release) ---refundSeller--> (Inactive)
+        (Release) ---abort[¿?]--> (Created)
+        (Release) ---abort[¿?]--> (Locked)
+        (Release) ---abort[¿?]--> (Release)
+        (Release) ---abort[¿?]--> (Inactive)
+        (Release) ---confirmPurchase[¿?]--> (Created)
+        (Release) ---confirmPurchase[¿?]--> (Locked)
+        (Release) ---confirmPurchase[¿?]--> (Release)
+        (Release) ---confirmPurchase[¿?]--> (Inactive)
+        (Release) ---confirmReceived[¿?]--> (Created)
+        (Release) ---confirmReceived[¿?]--> (Locked)
+        (Release) ---confirmReceived[¿?]--> (Release)
+        (Release) ---confirmReceived[¿?]--> (Inactive)
+        (Release) ---refundSeller[¿?]--> (Created)
+        (Release) ---refundSeller[¿?]--> (Locked)
+        (Release) ---refundSeller[¿?]--> (Release)
+        (1 confirmadas, 15 sin decidir)
+      CHC SMT aislado: (15 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.809800863265991
+
+
+Tiempo (segundos): 23.622490882873535
+Digrafo guardado en resultados/Purchase_states_chc_echidna/abstraccion.dot[.pdf]

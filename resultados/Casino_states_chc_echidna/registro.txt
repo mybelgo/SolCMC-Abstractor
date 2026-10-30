@@ -1,0 +1,228 @@
+
+Ruta archivo contrato: contratos/Casino.sol
+Ruta archivos salidas: resultados/Casino_states_chc_echidna
+Ruta estados predefinidos: estados-predefinidos/Casino.json
+
+ Estado: Idle
+   Condición: state == State.IDLE
+
+ Estado: GameAvailable
+   Condición: state == State.GAME_AVAILABLE
+
+ Estado: BetPlaced
+   Condición: state == State.BET_PLACED
+
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: addToPot()
+ Precondición: true || true
+ (es pagable)
+
+ Función: removeFromPot(uint amount)
+ Precondición: (state != State.BET_PLACED)
+
+ Función: createGame(bytes32 _hashedNumber)
+ Precondición: (state == State.IDLE)
+
+ Función: placeBet(Coin _guess)
+ Precondición: (state == State.GAME_AVAILABLE)
+ (es pagable)
+
+ Función: decideBet(uint secretNumber)
+ Precondición: (state == State.BET_PLACED)
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5165679454803467
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5179688930511475
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (3 consultas)
+        (init) ---_constructor_--> (Idle)
+        (init) ---_constructor_--> (Idle)
+        (init) ---_constructor_[¿?]--> (GameAvailable)
+        (init) ---_constructor_[¿?]--> (BetPlaced)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6304268836975098
+
+Explorando desde (Idle)
+ Buscando funciones impedidas
+      Echidna: (5 consultas)
+        (Idle) -----> (createGame habilitada)
+        (Idle) -----> (createGame habilitada)
+        (Idle) -----> (removeFromPot habilitada)
+        (Idle) -----> (addToPot habilitada)
+        (Idle) ---[¿?]--> (placeBet habilitada)
+        (Idle) ---[¿?]--> (decideBet habilitada)
+        (3 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6589298248291016
+  placeBet no puede ser invocada
+  decideBet no puede ser invocada
+ Explorando mediante ---addToPot-->
+ Explorando mediante ---removeFromPot-->
+ Explorando mediante ---createGame-->
+ Consultando transiciones
+      Echidna: (9 consultas)
+        (Idle) ---addToPot--> (Idle)
+        (Idle) ---removeFromPot--> (Idle)
+        (Idle) ---createGame--> (GameAvailable)
+        (Idle) ---addToPot[¿?]--> (GameAvailable)
+        (Idle) ---addToPot[¿?]--> (BetPlaced)
+        (Idle) ---removeFromPot[¿?]--> (GameAvailable)
+        (Idle) ---removeFromPot[¿?]--> (BetPlaced)
+        (Idle) ---createGame[¿?]--> (Idle)
+        (Idle) ---createGame[¿?]--> (BetPlaced)
+        (3 confirmadas, 6 sin decidir)
+      CHC SMT aislado: (6 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.391806125640869
+
+Explorando desde (GameAvailable)
+ Buscando funciones impedidas
+      Echidna: (5 consultas)
+        (GameAvailable) -----> (removeFromPot habilitada)
+        (GameAvailable) -----> (addToPot habilitada)
+        (GameAvailable) -----> (placeBet habilitada)
+        (GameAvailable) ---[¿?]--> (createGame habilitada)
+        (GameAvailable) ---[¿?]--> (decideBet habilitada)
+        (3 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7279558181762695
+  createGame no puede ser invocada
+  decideBet no puede ser invocada
+ Explorando mediante ---addToPot-->
+ Explorando mediante ---removeFromPot-->
+ Explorando mediante ---placeBet-->
+ Consultando transiciones
+      Echidna: (9 consultas)
+        (GameAvailable) ---addToPot--> (GameAvailable)
+        (GameAvailable) ---removeFromPot--> (GameAvailable)
+        (GameAvailable) ---placeBet--> (BetPlaced)
+        (GameAvailable) ---addToPot[¿?]--> (Idle)
+        (GameAvailable) ---addToPot[¿?]--> (BetPlaced)
+        (GameAvailable) ---removeFromPot[¿?]--> (Idle)
+        (GameAvailable) ---removeFromPot[¿?]--> (BetPlaced)
+        (GameAvailable) ---placeBet[¿?]--> (Idle)
+        (GameAvailable) ---placeBet[¿?]--> (GameAvailable)
+        (3 confirmadas, 6 sin decidir)
+      CHC SMT aislado: (6 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.385960102081299
+
+Explorando desde (BetPlaced)
+ Buscando funciones impedidas
+      Echidna: (5 consultas)
+        (BetPlaced) -----> (addToPot habilitada)
+        (BetPlaced) -----> (decideBet habilitada)
+        (BetPlaced) ---[¿?]--> (removeFromPot habilitada)
+        (BetPlaced) ---[¿?]--> (createGame habilitada)
+        (BetPlaced) ---[¿?]--> (placeBet habilitada)
+        (2 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9073011875152588
+  removeFromPot no puede ser invocada
+  createGame no puede ser invocada
+  placeBet no puede ser invocada
+ Explorando mediante ---addToPot-->
+ Explorando mediante ---decideBet-->
+ Consultando transiciones
+      Echidna: (6 consultas)
+        (BetPlaced) ---addToPot--> (BetPlaced)
+        (BetPlaced) ---decideBet--> (Idle)
+        (BetPlaced) ---addToPot[¿?]--> (Idle)
+        (BetPlaced) ---addToPot[¿?]--> (GameAvailable)
+        (BetPlaced) ---decideBet[¿?]--> (GameAvailable)
+        (BetPlaced) ---decideBet[¿?]--> (BetPlaced)
+        (2 confirmadas, 4 sin decidir)
+      CHC SMT aislado: (4 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.044822931289673
+
+
+Tiempo (segundos): 16.79114317893982
+Digrafo guardado en resultados/Casino_states_chc_echidna/abstraccion.dot[.pdf]

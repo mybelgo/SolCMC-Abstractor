@@ -1,0 +1,393 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/RockPaperScissors.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/RockPaperScissors_states_chc_echidna
+Ruta estados predefinidos: estados-predefinidos/smartpulse/RockPaperScissors.json
+
+ Estado: Sin apuestas
+   Condición: p1Choice == -1 && p2Choice == -1
+
+ Estado: Solo apuesta 2
+   Condición: p1Choice != -1 && p2Choice == -1
+
+ Estado: Solo apuesta 1
+   Condición: p1Choice == -1 && p2Choice != -1
+
+ Estado: Apuestan ambos y gana 1
+   Condición: p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1
+
+ Estado: Apuestan ambos y gana 2
+   Condición: p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2
+
+ Estado: Apuestan ambos y gana Owner
+   Condición: p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0
+
+Precondiciones externas: precondiciones/smartpulse/RockPaperScissors.json
+  choicePlayer1: p1Choice == -1
+  choicePlayer2: p2Choice == -1
+  determineWinner: p1Choice != -1 && p2Choice != -1
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: choicePlayer1(int choice)
+ Precondición: ((p1Choice == -1))
+
+ Función: choicePlayer2(int choice)
+ Precondición: ((p2Choice == -1))
+
+ Función: determineWinner()
+ Precondición: ((p1Choice != -1 && p2Choice != -1))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 181.93715500831604
+ No se logró decidir
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6876590251922607
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (7 consultas)
+        (init) ---_constructor_--> (Sin apuestas)
+        (init) ---_constructor_[¿?]--> (Solo apuesta 2)
+        (init) ---_constructor_[¿?]--> (Solo apuesta 1)
+        (init) ---_constructor_[¿?]--> (Apuestan ambos y gana 1)
+        (init) ---_constructor_[¿?]--> (Apuestan ambos y gana 2)
+        (init) ---_constructor_[¿?]--> (Apuestan ambos y gana Owner)
+        (init) ---_constructor_[¿?]--> (complemento)
+        (1 confirmadas, 6 sin decidir)
+      CHC SMT aislado: (6 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.808391809463501
+
+Explorando desde (Sin apuestas)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Sin apuestas) -----> (choicePlayer1 habilitada)
+        (Sin apuestas) -----> (choicePlayer2 habilitada)
+        (Sin apuestas) ---[¿?]--> (determineWinner habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4440321922302246
+  determineWinner no puede ser invocada
+ Explorando mediante ---choicePlayer1-->
+ Explorando mediante ---choicePlayer2-->
+ Consultando transiciones
+      Echidna: (14 consultas)
+        (Sin apuestas) ---choicePlayer1--> (Solo apuesta 2)
+        (Sin apuestas) ---choicePlayer2--> (Solo apuesta 1)
+        (Sin apuestas) ---choicePlayer1[¿?]--> (Sin apuestas)
+        (Sin apuestas) ---choicePlayer1[¿?]--> (Solo apuesta 1)
+        (Sin apuestas) ---choicePlayer1[¿?]--> (Apuestan ambos y gana 1)
+        (Sin apuestas) ---choicePlayer1[¿?]--> (Apuestan ambos y gana 2)
+        (Sin apuestas) ---choicePlayer1[¿?]--> (Apuestan ambos y gana Owner)
+        (Sin apuestas) ---choicePlayer1[¿?]--> (complemento)
+        (Sin apuestas) ---choicePlayer2[¿?]--> (Sin apuestas)
+        (Sin apuestas) ---choicePlayer2[¿?]--> (Solo apuesta 2)
+        (Sin apuestas) ---choicePlayer2[¿?]--> (Apuestan ambos y gana 1)
+        (Sin apuestas) ---choicePlayer2[¿?]--> (Apuestan ambos y gana 2)
+        (Sin apuestas) ---choicePlayer2[¿?]--> (Apuestan ambos y gana Owner)
+        (Sin apuestas) ---choicePlayer2[¿?]--> (complemento)
+        (2 confirmadas, 12 sin decidir)
+      CHC SMT aislado: (12 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 12 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.9559459686279297
+
+Explorando desde (Solo apuesta 2)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Solo apuesta 2) -----> (choicePlayer2 habilitada)
+        (Solo apuesta 2) ---[¿?]--> (choicePlayer1 habilitada)
+        (Solo apuesta 2) ---[¿?]--> (determineWinner habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7140450477600098
+  choicePlayer1 no puede ser invocada
+  determineWinner no puede ser invocada
+ Explorando mediante ---choicePlayer2-->
+ Consultando transiciones
+      Echidna: (7 consultas)
+        (Solo apuesta 2) ---choicePlayer2[¿?]--> (Sin apuestas)
+        (Solo apuesta 2) ---choicePlayer2[¿?]--> (Solo apuesta 2)
+        (Solo apuesta 2) ---choicePlayer2[¿?]--> (Solo apuesta 1)
+        (Solo apuesta 2) ---choicePlayer2[¿?]--> (Apuestan ambos y gana 1)
+        (Solo apuesta 2) ---choicePlayer2[¿?]--> (Apuestan ambos y gana 2)
+        (Solo apuesta 2) ---choicePlayer2[¿?]--> (Apuestan ambos y gana Owner)
+        (Solo apuesta 2) ---choicePlayer2[¿?]--> (complemento)
+        (0 confirmadas, 7 sin decidir)
+      CHC SMT aislado: (7 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana 1)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana 2)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana Owner)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 34.549206018447876
+
+Explorando desde (Solo apuesta 1)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Solo apuesta 1) -----> (choicePlayer1 habilitada)
+        (Solo apuesta 1) ---[¿?]--> (choicePlayer2 habilitada)
+        (Solo apuesta 1) ---[¿?]--> (determineWinner habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7387020587921143
+  choicePlayer2 no puede ser invocada
+  determineWinner no puede ser invocada
+ Explorando mediante ---choicePlayer1-->
+ Consultando transiciones
+      Echidna: (7 consultas)
+        (Solo apuesta 1) ---choicePlayer1--> (Apuestan ambos y gana 2)
+        (Solo apuesta 1) ---choicePlayer1--> (Apuestan ambos y gana Owner)
+        (Solo apuesta 1) ---choicePlayer1[¿?]--> (Sin apuestas)
+        (Solo apuesta 1) ---choicePlayer1[¿?]--> (Solo apuesta 2)
+        (Solo apuesta 1) ---choicePlayer1[¿?]--> (Solo apuesta 1)
+        (Solo apuesta 1) ---choicePlayer1[¿?]--> (Apuestan ambos y gana 1)
+        (Solo apuesta 1) ---choicePlayer1[¿?]--> (complemento)
+        (2 confirmadas, 5 sin decidir)
+      CHC SMT aislado: (5 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Solo apuesta 1) ---choicePlayer1--> (Apuestan ambos y gana 1)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.014684200286865
+
+Explorando desde (Apuestan ambos y gana 1)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Apuestan ambos y gana 1) ---[¿?]--> (choicePlayer1 habilitada)
+        (Apuestan ambos y gana 1) ---[¿?]--> (choicePlayer2 habilitada)
+        (Apuestan ambos y gana 1) ---[¿?]--> (determineWinner habilitada)
+        (0 confirmadas, 3 sin decidir)
+      CHC SMT aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Apuestan ambos y gana 1) -----> (determineWinner habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.362471342086792
+  choicePlayer1 no puede ser invocada
+  choicePlayer2 no puede ser invocada
+ Explorando mediante ---determineWinner-->
+ Consultando transiciones
+      Echidna: (7 consultas)
+        (Apuestan ambos y gana 1) ---determineWinner[¿?]--> (Sin apuestas)
+        (Apuestan ambos y gana 1) ---determineWinner[¿?]--> (Solo apuesta 2)
+        (Apuestan ambos y gana 1) ---determineWinner[¿?]--> (Solo apuesta 1)
+        (Apuestan ambos y gana 1) ---determineWinner[¿?]--> (Apuestan ambos y gana 1)
+        (Apuestan ambos y gana 1) ---determineWinner[¿?]--> (Apuestan ambos y gana 2)
+        (Apuestan ambos y gana 1) ---determineWinner[¿?]--> (Apuestan ambos y gana Owner)
+        (Apuestan ambos y gana 1) ---determineWinner[¿?]--> (complemento)
+        (0 confirmadas, 7 sin decidir)
+      CHC SMT aislado: (7 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Apuestan ambos y gana 1) ---determineWinner--> (Apuestan ambos y gana 1)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 175.33912301063538
+
+Explorando desde (Apuestan ambos y gana 2)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Apuestan ambos y gana 2) -----> (determineWinner habilitada)
+        (Apuestan ambos y gana 2) ---[¿?]--> (choicePlayer1 habilitada)
+        (Apuestan ambos y gana 2) ---[¿?]--> (choicePlayer2 habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7523057460784912
+  choicePlayer1 no puede ser invocada
+  choicePlayer2 no puede ser invocada
+ Explorando mediante ---determineWinner-->
+ Consultando transiciones
+      Echidna: (7 consultas)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (Sin apuestas)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (Solo apuesta 2)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (Solo apuesta 1)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (Apuestan ambos y gana 1)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (Apuestan ambos y gana 2)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (Apuestan ambos y gana Owner)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (complemento)
+        (0 confirmadas, 7 sin decidir)
+      CHC SMT aislado: (7 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Apuestan ambos y gana 2) ---determineWinner[¿?]--> (Apuestan ambos y gana 2)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 1 sin decidir)
+      Tiempo consultando: 242.6867756843567
+
+Explorando desde (Apuestan ambos y gana Owner)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Apuestan ambos y gana Owner) -----> (determineWinner habilitada)
+        (Apuestan ambos y gana Owner) ---[¿?]--> (choicePlayer1 habilitada)
+        (Apuestan ambos y gana Owner) ---[¿?]--> (choicePlayer2 habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6946539878845215
+  choicePlayer1 no puede ser invocada
+  choicePlayer2 no puede ser invocada
+ Explorando mediante ---determineWinner-->
+ Consultando transiciones
+      Echidna: (7 consultas)
+        (Apuestan ambos y gana Owner) ---determineWinner[¿?]--> (Sin apuestas)
+        (Apuestan ambos y gana Owner) ---determineWinner[¿?]--> (Solo apuesta 2)
+        (Apuestan ambos y gana Owner) ---determineWinner[¿?]--> (Solo apuesta 1)
+        (Apuestan ambos y gana Owner) ---determineWinner[¿?]--> (Apuestan ambos y gana 1)
+        (Apuestan ambos y gana Owner) ---determineWinner[¿?]--> (Apuestan ambos y gana 2)
+        (Apuestan ambos y gana Owner) ---determineWinner[¿?]--> (Apuestan ambos y gana Owner)
+        (Apuestan ambos y gana Owner) ---determineWinner[¿?]--> (complemento)
+        (0 confirmadas, 7 sin decidir)
+      CHC SMT aislado: (7 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (Apuestan ambos y gana Owner) ---determineWinner--> (Apuestan ambos y gana Owner)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.395068883895874
+
+
+Tiempo (segundos): 680.0928390026093
+Digrafo guardado en resultados/smartpulse/corregidos/RockPaperScissors_states_chc_echidna/abstraccion.dot[.pdf]

@@ -1,0 +1,133 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/RoomThermostat.sol
+Ruta archivos salidas: resultados/azure/corregidos/RoomThermostat_states_chc_echidna
+Ruta estados predefinidos: estados-predefinidos/azure/RoomThermostat.json
+
+ Estado: Created
+   Condición: State == StateType.Created
+
+ Estado: InUse
+   Condición: State == StateType.InUse
+
+Precondiciones externas: precondiciones/azure/RoomThermostat.json
+  StartThermostat: State == StateType.Created
+  SetTargetTemperature: State == StateType.InUse
+  SetMode: State == StateType.InUse
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: StartThermostat()
+ Precondición: ((State == StateType.Created))
+
+ Función: SetTargetTemperature(int targetTemperature)
+ Precondición: ((State == StateType.InUse))
+
+ Función: SetMode(ModeEnum mode)
+ Precondición: ((State == StateType.InUse))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.380511999130249
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3482928276062012
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (init) ---_constructor_--> (Created)
+        (init) ---_constructor_[¿?]--> (InUse)
+        (1 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.507568120956421
+
+Explorando desde (Created)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Created) -----> (StartThermostat habilitada)
+        (Created) -----> (StartThermostat habilitada)
+        (Created) ---[¿?]--> (SetTargetTemperature habilitada)
+        (Created) ---[¿?]--> (SetMode habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.515395164489746
+  SetTargetTemperature no puede ser invocada
+  SetMode no puede ser invocada
+ Explorando mediante ---StartThermostat-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (Created) ---StartThermostat--> (InUse)
+        (Created) ---StartThermostat[¿?]--> (Created)
+        (1 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4277479648590088
+
+Explorando desde (InUse)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (InUse) -----> (SetMode habilitada)
+        (InUse) -----> (SetTargetTemperature habilitada)
+        (InUse) ---[¿?]--> (StartThermostat habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.408350944519043
+  StartThermostat no puede ser invocada
+ Explorando mediante ---SetTargetTemperature-->
+ Explorando mediante ---SetMode-->
+ Consultando transiciones
+      Echidna: (4 consultas)
+        (InUse) ---SetTargetTemperature--> (InUse)
+        (InUse) ---SetMode--> (InUse)
+        (InUse) ---SetTargetTemperature[¿?]--> (Created)
+        (InUse) ---SetMode[¿?]--> (Created)
+        (2 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5927090644836426
+
+
+Tiempo (segundos): 10.185140371322632
+Digrafo guardado en resultados/azure/corregidos/RoomThermostat_states_chc_echidna/abstraccion.dot[.pdf]

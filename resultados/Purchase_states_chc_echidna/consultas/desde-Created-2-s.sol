@@ -1,0 +1,228 @@
+// https://docs.soliditylang.org/en/v0.8.13/solidity-by-example.html#safe-remote-purchase
+
+// SPDX-License-Identifier: GPL-3.0
+pragma solidity ^0.8.4;
+contract Purchase {
+    uint public value;
+    address payable public seller;
+    address payable public buyer;
+
+    enum State { Created, Locked, Release, Inactive }
+    // The state variable has a default value of the first member, `State.created`
+    State public state;
+
+    modifier condition(bool condition_) {
+        require(condition_);
+        _;
+    }
+
+    /// Only the buyer can call this function.
+    error OnlyBuyer();
+    /// Only the seller can call this function.
+    error OnlySeller();
+    /// The function cannot be called at the current state.
+    error InvalidState();
+    /// The provided value has to be even.
+    error ValueNotEven();
+
+    modifier onlyBuyer() {
+        if (msg.sender != buyer)
+            revert();
+        _;
+    }
+
+    modifier onlySeller() {
+        if (msg.sender != seller)
+            revert();
+        _;
+    }
+
+    modifier inState(State state_) {
+        if (state != state_)
+            revert();
+        _;
+    }
+
+    event Aborted();
+    event PurchaseConfirmed();
+    event ItemReceived();
+    event SellerRefunded();
+
+    // Ensure that `msg.value` is an even number.
+    // Division will truncate if it is an odd number.
+    // Check via multiplication that it wasn't an odd number.
+    function _constructor_() el_constructor public payable {
+        seller = payable(msg.sender);
+        value = msg.value / 2;
+        if ((2 * value) != msg.value)
+            revert();
+    }
+
+    /// Abort the purchase and reclaim the ether.
+    /// Can only be called by the seller before
+    /// the contract is locked.
+    function abort() fue_construido 
+        public
+        onlySeller
+        inState(State.Created)
+    {
+        emit Aborted();
+        state = State.Inactive;
+        // We use transfer here directly. It is
+        // reentrancy-safe, because it is the
+        // last call in this function and we
+        // already changed the state.
+        seller.transfer(address(this).balance);
+    }
+
+    /// Confirm the purchase as buyer.
+    /// Transaction has to include `2 * value` ether.
+    /// The ether will be locked until confirmReceived
+    /// is called.
+    function confirmPurchase() fue_construido 
+        public
+        inState(State.Created)
+        condition(msg.value == (2 * value))
+        payable
+    {
+        emit PurchaseConfirmed();
+        buyer = payable(msg.sender);
+        state = State.Locked;
+    }
+
+    /// Confirm that you (the buyer) received the item.
+    /// This will release the locked ether.
+    function confirmReceived() fue_construido 
+        public
+        onlyBuyer
+        inState(State.Locked)
+    {
+        emit ItemReceived();
+        // It is important to change the state first because
+        // otherwise, the contracts called using `send` below
+        // can call in again here.
+        state = State.Release;
+
+        buyer.transfer(value);
+    }
+
+    /// This function refunds the seller, i.e.
+    /// pays back the locked funds of the seller.
+    function refundSeller() fue_construido 
+        public
+        onlySeller
+        inState(State.Release)
+    {
+        emit SellerRefunded();
+        // It is important to change the state first because
+        // otherwise, the contracts called using `send` below
+        // can call in again here.
+        state = State.Inactive;
+
+        seller.transfer(3 * value);
+    }
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0() consulta public {
+		// (Created) ---abort--> (Created)
+		require(state == State.Created);
+		abort();
+		assert(!(state == State.Created));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
+		// (Created) ---abort--> (Locked)
+		require(state == State.Created);
+		abort();
+		assert(!(state == State.Locked));  // Consulta 1
+	}
+
+	function consulta_2() consulta public {
+		// (Created) ---abort--> (Release)
+		require(state == State.Created);
+		abort();
+		assert(!(state == State.Release));  // Consulta 2
+	}
+
+	function consulta_3() consulta public payable {
+		// (Created) ---confirmPurchase--> (Created)
+		require(state == State.Created);
+		confirmPurchase();
+		assert(!(state == State.Created));  // Consulta 3
+	}
+
+	function consulta_4() consulta public payable {
+		// (Created) ---confirmPurchase--> (Release)
+		require(state == State.Created);
+		confirmPurchase();
+		assert(!(state == State.Release));  // Consulta 4
+	}
+
+	function consulta_5() consulta public payable {
+		// (Created) ---confirmPurchase--> (Inactive)
+		require(state == State.Created);
+		confirmPurchase();
+		assert(!(state == State.Inactive));  // Consulta 5
+	}
+
+	function consulta_6() consulta public {
+		// (Created) ---confirmReceived--> (Created)
+		require(state == State.Created);
+		confirmReceived();
+		assert(!(state == State.Created));  // Consulta 6
+	}
+
+	function consulta_7() consulta public {
+		// (Created) ---confirmReceived--> (Locked)
+		require(state == State.Created);
+		confirmReceived();
+		assert(!(state == State.Locked));  // Consulta 7
+	}
+
+	function consulta_8() consulta public {
+		// (Created) ---confirmReceived--> (Release)
+		require(state == State.Created);
+		confirmReceived();
+		assert(!(state == State.Release));  // Consulta 8
+	}
+
+	function consulta_9() consulta public {
+		// (Created) ---confirmReceived--> (Inactive)
+		require(state == State.Created);
+		confirmReceived();
+		assert(!(state == State.Inactive));  // Consulta 9
+	}
+
+	function consulta_10() consulta public {
+		// (Created) ---refundSeller--> (Created)
+		require(state == State.Created);
+		refundSeller();
+		assert(!(state == State.Created));  // Consulta 10
+	}
+
+	function consulta_11() consulta public {
+		// (Created) ---refundSeller--> (Locked)
+		require(state == State.Created);
+		refundSeller();
+		assert(!(state == State.Locked));  // Consulta 11
+	}
+
+	function consulta_12() consulta public {
+		// (Created) ---refundSeller--> (Release)
+		require(state == State.Created);
+		refundSeller();
+		assert(!(state == State.Release));  // Consulta 12
+	}
+
+	function consulta_13() consulta public {
+		// (Created) ---refundSeller--> (Inactive)
+		require(state == State.Created);
+		refundSeller();
+		assert(!(state == State.Inactive));  // Consulta 13
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}

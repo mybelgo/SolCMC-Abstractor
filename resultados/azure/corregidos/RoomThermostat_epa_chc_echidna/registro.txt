@@ -1,0 +1,345 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/RoomThermostat.sol
+Ruta archivos salidas: resultados/azure/corregidos/RoomThermostat_epa_chc_echidna
+
+Precondiciones externas: precondiciones/azure/RoomThermostat.json
+  StartThermostat: State == StateType.Created
+  SetTargetTemperature: State == StateType.InUse
+  SetMode: State == StateType.InUse
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: StartThermostat()
+ Precondición: ((State == StateType.Created))
+
+ Función: SetTargetTemperature(int targetTemperature)
+ Precondición: ((State == StateType.InUse))
+
+ Función: SetMode(ModeEnum mode)
+ Precondición: ((State == StateType.InUse))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (init) ---_constructor_--> (StartThermostat habilitada)
+        (init) ---_constructor_[¿?]--> (SetTargetTemperature habilitada)
+        (init) ---_constructor_[¿?]--> (SetMode habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7333149909973145
+   SetTargetTemperature siempre deshabilitada
+   SetMode siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (StartThermostat deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4669179916381836
+   StartThermostat siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (StartThermostat())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2952029705047607
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (StartThermostat())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.3650000095367432
+
+Explorando desde (StartThermostat())
+ Explorando mediante ---StartThermostat-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (StartThermostat()) ---StartThermostat--> (SetMode habilitada)
+        (StartThermostat()) ---StartThermostat--> (SetTargetTemperature habilitada)
+        (StartThermostat()) ---StartThermostat[¿?]--> (StartThermostat habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4751989841461182
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (StartThermostat()) ---StartThermostat[¿?]--> (SetTargetTemperature deshabilitada)
+        (StartThermostat()) ---StartThermostat[¿?]--> (SetMode deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6079320907592773
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.5605649948120117
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (StartThermostat()) ---StartThermostat--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.3107247352600098
+
+Explorando desde (SetMode(mode)-SetTargetTemperature(targetTemperature))
+ Explorando mediante ---SetTargetTemperature-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetTargetTemperature habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature[¿?]--> (StartThermostat habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5399460792541504
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature[¿?]--> (SetTargetTemperature deshabilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature[¿?]--> (SetMode deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.651257038116455
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---SetMode-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetTargetTemperature habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode[¿?]--> (StartThermostat habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5691421031951904
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode[¿?]--> (SetTargetTemperature deshabilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode[¿?]--> (SetMode deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6287751197814941
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.6304619312286377
+
+
+Tiempo (segundos): 17.84418487548828
+Digrafo guardado en resultados/azure/corregidos/RoomThermostat_epa_chc_echidna/abstraccion.dot[.pdf]
+
+Ruta archivo contrato: contratos/azure/corregidos/RoomThermostat.sol
+Ruta archivos salidas: resultados/azure/corregidos/RoomThermostat_epa_chc_echidna
+
+Precondiciones externas: precondiciones/azure/RoomThermostat.json
+  StartThermostat: State == StateType.Created
+  SetTargetTemperature: State == StateType.InUse
+  SetMode: State == StateType.InUse
+
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: StartThermostat()
+ Precondición: ((State == StateType.Created))
+
+ Función: SetTargetTemperature(int targetTemperature)
+ Precondición: ((State == StateType.InUse))
+
+ Función: SetMode(ModeEnum mode)
+ Precondición: ((State == StateType.InUse))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (init) ---_constructor_--> (StartThermostat habilitada)
+        (init) ---_constructor_[¿?]--> (SetTargetTemperature habilitada)
+        (init) ---_constructor_[¿?]--> (SetMode habilitada)
+        (1 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6954529285430908
+   SetTargetTemperature siempre deshabilitada
+   SetMode siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (StartThermostat deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5136959552764893
+   StartThermostat siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (StartThermostat())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2949819564819336
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (StartThermostat())
+        (init) ---_constructor_--> (StartThermostat())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.3133690357208252
+
+Explorando desde (StartThermostat())
+ Explorando mediante ---StartThermostat-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (StartThermostat()) ---StartThermostat--> (SetMode habilitada)
+        (StartThermostat()) ---StartThermostat--> (SetTargetTemperature habilitada)
+        (StartThermostat()) ---StartThermostat[¿?]--> (StartThermostat habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4861690998077393
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (StartThermostat()) ---StartThermostat[¿?]--> (SetTargetTemperature deshabilitada)
+        (StartThermostat()) ---StartThermostat[¿?]--> (SetMode deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.591210126876831
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2712321281433105
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (StartThermostat()) ---StartThermostat--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2831039428710938
+
+Explorando desde (SetMode(mode)-SetTargetTemperature(targetTemperature))
+ Explorando mediante ---SetTargetTemperature-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetTargetTemperature habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature[¿?]--> (StartThermostat habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5557801723480225
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature[¿?]--> (SetTargetTemperature deshabilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature[¿?]--> (SetMode deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6310760974884033
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---SetMode-->
+  Buscando habilitaciones impedidas
+      Echidna: (3 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetTargetTemperature habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode habilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode[¿?]--> (StartThermostat habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC SMT aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.500412940979004
+   StartThermostat siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode[¿?]--> (SetTargetTemperature deshabilitada)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode[¿?]--> (SetMode deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC SMT aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.597308874130249
+   SetTargetTemperature siempre habilitada
+   SetMode siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.8834700584411621
+
+
+Tiempo (segundos): 18.627492666244507
+Digrafo guardado en resultados/azure/corregidos/RoomThermostat_epa_chc_echidna/abstraccion.dot[.pdf]

@@ -1,0 +1,15 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	"addToPot()-createGame(_hashedNumber)-removeFromPot(amount)" [label="addToPot()\ncreateGame(_hashedNumber)\nremoveFromPot(amount)"]
+	"addToPot()-decideBet(secretNumber)" [label="addToPot()\ndecideBet(secretNumber)"]
+	"addToPot()-placeBet(_guess)-removeFromPot(amount)" [label="addToPot()\nplaceBet(_guess)\nremoveFromPot(amount)"]
+	init -> "addToPot()-createGame(_hashedNumber)-removeFromPot(amount)" [label=constructor fontsize=10]
+	"addToPot()-createGame(_hashedNumber)-removeFromPot(amount)" -> "addToPot()-createGame(_hashedNumber)-removeFromPot(amount)" [label="addToPot()\nremoveFromPot(amount)" fontsize=10]
+	"addToPot()-createGame(_hashedNumber)-removeFromPot(amount)" -> "addToPot()-placeBet(_guess)-removeFromPot(amount)" [label="createGame(_hashedNumber)" fontsize=10]
+	"addToPot()-placeBet(_guess)-removeFromPot(amount)" -> "addToPot()-placeBet(_guess)-removeFromPot(amount)" [label="addToPot()\nremoveFromPot(amount)" fontsize=10]
+	"addToPot()-placeBet(_guess)-removeFromPot(amount)" -> "addToPot()-decideBet(secretNumber)" [label="placeBet(_guess)" fontsize=10]
+	"addToPot()-decideBet(secretNumber)" -> "addToPot()-decideBet(secretNumber)" [label="addToPot()" fontsize=10]
+	"addToPot()-decideBet(secretNumber)" -> "addToPot()-createGame(_hashedNumber)-removeFromPot(amount)" [label="decideBet(secretNumber)" fontsize=10]
+}
