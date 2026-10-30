@@ -55,11 +55,13 @@ _SUFIJOS = {
     "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
     "_epa_chc_explorativo": ("epa", "chc_explorativo"),
     "_epa_chc_echidna": ("epa", "chc_echidna"),
+    "_epa_chc_300": ("epa", "chc_300"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
     "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
-    "_states_chc": ("states", "chc"),
     "_states_chc_echidna": ("states", "chc_echidna"),
+    "_states_chc_300": ("states", "chc_300"),
+    "_states_chc": ("states", "chc"),
 }
 
 
@@ -293,20 +295,20 @@ def main():
             if h:
                 hermanas[contrato] = (stem, h)
 
-    # Comparación literal (con [¿?]) entre CHC aislando y sin aislar, sin PASCo.
+    # Comparación literal (con [¿?]) entre CHC 300 aislando y sin aislar (ambos con 300 s), sin PASCo.
     rutas_chc = {}  # (categoria, modo, contrato) -> {motor: ruta_dot}
     for categoria, contrato, modo, motor, dot in dots:
-        if motor in ("chc", "chc_sin_aislar"):
+        if motor in ("chc_300", "chc_sin_aislar"):
             rutas_chc.setdefault((categoria, modo, contrato), {})[motor] = dot
     aislar_vs_sin_aislar = {}
     for (categoria, modo, contrato), rutas in sorted(rutas_chc.items()):
-        if "chc" in rutas and "chc_sin_aislar" in rutas:
+        if "chc_300" in rutas and "chc_sin_aislar" in rutas:
             nombre = f"{contrato}__{modo}_chc_aislando_vs_sin_aislar"
             r = comparar_literal(
-                rutas["chc"], rutas["chc_sin_aislar"], os.path.join(SALIDA, nombre + ".txt"),
+                rutas["chc_300"], rutas["chc_sin_aislar"], os.path.join(SALIDA, nombre + ".txt"),
                 "aislando", "sin aislar")
             r["normalizado"] = correr_comparador(
-                rutas["chc"], rutas["chc_sin_aislar"], modo,
+                rutas["chc_300"], rutas["chc_sin_aislar"], modo,
                 os.path.join(SALIDA, nombre + "_normalizado.txt"))
             aislar_vs_sin_aislar[(categoria, modo, contrato)] = r
 
@@ -321,8 +323,9 @@ def main():
     total_comparaciones = 0
     orden_categoria = {"Azure": 0, "SmartPulse": 1, "Otros": 2}
     orden_modo = {"epa": 0, "states": 1}
-    variantes = [("bmc", "BMC"), ("chc", "CHC (aislando)"), ("chc_sin_aislar", "CHC (sin aislar)"),
-                 ("chc_explorativo", "CHC (explorativo)"), ("chc_echidna", "CHC + Echidna")]
+    variantes = [("bmc", "BMC"), ("chc", "CHC 180"), ("chc_300", "CHC 300"),
+                 ("chc_sin_aislar", "CHC 300 (sin aislar)"), ("chc_explorativo", "CHC 300 (explorativo)"),
+                 ("chc_echidna", "Echidna + CHC 180")]
     encabezado = "| Benchmark | Modo | Contrato | Tipo | Contraparte |"
     for _, titulo in variantes:
         encabezado += f" {titulo} | Tiempo (s) |"
@@ -381,8 +384,8 @@ def main():
     L.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), sin distinguir mayúsculas.")
     L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
     L.append("- 'sin contraparte': no hay archivo en PASCo; la fila solo informa los tiempos.")
-    L.append("- 'CHC (aislando)' = carpeta `..._chc` (`--aislar-consultas`); 'CHC (sin aislar)' = "
-              "carpeta `..._chc_sin_aislar`.")
+    L.append("- 'CHC 180' = carpeta `..._chc` (`--aislar-consultas --motores s 180`, el default); 'CHC 300' = "
+              "carpeta `..._chc_300` (`--motores s 300`); 'CHC 300 (sin aislar)' = carpeta `..._chc_sin_aislar`.")
     L.append("- 'CHC aislando vs sin aislar': 'Literal' compara los dos .dot transición por transición "
               "sin normalizar y conservando la marca `[¿?]` (sin decidir); 'Normalizado' usa el mismo "
               "criterio que contra PASCo (ignora `[¿?]`). Detalle en "

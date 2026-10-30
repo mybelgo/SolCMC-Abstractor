@@ -4,7 +4,7 @@ export LD_LIBRARY_PATH=./lib
 contrato=$1
 precondiciones=$2
 
-args="--generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica --aislar-consultas --motores s 300"
+args="--generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica --aislar-consultas --motores s 180"
 if [ -n "$precondiciones" ]; then
 	args="$args --precondiciones precondiciones/$precondiciones.json"
 fi

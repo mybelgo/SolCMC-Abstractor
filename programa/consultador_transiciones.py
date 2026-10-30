@@ -9,12 +9,11 @@ def _truncar_nombre(nombre):
     hash_suffix = hashlib.md5(nombre.encode()).hexdigest()[:8]
     return nombre[:_MAX_NOMBRE_CONSULTA - 9] + '-' + hash_suffix
 
-def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores=[('s', 180)], aislar_consultas=False):
+def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_archivo_consulta, motores, aislar_consultas=False):
     if len(transiciones_propuestas) == 0: return {}
     ruta_archivos_salidas = sys.argv[2]
     nombre_archivo_consulta = _truncar_nombre(nombre_archivo_consulta)
     ruta_archivo_consulta = f"{ruta_archivos_salidas}/consultas/{nombre_archivo_consulta}.sol"
-    #motores = [('s', 5), ('e', 60), ('s', 60)]
     respuestas = { t:None for t in transiciones_propuestas }
     transiciones_inciertas = transiciones_propuestas
     tiempo_inicial = time.time()
