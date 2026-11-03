@@ -1,4 +1,4 @@
-# Absractor EPA SolCMC Echidna
+# SolCMC-Abstractor
 
 ## Antes de ejecutar
 
@@ -24,8 +24,6 @@ sudo ln --symbolic -T /usr/lib/x86_64-linux-gnu/libz3.so.4 /usr/lib/x86_64-linux
 ```
 Notar que en caso de tener una versión de z3 >=4.8.16, se debe cambiar "solc-select" en "./preparar-ambiente.sh" de "0.8.13" a "0.8.14" (o "latest").
 
-(En Ubuntu, parece haber un problema con las demostraciones de z3. (Pendiente a revisar))
-
 ### Preparar ambiente de trabajo
 Con conexión a Internet, ejecutar:
 ```
@@ -33,31 +31,16 @@ Con conexión a Internet, ejecutar:
 ```
 (Genera un ambiente virtual para: descargar Echidna, sus dependencias de Python, y configurar el compilador)
 
-### Dependencias adicionales en macOS
-
-#### Solidity Compiler (solc)
-En macOS, si tienes problemas con solc-select (errores SSL como "certificate verify failed"), instala solc directamente con Homebrew y reemplaza el wrapper en el ambiente virtual:
-
+### macOS
+En macOS usar en cambio:
 ```bash
-# Instalar solc del sistema
-brew install solidity
-
-# Después de crear el ambiente virtual, reemplazar el wrapper problemático
-source ambiente/bin/activate
-mv ambiente/bin/solc ambiente/bin/solc-select-original
-
-# Crear un wrapper que use el solc del sistema
-cat > ambiente/bin/solc << 'EOF'
-#!/bin/bash
-# Wrapper to use system solc instead of solc-select
-exec /opt/homebrew/bin/solc "$@"
-EOF
-
-chmod +x ambiente/bin/solc
+./preparar-ambiente-mac.sh
 ```
+Crea el ambiente virtual, instala Echidna con Homebrew (y lo enlaza en `ambiente/bin`), instala las
+dependencias de Python y descarga el binario de `solc` 0.8.13, enlazado como `ambiente/bin/solc`.
+Los experimentos se corrieron con esa versión.
 
-#### GraphViz
-Para generar los diagramas de estados, instala GraphViz:
+Para generar los diagramas hace falta GraphViz:
 ```bash
 brew install graphviz
 ```
@@ -72,20 +55,9 @@ brew install graphviz
 (ver abajo). Cada contrato deja inicio, fin y duración en `resultados/experimentos.log`, y si uno
 falla se sigue con el siguiente.
 
-
 ## Para ejecutar objetivos individuales
-Entrar al ambiente virtual:
-```
-source ambiente/bin/activate
-```
-y ejecutar el abstractor:
 
-# NUEVO FORMATO
-(Pendiente de completar)
-
-## Uso
-
-Correr uno o más modos sobre un contrato:
+Correr uno o más modos sobre un contrato (los scripts activan el ambiente virtual solos):
 ```
 ./correr.sh -m epa_chc states_chc azure/corregidos/HelloBlockchain
 ./correr.sh -m epa_bmc epa_chc epa_chc_echidna Stack Stack
@@ -101,11 +73,26 @@ Modos: `epa_bmc`, `states_bmc`, `epa_chc`, `states_chc`, `epa_chc_300`, `states_
 `epa_chc_secuencial`, `states_chc_secuencial`, `epa_chc_sin_aislar`, `states_chc_sin_aislar`,
 `epa_chc_echidna`, `states_chc_echidna`, `epa_chc_explorativo`. Cada uno escribe en
 `resultados/<contrato>_<modo>`. Los scripts por modo viven en `scripts/` y se parametrizan con
-las variables `AISLAR`, `TIMEOUT`, `PARALELO` y `SUFIJO` (ver `scripts/correr-comun.sh`).
+las variables `AISLAR`, `INVARIANTE`, `TIMEOUT`, `PARALELO` y `SUFIJO` (ver `scripts/correr-comun.sh`).
+Por ejemplo:
+```
+INVARIANTE=0 SUFIJO=_sin_invariante ./correr.sh -m epa_bmc Stack
+```
 
-O corer directamente con flags
+O correr directamente con flags, dentro del ambiente virtual (`source ambiente/bin/activate`):
 ```
-python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockchain.sol resultados/ejemplo --generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica
+python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockchain.sol resultados/ejemplo --generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica --aislar-consultas --paralelo 6 --motores s 180
 ```
+La lista completa de flags (motores, invariantes, precondiciones externas, etc.) está en
+[DOCUMENTACION.md](DOCUMENTACION.md).
+
+## Comparar con PASCo
+```
+python3 comparar_todos.py
+```
+Compara cada resultado de `resultados/` contra la abstracción de PASCo correspondiente (busca sus
+resultados en `~/projects/PASCo/results-by-contract`, constante `PASCO` del script) y escribe
+un `.txt` por comparación en `comparaciones/`, junto con el resumen `comparaciones/RESUMEN.md`
+(veredicto y tiempo por contrato y variante).
 
 
