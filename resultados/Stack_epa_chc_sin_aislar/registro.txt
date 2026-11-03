@@ -1,0 +1,148 @@
+
+Ruta archivo contrato: contratos/Stack.sol
+Ruta archivos salidas: resultados/Stack_epa_chc_sin_aislar
+
+Precondiciones externas: precondiciones/Stack.json
+  push: size < limit
+  pop: State != StateType.Empty
+  invariante: limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)
+
+Motores: CHC (solc) 180s
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): no
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: push()
+ Precondición: ((size < limit)) && (size < limit)
+
+ Función: pop()
+ Precondición: ((State != StateType.Empty))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (2 consultas)
+        (init) ---_constructor_--> (push habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.27472615242004395
+   pop siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10844969749450684
+   push siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc): (1 consultas)
+        (⊤) -----> (push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3813760280609131
+ Consultando transiciones
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2410571575164795
+
+Explorando desde (push())
+ Explorando mediante ---push-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (2 consultas)
+        (push()) ---push--> (push habilitada)
+        (push()) ---push--> (pop habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9263339042663574
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4424421787261963
+   push siempre habilitada
+   pop siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc): (1 consultas)
+        (⊤) -----> (pop()-push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6193289756774902
+ Consultando transiciones
+      CHC (solc): (1 consultas)
+        (push()) ---push--> (pop()-push())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7156140804290771
+
+Explorando desde (pop()-push())
+ Explorando mediante ---push-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (2 consultas)
+        (pop()-push()) ---push--> (push habilitada)
+        (pop()-push()) ---push--> (pop habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.620387077331543
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (pop()-push()) ---push--> (push deshabilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.661431074142456
+   pop siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc): (1 consultas)
+        (⊤) -----> (pop())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.877439022064209
+ Explorando mediante ---pop-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (2 consultas)
+        (pop()-push()) ---pop--> (push habilitada)
+        (pop()-push()) ---pop--> (pop habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3327269554138184
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (pop()-push()) ---pop[¿?]--> (push deshabilitada)
+        (pop()-push()) ---pop--> (pop deshabilitada)
+        (1 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 182.01825380325317
+Buscando estados inalcanzables
+      CHC (solc): (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2234182357788086
+ Consultando transiciones
+      CHC (solc): (6 consultas)
+        (pop()-push()) ---push--> (pop()-push())
+        (pop()-push()) ---push--> (pop())
+        (pop()-push()) ---pop--> (pop()-push())
+        (pop()-push()) ---pop[¿?]--> (pop())
+        (pop()-push()) ---pop--> (push())
+        (4 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 189.0983510017395
+
+Explorando desde (pop())
+ Explorando mediante ---pop-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (2 consultas)
+        (pop()) ---pop--> (push habilitada)
+        (pop()) ---pop--> (pop habilitada)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5386297702789307
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (pop()) ---pop[¿?]--> (push deshabilitada)
+        (0 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 181.38651204109192
+   pop siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC (solc): (2 consultas)
+        (pop()) ---pop--> (pop()-push())
+        (pop()) ---pop[¿?]--> (pop())
+        (1 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 181.79863023757935
+
+
+Tiempo (segundos): 746.2768259048462
+Digrafo guardado en resultados/Stack_epa_chc_sin_aislar/abstraccion.dot[.pdf]

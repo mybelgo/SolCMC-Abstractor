@@ -256,11 +256,5 @@ contract RefundEscrow {
 		assert(!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)));  // Consulta 3
 	}
 
-	function consulta_4(address payable payee) consulta public {
-		// (Refunding) -----> (withdraw habilitada)
-		require(_state == State.Refunding);
-		assert(!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)));  // Consulta 4
-	}
-
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

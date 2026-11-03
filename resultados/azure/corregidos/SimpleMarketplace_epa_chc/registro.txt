@@ -1,0 +1,170 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/SimpleMarketplace.sol
+Ruta archivos salidas: resultados/azure/corregidos/SimpleMarketplace_epa_chc
+
+Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
+  MakeOffer: State == StateType.ItemAvailable
+  Reject: State == StateType.OfferPlaced
+  AcceptOffer: State == StateType.OfferPlaced
+
+Motores: CHC (solc) 180s
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: MakeOffer(int offerPrice)
+ Precondición: ((State == StateType.ItemAvailable))
+
+ Función: Reject()
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: AcceptOffer()
+ Precondición: ((State == StateType.OfferPlaced))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.28513002395629883
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12312197685241699
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (MakeOffer(offerPrice))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.24029898643493652
+ Consultando transiciones
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (MakeOffer(offerPrice))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.30509305000305176
+
+Explorando desde (MakeOffer(offerPrice))
+ Explorando mediante ---MakeOffer-->
+  Buscando habilitaciones impedidas
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (AcceptOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5666429996490479
+   MakeOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11803197860717773
+   Reject siempre habilitada
+   AcceptOffer siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (AcceptOffer()-Reject())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5853688716888428
+ Consultando transiciones
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (MakeOffer(offerPrice)) ---MakeOffer--> (AcceptOffer()-Reject())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4209139347076416
+
+Explorando desde (AcceptOffer()-Reject())
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (AcceptOffer()-Reject()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5104029178619385
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11251306533813477
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---AcceptOffer-->
+  Buscando habilitaciones impedidas
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.11889266967773438
+   MakeOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5671660900115967
+ Consultando transiciones
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (AcceptOffer()-Reject()) ---Reject--> (MakeOffer(offerPrice))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (AcceptOffer()-Reject()) ---AcceptOffer--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.713104248046875
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 4.675585985183716
+Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_epa_chc/abstraccion.dot[.pdf]

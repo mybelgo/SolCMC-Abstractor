@@ -155,73 +155,24 @@ contract Purchase {
 	}
 
 	function consulta_4() consulta public payable {
-		// (Created) ---confirmPurchase--> (Release)
+		// (Created) ---confirmPurchase--> (Locked)
 		require(state == State.Created);
 		confirmPurchase();
-		assert(!(state == State.Release));  // Consulta 4
+		assert(!(state == State.Locked));  // Consulta 4
 	}
 
 	function consulta_5() consulta public payable {
+		// (Created) ---confirmPurchase--> (Release)
+		require(state == State.Created);
+		confirmPurchase();
+		assert(!(state == State.Release));  // Consulta 5
+	}
+
+	function consulta_6() consulta public payable {
 		// (Created) ---confirmPurchase--> (Inactive)
 		require(state == State.Created);
 		confirmPurchase();
-		assert(!(state == State.Inactive));  // Consulta 5
-	}
-
-	function consulta_6() consulta public {
-		// (Created) ---confirmReceived--> (Created)
-		require(state == State.Created);
-		confirmReceived();
-		assert(!(state == State.Created));  // Consulta 6
-	}
-
-	function consulta_7() consulta public {
-		// (Created) ---confirmReceived--> (Locked)
-		require(state == State.Created);
-		confirmReceived();
-		assert(!(state == State.Locked));  // Consulta 7
-	}
-
-	function consulta_8() consulta public {
-		// (Created) ---confirmReceived--> (Release)
-		require(state == State.Created);
-		confirmReceived();
-		assert(!(state == State.Release));  // Consulta 8
-	}
-
-	function consulta_9() consulta public {
-		// (Created) ---confirmReceived--> (Inactive)
-		require(state == State.Created);
-		confirmReceived();
-		assert(!(state == State.Inactive));  // Consulta 9
-	}
-
-	function consulta_10() consulta public {
-		// (Created) ---refundSeller--> (Created)
-		require(state == State.Created);
-		refundSeller();
-		assert(!(state == State.Created));  // Consulta 10
-	}
-
-	function consulta_11() consulta public {
-		// (Created) ---refundSeller--> (Locked)
-		require(state == State.Created);
-		refundSeller();
-		assert(!(state == State.Locked));  // Consulta 11
-	}
-
-	function consulta_12() consulta public {
-		// (Created) ---refundSeller--> (Release)
-		require(state == State.Created);
-		refundSeller();
-		assert(!(state == State.Release));  // Consulta 12
-	}
-
-	function consulta_13() consulta public {
-		// (Created) ---refundSeller--> (Inactive)
-		require(state == State.Created);
-		refundSeller();
-		assert(!(state == State.Inactive));  // Consulta 13
+		assert(!(state == State.Inactive));  // Consulta 6
 	}
 
 	bool consultado = false;

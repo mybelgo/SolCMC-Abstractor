@@ -124,43 +124,43 @@ contract Lottery {
 	function consulta_0(bytes32 h) consulta public {
 		// (Join0) -----> (join1 habilitada)
 		require(status == Status.Join0);
-		assert(!((status==Status.Join1)));  // Consulta 0
+		assert(!(((status == Status.Join1)) && (status==Status.Join1)));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (Join0) -----> (redeem0_nojoin1 habilitada)
 		require(status == Status.Join0);
-		assert(!((status==Status.Join1 && block_number > end_join)));  // Consulta 1
+		assert(!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)));  // Consulta 1
 	}
 
 	function consulta_2(string memory s) consulta public {
 		// (Join0) -----> (reveal0 habilitada)
 		require(status == Status.Join0);
-		assert(!((status==Status.Reveal0)));  // Consulta 2
+		assert(!(((status == Status.Reveal0)) && (status==Status.Reveal0)));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
 		// (Join0) -----> (redeem1_noreveal0 habilitada)
 		require(status == Status.Join0);
-		assert(!((status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 3
+		assert(!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 3
 	}
 
 	function consulta_4(string memory s) consulta public {
 		// (Join0) -----> (reveal1 habilitada)
 		require(status == Status.Join0);
-		assert(!((status==Status.Reveal1)));  // Consulta 4
+		assert(!(((status == Status.Reveal1)) && (status==Status.Reveal1)));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
 		// (Join0) -----> (redeem0_noreveal1 habilitada)
 		require(status == Status.Join0);
-		assert(!((status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 5
+		assert(!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 5
 	}
 
 	function consulta_6() consulta public {
 		// (Join0) -----> (win habilitada)
 		require(status == Status.Join0);
-		assert(!((status==Status.Win)));  // Consulta 6
+		assert(!(((status == Status.Win)) && (status==Status.Win)));  // Consulta 6
 	}
 
 	bool consultado = false;

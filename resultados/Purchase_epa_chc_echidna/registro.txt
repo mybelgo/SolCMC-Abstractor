@@ -8,12 +8,15 @@ Precondiciones externas: precondiciones/Purchase.json
   confirmReceived: state == State.Locked
   refundSeller: state == State.Release
 
+Motores: Echidna 30s CHC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -35,18 +38,18 @@ Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
       Echidna: (4 consultas)
-        (init) ---_constructor_--> (confirmPurchase habilitada)
         (init) ---_constructor_--> (abort habilitada)
+        (init) ---_constructor_--> (confirmPurchase habilitada)
         (init) ---_constructor_[¿?]--> (confirmReceived habilitada)
         (init) ---_constructor_[¿?]--> (refundSeller habilitada)
         (2 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5268371105194092
+      Tiempo consultando: 1.4155361652374268
    confirmReceived siempre deshabilitada
    refundSeller siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -54,25 +57,27 @@ Explorando desde (init)
         (init) ---_constructor_[¿?]--> (abort deshabilitada)
         (init) ---_constructor_[¿?]--> (confirmPurchase deshabilitada)
         (0 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4622609615325928
+      Tiempo consultando: 1.3622732162475586
    abort siempre habilitada
    confirmPurchase siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (abort()-confirmPurchase())
+        (⊤) -----> (abort()-confirmPurchase())
+        (⊤) -----> (abort()-confirmPurchase())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1793758869171143
+      Tiempo consultando: 1.1656992435455322
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (abort()-confirmPurchase())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1741418838500977
+      Tiempo consultando: 1.1738991737365723
 
 Explorando desde (abort()-confirmPurchase())
  Explorando mediante ---abort-->
@@ -83,7 +88,7 @@ Explorando desde (abort()-confirmPurchase())
         (abort()-confirmPurchase()) ---abort[¿?]--> (confirmReceived habilitada)
         (abort()-confirmPurchase()) ---abort[¿?]--> (refundSeller habilitada)
         (0 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -93,7 +98,7 @@ Explorando desde (abort()-confirmPurchase())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.885972023010254
+      Tiempo consultando: 1.5410358905792236
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -103,7 +108,7 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1747090816497803
+      Tiempo consultando: 1.1241660118103027
  Explorando mediante ---confirmPurchase-->
   Buscando habilitaciones impedidas
       Echidna: (4 consultas)
@@ -112,7 +117,7 @@ Buscando estados inalcanzables
         (abort()-confirmPurchase()) ---confirmPurchase[¿?]--> (confirmPurchase habilitada)
         (abort()-confirmPurchase()) ---confirmPurchase[¿?]--> (refundSeller habilitada)
         (1 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -120,7 +125,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.841088056564331
+      Tiempo consultando: 1.6483728885650635
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    refundSeller siempre deshabilitada
@@ -128,28 +133,28 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (abort()-confirmPurchase()) ---confirmPurchase[¿?]--> (confirmReceived deshabilitada)
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3707797527313232
+      Tiempo consultando: 1.3664648532867432
    confirmReceived siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (confirmReceived())
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) -----> (confirmReceived())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0451931953430176
+      Tiempo consultando: 2.0731770992279053
  Consultando transiciones
       Echidna: (2 consultas)
         (abort()-confirmPurchase()) ---abort--> ()
         (abort()-confirmPurchase()) ---confirmPurchase--> (confirmReceived())
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.7453088760375977
+      Tiempo consultando: 0.6772968769073486
 
 Explorando desde ()
  Consultando transiciones
@@ -163,7 +168,7 @@ Explorando desde (confirmReceived())
         (confirmReceived()) ---confirmReceived[¿?]--> (confirmPurchase habilitada)
         (confirmReceived()) ---confirmReceived[¿?]--> (confirmReceived habilitada)
         (1 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -171,7 +176,7 @@ Explorando desde (confirmReceived())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7570221424102783
+      Tiempo consultando: 1.4923710823059082
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -179,27 +184,27 @@ Explorando desde (confirmReceived())
       Echidna: (1 consultas)
         (confirmReceived()) ---confirmReceived[¿?]--> (refundSeller deshabilitada)
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3321480751037598
+      Tiempo consultando: 1.3417248725891113
    refundSeller siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (refundSeller())
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) -----> (refundSeller())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4223830699920654
+      Tiempo consultando: 2.4764420986175537
  Consultando transiciones
       Echidna: (1 consultas)
         (confirmReceived()) ---confirmReceived--> (refundSeller())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.157102108001709
+      Tiempo consultando: 1.1693401336669922
 
 Explorando desde (refundSeller())
  Explorando mediante ---refundSeller-->
@@ -210,7 +215,7 @@ Explorando desde (refundSeller())
         (refundSeller()) ---refundSeller[¿?]--> (confirmReceived habilitada)
         (refundSeller()) ---refundSeller[¿?]--> (refundSeller habilitada)
         (0 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -220,7 +225,7 @@ Explorando desde (refundSeller())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9569847583770752
+      Tiempo consultando: 1.5774459838867188
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -231,8 +236,8 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (refundSeller()) ---refundSeller--> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.7819280624389648
+      Tiempo consultando: 0.963853120803833
 
 
-Tiempo (segundos): 23.826961755752563
+Tiempo (segundos): 22.580492973327637
 Digrafo guardado en resultados/Purchase_epa_chc_echidna/abstraccion.dot[.pdf]

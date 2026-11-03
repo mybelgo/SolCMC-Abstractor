@@ -1,0 +1,126 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/HelloBlockchain.sol
+Ruta archivos salidas: resultados/azure/corregidos/HelloBlockchain_epa_chc_secuencial
+
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
+Motores: CHC (solc) 180s
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 1
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: SendRequest(uint requestMessageCode)
+ Precondición: ((State == StateType.Respond))
+
+ Función: SendResponse(uint responseMessageCode)
+ Precondición: ((State == StateType.Request))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (SendRequest habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3652639389038086
+   SendResponse siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09002518653869629
+   SendRequest siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3622159957885742
+ Consultando transiciones
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (init) ---_constructor_--> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2772700786590576
+
+Explorando desde (SendRequest(requestMessageCode))
+ Explorando mediante ---SendRequest-->
+  Buscando habilitaciones impedidas
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest--> (SendResponse habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.42820000648498535
+   SendRequest siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09804797172546387
+   SendResponse siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) -----> (SendResponse(responseMessageCode))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.20380115509033203
+ Consultando transiciones
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest--> (SendResponse(responseMessageCode))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5357120037078857
+
+Explorando desde (SendResponse(responseMessageCode))
+ Explorando mediante ---SendResponse-->
+  Buscando habilitaciones impedidas
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse--> (SendRequest habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5163660049438477
+   SendResponse siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09205913543701172
+   SendRequest siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse--> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4330911636352539
+
+
+Tiempo (segundos): 3.4088828563690186
+Digrafo guardado en resultados/azure/corregidos/HelloBlockchain_epa_chc_secuencial/abstraccion.dot[.pdf]

@@ -223,12 +223,5 @@ contract AssetTransfer {
 		assert(!(((State == StateType.PendingInspection || State == StateType.Inspected))));  // Consulta 5
 	}
 
-	function consulta_6(address inspector, address appraiser, uint256 offerPrice, uint256 price) consulta public {
-		// (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (MarkInspected habilitada)
-		require((((State == StateType.PendingInspection || State == StateType.Inspected))) && (((State == StateType.PendingInspection || State == StateType.Appraised))) && (((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted))) && (((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.Active)))) && (!(((State == StateType.Active)))) && (!(((State == StateType.OfferPlaced)))));
-		MarkAppraised();
-		assert(!(((State == StateType.PendingInspection || State == StateType.Appraised))));  // Consulta 6
-	}
-
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

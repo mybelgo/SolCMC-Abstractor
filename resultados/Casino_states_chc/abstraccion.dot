@@ -1,0 +1,15 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	BetPlaced [label=BetPlaced]
+	GameAvailable [label=GameAvailable]
+	Idle [label=Idle]
+	init -> Idle [label=constructor fontsize=10]
+	Idle -> Idle [label="addToPot()\nremoveFromPot(amount)" fontsize=10]
+	Idle -> GameAvailable [label="createGame(_hashedNumber)" fontsize=10]
+	GameAvailable -> GameAvailable [label="addToPot()\nremoveFromPot(amount)" fontsize=10]
+	GameAvailable -> BetPlaced [label="placeBet(_guess)" fontsize=10]
+	BetPlaced -> BetPlaced [label="addToPot()" fontsize=10]
+	BetPlaced -> Idle [label="decideBet(secretNumber)" fontsize=10]
+}

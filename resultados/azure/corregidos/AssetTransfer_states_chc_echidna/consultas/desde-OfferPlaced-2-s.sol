@@ -245,199 +245,199 @@ contract AssetTransfer {
 	}
 
 	function consulta_9() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (Active)
+		// (OfferPlaced) ---Terminate--> (Terminated)
 		require(State == StateType.OfferPlaced);
-		AcceptOffer();
-		assert(!(State == StateType.Active));  // Consulta 9
+		Terminate();
+		assert(!(State == StateType.Terminated));  // Consulta 9
 	}
 
 	function consulta_10() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (OfferPlaced)
+		// (OfferPlaced) ---AcceptOffer--> (Active)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.OfferPlaced));  // Consulta 10
+		assert(!(State == StateType.Active));  // Consulta 10
 	}
 
 	function consulta_11() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (Inspected)
+		// (OfferPlaced) ---AcceptOffer--> (OfferPlaced)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.Inspected));  // Consulta 11
+		assert(!(State == StateType.OfferPlaced));  // Consulta 11
 	}
 
 	function consulta_12() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (Appraised)
+		// (OfferPlaced) ---AcceptOffer--> (Inspected)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.Appraised));  // Consulta 12
+		assert(!(State == StateType.Inspected));  // Consulta 12
 	}
 
 	function consulta_13() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (NotionalAcceptance)
+		// (OfferPlaced) ---AcceptOffer--> (Appraised)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.NotionalAcceptance));  // Consulta 13
+		assert(!(State == StateType.Appraised));  // Consulta 13
 	}
 
 	function consulta_14() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (BuyerAccepted)
+		// (OfferPlaced) ---AcceptOffer--> (NotionalAcceptance)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.BuyerAccepted));  // Consulta 14
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 14
 	}
 
 	function consulta_15() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (SellerAccepted)
+		// (OfferPlaced) ---AcceptOffer--> (BuyerAccepted)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.SellerAccepted));  // Consulta 15
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 15
 	}
 
 	function consulta_16() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (Accepted)
+		// (OfferPlaced) ---AcceptOffer--> (SellerAccepted)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.Accepted));  // Consulta 16
+		assert(!(State == StateType.SellerAccepted));  // Consulta 16
 	}
 
 	function consulta_17() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (Terminated)
+		// (OfferPlaced) ---AcceptOffer--> (Accepted)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.Terminated));  // Consulta 17
+		assert(!(State == StateType.Accepted));  // Consulta 17
 	}
 
 	function consulta_18() consulta public {
-		// (OfferPlaced) ---Reject--> (OfferPlaced)
+		// (OfferPlaced) ---AcceptOffer--> (Terminated)
 		require(State == StateType.OfferPlaced);
-		Reject();
-		assert(!(State == StateType.OfferPlaced));  // Consulta 18
+		AcceptOffer();
+		assert(!(State == StateType.Terminated));  // Consulta 18
 	}
 
 	function consulta_19() consulta public {
-		// (OfferPlaced) ---Reject--> (PendingInspection)
+		// (OfferPlaced) ---Reject--> (OfferPlaced)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.PendingInspection));  // Consulta 19
+		assert(!(State == StateType.OfferPlaced));  // Consulta 19
 	}
 
 	function consulta_20() consulta public {
-		// (OfferPlaced) ---Reject--> (Inspected)
+		// (OfferPlaced) ---Reject--> (PendingInspection)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.Inspected));  // Consulta 20
+		assert(!(State == StateType.PendingInspection));  // Consulta 20
 	}
 
 	function consulta_21() consulta public {
-		// (OfferPlaced) ---Reject--> (Appraised)
+		// (OfferPlaced) ---Reject--> (Inspected)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.Appraised));  // Consulta 21
+		assert(!(State == StateType.Inspected));  // Consulta 21
 	}
 
 	function consulta_22() consulta public {
-		// (OfferPlaced) ---Reject--> (NotionalAcceptance)
+		// (OfferPlaced) ---Reject--> (Appraised)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.NotionalAcceptance));  // Consulta 22
+		assert(!(State == StateType.Appraised));  // Consulta 22
 	}
 
 	function consulta_23() consulta public {
-		// (OfferPlaced) ---Reject--> (BuyerAccepted)
+		// (OfferPlaced) ---Reject--> (NotionalAcceptance)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.BuyerAccepted));  // Consulta 23
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 23
 	}
 
 	function consulta_24() consulta public {
-		// (OfferPlaced) ---Reject--> (SellerAccepted)
+		// (OfferPlaced) ---Reject--> (BuyerAccepted)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.SellerAccepted));  // Consulta 24
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 24
 	}
 
 	function consulta_25() consulta public {
-		// (OfferPlaced) ---Reject--> (Accepted)
+		// (OfferPlaced) ---Reject--> (SellerAccepted)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.Accepted));  // Consulta 25
+		assert(!(State == StateType.SellerAccepted));  // Consulta 25
 	}
 
 	function consulta_26() consulta public {
+		// (OfferPlaced) ---Reject--> (Accepted)
+		require(State == StateType.OfferPlaced);
+		Reject();
+		assert(!(State == StateType.Accepted));  // Consulta 26
+	}
+
+	function consulta_27() consulta public {
 		// (OfferPlaced) ---Reject--> (Terminated)
 		require(State == StateType.OfferPlaced);
 		Reject();
-		assert(!(State == StateType.Terminated));  // Consulta 26
-	}
-
-	function consulta_27(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (Active)
-		require(State == StateType.OfferPlaced);
-		ModifyOffer(offerPrice);
-		assert(!(State == StateType.Active));  // Consulta 27
+		assert(!(State == StateType.Terminated));  // Consulta 27
 	}
 
 	function consulta_28(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (PendingInspection)
+		// (OfferPlaced) ---ModifyOffer--> (Active)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.PendingInspection));  // Consulta 28
+		assert(!(State == StateType.Active));  // Consulta 28
 	}
 
 	function consulta_29(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (Inspected)
+		// (OfferPlaced) ---ModifyOffer--> (PendingInspection)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.Inspected));  // Consulta 29
+		assert(!(State == StateType.PendingInspection));  // Consulta 29
 	}
 
 	function consulta_30(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (Appraised)
+		// (OfferPlaced) ---ModifyOffer--> (Inspected)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.Appraised));  // Consulta 30
+		assert(!(State == StateType.Inspected));  // Consulta 30
 	}
 
 	function consulta_31(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (NotionalAcceptance)
+		// (OfferPlaced) ---ModifyOffer--> (Appraised)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.NotionalAcceptance));  // Consulta 31
+		assert(!(State == StateType.Appraised));  // Consulta 31
 	}
 
 	function consulta_32(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (BuyerAccepted)
+		// (OfferPlaced) ---ModifyOffer--> (NotionalAcceptance)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.BuyerAccepted));  // Consulta 32
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 32
 	}
 
 	function consulta_33(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (SellerAccepted)
+		// (OfferPlaced) ---ModifyOffer--> (BuyerAccepted)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.SellerAccepted));  // Consulta 33
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 33
 	}
 
 	function consulta_34(uint256 offerPrice) consulta public {
-		// (OfferPlaced) ---ModifyOffer--> (Accepted)
+		// (OfferPlaced) ---ModifyOffer--> (SellerAccepted)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.Accepted));  // Consulta 34
+		assert(!(State == StateType.SellerAccepted));  // Consulta 34
 	}
 
 	function consulta_35(uint256 offerPrice) consulta public {
+		// (OfferPlaced) ---ModifyOffer--> (Accepted)
+		require(State == StateType.OfferPlaced);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.Accepted));  // Consulta 35
+	}
+
+	function consulta_36(uint256 offerPrice) consulta public {
 		// (OfferPlaced) ---ModifyOffer--> (Terminated)
 		require(State == StateType.OfferPlaced);
 		ModifyOffer(offerPrice);
-		assert(!(State == StateType.Terminated));  // Consulta 35
-	}
-
-	function consulta_36() consulta public {
-		// (OfferPlaced) ---RescindOffer--> (Active)
-		require(State == StateType.OfferPlaced);
-		RescindOffer();
-		assert(!(State == StateType.Active));  // Consulta 36
+		assert(!(State == StateType.Terminated));  // Consulta 36
 	}
 
 	function consulta_37() consulta public {

@@ -226,53 +226,67 @@ contract Lottery {
 		assert(!(status == Status.Win));  // Consulta 14
 	}
 
-	function consulta_15(uint avance_numero, uint avance_tiempo) consulta public {
-		// (Reveal0) ---_tiempo_--> (Join0)
+	function consulta_15() consulta public {
+		// (Reveal0) ---redeem1_noreveal0--> (End)
 		require(status == Status.Reveal0);
-		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(status == Status.Join0));  // Consulta 15
+		redeem1_noreveal0();
+		assert(!(status == Status.End));  // Consulta 15
 	}
 
 	function consulta_16(uint avance_numero, uint avance_tiempo) consulta public {
-		// (Reveal0) ---_tiempo_--> (Join1)
+		// (Reveal0) ---_tiempo_--> (Join0)
 		require(status == Status.Reveal0);
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(status == Status.Join1));  // Consulta 16
+		assert(!(status == Status.Join0));  // Consulta 16
 	}
 
 	function consulta_17(uint avance_numero, uint avance_tiempo) consulta public {
-		// (Reveal0) ---_tiempo_--> (Commit0)
+		// (Reveal0) ---_tiempo_--> (Join1)
 		require(status == Status.Reveal0);
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(status == Status.Commit0));  // Consulta 17
+		assert(!(status == Status.Join1));  // Consulta 17
 	}
 
 	function consulta_18(uint avance_numero, uint avance_tiempo) consulta public {
-		// (Reveal0) ---_tiempo_--> (Commit1)
+		// (Reveal0) ---_tiempo_--> (Commit0)
 		require(status == Status.Reveal0);
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(status == Status.Commit1));  // Consulta 18
+		assert(!(status == Status.Commit0));  // Consulta 18
 	}
 
 	function consulta_19(uint avance_numero, uint avance_tiempo) consulta public {
-		// (Reveal0) ---_tiempo_--> (Reveal1)
+		// (Reveal0) ---_tiempo_--> (Commit1)
 		require(status == Status.Reveal0);
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(status == Status.Reveal1));  // Consulta 19
+		assert(!(status == Status.Commit1));  // Consulta 19
 	}
 
 	function consulta_20(uint avance_numero, uint avance_tiempo) consulta public {
-		// (Reveal0) ---_tiempo_--> (Win)
+		// (Reveal0) ---_tiempo_--> (Reveal0)
 		require(status == Status.Reveal0);
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(status == Status.Win));  // Consulta 20
+		assert(!(status == Status.Reveal0));  // Consulta 20
 	}
 
 	function consulta_21(uint avance_numero, uint avance_tiempo) consulta public {
+		// (Reveal0) ---_tiempo_--> (Reveal1)
+		require(status == Status.Reveal0);
+		_tiempo_(avance_numero, avance_tiempo);
+		assert(!(status == Status.Reveal1));  // Consulta 21
+	}
+
+	function consulta_22(uint avance_numero, uint avance_tiempo) consulta public {
+		// (Reveal0) ---_tiempo_--> (Win)
+		require(status == Status.Reveal0);
+		_tiempo_(avance_numero, avance_tiempo);
+		assert(!(status == Status.Win));  // Consulta 22
+	}
+
+	function consulta_23(uint avance_numero, uint avance_tiempo) consulta public {
 		// (Reveal0) ---_tiempo_--> (End)
 		require(status == Status.Reveal0);
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(status == Status.End));  // Consulta 21
+		assert(!(status == Status.End));  // Consulta 23
 	}
 
 	bool consultado = false;

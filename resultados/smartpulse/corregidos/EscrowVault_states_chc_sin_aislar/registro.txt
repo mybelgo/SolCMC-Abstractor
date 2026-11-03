@@ -25,12 +25,14 @@ Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
   refund: state == State.Refunding
   transferOwnership: true
 
+Motores: CHC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -64,32 +66,32 @@ Funciónes encontradas:
  Precondición: ((true))
 
 Verificando estados completos:
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5833010673522949
+      Tiempo consultando: 0.24644017219543457
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.402752161026001
+      Tiempo consultando: 0.2579231262207031
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      CHC SMT: (4 consultas)
+      CHC (solc): (4 consultas)
         (init) ---_constructor_--> (Active)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9787209033966064
+      Tiempo consultando: 0.7383918762207031
 
 Explorando desde (Active)
  Buscando funciones impedidas
-      CHC SMT: (8 consultas)
+      CHC (solc): (8 consultas)
         (Active) -----> (deposit habilitada)
         (Active) -----> (setGoalReached habilitada)
         (Active) -----> (enableRefunds habilitada)
         (Active) -----> (transferOwnership habilitada)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.7535388469696045
+      Tiempo consultando: 2.2091262340545654
   withdraw no puede ser invocada
   withdrawAll no puede ser invocada
   close no puede ser invocada
@@ -99,24 +101,24 @@ Explorando desde (Active)
  Explorando mediante ---enableRefunds-->
  Explorando mediante ---transferOwnership-->
  Consultando transiciones
-      CHC SMT: (16 consultas)
+      CHC (solc): (16 consultas)
         (Active) ---deposit--> (Active)
         (Active) ---setGoalReached[¿?]--> (GoalReached)
         (Active) ---enableRefunds[¿?]--> (Refunding)
         (Active) ---transferOwnership--> (Active)
         (2 confirmadas, 12 descartadas, 2 sin decidir)
-      Tiempo consultando: 630.6716222763062
+      Tiempo consultando: 385.12890887260437
 
 Explorando desde (GoalReached)
  Buscando funciones impedidas
-      CHC SMT: (8 consultas)
+      CHC (solc): (8 consultas)
         (GoalReached) -----> (deposit habilitada)
         (GoalReached) -----> (withdraw habilitada)
         (GoalReached) -----> (withdrawAll habilitada)
         (GoalReached) -----> (close habilitada)
         (GoalReached) -----> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 117.7386269569397
+      Tiempo consultando: 102.63086009025574
   setGoalReached no puede ser invocada
   enableRefunds no puede ser invocada
   refund no puede ser invocada
@@ -126,22 +128,22 @@ Explorando desde (GoalReached)
  Explorando mediante ---close-->
  Explorando mediante ---transferOwnership-->
  Consultando transiciones
-      CHC SMT: (20 consultas)
+      CHC (solc): (20 consultas)
         (GoalReached) ---deposit[¿?]--> (GoalReached)
         (GoalReached) ---withdraw[¿?]--> (GoalReached)
         (GoalReached) ---withdrawAll[¿?]--> (GoalReached)
         (GoalReached) ---close[¿?]--> (Closed)
         (GoalReached) ---transferOwnership[¿?]--> (GoalReached)
         (0 confirmadas, 15 descartadas, 5 sin decidir)
-      Tiempo consultando: 1508.1491658687592
+      Tiempo consultando: 905.1031761169434
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
-      CHC SMT: (8 consultas)
+      CHC (solc): (8 consultas)
         (Refunding) -----> (refund habilitada)
         (Refunding) -----> (transferOwnership habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 130.8692638874054
+      Tiempo consultando: 115.38892698287964
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -151,18 +153,18 @@ Explorando desde (Refunding)
  Explorando mediante ---refund-->
  Explorando mediante ---transferOwnership-->
  Consultando transiciones
-      CHC SMT: (8 consultas)
+      CHC (solc): (8 consultas)
         (Refunding) ---refund[¿?]--> (Refunding)
-        (Refunding) ---transferOwnership--> (Refunding)
-        (1 confirmadas, 6 descartadas, 1 sin decidir)
-      Tiempo consultando: 309.2282910346985
+        (Refunding) ---transferOwnership[¿?]--> (Refunding)
+        (0 confirmadas, 6 descartadas, 2 sin decidir)
+      Tiempo consultando: 361.3588571548462
 
 Explorando desde (Closed)
  Buscando funciones impedidas
-      CHC SMT: (8 consultas)
+      CHC (solc): (8 consultas)
         (Closed) -----> (transferOwnership habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 28.036850929260254
+      Tiempo consultando: 25.111791849136353
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -172,11 +174,11 @@ Explorando desde (Closed)
   refund no puede ser invocada
  Explorando mediante ---transferOwnership-->
  Consultando transiciones
-      CHC SMT: (4 consultas)
+      CHC (solc): (4 consultas)
         (Closed) ---transferOwnership--> (Closed)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.518871068954468
+      Tiempo consultando: 7.550563812255859
 
 
-Tiempo (segundos): 2737.943374156952
+Tiempo (segundos): 1905.7376518249512
 Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_states_chc_sin_aislar/abstraccion.dot[.pdf]

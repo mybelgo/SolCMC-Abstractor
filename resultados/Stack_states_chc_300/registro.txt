@@ -1,6 +1,6 @@
 
 Ruta archivo contrato: contratos/Stack.sol
-Ruta archivos salidas: resultados/Stack_states_chc
+Ruta archivos salidas: resultados/Stack_states_chc_300
 Ruta estados predefinidos: estados-predefinidos/Stack.json
 
  Estado: Empty
@@ -17,12 +17,15 @@ Precondiciones externas: precondiciones/Stack.json
   pop: State != StateType.Empty
   invariante: limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)
 
+Motores: CHC (solc) 300s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -37,23 +40,23 @@ Funciónes encontradas:
  Precondición: ((State != StateType.Empty))
 
 Verificando estados completos:
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12123894691467285
+      Tiempo consultando: 0.10570812225341797
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12838506698608398
+      Tiempo consultando: 0.10176587104797363
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (init) ---_constructor_--> (Empty)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -62,22 +65,22 @@ Explorando desde (init)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5921330451965332
+      Tiempo consultando: 0.28869199752807617
 
 Explorando desde (Empty)
  Buscando funciones impedidas
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Empty) -----> (push habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5614831447601318
+      Tiempo consultando: 0.3657357692718506
   pop no puede ser invocada
  Explorando mediante ---push-->
  Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -86,11 +89,11 @@ Explorando desde (Empty)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9911260604858398
+      Tiempo consultando: 0.4556112289428711
 
 Explorando desde (Normal)
  Buscando funciones impedidas
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Normal) -----> (push habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -98,11 +101,11 @@ Explorando desde (Normal)
         (Normal) -----> (pop habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3696660995483398
+      Tiempo consultando: 0.6184182167053223
  Explorando mediante ---push-->
  Explorando mediante ---pop-->
  Consultando transiciones
-      CHC SMT aislado: (6 consultas, una por vez)
+      CHC (solc) aislado: (6 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -120,22 +123,22 @@ Explorando desde (Normal)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.352903842926025
+      Tiempo consultando: 1.5440514087677002
 
 Explorando desde (Full)
  Buscando funciones impedidas
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (Full) -----> (pop habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0744471549987793
+      Tiempo consultando: 0.7548179626464844
   push no puede ser invocada
  Explorando mediante ---pop-->
  Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -144,159 +147,8 @@ Explorando desde (Full)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.3605780601501465
+      Tiempo consultando: 1.5566201210021973
 
 
-Tiempo (segundos): 12.5592679977417
-Digrafo guardado en resultados/Stack_states_chc/abstraccion.dot[.pdf]
-
-Ruta archivo contrato: contratos/Stack.sol
-Ruta archivos salidas: resultados/Stack_states_chc
-Ruta estados predefinidos: estados-predefinidos/Stack.json
-
- Estado: Empty
-   Condición: State == StateType.Empty
-
- Estado: Normal
-   Condición: State == StateType.Normal
-
- Estado: Full
-   Condición: State == StateType.Full
-
-Precondiciones externas: precondiciones/Stack.json
-  push: size < limit
-  pop: State != StateType.Empty
-  invariante: limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)
-
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Aislar consultas (CHC/BMC): sí
-Verificar invariante: no
-Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
-  Verificar estados completos: sí
-  Verificar estados disjuntos: sí
-
-Funciónes encontradas:
- Función: push()
- Precondición: ((size < limit)) && (size < limit)
-
- Función: pop()
- Precondición: ((State != StateType.Empty))
-
-Verificando estados completos:
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10273599624633789
- Todo estado concreto alcanzable está contemplado
-Verificando estados disjuntos:
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10952091217041016
- Los estados abstractos predefinidos son disjuntos
-Explorando desde (init)
- Explorando mediante ---_constructor_-->
- Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (Empty)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.49269890785217285
-
-Explorando desde (Empty)
- Buscando funciones impedidas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Empty) -----> (push habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4737820625305176
-  pop no puede ser invocada
- Explorando mediante ---push-->
- Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Empty) ---push--> (Normal)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8329987525939941
-
-Explorando desde (Normal)
- Buscando funciones impedidas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Normal) -----> (push habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Normal) -----> (pop habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.188547134399414
- Explorando mediante ---push-->
- Explorando mediante ---pop-->
- Consultando transiciones
-      CHC SMT aislado: (6 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Normal) ---push--> (Normal)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Normal) ---push--> (Full)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Normal) ---pop--> (Empty)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Normal) ---pop--> (Normal)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.598257780075073
-
-Explorando desde (Full)
- Buscando funciones impedidas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Full) -----> (pop habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9218120574951172
-  push no puede ser invocada
- Explorando mediante ---pop-->
- Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Full) ---pop--> (Normal)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0118839740753174
-
-
-Tiempo (segundos): 10.739183902740479
-Digrafo guardado en resultados/Stack_states_chc/abstraccion.dot[.pdf]
+Tiempo (segundos): 5.798236846923828
+Digrafo guardado en resultados/Stack_states_chc_300/abstraccion.dot[.pdf]

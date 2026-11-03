@@ -1,0 +1,229 @@
+
+Ruta archivo contrato: contratos/Casino.sol
+Ruta archivos salidas: resultados/Casino_epa_chc_sin_aislar
+
+Precondiciones externas: precondiciones/Casino.json
+  removeFromPot: state != State.BET_PLACED
+  createGame: state == State.IDLE
+  placeBet: state == State.GAME_AVAILABLE
+  decideBet: state == State.BET_PLACED
+
+Motores: CHC (solc) 180s
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): no
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: addToPot()
+ Precondición: true || true
+ (es pagable)
+
+ Función: removeFromPot(uint amount)
+ Precondición: ((state != State.BET_PLACED)) && (state != State.BET_PLACED)
+
+ Función: createGame(bytes32 _hashedNumber)
+ Precondición: ((state == State.IDLE)) && (state == State.IDLE)
+
+ Función: placeBet(Coin _guess)
+ Precondición: ((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)
+ (es pagable)
+
+ Función: decideBet(uint secretNumber)
+ Precondición: ((state == State.BET_PLACED)) && (state == State.BET_PLACED)
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (init) ---_constructor_--> (removeFromPot habilitada)
+        (init) ---_constructor_--> (createGame habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7016091346740723
+   placeBet siempre deshabilitada
+   decideBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.19805288314819336
+   removeFromPot siempre habilitada
+   createGame siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc): (1 consultas)
+        (⊤) -----> (addToPot()-createGame(_hashedNumber)-removeFromPot(amount))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.28707003593444824
+ Consultando transiciones
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (addToPot()-createGame(_hashedNumber)-removeFromPot(amount))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2868690490722656
+
+Explorando desde (addToPot()-createGame(_hashedNumber)-removeFromPot(amount))
+ Explorando mediante ---addToPot-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---addToPot--> (removeFromPot habilitada)
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---addToPot--> (createGame habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9837229251861572
+   placeBet siempre deshabilitada
+   decideBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21822476387023926
+   removeFromPot siempre habilitada
+   createGame siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---removeFromPot-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---removeFromPot--> (removeFromPot habilitada)
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---removeFromPot--> (createGame habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.141725778579712
+   placeBet siempre deshabilitada
+   decideBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.22536969184875488
+   removeFromPot siempre habilitada
+   createGame siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---createGame-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---createGame--> (removeFromPot habilitada)
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---createGame--> (placeBet habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9480671882629395
+   createGame siempre deshabilitada
+   decideBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2217719554901123
+   removeFromPot siempre habilitada
+   placeBet siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc): (1 consultas)
+        (⊤) -----> (addToPot()-placeBet(_guess)-removeFromPot(amount))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9955060482025146
+ Consultando transiciones
+      CHC (solc): (3 consultas)
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---addToPot--> (addToPot()-createGame(_hashedNumber)-removeFromPot(amount))
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---removeFromPot--> (addToPot()-createGame(_hashedNumber)-removeFromPot(amount))
+        (addToPot()-createGame(_hashedNumber)-removeFromPot(amount)) ---createGame--> (addToPot()-placeBet(_guess)-removeFromPot(amount))
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7811577320098877
+
+Explorando desde (addToPot()-placeBet(_guess)-removeFromPot(amount))
+ Explorando mediante ---addToPot-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---addToPot--> (removeFromPot habilitada)
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---addToPot--> (placeBet habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.679425001144409
+   createGame siempre deshabilitada
+   decideBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21805691719055176
+   removeFromPot siempre habilitada
+   placeBet siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---removeFromPot-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---removeFromPot--> (removeFromPot habilitada)
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---removeFromPot--> (placeBet habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.917307138442993
+   createGame siempre deshabilitada
+   decideBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.22928500175476074
+   removeFromPot siempre habilitada
+   placeBet siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---placeBet-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---placeBet--> (decideBet habilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4782860279083252
+   removeFromPot siempre deshabilitada
+   createGame siempre deshabilitada
+   placeBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14849019050598145
+   decideBet siempre habilitada
+Buscando estados inalcanzables
+      CHC (solc): (1 consultas)
+        (⊤) -----> (addToPot()-decideBet(secretNumber))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.176198959350586
+ Consultando transiciones
+      CHC (solc): (3 consultas)
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---addToPot--> (addToPot()-placeBet(_guess)-removeFromPot(amount))
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---removeFromPot--> (addToPot()-placeBet(_guess)-removeFromPot(amount))
+        (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---placeBet--> (addToPot()-decideBet(secretNumber))
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.7934999465942383
+
+Explorando desde (addToPot()-decideBet(secretNumber))
+ Explorando mediante ---addToPot-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-decideBet(secretNumber)) ---addToPot--> (decideBet habilitada)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8319706916809082
+   removeFromPot siempre deshabilitada
+   createGame siempre deshabilitada
+   placeBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14798402786254883
+   decideBet siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---decideBet-->
+  Buscando habilitaciones impedidas
+      CHC (solc): (4 consultas)
+        (addToPot()-decideBet(secretNumber)) ---decideBet--> (removeFromPot habilitada)
+        (addToPot()-decideBet(secretNumber)) ---decideBet--> (createGame habilitada)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.565585136413574
+   placeBet siempre deshabilitada
+   decideBet siempre deshabilitada
+  Buscando habilitaciones obligadas
+      CHC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1666820049285889
+   removeFromPot siempre habilitada
+   createGame siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      CHC (solc): (2 consultas)
+        (addToPot()-decideBet(secretNumber)) ---addToPot--> (addToPot()-decideBet(secretNumber))
+        (addToPot()-decideBet(secretNumber)) ---decideBet--> (addToPot()-createGame(_hashedNumber)-removeFromPot(amount))
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.056856870651245
+
+
+Tiempo (segundos): 32.42075800895691
+Digrafo guardado en resultados/Casino_epa_chc_sin_aislar/abstraccion.dot[.pdf]

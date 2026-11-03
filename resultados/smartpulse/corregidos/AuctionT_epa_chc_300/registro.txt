@@ -1,6 +1,6 @@
 
 Ruta archivo contrato: contratos/smartpulse/corregidos/AuctionT.sol
-Ruta archivos salidas: resultados/smartpulse/corregidos/AuctionT_epa_chc
+Ruta archivos salidas: resultados/smartpulse/corregidos/AuctionT_epa_chc_300
 
 Precondiciones externas: precondiciones/smartpulse/AuctionT.json
   Bid: (!ended && (auctionStart + biddingTime) >= blockNumber)
@@ -8,12 +8,15 @@ Precondiciones externas: precondiciones/smartpulse/AuctionT.json
   AuctionEnd: (!ended && blockNumber > (auctionStart + biddingTime))
   t: true
 
+Motores: CHC (solc) 300s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -34,7 +37,7 @@ Funciónes encontradas:
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (init) ---_constructor_--> (Bid habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -47,10 +50,10 @@ Explorando desde (init)
         (init) ---_constructor_--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7528421878814697
+      Tiempo consultando: 0.45305800437927246
    Withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (init) ---_constructor_--> (Bid deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -60,10 +63,10 @@ Explorando desde (init)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0139110088348389
+      Tiempo consultando: 0.39344000816345215
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -75,9 +78,9 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5708539485931396
+      Tiempo consultando: 0.6436700820922852
  Consultando transiciones
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (init) ---_constructor_--> (AuctionEnd()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -85,12 +88,12 @@ Buscando estados inalcanzables
         (init) ---_constructor_--> (Bid()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.73783278465271
+      Tiempo consultando: 0.335831880569458
 
 Explorando desde (AuctionEnd()-t())
  Explorando mediante ---AuctionEnd-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -100,21 +103,21 @@ Explorando desde (AuctionEnd()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7911989688873291
+      Tiempo consultando: 0.19359707832336426
    Bid siempre deshabilitada
    Withdraw siempre deshabilitada
    AuctionEnd siempre deshabilitada
    t siempre deshabilitada
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1694200038909912
+      Tiempo consultando: 0.15428829193115234
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -126,32 +129,32 @@ Buscando estados inalcanzables
         (AuctionEnd()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.447221040725708
+      Tiempo consultando: 0.5742049217224121
    Bid siempre deshabilitada
    Withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.39871692657470703
+      Tiempo consultando: 0.17560696601867676
    AuctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (AuctionEnd()-t()) ---t--> (AuctionEnd()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5978753566741943
+      Tiempo consultando: 0.5153689384460449
 
 Explorando desde (Bid()-t())
  Explorando mediante ---Bid-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-t()) ---Bid--> (Bid habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -165,9 +168,9 @@ Explorando desde (Bid()-t())
         (Bid()-t()) ---Bid--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 615.8174629211426
+      Tiempo consultando: 305.64691400527954
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-t()) ---Bid--> (Bid deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -180,10 +183,10 @@ Explorando desde (Bid()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.225468873977661
+      Tiempo consultando: 2.070769786834717
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -195,10 +198,10 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 11.364050149917603
+      Tiempo consultando: 6.635484218597412
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-t()) ---t--> (Bid habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -211,10 +214,10 @@ Buscando estados inalcanzables
         (Bid()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7796149253845215
+      Tiempo consultando: 0.5814230442047119
    Withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-t()) ---t--> (Bid deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -224,11 +227,11 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2434639930725098
+      Tiempo consultando: 0.4509720802307129
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (6 consultas, una por vez)
+      CHC (solc) aislado: (6 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-t()) ---Bid--> (AuctionEnd()-Withdraw()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -248,12 +251,12 @@ Buscando estados inalcanzables
         (Bid()-t()) ---t--> (Bid()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.325278282165527
+      Tiempo consultando: 3.127587080001831
 
 Explorando desde (AuctionEnd()-Withdraw()-t())
  Explorando mediante ---Withdraw-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -266,10 +269,10 @@ Explorando desde (AuctionEnd()-Withdraw()-t())
         (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 16.337573051452637
+      Tiempo consultando: 5.425039052963257
    Bid siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (Withdraw deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -278,13 +281,13 @@ Explorando desde (AuctionEnd()-Withdraw()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.984049081802368
+      Tiempo consultando: 5.700021028518677
    AuctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---AuctionEnd-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -294,7 +297,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8078062534332275
+      Tiempo consultando: 0.19134306907653809
    Bid siempre deshabilitada
    Withdraw siempre deshabilitada
    AuctionEnd siempre deshabilitada
@@ -303,7 +306,7 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -316,10 +319,10 @@ Buscando estados inalcanzables
         (AuctionEnd()-Withdraw()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 185.7129030227661
+      Tiempo consultando: 84.02120208740234
    Bid siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -327,13 +330,13 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6103379726409912
+      Tiempo consultando: 0.19063901901245117
    Withdraw siempre habilitada
    AuctionEnd siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (AuctionEnd()-Withdraw()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -344,12 +347,12 @@ Buscando estados inalcanzables
         (AuctionEnd()-Withdraw()-t()) ---t--> (AuctionEnd()-Withdraw()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 324.3689639568329
+      Tiempo consultando: 301.63260316848755
 
 Explorando desde (Bid()-Withdraw()-t())
  Explorando mediante ---Bid-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-Withdraw()-t()) ---Bid--> (Bid habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -363,9 +366,9 @@ Explorando desde (Bid()-Withdraw()-t())
         (Bid()-Withdraw()-t()) ---Bid--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 27.831156015396118
+      Tiempo consultando: 13.201703071594238
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-Withdraw()-t()) ---Bid--> (Bid deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -377,13 +380,13 @@ Explorando desde (Bid()-Withdraw()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.598894119262695
+      Tiempo consultando: 6.391184091567993
    Withdraw siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---Withdraw-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-Withdraw()-t()) ---Withdraw--> (Bid habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -397,9 +400,9 @@ Buscando estados inalcanzables
         (Bid()-Withdraw()-t()) ---Withdraw--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 22.50580096244812
+      Tiempo consultando: 5.773175001144409
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-Withdraw()-t()) ---Withdraw--> (Bid deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -412,12 +415,12 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 39.999634981155396
+      Tiempo consultando: 23.276539087295532
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-Withdraw()-t()) ---t--> (Bid habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -431,9 +434,9 @@ Buscando estados inalcanzables
         (Bid()-Withdraw()-t()) ---t--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 376.84532594680786
+      Tiempo consultando: 181.08337783813477
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-Withdraw()-t()) ---t--> (Bid deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -445,12 +448,12 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 127.87468814849854
+      Tiempo consultando: 74.81802201271057
    Withdraw siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (Bid()-Withdraw()-t()) ---Bid--> (AuctionEnd()-Withdraw()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -476,491 +479,8 @@ Buscando estados inalcanzables
         (Bid()-Withdraw()-t()) ---t--> (Bid()-Withdraw()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (8 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 405.87429690361023
+      Tiempo consultando: 310.7956202030182
 
 
-Tiempo (segundos): 2207.6099910736084
-Digrafo guardado en resultados/smartpulse/corregidos/AuctionT_epa_chc/abstraccion.dot[.pdf]
-
-Ruta archivo contrato: contratos/smartpulse/corregidos/AuctionT.sol
-Ruta archivos salidas: resultados/smartpulse/corregidos/AuctionT_epa_chc
-
-Precondiciones externas: precondiciones/smartpulse/AuctionT.json
-  Bid: (!ended && (auctionStart + biddingTime) >= blockNumber)
-  Withdraw: pendingReturnsCount > 0
-  AuctionEnd: (!ended && blockNumber > (auctionStart + biddingTime))
-  t: true
-
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Aislar consultas (CHC/BMC): sí
-Verificar invariante: no
-Utilizar estados predefinidos: no
-
-Funciónes encontradas:
- Función: Bid()
- Precondición: (((!ended && (auctionStart + biddingTime) >= blockNumber)))
- (es pagable)
-
- Función: Withdraw()
- Precondición: ((pendingReturnsCount > 0))
-
- Función: AuctionEnd()
- Precondición: (((!ended && blockNumber > (auctionStart + biddingTime))))
-
- Función: t()
- Precondición: ((true))
-
-Explorando desde (init)
- Explorando mediante ---_constructor_-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (Bid habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2782678604125977
-   Withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (Bid deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (AuctionEnd deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8995058536529541
-   t siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (AuctionEnd()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (Bid()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3078820705413818
- Consultando transiciones
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (AuctionEnd()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (Bid()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6566629409790039
-
-Explorando desde (AuctionEnd()-t())
- Explorando mediante ---AuctionEnd-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6512610912322998
-   Bid siempre deshabilitada
-   Withdraw siempre deshabilitada
-   AuctionEnd siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1533520221710205
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-t()) ---t--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-t()) ---t--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2719941139221191
-   Bid siempre deshabilitada
-   Withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.33258891105651855
-   AuctionEnd siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-t()) ---t--> (AuctionEnd()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5348527431488037
-
-Explorando desde (Bid()-t())
- Explorando mediante ---Bid-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (Bid habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (Withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 614.6852159500122
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (Bid deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (Withdraw deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (AuctionEnd deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.414870977401733
-   t siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (AuctionEnd()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (Bid()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.298694849014282
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---t--> (Bid habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---t--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---t--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4951961040496826
-   Withdraw siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---t--> (Bid deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---t--> (AuctionEnd deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0270488262176514
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (6 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (AuctionEnd()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (Bid()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (AuctionEnd()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---Bid--> (Bid()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---t--> (AuctionEnd()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-t()) ---t--> (Bid()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (6 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.797155141830444
-
-Explorando desde (AuctionEnd()-Withdraw()-t())
- Explorando mediante ---Withdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (Withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.23038911819458
-   Bid siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (Withdraw deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.940629005432129
-   AuctionEnd siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---AuctionEnd-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6557369232177734
-   Bid siempre deshabilitada
-   Withdraw siempre deshabilitada
-   AuctionEnd siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-Buscando estados inalcanzables
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---t--> (Withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---t--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---t--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 181.23951411247253
-   Bid siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4814467430114746
-   Withdraw siempre habilitada
-   AuctionEnd siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (AuctionEnd()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (AuctionEnd()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (AuctionEnd()-Withdraw()-t()) ---t--> (AuctionEnd()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 322.1911280155182
-
-Explorando desde (Bid()-Withdraw()-t())
- Explorando mediante ---Bid-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (Bid habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (Withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 24.936066150665283
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (Bid deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (AuctionEnd deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.716516017913818
-   Withdraw siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---Withdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (Bid habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (Withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 19.589436292648315
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (Bid deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (Withdraw deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (AuctionEnd deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 36.05342102050781
-   t siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (Bid habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (Withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (AuctionEnd habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 355.00937700271606
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (Bid deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (AuctionEnd deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 119.06901216506958
-   Withdraw siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (AuctionEnd()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Bid--> (Bid()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (AuctionEnd()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (Bid()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (AuctionEnd()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---Withdraw--> (Bid()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (AuctionEnd()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Bid()-Withdraw()-t()) ---t--> (Bid()-Withdraw()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (8 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 397.20627784729004
-
-
-Tiempo (segundos): 2140.146526813507
-Digrafo guardado en resultados/smartpulse/corregidos/AuctionT_epa_chc/abstraccion.dot[.pdf]
+Tiempo (segundos): 1334.4762432575226
+Digrafo guardado en resultados/smartpulse/corregidos/AuctionT_epa_chc_300/abstraccion.dot[.pdf]

@@ -170,24 +170,38 @@ contract EscrowVault is Ownable {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(uint256 _amount, address investor, address newOwner) consulta public {
-		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (setGoalReached habilitada)
+		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (deposit habilitada)
 		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((true))) && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
 		withdraw(_amount);
-		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 0
+		assert(!((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)));  // Consulta 0
 	}
 
 	function consulta_1(uint256 _amount, address investor, address newOwner) consulta public {
-		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (enableRefunds habilitada)
+		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (setGoalReached habilitada)
 		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((true))) && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
 		withdraw(_amount);
 		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 1
 	}
 
 	function consulta_2(uint256 _amount, address investor, address newOwner) consulta public {
+		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdrawAll habilitada)
+		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((true))) && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
+		withdraw(_amount);
+		assert(!(((state == State.GoalReached)) && (state == State.GoalReached)));  // Consulta 2
+	}
+
+	function consulta_3(uint256 _amount, address investor, address newOwner) consulta public {
+		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (enableRefunds habilitada)
+		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((true))) && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
+		withdraw(_amount);
+		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 3
+	}
+
+	function consulta_4(uint256 _amount, address investor, address newOwner) consulta public {
 		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (refund habilitada)
 		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((true))) && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
 		withdraw(_amount);
-		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 2
+		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 4
 	}
 
 	bool consultado = false;

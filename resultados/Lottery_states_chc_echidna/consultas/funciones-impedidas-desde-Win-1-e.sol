@@ -124,49 +124,49 @@ contract Lottery {
 	function consulta_0(bytes32 h) consulta public {
 		// (Win) -----> (join0 habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Join0)));  // Consulta 0
+		assert(!(((status == Status.Join0)) && (status==Status.Join0)));  // Consulta 0
 	}
 
 	function consulta_1(bytes32 h) consulta public {
 		// (Win) -----> (join1 habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Join1)));  // Consulta 1
+		assert(!(((status == Status.Join1)) && (status==Status.Join1)));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
 		// (Win) -----> (redeem0_nojoin1 habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Join1 && block_number > end_join)));  // Consulta 2
+		assert(!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)));  // Consulta 2
 	}
 
 	function consulta_3(string memory s) consulta public {
 		// (Win) -----> (reveal0 habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Reveal0)));  // Consulta 3
+		assert(!(((status == Status.Reveal0)) && (status==Status.Reveal0)));  // Consulta 3
 	}
 
 	function consulta_4() consulta public {
 		// (Win) -----> (redeem1_noreveal0 habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 4
+		assert(!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 4
 	}
 
 	function consulta_5(string memory s) consulta public {
 		// (Win) -----> (reveal1 habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Reveal1)));  // Consulta 5
+		assert(!(((status == Status.Reveal1)) && (status==Status.Reveal1)));  // Consulta 5
 	}
 
 	function consulta_6() consulta public {
 		// (Win) -----> (redeem0_noreveal1 habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 6
+		assert(!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 6
 	}
 
 	function consulta_7() consulta public {
 		// (Win) -----> (win habilitada)
 		require(status == Status.Win);
-		assert(!((status==Status.Win)));  // Consulta 7
+		assert(!(((status == Status.Win)) && (status==Status.Win)));  // Consulta 7
 	}
 
 	bool consultado = false;

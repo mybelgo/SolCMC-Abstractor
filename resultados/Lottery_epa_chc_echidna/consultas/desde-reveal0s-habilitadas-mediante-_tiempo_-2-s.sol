@@ -128,5 +128,12 @@ contract Lottery {
 		assert(!(!(((status == Status.Reveal0)) && (status==Status.Reveal0))));  // Consulta 0
 	}
 
+	function consulta_1(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
+		// (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 deshabilitada)
+		require((((status == Status.Reveal0)) && (status==Status.Reveal0)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
+		_tiempo_(avance_numero, avance_tiempo);
+		assert(!(!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))));  // Consulta 1
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

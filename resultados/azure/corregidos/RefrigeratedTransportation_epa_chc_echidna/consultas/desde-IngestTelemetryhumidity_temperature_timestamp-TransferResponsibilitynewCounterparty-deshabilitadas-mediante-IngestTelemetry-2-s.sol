@@ -117,17 +117,10 @@ contract RefrigeratedTransportation {
 	}
 
 	function consulta_1(int humidity, int temperature, int timestamp, address newCounterparty) consulta public {
-		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility habilitada)
-		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
-		IngestTelemetry(humidity, temperature, timestamp);
-		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance))));  // Consulta 1
-	}
-
-	function consulta_2(int humidity, int temperature, int timestamp, address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete habilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
-		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))));  // Consulta 2
+		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))));  // Consulta 1
 	}
 
 	bool consultado = false;

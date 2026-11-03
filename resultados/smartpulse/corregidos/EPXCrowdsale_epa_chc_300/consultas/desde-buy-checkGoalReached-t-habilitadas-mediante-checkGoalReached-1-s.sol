@@ -300,10 +300,17 @@ contract EPXCrowdsale is owned, safeMath {
 	}
 
 	function consulta_2(uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public {
+		// (buy()-checkGoalReached()-t()) ---checkGoalReached--> (refund deshabilitada)
+		require(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((true))) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))));
+		checkGoalReached();
+		assert(!(!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))));  // Consulta 2
+	}
+
+	function consulta_3(uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public {
 		// (buy()-checkGoalReached()-t()) ---checkGoalReached--> (t deshabilitada)
 		require(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((true))) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))));
 		checkGoalReached();
-		assert(!(!(((true)))));  // Consulta 2
+		assert(!(!(((true)))));  // Consulta 3
 	}
 
 	bool consultado = false;

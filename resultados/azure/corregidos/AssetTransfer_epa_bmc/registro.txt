@@ -14,12 +14,14 @@ Precondiciones externas: precondiciones/azure/AssetTransfer.json
   MarkAppraised: State == StateType.PendingInspection || State == StateType.Inspected
   MarkInspected: State == StateType.PendingInspection || State == StateType.Appraised
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -57,12 +59,12 @@ Funciónes encontradas:
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (init) ---_constructor_--> (Terminate habilitada)
         (init) ---_constructor_--> (Modify habilitada)
         (init) ---_constructor_--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.40778112411499023
+      Tiempo consultando: 0.13244891166687012
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -71,29 +73,29 @@ Explorando desde (init)
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08347892761230469
+      Tiempo consultando: 0.08571791648864746
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07531118392944336
+      Tiempo consultando: 0.08505415916442871
  Consultando transiciones
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (init) ---_constructor_--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09304976463317871
+      Tiempo consultando: 0.09034991264343262
 
 Explorando desde (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22598791122436523
+      Tiempo consultando: 0.23629212379455566
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -106,18 +108,18 @@ Explorando desde (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Term
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> ()
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07977294921875
+      Tiempo consultando: 0.08334898948669434
  Explorando mediante ---Modify-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Terminate habilitada)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Modify habilitada)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24352002143859863
+      Tiempo consultando: 0.24605226516723633
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -126,49 +128,49 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11844587326049805
+      Tiempo consultando: 0.12229299545288086
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---MakeOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Terminate habilitada)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (AcceptOffer habilitada)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Reject habilitada)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (ModifyOffer habilitada)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (RescindOffer habilitada)
         (5 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.40904879570007324
+      Tiempo consultando: 0.413438081741333
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    Accept siempre deshabilitada
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24178600311279297
+      Tiempo consultando: 0.24364900588989258
    Terminate siempre habilitada
    AcceptOffer siempre habilitada
    Reject siempre habilitada
    ModifyOffer siempre habilitada
    RescindOffer siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0770270824432373
+      Tiempo consultando: 0.0832512378692627
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate--> ()
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22808504104614258
+      Tiempo consultando: 0.23749089241027832
 
 Explorando desde ()
  Consultando transiciones
@@ -176,9 +178,9 @@ Explorando desde ()
 Explorando desde (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23201394081115723
+      Tiempo consultando: 0.24624991416931152
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -193,41 +195,41 @@ Explorando desde (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-
 Buscando estados inalcanzables
  Explorando mediante ---AcceptOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (Terminate habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (Reject habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (RescindOffer habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkAppraised habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkInspected habilitada)
         (5 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24390506744384766
+      Tiempo consultando: 0.24970102310180664
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    AcceptOffer siempre deshabilitada
    Accept siempre deshabilitada
    ModifyOffer siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15380501747131348
+      Tiempo consultando: 0.15524816513061523
    Terminate siempre habilitada
    Reject siempre habilitada
    RescindOffer siempre habilitada
    MarkAppraised siempre habilitada
    MarkInspected siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08325314521789551
+      Tiempo consultando: 0.08410501480102539
  Explorando mediante ---Reject-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2534499168395996
+      Tiempo consultando: 0.2624218463897705
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -236,32 +238,32 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11420702934265137
+      Tiempo consultando: 0.12407803535461426
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---ModifyOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (Terminate habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (AcceptOffer habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (Reject habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (ModifyOffer habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (RescindOffer habilitada)
         (5 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25753283500671387
+      Tiempo consultando: 0.47397279739379883
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    Accept siempre deshabilitada
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16365981101989746
+      Tiempo consultando: 0.16433382034301758
    Terminate siempre habilitada
    AcceptOffer siempre habilitada
    Reject siempre habilitada
@@ -270,12 +272,12 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Explorando mediante ---RescindOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2677311897277832
+      Tiempo consultando: 0.27333521842956543
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -284,29 +286,29 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12362122535705566
+      Tiempo consultando: 0.12438726425170898
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
         (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.28473997116088867
+      Tiempo consultando: 0.2921450138092041
 
 Explorando desde (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23410320281982422
+      Tiempo consultando: 0.23944592475891113
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -321,12 +323,12 @@ Explorando desde (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Termin
 Buscando estados inalcanzables
  Explorando mediante ---Reject-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2816169261932373
+      Tiempo consultando: 0.2585110664367676
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -335,21 +337,21 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11374616622924805
+      Tiempo consultando: 0.12298107147216797
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---RescindOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2642378807067871
+      Tiempo consultando: 0.28171610832214355
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -358,22 +360,22 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11994004249572754
+      Tiempo consultando: 0.12221074104309082
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---MarkAppraised-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Terminate habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Reject habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (RescindOffer habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (MarkInspected habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2861621379852295
+      Tiempo consultando: 0.29195332527160645
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    AcceptOffer siempre deshabilitada
@@ -381,27 +383,27 @@ Buscando estados inalcanzables
    ModifyOffer siempre deshabilitada
    MarkAppraised siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15500879287719727
+      Tiempo consultando: 0.16173171997070312
    Terminate siempre habilitada
    Reject siempre habilitada
    RescindOffer siempre habilitada
    MarkInspected siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (MarkInspected()-Reject()-RescindOffer()-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08108210563659668
+      Tiempo consultando: 0.083740234375
  Explorando mediante ---MarkInspected-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Terminate habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Reject habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (RescindOffer habilitada)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (MarkAppraised habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2846243381500244
+      Tiempo consultando: 0.2983729839324951
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    AcceptOffer siempre deshabilitada
@@ -409,34 +411,34 @@ Buscando estados inalcanzables
    ModifyOffer siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16099214553833008
+      Tiempo consultando: 0.17049288749694824
    Terminate siempre habilitada
    Reject siempre habilitada
    RescindOffer siempre habilitada
    MarkAppraised siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (MarkAppraised()-Reject()-RescindOffer()-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07931804656982422
+      Tiempo consultando: 0.07862019538879395
  Consultando transiciones
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (MarkInspected()-Reject()-RescindOffer()-Terminate())
         (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (MarkAppraised()-Reject()-RescindOffer()-Terminate())
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.300825834274292
+      Tiempo consultando: 0.30651283264160156
 
 Explorando desde (MarkInspected()-Reject()-RescindOffer()-Terminate())
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23781991004943848
+      Tiempo consultando: 0.25135207176208496
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -451,12 +453,12 @@ Explorando desde (MarkInspected()-Reject()-RescindOffer()-Terminate())
 Buscando estados inalcanzables
  Explorando mediante ---Reject-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2567410469055176
+      Tiempo consultando: 0.2672750949859619
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -465,21 +467,21 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12195706367492676
+      Tiempo consultando: 0.12107682228088379
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---RescindOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.27019715309143066
+      Tiempo consultando: 0.2798902988433838
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -488,22 +490,22 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12322592735290527
+      Tiempo consultando: 0.12887001037597656
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---MarkInspected-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Terminate habilitada)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Reject habilitada)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Accept habilitada)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (RescindOffer habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2996799945831299
+      Tiempo consultando: 0.3013777732849121
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    AcceptOffer siempre deshabilitada
@@ -511,33 +513,33 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1545710563659668
+      Tiempo consultando: 0.16051483154296875
    Terminate siempre habilitada
    Reject siempre habilitada
    Accept siempre habilitada
    RescindOffer siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (Accept()-Reject()-RescindOffer()-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08322834968566895
+      Tiempo consultando: 0.08224320411682129
  Consultando transiciones
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Accept()-Reject()-RescindOffer()-Terminate())
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25475287437438965
+      Tiempo consultando: 0.2633378505706787
 
 Explorando desde (MarkAppraised()-Reject()-RescindOffer()-Terminate())
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2424910068511963
+      Tiempo consultando: 0.23897814750671387
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -552,12 +554,12 @@ Explorando desde (MarkAppraised()-Reject()-RescindOffer()-Terminate())
 Buscando estados inalcanzables
  Explorando mediante ---Reject-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2580852508544922
+      Tiempo consultando: 0.26613306999206543
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -566,21 +568,21 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11873888969421387
+      Tiempo consultando: 0.12203526496887207
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---RescindOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.27370619773864746
+      Tiempo consultando: 0.2796049118041992
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -589,22 +591,22 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12412786483764648
+      Tiempo consultando: 0.1268138885498047
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---MarkAppraised-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Terminate habilitada)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Reject habilitada)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Accept habilitada)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (RescindOffer habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.29528117179870605
+      Tiempo consultando: 0.2993307113647461
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    AcceptOffer siempre deshabilitada
@@ -612,29 +614,29 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16443181037902832
+      Tiempo consultando: 0.1576688289642334
    Terminate siempre habilitada
    Reject siempre habilitada
    Accept siempre habilitada
    RescindOffer siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Accept()-Reject()-RescindOffer()-Terminate())
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25696778297424316
+      Tiempo consultando: 0.25913190841674805
 
 Explorando desde (Accept()-Reject()-RescindOffer()-Terminate())
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2512938976287842
+      Tiempo consultando: 0.243117094039917
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -649,12 +651,12 @@ Explorando desde (Accept()-Reject()-RescindOffer()-Terminate())
 Buscando estados inalcanzables
  Explorando mediante ---Reject-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2625081539154053
+      Tiempo consultando: 0.26386475563049316
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -663,22 +665,22 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12461590766906738
+      Tiempo consultando: 0.12432312965393066
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---Accept-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Terminate habilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Reject habilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept habilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (RescindOffer habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8736457824707031
+      Tiempo consultando: 0.8541419506072998
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
    AcceptOffer siempre deshabilitada
@@ -686,27 +688,27 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Terminate deshabilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Reject deshabilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (RescindOffer deshabilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.41692185401916504
+      Tiempo consultando: 0.4146449565887451
    Accept siempre habilitada
 Buscando estados inalcanzables
-      BMC: (7 consultas)
+      BMC (solc): (7 consultas)
         (⊤) -----> (Accept()-Reject()-Terminate())
         (⊤) -----> (Accept()-RescindOffer())
         (2 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16772127151489258
+      Tiempo consultando: 0.16669607162475586
  Explorando mediante ---RescindOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.278688907623291
+      Tiempo consultando: 0.28000378608703613
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -715,29 +717,29 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13158798217773438
+      Tiempo consultando: 0.12731599807739258
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (6 consultas)
+      BMC (solc): (6 consultas)
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept()-Reject()-Terminate())
         (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept()-RescindOffer())
         (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (5 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7537510395050049
+      Tiempo consultando: 0.7545170783996582
 
 Explorando desde (Accept()-Reject()-Terminate())
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24084115028381348
+      Tiempo consultando: 0.2419877052307129
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -752,12 +754,12 @@ Explorando desde (Accept()-Reject()-Terminate())
 Buscando estados inalcanzables
  Explorando mediante ---Reject-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Accept()-Reject()-Terminate()) ---Reject--> (Terminate habilitada)
         (Accept()-Reject()-Terminate()) ---Reject--> (Modify habilitada)
         (Accept()-Reject()-Terminate()) ---Reject--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2611513137817383
+      Tiempo consultando: 0.2654719352722168
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -766,18 +768,18 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12293195724487305
+      Tiempo consultando: 0.12222814559936523
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---Accept-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8536379337310791
+      Tiempo consultando: 0.8414652347564697
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -791,19 +793,19 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (Accept()-Reject()-Terminate()) ---Terminate--> ()
         (Accept()-Reject()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (Accept()-Reject()-Terminate()) ---Accept--> ()
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.34252190589904785
+      Tiempo consultando: 0.3456227779388428
 
 Explorando desde (Accept()-RescindOffer())
  Explorando mediante ---Accept-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8431980609893799
+      Tiempo consultando: 0.8586597442626953
    Terminate siempre deshabilitada
    Modify siempre deshabilitada
    MakeOffer siempre deshabilitada
@@ -818,12 +820,12 @@ Explorando desde (Accept()-RescindOffer())
 Buscando estados inalcanzables
  Explorando mediante ---RescindOffer-->
   Buscando habilitaciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Accept()-RescindOffer()) ---RescindOffer--> (Terminate habilitada)
         (Accept()-RescindOffer()) ---RescindOffer--> (Modify habilitada)
         (Accept()-RescindOffer()) ---RescindOffer--> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2745060920715332
+      Tiempo consultando: 0.2781717777252197
    AcceptOffer siempre deshabilitada
    Reject siempre deshabilitada
    Accept siempre deshabilitada
@@ -832,20 +834,20 @@ Buscando estados inalcanzables
    MarkAppraised siempre deshabilitada
    MarkInspected siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12386012077331543
+      Tiempo consultando: 0.12811684608459473
    Terminate siempre habilitada
    Modify siempre habilitada
    MakeOffer siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (2 consultas)
+      BMC (solc): (2 consultas)
         (Accept()-RescindOffer()) ---Accept--> ()
         (Accept()-RescindOffer()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3079538345336914
+      Tiempo consultando: 0.3122549057006836
 
 
-Tiempo (segundos): 17.084980964660645
+Tiempo (segundos): 17.24952006340027
 Digrafo guardado en resultados/azure/corregidos/AssetTransfer_epa_bmc/abstraccion.dot[.pdf]

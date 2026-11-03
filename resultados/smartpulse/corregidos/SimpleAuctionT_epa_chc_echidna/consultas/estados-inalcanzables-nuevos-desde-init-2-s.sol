@@ -161,9 +161,15 @@ contract SimpleAuction {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
+		// (⊤) -----> (auctionEnd()-t())
+		require(true);
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((true))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
 		// (⊤) -----> (t())
 		require(true);
-		assert(!((((true))) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 0
+		assert(!((((true))) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 1
 	}
 
 	bool consultado = false;

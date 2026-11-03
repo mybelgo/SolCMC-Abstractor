@@ -134,13 +134,13 @@ contract Casino {
 	function consulta_0(Coin _guess) consulta public {
 		// (Idle) -----> (placeBet habilitada)
 		require(state == State.IDLE);
-		assert(!((state == State.GAME_AVAILABLE)));  // Consulta 0
+		assert(!(((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)));  // Consulta 0
 	}
 
 	function consulta_1(uint secretNumber) consulta public {
 		// (Idle) -----> (decideBet habilitada)
 		require(state == State.IDLE);
-		assert(!((state == State.BET_PLACED)));  // Consulta 1
+		assert(!(((state == State.BET_PLACED)) && (state == State.BET_PLACED)));  // Consulta 1
 	}
 
 	bool consultado = false;

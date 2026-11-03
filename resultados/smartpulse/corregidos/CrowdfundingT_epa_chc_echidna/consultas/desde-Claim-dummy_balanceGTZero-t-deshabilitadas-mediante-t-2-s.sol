@@ -81,26 +81,5 @@ contract CrowdfundingBase {
 		assert(!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)));  // Consulta 1
 	}
 
-	function consulta_2() consulta public {
-		// (Claim()-dummy_balanceGTZero()-t()) ---t--> (Claim habilitada)
-		require(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0)) && (((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))));
-		t();
-		assert(!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0)));  // Consulta 2
-	}
-
-	function consulta_3() consulta public {
-		// (Claim()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
-		require(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0)) && (((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))));
-		t();
-		assert(!(((balance > 0)) && (balance > 0)));  // Consulta 3
-	}
-
-	function consulta_4() consulta public {
-		// (Claim()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
-		require(((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0)) && (((balance > 0)) && (balance > 0)) && (((true))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))));
-		t();
-		assert(!(((true))));  // Consulta 4
-	}
-
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

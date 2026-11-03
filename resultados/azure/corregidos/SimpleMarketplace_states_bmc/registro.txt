@@ -17,12 +17,14 @@ Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
   Reject: State == StateType.OfferPlaced
   AcceptOffer: State == StateType.OfferPlaced
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -40,65 +42,65 @@ Funciónes encontradas:
  Precondición: ((State == StateType.OfferPlaced))
 
 Verificando estados completos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04830598831176758
+      Tiempo consultando: 0.04740595817565918
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04901599884033203
+      Tiempo consultando: 0.04985499382019043
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (init) ---_constructor_--> (ItemAvailable)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05971980094909668
+      Tiempo consultando: 0.05753278732299805
 
 Explorando desde (ItemAvailable)
  Buscando funciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (ItemAvailable) -----> (MakeOffer habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05783724784851074
+      Tiempo consultando: 0.05246400833129883
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Explorando mediante ---MakeOffer-->
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (ItemAvailable) ---MakeOffer--> (OfferPlaced)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08015012741088867
+      Tiempo consultando: 0.06980085372924805
 
 Explorando desde (OfferPlaced)
  Buscando funciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (OfferPlaced) -----> (Reject habilitada)
         (OfferPlaced) -----> (AcceptOffer habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05829215049743652
+      Tiempo consultando: 0.058502912521362305
   MakeOffer no puede ser invocada
  Explorando mediante ---Reject-->
  Explorando mediante ---AcceptOffer-->
  Consultando transiciones
-      BMC: (6 consultas)
+      BMC (solc): (6 consultas)
         (OfferPlaced) ---Reject--> (ItemAvailable)
         (OfferPlaced) ---AcceptOffer--> (Accepted)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07667112350463867
+      Tiempo consultando: 0.07079291343688965
 
 Explorando desde (Accepted)
  Buscando funciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05112600326538086
+      Tiempo consultando: 0.05617094039916992
   MakeOffer no puede ser invocada
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 0.48822617530822754
+Tiempo (segundos): 0.46910905838012695
 Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_states_bmc/abstraccion.dot[.pdf]

@@ -211,28 +211,34 @@ contract AssetTransfer {
 		assert(!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted))));  // Consulta 4
 	}
 
-	function consulta_5(uint256 offerPrice) consulta public {
-		// (SellerAccepted) -----> (ModifyOffer habilitada)
+	function consulta_5() consulta public {
+		// (SellerAccepted) -----> (Accept habilitada)
 		require(State == StateType.SellerAccepted);
-		assert(!(((State == StateType.OfferPlaced))));  // Consulta 5
+		assert(!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))));  // Consulta 5
 	}
 
-	function consulta_6() consulta public {
-		// (SellerAccepted) -----> (RescindOffer habilitada)
+	function consulta_6(uint256 offerPrice) consulta public {
+		// (SellerAccepted) -----> (ModifyOffer habilitada)
 		require(State == StateType.SellerAccepted);
-		assert(!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))));  // Consulta 6
+		assert(!(((State == StateType.OfferPlaced))));  // Consulta 6
 	}
 
 	function consulta_7() consulta public {
-		// (SellerAccepted) -----> (MarkAppraised habilitada)
+		// (SellerAccepted) -----> (RescindOffer habilitada)
 		require(State == StateType.SellerAccepted);
-		assert(!(((State == StateType.PendingInspection || State == StateType.Inspected))));  // Consulta 7
+		assert(!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))));  // Consulta 7
 	}
 
 	function consulta_8() consulta public {
+		// (SellerAccepted) -----> (MarkAppraised habilitada)
+		require(State == StateType.SellerAccepted);
+		assert(!(((State == StateType.PendingInspection || State == StateType.Inspected))));  // Consulta 8
+	}
+
+	function consulta_9() consulta public {
 		// (SellerAccepted) -----> (MarkInspected habilitada)
 		require(State == StateType.SellerAccepted);
-		assert(!(((State == StateType.PendingInspection || State == StateType.Appraised))));  // Consulta 8
+		assert(!(((State == StateType.PendingInspection || State == StateType.Appraised))));  // Consulta 9
 	}
 
 	bool consultado = false;

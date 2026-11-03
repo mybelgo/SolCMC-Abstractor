@@ -260,5 +260,12 @@ contract RefundEscrow {
 		assert(!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)));  // Consulta 3
 	}
 
+	function consulta_4(address refundee, address recipient, address payable payee) consulta public {
+		// (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (withdraw habilitada)
+		require((((_state == State.Active)) && (_state == State.Active)) && (((_state == State.Active)) && (_state == State.Active)) && (((_state == State.Active)) && (_state == State.Active)) && (((true))) && (!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
+		enableRefunds();
+		assert(!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)));  // Consulta 4
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

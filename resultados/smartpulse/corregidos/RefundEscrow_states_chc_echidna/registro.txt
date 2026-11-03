@@ -21,12 +21,15 @@ Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
   transferPrimary: true
   invariante: _beneficiary != address(this)
 
+Motores: Echidna 30s CHC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -57,21 +60,21 @@ Verificando estados completos:
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (complemento)
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.600229263305664
+      Tiempo consultando: 1.5881669521331787
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (superposición)
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5826408863067627
+      Tiempo consultando: 1.5943679809570312
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -81,32 +84,32 @@ Explorando desde (init)
         (init) ---_constructor_[¿?]--> (Refunding)
         (init) ---_constructor_[¿?]--> (Closed)
         (1 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9188201427459717
+      Tiempo consultando: 1.6655280590057373
 
 Explorando desde (Active)
  Buscando funciones impedidas
       Echidna: (6 consultas)
+        (Active) -----> (deposit habilitada)
         (Active) -----> (transferPrimary habilitada)
         (Active) -----> (transferPrimary habilitada)
         (Active) -----> (close habilitada)
-        (Active) -----> (deposit habilitada)
         (Active) -----> (enableRefunds habilitada)
         (Active) ---[¿?]--> (beneficiaryWithdraw habilitada)
         (Active) ---[¿?]--> (withdraw habilitada)
         (4 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.913477897644043
+      Tiempo consultando: 1.6813147068023682
   beneficiaryWithdraw no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---transferPrimary-->
@@ -115,10 +118,10 @@ Explorando desde (Active)
  Explorando mediante ---enableRefunds-->
  Consultando transiciones
       Echidna: (12 consultas)
-        (Active) ---close--> (Closed)
         (Active) ---transferPrimary--> (Active)
         (Active) ---deposit--> (Active)
         (Active) ---enableRefunds--> (Refunding)
+        (Active) ---close--> (Closed)
         (Active) ---transferPrimary[¿?]--> (Refunding)
         (Active) ---transferPrimary[¿?]--> (Closed)
         (Active) ---deposit[¿?]--> (Refunding)
@@ -128,7 +131,7 @@ Explorando desde (Active)
         (Active) ---enableRefunds[¿?]--> (Active)
         (Active) ---enableRefunds[¿?]--> (Closed)
         (4 confirmadas, 8 sin decidir)
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -146,7 +149,7 @@ Explorando desde (Active)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.642948865890503
+      Tiempo consultando: 2.3482308387756348
 
 Explorando desde (Closed)
  Buscando funciones impedidas
@@ -158,7 +161,7 @@ Explorando desde (Closed)
         (Closed) ---[¿?]--> (enableRefunds habilitada)
         (Closed) ---[¿?]--> (withdraw habilitada)
         (2 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -168,7 +171,7 @@ Explorando desde (Closed)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.5003671646118164
+      Tiempo consultando: 1.8040120601654053
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -184,7 +187,7 @@ Explorando desde (Closed)
         (Closed) ---beneficiaryWithdraw[¿?]--> (Active)
         (Closed) ---beneficiaryWithdraw[¿?]--> (Refunding)
         (2 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -194,19 +197,19 @@ Explorando desde (Closed)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4710922241210938
+      Tiempo consultando: 1.9014263153076172
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
       Echidna: (6 consultas)
         (Refunding) -----> (transferPrimary habilitada)
+        (Refunding) -----> (withdraw habilitada)
         (Refunding) ---[¿?]--> (deposit habilitada)
         (Refunding) ---[¿?]--> (close habilitada)
         (Refunding) ---[¿?]--> (enableRefunds habilitada)
         (Refunding) ---[¿?]--> (beneficiaryWithdraw habilitada)
-        (Refunding) ---[¿?]--> (withdraw habilitada)
-        (1 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
+        (2 confirmadas, 4 sin decidir)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -215,11 +218,8 @@ Explorando desde (Refunding)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (Refunding) -----> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.5233540534973145
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7613978385925293
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -235,7 +235,7 @@ Explorando desde (Refunding)
         (Refunding) ---withdraw[¿?]--> (Active)
         (Refunding) ---withdraw[¿?]--> (Closed)
         (2 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -245,8 +245,8 @@ Explorando desde (Refunding)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.563685178756714
+      Tiempo consultando: 1.8466451168060303
 
 
-Tiempo (segundos): 25.725967168807983
+Tiempo (segundos): 16.199547290802002
 Digrafo guardado en resultados/smartpulse/corregidos/RefundEscrow_states_chc_echidna/abstraccion.dot[.pdf]

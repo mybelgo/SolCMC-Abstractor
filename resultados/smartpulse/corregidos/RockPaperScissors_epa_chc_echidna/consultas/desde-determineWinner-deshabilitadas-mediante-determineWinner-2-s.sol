@@ -93,5 +93,12 @@ contract RockPaperScissors {
 		assert(!(((p2Choice == -1))));  // Consulta 1
 	}
 
+	function consulta_2(int choice) consulta public {
+		// (determineWinner()) ---determineWinner--> (determineWinner habilitada)
+		require((((p1Choice != -1 && p2Choice != -1))) && (!(((p1Choice == -1)))) && (!(((p2Choice == -1)))));
+		determineWinner();
+		assert(!(((p1Choice != -1 && p2Choice != -1))));  // Consulta 2
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

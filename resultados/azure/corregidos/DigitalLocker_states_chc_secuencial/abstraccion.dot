@@ -1,0 +1,22 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	AvailableToShare [label=AvailableToShare]
+	DocumentReview [label=DocumentReview]
+	Requested [label=Requested]
+	SharingRequestPending [label=SharingRequestPending]
+	SharingWithThirdParty [label=SharingWithThirdParty]
+	Terminated [label=Terminated]
+	init -> Requested [label=constructor fontsize=10]
+	Requested -> DocumentReview [label="BeginReviewProcess()" fontsize=10]
+	DocumentReview -> AvailableToShare [label="UploadDocuments(lockerIdentifier, imageCode)" fontsize=10]
+	AvailableToShare -> SharingWithThirdParty [label="ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)" fontsize=10]
+	AvailableToShare -> SharingRequestPending [label="RequestLockerAccess()" fontsize=10]
+	AvailableToShare -> Terminated [label="Terminate()" fontsize=10]
+	SharingWithThirdParty -> AvailableToShare [label="ReleaseLockerAccess()\nRevokeAccessFromThirdParty()" fontsize=10]
+	SharingWithThirdParty -> Terminated [label="Terminate()" fontsize=10]
+	SharingRequestPending -> SharingWithThirdParty [label="AcceptSharingRequest()" fontsize=10]
+	SharingRequestPending -> AvailableToShare [label="RejectSharingRequest()" fontsize=10]
+	SharingRequestPending -> Terminated [label="Terminate()" fontsize=10]
+}

@@ -91,5 +91,11 @@ contract RockPaperScissors {
 		assert(!(((p2Choice == -1))));  // Consulta 1
 	}
 
+	function consulta_2() consulta public {
+		// (Apuestan ambos y gana 2) -----> (determineWinner habilitada)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		assert(!(((p1Choice != -1 && p2Choice != -1))));  // Consulta 2
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

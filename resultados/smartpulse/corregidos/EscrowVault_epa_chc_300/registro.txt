@@ -1,6 +1,6 @@
 
 Ruta archivo contrato: contratos/smartpulse/corregidos/EscrowVault.sol
-Ruta archivos salidas: resultados/smartpulse/corregidos/EscrowVault_epa_chc
+Ruta archivos salidas: resultados/smartpulse/corregidos/EscrowVault_epa_chc_300
 
 Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
   deposit: (state == State.Active || state == State.GoalReached)
@@ -12,12 +12,15 @@ Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
   refund: state == State.Refunding
   transferOwnership: true
 
+Motores: CHC (solc) 300s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -50,7 +53,7 @@ Funciónes encontradas:
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (init) ---_constructor_--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -72,13 +75,13 @@ Explorando desde (init)
         (init) ---_constructor_--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.325224876403809
+      Tiempo consultando: 1.0381741523742676
    withdraw siempre deshabilitada
    withdrawAll siempre deshabilitada
    close siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -88,30 +91,30 @@ Explorando desde (init)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2340660095214844
+      Tiempo consultando: 0.2765178680419922
    deposit siempre habilitada
    setGoalReached siempre habilitada
    enableRefunds siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) -----> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5881741046905518
+      Tiempo consultando: 0.49945592880249023
  Consultando transiciones
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (init) ---_constructor_--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6105260848999023
+      Tiempo consultando: 0.5120241641998291
 
 Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
  Explorando mediante ---deposit-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -133,13 +136,13 @@ Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwn
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.83792495727539
+      Tiempo consultando: 2.050609827041626
    withdraw siempre deshabilitada
    withdrawAll siempre deshabilitada
    close siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -149,7 +152,7 @@ Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwn
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.339580774307251
+      Tiempo consultando: 0.29078221321105957
    deposit siempre habilitada
    setGoalReached siempre habilitada
    enableRefunds siempre habilitada
@@ -157,7 +160,7 @@ Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwn
 Buscando estados inalcanzables
  Explorando mediante ---setGoalReached-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -180,12 +183,12 @@ Buscando estados inalcanzables
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.395424842834473
+      Tiempo consultando: 1.7183668613433838
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -198,13 +201,13 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.744568109512329
+      Tiempo consultando: 1.3044548034667969
    deposit siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -212,10 +215,10 @@ Buscando estados inalcanzables
         (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.4066009521484375
+      Tiempo consultando: 2.040087938308716
  Explorando mediante ---enableRefunds-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -235,7 +238,7 @@ Buscando estados inalcanzables
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.931098937988281
+      Tiempo consultando: 1.680818796157837
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -243,25 +246,25 @@ Buscando estados inalcanzables
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6481101512908936
+      Tiempo consultando: 0.2662200927734375
    refund siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) -----> (refund(investor)-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.105526924133301
+      Tiempo consultando: 1.8703420162200928
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -283,13 +286,13 @@ Buscando estados inalcanzables
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.246960878372192
+      Tiempo consultando: 0.8210239410400391
    withdraw siempre deshabilitada
    withdrawAll siempre deshabilitada
    close siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -299,14 +302,14 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.300307035446167
+      Tiempo consultando: 0.2933173179626465
    deposit siempre habilitada
    setGoalReached siempre habilitada
    enableRefunds siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -323,12 +326,12 @@ Buscando estados inalcanzables
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.433926105499268
+      Tiempo consultando: 2.7420759201049805
 
 Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
  Explorando mediante ---deposit-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -351,12 +354,12 @@ Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 19.366310834884644
+      Tiempo consultando: 4.278714895248413
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -368,7 +371,7 @@ Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.664855718612671
+      Tiempo consultando: 0.29499006271362305
    deposit siempre habilitada
    withdraw siempre habilitada
    withdrawAll siempre habilitada
@@ -377,7 +380,7 @@ Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw
 Buscando estados inalcanzables
  Explorando mediante ---withdraw-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -400,12 +403,12 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 16.584390878677368
+      Tiempo consultando: 5.3813087940216064
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -418,7 +421,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.080154657363892
+      Tiempo consultando: 2.5339460372924805
    deposit siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
@@ -426,7 +429,7 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Explorando mediante ---withdrawAll-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -449,12 +452,12 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.499653100967407
+      Tiempo consultando: 2.7843122482299805
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -467,7 +470,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.90800404548645
+      Tiempo consultando: 2.3237040042877197
    deposit siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
@@ -475,7 +478,7 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Explorando mediante ---close-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -494,7 +497,7 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---close--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.836920976638794
+      Tiempo consultando: 2.5083258152008057
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -503,22 +506,22 @@ Buscando estados inalcanzables
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.32530689239501953
+      Tiempo consultando: 0.2544739246368408
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) -----> (transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.372900009155273
+      Tiempo consultando: 3.902573823928833
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -541,12 +544,12 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.454714059829712
+      Tiempo consultando: 2.641479969024658
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -558,7 +561,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6483662128448486
+      Tiempo consultando: 0.30472683906555176
    deposit siempre habilitada
    withdraw siempre habilitada
    withdrawAll siempre habilitada
@@ -566,7 +569,7 @@ Buscando estados inalcanzables
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (7 consultas, una por vez)
+      CHC (solc) aislado: (7 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -589,12 +592,12 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (7 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 20.085707187652588
+      Tiempo consultando: 4.5943920612335205
 
 Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
  Explorando mediante ---deposit-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -616,13 +619,13 @@ Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.722739934921265
+      Tiempo consultando: 3.6123850345611572
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -632,7 +635,7 @@ Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3269731998443604
+      Tiempo consultando: 0.29364800453186035
    deposit siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
@@ -640,7 +643,7 @@ Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw
 Buscando estados inalcanzables
  Explorando mediante ---withdrawAll-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -662,13 +665,13 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.477792024612427
+      Tiempo consultando: 2.3794538974761963
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -678,7 +681,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.310643196105957
+      Tiempo consultando: 0.2959740161895752
    deposit siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
@@ -686,7 +689,7 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Explorando mediante ---close-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -705,7 +708,7 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---close--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.58820915222168
+      Tiempo consultando: 2.2414309978485107
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -714,16 +717,16 @@ Buscando estados inalcanzables
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.32251429557800293
+      Tiempo consultando: 0.2612600326538086
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (deposit habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -745,13 +748,13 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.733366966247559
+      Tiempo consultando: 2.604032039642334
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -761,14 +764,14 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.312788963317871
+      Tiempo consultando: 0.29418206214904785
    deposit siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -782,12 +785,12 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 21.616737127304077
+      Tiempo consultando: 13.785751104354858
 
 Explorando desde (refund(investor)-transferOwnership(newOwner))
  Explorando mediante ---refund-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -807,7 +810,7 @@ Explorando desde (refund(investor)-transferOwnership(newOwner))
         (refund(investor)-transferOwnership(newOwner)) ---refund--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 15.184233903884888
+      Tiempo consultando: 8.771153926849365
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -815,19 +818,19 @@ Explorando desde (refund(investor)-transferOwnership(newOwner))
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6799540519714355
+      Tiempo consultando: 0.26531004905700684
    refund siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -847,7 +850,7 @@ Buscando estados inalcanzables
         (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.731438159942627
+      Tiempo consultando: 2.7230000495910645
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -855,18 +858,18 @@ Buscando estados inalcanzables
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6599791049957275
+      Tiempo consultando: 0.2653839588165283
    refund siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (refund(investor)-transferOwnership(newOwner)) ---refund--> (refund(investor)-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
@@ -874,12 +877,12 @@ Buscando estados inalcanzables
         (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund(investor)-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.812415838241577
+      Tiempo consultando: 2.180433988571167
 
 Explorando desde (transferOwnership(newOwner))
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (8 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -898,7 +901,7 @@ Explorando desde (transferOwnership(newOwner))
         (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.414720058441162
+      Tiempo consultando: 3.9515106678009033
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -907,948 +910,21 @@ Explorando desde (transferOwnership(newOwner))
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.32996416091918945
+      Tiempo consultando: 0.2666771411895752
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.7855827808380127
+      Tiempo consultando: 3.3199119567871094
 
 
-Tiempo (segundos): 259.03893303871155
-Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_epa_chc/abstraccion.dot[.pdf]
-
-Ruta archivo contrato: contratos/smartpulse/corregidos/EscrowVault.sol
-Ruta archivos salidas: resultados/smartpulse/corregidos/EscrowVault_epa_chc
-
-Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
-  deposit: (state == State.Active || state == State.GoalReached)
-  setGoalReached: state == State.Active
-  withdraw: state == State.GoalReached
-  withdrawAll: state == State.GoalReached
-  close: state == State.GoalReached
-  enableRefunds: state == State.Active
-  refund: state == State.Refunding
-  transferOwnership: true
-
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Aislar consultas (CHC/BMC): sí
-Verificar invariante: no
-Utilizar estados predefinidos: no
-
-Funciónes encontradas:
- Función: deposit(address investor)
- Precondición: (((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)
- (es pagable)
-
- Función: setGoalReached()
- Precondición: ((state == State.Active)) && (state == State.Active)
-
- Función: withdraw(uint256 _amount)
- Precondición: ((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
-
- Función: withdrawAll()
- Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
-
- Función: close()
- Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
-
- Función: enableRefunds()
- Precondición: ((state == State.Active)) && (state == State.Active)
-
- Función: refund(address payable investor)
- Precondición: ((state == State.Refunding)) && (state == State.Refunding)
-
- Función: transferOwnership(address newOwner)
- Precondición: ((true))
-
-Explorando desde (init)
- Explorando mediante ---_constructor_-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (setGoalReached habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (enableRefunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.592149019241333
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9699938297271729
-   deposit siempre habilitada
-   setGoalReached siempre habilitada
-   enableRefunds siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5046510696411133
- Consultando transiciones
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (init) ---_constructor_--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5250120162963867
-
-Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
- Explorando mediante ---deposit-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (setGoalReached habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (enableRefunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.58347225189209
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0482618808746338
-   deposit siempre habilitada
-   setGoalReached siempre habilitada
-   enableRefunds siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---setGoalReached-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.2187299728393555
-   setGoalReached siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (withdraw deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.2910499572753906
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.8740789890289307
- Explorando mediante ---enableRefunds-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (refund habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.1661481857299805
-   deposit siempre deshabilitada
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   enableRefunds siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5122039318084717
-   refund siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (refund(investor)-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8657197952270508
- Explorando mediante ---transferOwnership-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (setGoalReached habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (enableRefunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.4802958965301514
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0294551849365234
-   deposit siempre habilitada
-   setGoalReached siempre habilitada
-   enableRefunds siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (refund(investor)-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.340110778808594
-
-Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
- Explorando mediante ---deposit-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 17.042386054992676
-   setGoalReached siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3134050369262695
-   deposit siempre habilitada
-   withdraw siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---withdraw-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.735235691070557
-   setGoalReached siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdraw deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.5184950828552246
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---withdrawAll-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 11.935525178909302
-   setGoalReached siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdraw deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.299003839492798
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---close-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---close--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.05928897857666
-   deposit siempre deshabilitada
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.261735200881958
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) -----> (transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.8660120964050293
- Explorando mediante ---transferOwnership-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.81586217880249
-   setGoalReached siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3021576404571533
-   deposit siempre habilitada
-   withdraw siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (7 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---close--> (transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (7 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 17.8985857963562
-
-Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
- Explorando mediante ---deposit-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 11.060899257659912
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0557680130004883
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---withdrawAll-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.19460678100586
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0327658653259277
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---close-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---close--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.7896177768707275
-   deposit siempre deshabilitada
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25851893424987793
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---transferOwnership-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (deposit habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (withdrawAll habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (close habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.312212228775024
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.993178129196167
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---close--> (transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 20.134501934051514
-
-Explorando desde (refund(investor)-transferOwnership(newOwner))
- Explorando mediante ---refund-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (refund(investor)-transferOwnership(newOwner)) ---refund--> (refund habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (refund(investor)-transferOwnership(newOwner)) ---refund--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.5179922580719
-   deposit siempre deshabilitada
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   enableRefunds siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5187618732452393
-   refund siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---transferOwnership-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.816334009170532
-   deposit siempre deshabilitada
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   enableRefunds siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5209231376647949
-   refund siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (refund(investor)-transferOwnership(newOwner)) ---refund--> (refund(investor)-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund(investor)-transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.2292773723602295
-
-Explorando desde (transferOwnership(newOwner))
- Explorando mediante ---transferOwnership-->
-  Buscando habilitaciones impedidas
-      CHC SMT aislado: (8 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.491531848907471
-   deposit siempre deshabilitada
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2593262195587158
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership(newOwner))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.2705180644989014
-
-
-Tiempo (segundos): 225.55604600906372
-Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_epa_chc/abstraccion.dot[.pdf]
+Tiempo (segundos): 96.76531887054443
+Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_epa_chc_300/abstraccion.dot[.pdf]

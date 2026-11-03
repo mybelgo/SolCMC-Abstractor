@@ -80,9 +80,9 @@ contract RockPaperScissors {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(int choice) consulta public {
-		// (⊤) -----> (choicePlayer2(choice))
+		// (⊤) -----> (choicePlayer1(choice))
 		require(true);
-		assert(!((((p2Choice == -1))) && (!(((p1Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 0
+		assert(!((((p1Choice == -1))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 0
 	}
 
 	bool consultado = false;

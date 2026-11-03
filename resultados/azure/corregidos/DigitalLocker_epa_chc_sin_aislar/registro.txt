@@ -14,12 +14,14 @@ Precondiciones externas: precondiciones/azure/DigitalLocker.json
   RevokeAccessFromThirdParty: State == StateType.SharingWithThirdParty
   Terminate: State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated
 
+Motores: CHC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -54,10 +56,10 @@ Funciónes encontradas:
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (init) ---_constructor_--> (BeginReviewProcess habilitada)
         (1 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7782750129699707
+      Tiempo consultando: 1.4969501495361328
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -67,28 +69,28 @@ Explorando desde (init)
    RevokeAccessFromThirdParty siempre deshabilitada
    Terminate siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2641408443450928
+      Tiempo consultando: 0.20788979530334473
    BeginReviewProcess siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (⊤) -----> (BeginReviewProcess())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4881761074066162
+      Tiempo consultando: 0.4174199104309082
  Consultando transiciones
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (init) ---_constructor_--> (BeginReviewProcess())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5965921878814697
+      Tiempo consultando: 0.5070569515228271
 
 Explorando desde (BeginReviewProcess())
  Explorando mediante ---BeginReviewProcess-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (BeginReviewProcess()) ---BeginReviewProcess--> (UploadDocuments habilitada)
         (1 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.8314812183380127
+      Tiempo consultando: 2.3598499298095703
    BeginReviewProcess siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -98,30 +100,30 @@ Explorando desde (BeginReviewProcess())
    RevokeAccessFromThirdParty siempre deshabilitada
    Terminate siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2676358222961426
+      Tiempo consultando: 0.22157597541809082
    UploadDocuments siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (⊤) -----> (UploadDocuments(lockerIdentifier, imageCode))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6476290225982666
+      Tiempo consultando: 1.4601309299468994
  Consultando transiciones
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (BeginReviewProcess()) ---BeginReviewProcess--> (UploadDocuments(lockerIdentifier, imageCode))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6280081272125244
+      Tiempo consultando: 0.5424871444702148
 
 Explorando desde (UploadDocuments(lockerIdentifier, imageCode))
  Explorando mediante ---UploadDocuments-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (ShareWithThirdParty habilitada)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (RequestLockerAccess habilitada)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.207299947738647
+      Tiempo consultando: 11.712206840515137
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -129,32 +131,32 @@ Explorando desde (UploadDocuments(lockerIdentifier, imageCode))
    ReleaseLockerAccess siempre deshabilitada
    RevokeAccessFromThirdParty siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5801699161529541
+      Tiempo consultando: 0.46491289138793945
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (⊤) -----> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.1061348915100098
+      Tiempo consultando: 2.7538318634033203
  Consultando transiciones
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.40858793258667
+      Tiempo consultando: 1.2374749183654785
 
 Explorando desde (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
  Explorando mediante ---ShareWithThirdParty-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (ReleaseLockerAccess habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (RevokeAccessFromThirdParty habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 41.73071503639221
+      Tiempo consultando: 39.413208961486816
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -162,25 +164,25 @@ Explorando desde (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor,
    RejectSharingRequest siempre deshabilitada
    RequestLockerAccess siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5672509670257568
+      Tiempo consultando: 0.465501070022583
    ReleaseLockerAccess siempre habilitada
    RevokeAccessFromThirdParty siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (⊤) -----> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.3701841831207275
+      Tiempo consultando: 2.9383769035339355
  Explorando mediante ---RequestLockerAccess-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (RejectSharingRequest habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 36.37139892578125
+      Tiempo consultando: 33.671560287475586
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -188,22 +190,22 @@ Buscando estados inalcanzables
    ReleaseLockerAccess siempre deshabilitada
    RevokeAccessFromThirdParty siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5827236175537109
+      Tiempo consultando: 0.46554112434387207
    AcceptSharingRequest siempre habilitada
    RejectSharingRequest siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (⊤) -----> (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.840822219848633
+      Tiempo consultando: 2.4623169898986816
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9729998111724854
+      Tiempo consultando: 1.611173152923584
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -215,27 +217,27 @@ Buscando estados inalcanzables
    Terminate siempre deshabilitada
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
-      CHC SMT: (1 consultas)
+      CHC (solc): (1 consultas)
         (⊤) -----> ()
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.757643938064575
+      Tiempo consultando: 2.389280080795288
  Consultando transiciones
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---Terminate--> ()
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.846821069717407
+      Tiempo consultando: 9.782104015350342
 
 Explorando desde (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
  Explorando mediante ---ReleaseLockerAccess-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (ShareWithThirdParty habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (RequestLockerAccess habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 52.24794316291809
+      Tiempo consultando: 48.65575337409973
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -243,21 +245,21 @@ Explorando desde (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()
    ReleaseLockerAccess siempre deshabilitada
    RevokeAccessFromThirdParty siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5734419822692871
+      Tiempo consultando: 0.4627950191497803
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---RevokeAccessFromThirdParty-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (ShareWithThirdParty habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (RequestLockerAccess habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 73.59806799888611
+      Tiempo consultando: 67.8765881061554
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -265,18 +267,18 @@ Buscando estados inalcanzables
    ReleaseLockerAccess siempre deshabilitada
    RevokeAccessFromThirdParty siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5640370845794678
+      Tiempo consultando: 0.4735078811645508
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0048420429229736
+      Tiempo consultando: 1.6137909889221191
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -289,22 +291,22 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---Terminate--> ()
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.54660415649414
+      Tiempo consultando: 8.501662969589233
 
 Explorando desde (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
  Explorando mediante ---AcceptSharingRequest-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (ReleaseLockerAccess habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (RevokeAccessFromThirdParty habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 73.29111194610596
+      Tiempo consultando: 69.62591910362244
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -312,21 +314,21 @@ Explorando desde (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
    RejectSharingRequest siempre deshabilitada
    RequestLockerAccess siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5688440799713135
+      Tiempo consultando: 0.45789194107055664
    ReleaseLockerAccess siempre habilitada
    RevokeAccessFromThirdParty siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---RejectSharingRequest-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (ShareWithThirdParty habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RequestLockerAccess habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 51.88518691062927
+      Tiempo consultando: 49.325600147247314
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -334,18 +336,18 @@ Buscando estados inalcanzables
    ReleaseLockerAccess siempre deshabilitada
    RevokeAccessFromThirdParty siempre deshabilitada
   Buscando habilitaciones obligadas
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5627620220184326
+      Tiempo consultando: 0.45474886894226074
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
-      CHC SMT: (9 consultas)
+      CHC (solc): (9 consultas)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.005110025405884
+      Tiempo consultando: 1.6282401084899902
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -358,16 +360,16 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
  Consultando transiciones
-      CHC SMT: (3 consultas)
+      CHC (solc): (3 consultas)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---Terminate--> ()
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.946399927139282
+      Tiempo consultando: 8.034819841384888
 
 Explorando desde ()
  Consultando transiciones
 
 
-Tiempo (segundos): 403.67924404144287
+Tiempo (segundos): 373.7318742275238
 Digrafo guardado en resultados/azure/corregidos/DigitalLocker_epa_chc_sin_aislar/abstraccion.dot[.pdf]

@@ -16,12 +16,14 @@ Precondiciones externas: precondiciones/azure/BasicProvenance.json
   TransferResponsibility: State != StateType.Completed
   Complete: State != StateType.Completed && State != StateType.Created
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -36,62 +38,62 @@ Funciónes encontradas:
  Precondición: ((State != StateType.Completed && State != StateType.Created))
 
 Verificando estados completos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04726910591125488
+      Tiempo consultando: 0.05458211898803711
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04757094383239746
+      Tiempo consultando: 0.04858589172363281
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (init) ---_constructor_--> (Created)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06094694137573242
+      Tiempo consultando: 0.06534695625305176
 
 Explorando desde (Created)
  Buscando funciones impedidas
-      BMC: (2 consultas)
+      BMC (solc): (2 consultas)
         (Created) -----> (TransferResponsibility habilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04788088798522949
+      Tiempo consultando: 0.04875802993774414
   Complete no puede ser invocada
  Explorando mediante ---TransferResponsibility-->
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (Created) ---TransferResponsibility--> (InTransit)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06464314460754395
+      Tiempo consultando: 0.06757616996765137
 
 Explorando desde (InTransit)
  Buscando funciones impedidas
-      BMC: (2 consultas)
+      BMC (solc): (2 consultas)
         (InTransit) -----> (TransferResponsibility habilitada)
         (InTransit) -----> (Complete habilitada)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04922008514404297
+      Tiempo consultando: 0.057373762130737305
  Explorando mediante ---TransferResponsibility-->
  Explorando mediante ---Complete-->
  Consultando transiciones
-      BMC: (6 consultas)
+      BMC (solc): (6 consultas)
         (InTransit) ---TransferResponsibility--> (InTransit)
         (InTransit) ---Complete--> (Completed)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08176708221435547
+      Tiempo consultando: 0.08531785011291504
 
 Explorando desde (Completed)
  Buscando funciones impedidas
-      BMC: (2 consultas)
+      BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04882001876831055
+      Tiempo consultando: 0.05610799789428711
   TransferResponsibility no puede ser invocada
   Complete no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 0.4532051086425781
+Tiempo (segundos): 0.48984503746032715
 Digrafo guardado en resultados/azure/corregidos/BasicProvenance_states_bmc/abstraccion.dot[.pdf]

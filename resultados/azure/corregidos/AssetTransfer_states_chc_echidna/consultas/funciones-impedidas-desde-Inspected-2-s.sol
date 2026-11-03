@@ -181,40 +181,46 @@ contract AssetTransfer {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 price) consulta public {
-		// (Inspected) -----> (Modify habilitada)
+	function consulta_0() consulta public {
+		// (Inspected) -----> (Terminate habilitada)
 		require(State == StateType.Inspected);
-		assert(!(((State == StateType.Active))));  // Consulta 0
+		assert(!(((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))));  // Consulta 0
 	}
 
-	function consulta_1(address inspector, address appraiser, uint256 offerPrice) consulta public {
-		// (Inspected) -----> (MakeOffer habilitada)
+	function consulta_1(uint256 price) consulta public {
+		// (Inspected) -----> (Modify habilitada)
 		require(State == StateType.Inspected);
 		assert(!(((State == StateType.Active))));  // Consulta 1
 	}
 
-	function consulta_2() consulta public {
-		// (Inspected) -----> (AcceptOffer habilitada)
+	function consulta_2(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (Inspected) -----> (MakeOffer habilitada)
 		require(State == StateType.Inspected);
-		assert(!(((State == StateType.OfferPlaced))));  // Consulta 2
+		assert(!(((State == StateType.Active))));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
+		// (Inspected) -----> (AcceptOffer habilitada)
+		require(State == StateType.Inspected);
+		assert(!(((State == StateType.OfferPlaced))));  // Consulta 3
+	}
+
+	function consulta_4() consulta public {
 		// (Inspected) -----> (Accept habilitada)
 		require(State == StateType.Inspected);
-		assert(!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))));  // Consulta 3
+		assert(!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))));  // Consulta 4
 	}
 
-	function consulta_4(uint256 offerPrice) consulta public {
+	function consulta_5(uint256 offerPrice) consulta public {
 		// (Inspected) -----> (ModifyOffer habilitada)
 		require(State == StateType.Inspected);
-		assert(!(((State == StateType.OfferPlaced))));  // Consulta 4
+		assert(!(((State == StateType.OfferPlaced))));  // Consulta 5
 	}
 
-	function consulta_5() consulta public {
+	function consulta_6() consulta public {
 		// (Inspected) -----> (MarkInspected habilitada)
 		require(State == StateType.Inspected);
-		assert(!(((State == StateType.PendingInspection || State == StateType.Appraised))));  // Consulta 5
+		assert(!(((State == StateType.PendingInspection || State == StateType.Appraised))));  // Consulta 6
 	}
 
 	bool consultado = false;

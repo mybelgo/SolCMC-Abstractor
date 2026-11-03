@@ -26,13 +26,15 @@ Precondiciones externas: precondiciones/smartpulse/ValidatorAuction.json
   addToWhitelist: auctionState == AuctionState.Deployed
   withdraw: countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed)
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
-Verificar invariante: sí
+Usar invariante: sí
+Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
   Verificar estados completos: sí
@@ -66,129 +68,74 @@ Funciónes encontradas:
  Precondición: true || true
 
 Verificando estados completos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.259381055831909
+      Tiempo consultando: 1.0853819847106934
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.974930763244629
+      Tiempo consultando: 1.0908563137054443
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
-init Deployed _constructor_
-init Started _constructor_
-init DepositPending _constructor_
-init Ended _constructor_
-init Failed _constructor_
  Consultando transiciones
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (init) ---_constructor_--> (Deployed)
         (init) ---_constructor_--> (Started)
         (init) ---_constructor_--> (DepositPending)
         (init) ---_constructor_--> (Ended)
         (init) ---_constructor_--> (Failed)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.900063991546631
+      Tiempo consultando: 1.5832240581512451
 
 Explorando desde (Deployed)
  Buscando funciones impedidas
-      BMC: (8 consultas)
+      BMC (solc): (8 consultas)
         (Deployed) -----> (bid habilitada)
         (Deployed) -----> (startAuction habilitada)
         (Deployed) -----> (addToWhitelist habilitada)
         (Deployed) -----> (t habilitada)
         (Deployed) -----> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.086771249771118
+      Tiempo consultando: 1.1464452743530273
   depositBids no puede ser invocada
   closeAuction no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---bid-->
-Deployed Deployed bid
-Deployed Started bid
-Deployed DepositPending bid
-Deployed Ended bid
-Deployed Failed bid
  Explorando mediante ---startAuction-->
-Deployed Deployed startAuction
-Deployed Started startAuction
-Deployed DepositPending startAuction
-Deployed Ended startAuction
-Deployed Failed startAuction
  Explorando mediante ---addToWhitelist-->
-Deployed Deployed addToWhitelist
-Deployed Started addToWhitelist
-Deployed DepositPending addToWhitelist
-Deployed Ended addToWhitelist
-Deployed Failed addToWhitelist
  Explorando mediante ---t-->
-Deployed Deployed t
-Deployed Started t
-Deployed DepositPending t
-Deployed Ended t
-Deployed Failed t
  Explorando mediante ---transferOwnership-->
-Deployed Deployed transferOwnership
-Deployed Started transferOwnership
-Deployed DepositPending transferOwnership
-Deployed Ended transferOwnership
-Deployed Failed transferOwnership
  Consultando transiciones
-      BMC: (25 consultas)
+      BMC (solc): (25 consultas)
         (Deployed) ---startAuction--> (Started)
         (Deployed) ---addToWhitelist--> (Deployed)
         (Deployed) ---t--> (Deployed)
         (Deployed) ---transferOwnership--> (Deployed)
         (4 confirmadas, 21 descartadas, 0 sin decidir)
-      Tiempo consultando: 61.2486572265625
+      Tiempo consultando: 37.1965970993042
 
 Explorando desde (Started)
  Buscando funciones impedidas
-      BMC: (8 consultas)
+      BMC (solc): (8 consultas)
         (Started) -----> (bid habilitada)
         (Started) -----> (startAuction habilitada)
         (Started) -----> (closeAuction habilitada)
         (Started) -----> (t habilitada)
         (Started) -----> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.115311861038208
+      Tiempo consultando: 1.1355750560760498
   depositBids no puede ser invocada
   addToWhitelist no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---bid-->
-Started Deployed bid
-Started Started bid
-Started DepositPending bid
-Started Ended bid
-Started Failed bid
  Explorando mediante ---startAuction-->
-Started Deployed startAuction
-Started Started startAuction
-Started DepositPending startAuction
-Started Ended startAuction
-Started Failed startAuction
  Explorando mediante ---closeAuction-->
-Started Deployed closeAuction
-Started Started closeAuction
-Started DepositPending closeAuction
-Started Ended closeAuction
-Started Failed closeAuction
  Explorando mediante ---t-->
-Started Deployed t
-Started Started t
-Started DepositPending t
-Started Ended t
-Started Failed t
  Explorando mediante ---transferOwnership-->
-Started Deployed transferOwnership
-Started Started transferOwnership
-Started DepositPending transferOwnership
-Started Ended transferOwnership
-Started Failed transferOwnership
  Consultando transiciones
-      BMC: (25 consultas)
+      BMC (solc): (25 consultas)
         (Started) ---bid--> (Deployed)
         (Started) ---bid--> (Started)
         (Started) ---bid--> (DepositPending)
@@ -199,53 +146,28 @@ Started Failed transferOwnership
         (Started) ---t--> (Started)
         (Started) ---transferOwnership--> (Started)
         (9 confirmadas, 16 descartadas, 0 sin decidir)
-      Tiempo consultando: 62.67058491706848
+      Tiempo consultando: 35.929620027542114
 
 Explorando desde (DepositPending)
  Buscando funciones impedidas
-      BMC: (8 consultas)
+      BMC (solc): (8 consultas)
         (DepositPending) -----> (bid habilitada)
         (DepositPending) -----> (startAuction habilitada)
         (DepositPending) -----> (depositBids habilitada)
         (DepositPending) -----> (t habilitada)
         (DepositPending) -----> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0584819316864014
+      Tiempo consultando: 1.1378686428070068
   closeAuction no puede ser invocada
   addToWhitelist no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---bid-->
-DepositPending Deployed bid
-DepositPending Started bid
-DepositPending DepositPending bid
-DepositPending Ended bid
-DepositPending Failed bid
  Explorando mediante ---startAuction-->
-DepositPending Deployed startAuction
-DepositPending Started startAuction
-DepositPending DepositPending startAuction
-DepositPending Ended startAuction
-DepositPending Failed startAuction
  Explorando mediante ---depositBids-->
-DepositPending Deployed depositBids
-DepositPending Started depositBids
-DepositPending DepositPending depositBids
-DepositPending Ended depositBids
-DepositPending Failed depositBids
  Explorando mediante ---t-->
-DepositPending Deployed t
-DepositPending Started t
-DepositPending DepositPending t
-DepositPending Ended t
-DepositPending Failed t
  Explorando mediante ---transferOwnership-->
-DepositPending Deployed transferOwnership
-DepositPending Started transferOwnership
-DepositPending DepositPending transferOwnership
-DepositPending Ended transferOwnership
-DepositPending Failed transferOwnership
  Consultando transiciones
-      BMC: (25 consultas)
+      BMC (solc): (25 consultas)
         (DepositPending) ---depositBids--> (Deployed)
         (DepositPending) ---depositBids--> (Started)
         (DepositPending) ---depositBids--> (DepositPending)
@@ -254,110 +176,60 @@ DepositPending Failed transferOwnership
         (DepositPending) ---t--> (DepositPending)
         (DepositPending) ---transferOwnership--> (DepositPending)
         (7 confirmadas, 18 descartadas, 0 sin decidir)
-      Tiempo consultando: 59.496087074279785
+      Tiempo consultando: 37.45770287513733
 
 Explorando desde (Ended)
  Buscando funciones impedidas
-      BMC: (8 consultas)
+      BMC (solc): (8 consultas)
         (Ended) -----> (bid habilitada)
         (Ended) -----> (startAuction habilitada)
         (Ended) -----> (withdraw habilitada)
         (Ended) -----> (t habilitada)
         (Ended) -----> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0662472248077393
+      Tiempo consultando: 1.1499204635620117
   depositBids no puede ser invocada
   closeAuction no puede ser invocada
   addToWhitelist no puede ser invocada
  Explorando mediante ---bid-->
-Ended Deployed bid
-Ended Started bid
-Ended DepositPending bid
-Ended Ended bid
-Ended Failed bid
  Explorando mediante ---startAuction-->
-Ended Deployed startAuction
-Ended Started startAuction
-Ended DepositPending startAuction
-Ended Ended startAuction
-Ended Failed startAuction
  Explorando mediante ---withdraw-->
-Ended Deployed withdraw
-Ended Started withdraw
-Ended DepositPending withdraw
-Ended Ended withdraw
-Ended Failed withdraw
  Explorando mediante ---t-->
-Ended Deployed t
-Ended Started t
-Ended DepositPending t
-Ended Ended t
-Ended Failed t
  Explorando mediante ---transferOwnership-->
-Ended Deployed transferOwnership
-Ended Started transferOwnership
-Ended DepositPending transferOwnership
-Ended Ended transferOwnership
-Ended Failed transferOwnership
  Consultando transiciones
-      BMC: (25 consultas)
+      BMC (solc): (25 consultas)
         (Ended) ---withdraw--> (Ended)
         (Ended) ---t--> (Ended)
         (Ended) ---transferOwnership--> (Ended)
         (3 confirmadas, 22 descartadas, 0 sin decidir)
-      Tiempo consultando: 64.86190581321716
+      Tiempo consultando: 37.75371479988098
 
 Explorando desde (Failed)
  Buscando funciones impedidas
-      BMC: (8 consultas)
+      BMC (solc): (8 consultas)
         (Failed) -----> (bid habilitada)
         (Failed) -----> (startAuction habilitada)
         (Failed) -----> (withdraw habilitada)
         (Failed) -----> (t habilitada)
         (Failed) -----> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.124074935913086
+      Tiempo consultando: 1.1625468730926514
   depositBids no puede ser invocada
   closeAuction no puede ser invocada
   addToWhitelist no puede ser invocada
  Explorando mediante ---bid-->
-Failed Deployed bid
-Failed Started bid
-Failed DepositPending bid
-Failed Ended bid
-Failed Failed bid
  Explorando mediante ---startAuction-->
-Failed Deployed startAuction
-Failed Started startAuction
-Failed DepositPending startAuction
-Failed Ended startAuction
-Failed Failed startAuction
  Explorando mediante ---withdraw-->
-Failed Deployed withdraw
-Failed Started withdraw
-Failed DepositPending withdraw
-Failed Ended withdraw
-Failed Failed withdraw
  Explorando mediante ---t-->
-Failed Deployed t
-Failed Started t
-Failed DepositPending t
-Failed Ended t
-Failed Failed t
  Explorando mediante ---transferOwnership-->
-Failed Deployed transferOwnership
-Failed Started transferOwnership
-Failed DepositPending transferOwnership
-Failed Ended transferOwnership
-Failed Failed transferOwnership
  Consultando transiciones
-      BMC: (25 consultas)
+      BMC (solc): (25 consultas)
         (Failed) ---withdraw--> (Failed)
         (Failed) ---t--> (Failed)
         (Failed) ---transferOwnership--> (Failed)
         (3 confirmadas, 22 descartadas, 0 sin decidir)
-      Tiempo consultando: 64.92798590660095
+      Tiempo consultando: 39.0541307926178
 
 
-Tiempo (segundos): 330.80718207359314
+Tiempo (segundos): 196.90146112442017
 Digrafo guardado en resultados/smartpulse/corregidos/ValidatorAuction_states_bmc/abstraccion.dot[.pdf]

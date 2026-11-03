@@ -45,12 +45,14 @@ Precondiciones externas: precondiciones/azure/AssetTransfer.json
   MarkAppraised: State == StateType.PendingInspection || State == StateType.Inspected
   MarkInspected: State == StateType.PendingInspection || State == StateType.Appraised
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -89,31 +91,31 @@ Funciónes encontradas:
  Precondición: ((State == StateType.PendingInspection || State == StateType.Appraised))
 
 Verificando estados completos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08141708374023438
+      Tiempo consultando: 0.07894778251647949
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0833747386932373
+      Tiempo consultando: 0.07966494560241699
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (init) ---_constructor_--> (Active)
         (1 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12072181701660156
+      Tiempo consultando: 0.12138986587524414
 
 Explorando desde (Active)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Active) -----> (Terminate habilitada)
         (Active) -----> (Modify habilitada)
         (Active) -----> (MakeOffer habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09858989715576172
+      Tiempo consultando: 0.09854388236999512
   AcceptOffer no puede ser invocada
   Reject no puede ser invocada
   Accept no puede ser invocada
@@ -125,18 +127,18 @@ Explorando desde (Active)
  Explorando mediante ---Modify-->
  Explorando mediante ---MakeOffer-->
  Consultando transiciones
-      BMC: (30 consultas)
+      BMC (solc): (30 consultas)
         (Active) ---Terminate--> (Terminated)
         (Active) ---Modify--> (Active)
         (Active) ---MakeOffer--> (OfferPlaced)
         (3 confirmadas, 27 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.29239702224731445
+      Tiempo consultando: 0.29681396484375
 
 Explorando desde (Terminated)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09808182716369629
+      Tiempo consultando: 0.0939478874206543
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -151,14 +153,14 @@ Explorando desde (Terminated)
 
 Explorando desde (OfferPlaced)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (OfferPlaced) -----> (Terminate habilitada)
         (OfferPlaced) -----> (AcceptOffer habilitada)
         (OfferPlaced) -----> (Reject habilitada)
         (OfferPlaced) -----> (ModifyOffer habilitada)
         (OfferPlaced) -----> (RescindOffer habilitada)
         (5 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09485507011413574
+      Tiempo consultando: 0.09745931625366211
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   Accept no puede ser invocada
@@ -170,25 +172,25 @@ Explorando desde (OfferPlaced)
  Explorando mediante ---ModifyOffer-->
  Explorando mediante ---RescindOffer-->
  Consultando transiciones
-      BMC: (50 consultas)
+      BMC (solc): (50 consultas)
         (OfferPlaced) ---Terminate--> (Terminated)
         (OfferPlaced) ---AcceptOffer--> (PendingInspection)
         (OfferPlaced) ---Reject--> (Active)
         (OfferPlaced) ---ModifyOffer--> (OfferPlaced)
         (OfferPlaced) ---RescindOffer--> (Active)
         (5 confirmadas, 45 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2841789722442627
+      Tiempo consultando: 0.29311513900756836
 
 Explorando desde (PendingInspection)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (PendingInspection) -----> (Terminate habilitada)
         (PendingInspection) -----> (Reject habilitada)
         (PendingInspection) -----> (RescindOffer habilitada)
         (PendingInspection) -----> (MarkAppraised habilitada)
         (PendingInspection) -----> (MarkInspected habilitada)
         (5 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0992588996887207
+      Tiempo consultando: 0.10266375541687012
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -200,24 +202,24 @@ Explorando desde (PendingInspection)
  Explorando mediante ---MarkAppraised-->
  Explorando mediante ---MarkInspected-->
  Consultando transiciones
-      BMC: (50 consultas)
+      BMC (solc): (50 consultas)
         (PendingInspection) ---Terminate--> (Terminated)
         (PendingInspection) ---Reject--> (Active)
         (PendingInspection) ---RescindOffer--> (Active)
         (PendingInspection) ---MarkAppraised--> (Appraised)
         (PendingInspection) ---MarkInspected--> (Inspected)
         (5 confirmadas, 45 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.34065985679626465
+      Tiempo consultando: 0.332761287689209
 
 Explorando desde (Appraised)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Appraised) -----> (Terminate habilitada)
         (Appraised) -----> (Reject habilitada)
         (Appraised) -----> (RescindOffer habilitada)
         (Appraised) -----> (MarkInspected habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10146117210388184
+      Tiempo consultando: 0.09969210624694824
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -229,23 +231,23 @@ Explorando desde (Appraised)
  Explorando mediante ---RescindOffer-->
  Explorando mediante ---MarkInspected-->
  Consultando transiciones
-      BMC: (40 consultas)
+      BMC (solc): (40 consultas)
         (Appraised) ---Terminate--> (Terminated)
         (Appraised) ---Reject--> (Active)
         (Appraised) ---RescindOffer--> (Active)
         (Appraised) ---MarkInspected--> (NotionalAcceptance)
         (4 confirmadas, 36 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2655510902404785
+      Tiempo consultando: 0.26519107818603516
 
 Explorando desde (Inspected)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (Inspected) -----> (Terminate habilitada)
         (Inspected) -----> (Reject habilitada)
         (Inspected) -----> (RescindOffer habilitada)
         (Inspected) -----> (MarkAppraised habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0990762710571289
+      Tiempo consultando: 0.09581995010375977
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -257,23 +259,23 @@ Explorando desde (Inspected)
  Explorando mediante ---RescindOffer-->
  Explorando mediante ---MarkAppraised-->
  Consultando transiciones
-      BMC: (40 consultas)
+      BMC (solc): (40 consultas)
         (Inspected) ---Terminate--> (Terminated)
         (Inspected) ---Reject--> (Active)
         (Inspected) ---RescindOffer--> (Active)
         (Inspected) ---MarkAppraised--> (NotionalAcceptance)
         (4 confirmadas, 36 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.27138400077819824
+      Tiempo consultando: 0.2667508125305176
 
 Explorando desde (NotionalAcceptance)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (NotionalAcceptance) -----> (Terminate habilitada)
         (NotionalAcceptance) -----> (Reject habilitada)
         (NotionalAcceptance) -----> (Accept habilitada)
         (NotionalAcceptance) -----> (RescindOffer habilitada)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09824204444885254
+      Tiempo consultando: 0.09284472465515137
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -285,23 +287,23 @@ Explorando desde (NotionalAcceptance)
  Explorando mediante ---Accept-->
  Explorando mediante ---RescindOffer-->
  Consultando transiciones
-      BMC: (40 consultas)
+      BMC (solc): (40 consultas)
         (NotionalAcceptance) ---Terminate--> (Terminated)
         (NotionalAcceptance) ---Reject--> (Active)
         (NotionalAcceptance) ---Accept--> (BuyerAccepted)
         (NotionalAcceptance) ---Accept--> (SellerAccepted)
         (NotionalAcceptance) ---RescindOffer--> (Active)
         (5 confirmadas, 35 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7054309844970703
+      Tiempo consultando: 0.7205319404602051
 
 Explorando desde (BuyerAccepted)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (BuyerAccepted) -----> (Terminate habilitada)
         (BuyerAccepted) -----> (Reject habilitada)
         (BuyerAccepted) -----> (Accept habilitada)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.117156982421875
+      Tiempo consultando: 0.1053922176361084
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -313,20 +315,20 @@ Explorando desde (BuyerAccepted)
  Explorando mediante ---Reject-->
  Explorando mediante ---Accept-->
  Consultando transiciones
-      BMC: (30 consultas)
+      BMC (solc): (30 consultas)
         (BuyerAccepted) ---Terminate--> (Terminated)
         (BuyerAccepted) ---Reject--> (Active)
         (BuyerAccepted) ---Accept--> (Accepted)
         (3 confirmadas, 27 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6549661159515381
+      Tiempo consultando: 0.6546707153320312
 
 Explorando desde (SellerAccepted)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (SellerAccepted) -----> (Accept habilitada)
         (SellerAccepted) -----> (RescindOffer habilitada)
         (2 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09783005714416504
+      Tiempo consultando: 0.09915018081665039
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -338,17 +340,17 @@ Explorando desde (SellerAccepted)
  Explorando mediante ---Accept-->
  Explorando mediante ---RescindOffer-->
  Consultando transiciones
-      BMC: (20 consultas)
+      BMC (solc): (20 consultas)
         (SellerAccepted) ---Accept--> (Accepted)
         (SellerAccepted) ---RescindOffer--> (Active)
         (2 confirmadas, 18 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6237781047821045
+      Tiempo consultando: 0.642632007598877
 
 Explorando desde (Accepted)
  Buscando funciones impedidas
-      BMC: (10 consultas)
+      BMC (solc): (10 consultas)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09441590309143066
+      Tiempo consultando: 0.09814906120300293
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -362,5 +364,5 @@ Explorando desde (Accepted)
  Consultando transiciones
 
 
-Tiempo (segundos): 4.753544092178345
+Tiempo (segundos): 4.764642000198364
 Digrafo guardado en resultados/azure/corregidos/AssetTransfer_states_bmc/abstraccion.dot[.pdf]

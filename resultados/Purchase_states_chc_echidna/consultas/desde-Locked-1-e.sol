@@ -127,115 +127,31 @@ contract Purchase {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
-		// (Locked) ---abort--> (Created)
+		// (Locked) ---confirmReceived--> (Created)
 		require(state == State.Locked);
-		abort();
+		confirmReceived();
 		assert(!(state == State.Created));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
-		// (Locked) ---abort--> (Locked)
+		// (Locked) ---confirmReceived--> (Locked)
 		require(state == State.Locked);
-		abort();
+		confirmReceived();
 		assert(!(state == State.Locked));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
-		// (Locked) ---abort--> (Release)
+		// (Locked) ---confirmReceived--> (Release)
 		require(state == State.Locked);
-		abort();
+		confirmReceived();
 		assert(!(state == State.Release));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
-		// (Locked) ---abort--> (Inactive)
-		require(state == State.Locked);
-		abort();
-		assert(!(state == State.Inactive));  // Consulta 3
-	}
-
-	function consulta_4() consulta public payable {
-		// (Locked) ---confirmPurchase--> (Created)
-		require(state == State.Locked);
-		confirmPurchase();
-		assert(!(state == State.Created));  // Consulta 4
-	}
-
-	function consulta_5() consulta public payable {
-		// (Locked) ---confirmPurchase--> (Locked)
-		require(state == State.Locked);
-		confirmPurchase();
-		assert(!(state == State.Locked));  // Consulta 5
-	}
-
-	function consulta_6() consulta public payable {
-		// (Locked) ---confirmPurchase--> (Release)
-		require(state == State.Locked);
-		confirmPurchase();
-		assert(!(state == State.Release));  // Consulta 6
-	}
-
-	function consulta_7() consulta public payable {
-		// (Locked) ---confirmPurchase--> (Inactive)
-		require(state == State.Locked);
-		confirmPurchase();
-		assert(!(state == State.Inactive));  // Consulta 7
-	}
-
-	function consulta_8() consulta public {
-		// (Locked) ---confirmReceived--> (Created)
-		require(state == State.Locked);
-		confirmReceived();
-		assert(!(state == State.Created));  // Consulta 8
-	}
-
-	function consulta_9() consulta public {
-		// (Locked) ---confirmReceived--> (Locked)
-		require(state == State.Locked);
-		confirmReceived();
-		assert(!(state == State.Locked));  // Consulta 9
-	}
-
-	function consulta_10() consulta public {
-		// (Locked) ---confirmReceived--> (Release)
-		require(state == State.Locked);
-		confirmReceived();
-		assert(!(state == State.Release));  // Consulta 10
-	}
-
-	function consulta_11() consulta public {
 		// (Locked) ---confirmReceived--> (Inactive)
 		require(state == State.Locked);
 		confirmReceived();
-		assert(!(state == State.Inactive));  // Consulta 11
-	}
-
-	function consulta_12() consulta public {
-		// (Locked) ---refundSeller--> (Created)
-		require(state == State.Locked);
-		refundSeller();
-		assert(!(state == State.Created));  // Consulta 12
-	}
-
-	function consulta_13() consulta public {
-		// (Locked) ---refundSeller--> (Locked)
-		require(state == State.Locked);
-		refundSeller();
-		assert(!(state == State.Locked));  // Consulta 13
-	}
-
-	function consulta_14() consulta public {
-		// (Locked) ---refundSeller--> (Release)
-		require(state == State.Locked);
-		refundSeller();
-		assert(!(state == State.Release));  // Consulta 14
-	}
-
-	function consulta_15() consulta public {
-		// (Locked) ---refundSeller--> (Inactive)
-		require(state == State.Locked);
-		refundSeller();
-		assert(!(state == State.Inactive));  // Consulta 15
+		assert(!(state == State.Inactive));  // Consulta 3
 	}
 
 	bool consultado = false;

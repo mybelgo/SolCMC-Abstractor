@@ -7,12 +7,14 @@ Precondiciones externas: precondiciones/azure/RefrigeratedTransportation.json
   TransferResponsibility: State != StateType.Completed && State != StateType.OutOfCompliance
   Complete: State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -29,76 +31,76 @@ Funciónes encontradas:
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (init) ---_constructor_--> (IngestTelemetry habilitada)
         (init) ---_constructor_--> (TransferResponsibility habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13094878196716309
+      Tiempo consultando: 0.13617610931396484
    Complete siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (2 consultas)
+      BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10040116310119629
+      Tiempo consultando: 0.10934185981750488
    IngestTelemetry siempre habilitada
    TransferResponsibility siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06798624992370605
+      Tiempo consultando: 0.06862616539001465
  Consultando transiciones
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (init) ---_constructor_--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08998870849609375
+      Tiempo consultando: 0.0895547866821289
 
 Explorando desde (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
  Explorando mediante ---IngestTelemetry-->
   Buscando habilitaciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry habilitada)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15994715690612793
+      Tiempo consultando: 0.16956710815429688
    Complete siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC: (2 consultas)
+      BMC (solc): (2 consultas)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry deshabilitada)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility deshabilitada)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12682700157165527
+      Tiempo consultando: 0.13457274436950684
 Buscando estados inalcanzables
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (⊤) -----> ()
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07725119590759277
+      Tiempo consultando: 0.07556700706481934
  Explorando mediante ---TransferResponsibility-->
   Buscando habilitaciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry habilitada)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11937499046325684
+      Tiempo consultando: 0.12171602249145508
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11678004264831543
+      Tiempo consultando: 0.12173008918762207
    IngestTelemetry siempre habilitada
    TransferResponsibility siempre habilitada
    Complete siempre habilitada
 Buscando estados inalcanzables
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07786130905151367
+      Tiempo consultando: 0.06887602806091309
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> ()
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.18105292320251465
+      Tiempo consultando: 0.18263506889343262
 
 Explorando desde ()
  Consultando transiciones
@@ -106,58 +108,58 @@ Explorando desde ()
 Explorando desde (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
  Explorando mediante ---IngestTelemetry-->
   Buscando habilitaciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete habilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16745400428771973
+      Tiempo consultando: 0.16646885871887207
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry deshabilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility deshabilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete deshabilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17238807678222656
+      Tiempo consultando: 0.17011475563049316
 Buscando estados inalcanzables
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0723106861114502
+      Tiempo consultando: 0.07638978958129883
  Explorando mediante ---TransferResponsibility-->
   Buscando habilitaciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12495994567871094
+      Tiempo consultando: 0.12857794761657715
   Buscando habilitaciones obligadas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11767292022705078
+      Tiempo consultando: 0.12462377548217773
    IngestTelemetry siempre habilitada
    TransferResponsibility siempre habilitada
    Complete siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---Complete-->
   Buscando habilitaciones impedidas
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09815621376037598
+      Tiempo consultando: 0.09523200988769531
    IngestTelemetry siempre deshabilitada
    TransferResponsibility siempre deshabilitada
    Complete siempre deshabilitada
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> ()
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---Complete--> ()
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2405712604522705
+      Tiempo consultando: 0.24304676055908203
 
 
-Tiempo (segundos): 2.2546801567077637
+Tiempo (segundos): 2.2964160442352295
 Digrafo guardado en resultados/azure/corregidos/RefrigeratedTransportation_epa_bmc/abstraccion.dot[.pdf]

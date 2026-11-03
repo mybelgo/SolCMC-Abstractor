@@ -45,7 +45,7 @@ contract Stack {
 	function consulta_0() consulta public {
 		// (Full) -----> (push habilitada)
 		require(State == StateType.Full);
-		assert(!((size < limit)));  // Consulta 0
+		assert(!(((size < limit)) && (size < limit)));  // Consulta 0
 	}
 
 	bool consultado = false;

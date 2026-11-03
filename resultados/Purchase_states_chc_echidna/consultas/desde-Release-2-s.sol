@@ -127,108 +127,24 @@ contract Purchase {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
-		// (Release) ---abort--> (Created)
+		// (Release) ---refundSeller--> (Created)
 		require(state == State.Release);
-		abort();
+		refundSeller();
 		assert(!(state == State.Created));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
-		// (Release) ---abort--> (Locked)
+		// (Release) ---refundSeller--> (Locked)
 		require(state == State.Release);
-		abort();
+		refundSeller();
 		assert(!(state == State.Locked));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
-		// (Release) ---abort--> (Release)
-		require(state == State.Release);
-		abort();
-		assert(!(state == State.Release));  // Consulta 2
-	}
-
-	function consulta_3() consulta public {
-		// (Release) ---abort--> (Inactive)
-		require(state == State.Release);
-		abort();
-		assert(!(state == State.Inactive));  // Consulta 3
-	}
-
-	function consulta_4() consulta public payable {
-		// (Release) ---confirmPurchase--> (Created)
-		require(state == State.Release);
-		confirmPurchase();
-		assert(!(state == State.Created));  // Consulta 4
-	}
-
-	function consulta_5() consulta public payable {
-		// (Release) ---confirmPurchase--> (Locked)
-		require(state == State.Release);
-		confirmPurchase();
-		assert(!(state == State.Locked));  // Consulta 5
-	}
-
-	function consulta_6() consulta public payable {
-		// (Release) ---confirmPurchase--> (Release)
-		require(state == State.Release);
-		confirmPurchase();
-		assert(!(state == State.Release));  // Consulta 6
-	}
-
-	function consulta_7() consulta public payable {
-		// (Release) ---confirmPurchase--> (Inactive)
-		require(state == State.Release);
-		confirmPurchase();
-		assert(!(state == State.Inactive));  // Consulta 7
-	}
-
-	function consulta_8() consulta public {
-		// (Release) ---confirmReceived--> (Created)
-		require(state == State.Release);
-		confirmReceived();
-		assert(!(state == State.Created));  // Consulta 8
-	}
-
-	function consulta_9() consulta public {
-		// (Release) ---confirmReceived--> (Locked)
-		require(state == State.Release);
-		confirmReceived();
-		assert(!(state == State.Locked));  // Consulta 9
-	}
-
-	function consulta_10() consulta public {
-		// (Release) ---confirmReceived--> (Release)
-		require(state == State.Release);
-		confirmReceived();
-		assert(!(state == State.Release));  // Consulta 10
-	}
-
-	function consulta_11() consulta public {
-		// (Release) ---confirmReceived--> (Inactive)
-		require(state == State.Release);
-		confirmReceived();
-		assert(!(state == State.Inactive));  // Consulta 11
-	}
-
-	function consulta_12() consulta public {
-		// (Release) ---refundSeller--> (Created)
-		require(state == State.Release);
-		refundSeller();
-		assert(!(state == State.Created));  // Consulta 12
-	}
-
-	function consulta_13() consulta public {
-		// (Release) ---refundSeller--> (Locked)
-		require(state == State.Release);
-		refundSeller();
-		assert(!(state == State.Locked));  // Consulta 13
-	}
-
-	function consulta_14() consulta public {
 		// (Release) ---refundSeller--> (Release)
 		require(state == State.Release);
 		refundSeller();
-		assert(!(state == State.Release));  // Consulta 14
+		assert(!(state == State.Release));  // Consulta 2
 	}
 
 	bool consultado = false;

@@ -1,0 +1,134 @@
+
+Ruta archivo contrato: contratos/Casino.sol
+Ruta archivos salidas: resultados/Casino_states_chc_sin_aislar
+Ruta estados predefinidos: estados-predefinidos/Casino.json
+
+ Estado: Idle
+   Condición: state == State.IDLE
+
+ Estado: GameAvailable
+   Condición: state == State.GAME_AVAILABLE
+
+ Estado: BetPlaced
+   Condición: state == State.BET_PLACED
+
+Precondiciones externas: precondiciones/Casino.json
+  removeFromPot: state != State.BET_PLACED
+  createGame: state == State.IDLE
+  placeBet: state == State.GAME_AVAILABLE
+  decideBet: state == State.BET_PLACED
+
+Motores: CHC (solc) 180s
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): no
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: addToPot()
+ Precondición: true || true
+ (es pagable)
+
+ Función: removeFromPot(uint amount)
+ Precondición: ((state != State.BET_PLACED)) && (state != State.BET_PLACED)
+
+ Función: createGame(bytes32 _hashedNumber)
+ Precondición: ((state == State.IDLE)) && (state == State.IDLE)
+
+ Función: placeBet(Coin _guess)
+ Precondición: ((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)
+ (es pagable)
+
+ Función: decideBet(uint secretNumber)
+ Precondición: ((state == State.BET_PLACED)) && (state == State.BET_PLACED)
+
+Verificando estados completos:
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1434340476989746
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1452169418334961
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      CHC (solc): (3 consultas)
+        (init) ---_constructor_--> (Idle)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4246490001678467
+
+Explorando desde (Idle)
+ Buscando funciones impedidas
+      CHC (solc): (5 consultas)
+        (Idle) -----> (addToPot habilitada)
+        (Idle) -----> (removeFromPot habilitada)
+        (Idle) -----> (createGame habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9525260925292969
+  placeBet no puede ser invocada
+  decideBet no puede ser invocada
+ Explorando mediante ---addToPot-->
+ Explorando mediante ---removeFromPot-->
+ Explorando mediante ---createGame-->
+ Consultando transiciones
+      CHC (solc): (9 consultas)
+        (Idle) ---addToPot--> (Idle)
+        (Idle) ---removeFromPot--> (Idle)
+        (Idle) ---createGame--> (GameAvailable)
+        (3 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6943459510803223
+
+Explorando desde (GameAvailable)
+ Buscando funciones impedidas
+      CHC (solc): (5 consultas)
+        (GameAvailable) -----> (addToPot habilitada)
+        (GameAvailable) -----> (removeFromPot habilitada)
+        (GameAvailable) -----> (placeBet habilitada)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.365326166152954
+  createGame no puede ser invocada
+  decideBet no puede ser invocada
+ Explorando mediante ---addToPot-->
+ Explorando mediante ---removeFromPot-->
+ Explorando mediante ---placeBet-->
+ Consultando transiciones
+      CHC (solc): (9 consultas)
+        (GameAvailable) ---addToPot--> (GameAvailable)
+        (GameAvailable) ---removeFromPot--> (GameAvailable)
+        (GameAvailable) ---placeBet--> (BetPlaced)
+        (3 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.192387104034424
+
+Explorando desde (BetPlaced)
+ Buscando funciones impedidas
+      CHC (solc): (5 consultas)
+        (BetPlaced) -----> (addToPot habilitada)
+        (BetPlaced) -----> (decideBet habilitada)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.061578035354614
+  removeFromPot no puede ser invocada
+  createGame no puede ser invocada
+  placeBet no puede ser invocada
+ Explorando mediante ---addToPot-->
+ Explorando mediante ---decideBet-->
+ Consultando transiciones
+      CHC (solc): (6 consultas)
+        (BetPlaced) ---addToPot--> (BetPlaced)
+        (BetPlaced) ---decideBet--> (Idle)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.1613240242004395
+
+
+Tiempo (segundos): 28.14869523048401
+Digrafo guardado en resultados/Casino_states_chc_sin_aislar/abstraccion.dot[.pdf]

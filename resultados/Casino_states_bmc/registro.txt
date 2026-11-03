@@ -18,12 +18,14 @@ Precondiciones externas: precondiciones/Casino.json
   placeBet: state == State.GAME_AVAILABLE
   decideBet: state == State.BET_PLACED
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -49,84 +51,84 @@ Funciónes encontradas:
  Precondición: ((state == State.BET_PLACED)) && (state == State.BET_PLACED)
 
 Verificando estados completos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06125998497009277
+      Tiempo consultando: 0.05650830268859863
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06803679466247559
+      Tiempo consultando: 0.057170867919921875
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      BMC: (3 consultas)
+      BMC (solc): (3 consultas)
         (init) ---_constructor_--> (Idle)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08299875259399414
+      Tiempo consultando: 0.07389402389526367
 
 Explorando desde (Idle)
  Buscando funciones impedidas
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (Idle) -----> (addToPot habilitada)
         (Idle) -----> (removeFromPot habilitada)
         (Idle) -----> (createGame habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08332681655883789
+      Tiempo consultando: 0.06379580497741699
   placeBet no puede ser invocada
   decideBet no puede ser invocada
  Explorando mediante ---addToPot-->
  Explorando mediante ---removeFromPot-->
  Explorando mediante ---createGame-->
  Consultando transiciones
-      BMC: (9 consultas)
+      BMC (solc): (9 consultas)
         (Idle) ---addToPot--> (Idle)
         (Idle) ---removeFromPot--> (Idle)
         (Idle) ---createGame--> (GameAvailable)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11773896217346191
+      Tiempo consultando: 0.09199714660644531
 
 Explorando desde (GameAvailable)
  Buscando funciones impedidas
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (GameAvailable) -----> (addToPot habilitada)
         (GameAvailable) -----> (removeFromPot habilitada)
         (GameAvailable) -----> (placeBet habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07561898231506348
+      Tiempo consultando: 0.07115006446838379
   createGame no puede ser invocada
   decideBet no puede ser invocada
  Explorando mediante ---addToPot-->
  Explorando mediante ---removeFromPot-->
  Explorando mediante ---placeBet-->
  Consultando transiciones
-      BMC: (9 consultas)
+      BMC (solc): (9 consultas)
         (GameAvailable) ---addToPot--> (GameAvailable)
         (GameAvailable) ---removeFromPot--> (GameAvailable)
         (GameAvailable) ---placeBet--> (BetPlaced)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14487719535827637
+      Tiempo consultando: 0.10046887397766113
 
 Explorando desde (BetPlaced)
  Buscando funciones impedidas
-      BMC: (5 consultas)
+      BMC (solc): (5 consultas)
         (BetPlaced) -----> (addToPot habilitada)
         (BetPlaced) -----> (decideBet habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07501959800720215
+      Tiempo consultando: 0.06634688377380371
   removeFromPot no puede ser invocada
   createGame no puede ser invocada
   placeBet no puede ser invocada
  Explorando mediante ---addToPot-->
  Explorando mediante ---decideBet-->
  Consultando transiciones
-      BMC: (6 consultas)
+      BMC (solc): (6 consultas)
         (BetPlaced) ---addToPot--> (BetPlaced)
         (BetPlaced) ---decideBet--> (Idle)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13873982429504395
+      Tiempo consultando: 0.10198092460632324
 
 
-Tiempo (segundos): 0.8577799797058105
+Tiempo (segundos): 0.6909019947052002
 Digrafo guardado en resultados/Casino_states_bmc/abstraccion.dot[.pdf]

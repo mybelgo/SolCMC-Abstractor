@@ -10,693 +10,15 @@ Precondiciones externas: precondiciones/smartpulse/EPXCrowdsale.json
   t: true
   invariante: construido && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[0] == 'U' || bytes(CurrentStatus)[0] == 'S') && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)
 
+Motores: Echidna 30s CHC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
-Verificar invariante: no
-Utilizar estados predefinidos: no
-
-Funciónes encontradas:
- Función: SetupCrowdsale(uint256 _fundingStartBlock, uint256 _fundingEndBlock)
- Precondición: (((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))
-
- Función: buy()
- Precondición: (((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)
- (es pagable)
-
- Función: checkGoalReached()
- Precondición: ((isCrowdSaleSetup)) && (isCrowdSaleSetup)
-
- Función: refund()
- Precondición: ((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)
-
- Función: t()
- Precondición: ((true))
-
-Explorando desde (init)
- Explorando mediante ---_constructor_-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (init) ---_constructor_--> (SetupCrowdsale habilitada)
-        (init) ---_constructor_--> (t habilitada)
-        (init) ---_constructor_[¿?]--> (buy habilitada)
-        (init) ---_constructor_[¿?]--> (checkGoalReached habilitada)
-        (init) ---_constructor_[¿?]--> (refund habilitada)
-        (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.733721017837524
-   buy siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (2 consultas)
-        (init) ---_constructor_[¿?]--> (SetupCrowdsale deshabilitada)
-        (init) ---_constructor_[¿?]--> (t deshabilitada)
-        (0 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.823773145675659
-   SetupCrowdsale siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
-        (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
-        (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.7861828804016113
- Consultando transiciones
-      Echidna: (1 consultas)
-        (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
-        (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.901219129562378
-
-Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
- Explorando mediante ---SetupCrowdsale-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (t habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (refund habilitada)
-        (3 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 27.505506992340088
-   SetupCrowdsale siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (t deshabilitada)
-        (1 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.858888149261475
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (2 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 4.290560960769653
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (t habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (buy habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (refund habilitada)
-        (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.719016075134277
-   buy siempre deshabilitada
-   checkGoalReached siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (2 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (SetupCrowdsale deshabilitada)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (t deshabilitada)
-        (0 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.546223163604736
-   SetupCrowdsale siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      Echidna: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached()-t())
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy()-checkGoalReached()-t())
-        (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.9555759429931641
-
-Explorando desde (buy()-checkGoalReached()-t())
- Explorando mediante ---buy-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (SetupCrowdsale habilitada)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy habilitada)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached habilitada)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund habilitada)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 4 sin decidir)
-      Tiempo consultando: 30.527908086776733
-   SetupCrowdsale siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (4 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy deshabilitada)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached deshabilitada)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund deshabilitada)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t deshabilitada)
-        (0 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 2 sin decidir)
-      Tiempo consultando: 15.913810968399048
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (4 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-refund()-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 3 sin decidir)
-      Tiempo consultando: 307.31685495376587
- Explorando mediante ---checkGoalReached-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (buy habilitada)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale habilitada)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (3 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 129.20200276374817
-   SetupCrowdsale siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
-        (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 307.5284159183502
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (2 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 4.358282089233398
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (buy()-checkGoalReached()-t()) ---t--> (t habilitada)
-        (buy()-checkGoalReached()-t()) ---t--> (buy habilitada)
-        (buy()-checkGoalReached()-t()) ---t--> (checkGoalReached habilitada)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (refund habilitada)
-        (3 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 186.2974488735199
-   SetupCrowdsale siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy deshabilitada)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (t deshabilitada)
-        (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 7.315080881118774
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (2 consultas)
-        (⊤) -----> (checkGoalReached()-t())
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (1 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 2.8789291381835938
- Consultando transiciones
-      Echidna: (7 consultas)
-        (buy()-checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
-        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (buy()-checkGoalReached()-t())
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-refund()-t())
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-checkGoalReached()-t())
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-t())
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
-        (2 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 5 sin decidir)
-      Tiempo consultando: 346.943106174469
-
-Explorando desde (checkGoalReached()-t())
- Explorando mediante ---checkGoalReached-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
-        (checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale habilitada)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy habilitada)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 218.64937806129456
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached--> (refund deshabilitada)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
-        (1 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.133561134338379
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 302.2636332511902
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (checkGoalReached()-t()) ---t--> (t habilitada)
-        (checkGoalReached()-t()) ---t--> (checkGoalReached habilitada)
-        (checkGoalReached()-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
-        (checkGoalReached()-t()) ---t[¿?]--> (buy habilitada)
-        (checkGoalReached()-t()) ---t[¿?]--> (refund habilitada)
-        (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (buy habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 116.13813972473145
-   SetupCrowdsale siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (checkGoalReached()-t()) ---t--> (buy deshabilitada)
-        (checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
-        (checkGoalReached()-t()) ---t[¿?]--> (t deshabilitada)
-        (1 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.885616779327393
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 2.8490078449249268
- Consultando transiciones
-      Echidna: (4 consultas)
-        (checkGoalReached()-t()) ---t--> (checkGoalReached()-t())
-        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached()-t())
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
-        (checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
-        (2 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 33.37558698654175
-
-Explorando desde (checkGoalReached()-refund()-t())
- Explorando mediante ---checkGoalReached-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale habilitada)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (buy habilitada)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 80.60350012779236
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
-        (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 324.80917096138
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 302.25916481018066
- Explorando mediante ---refund-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (SetupCrowdsale habilitada)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (buy habilitada)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached habilitada)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund habilitada)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 326.75614404678345
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached deshabilitada)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund deshabilitada)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t deshabilitada)
-        (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 11.983235120773315
-   checkGoalReached siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 302.2192780971527
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (buy habilitada)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (refund habilitada)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 27.441754817962646
-   SetupCrowdsale siempre deshabilitada
-   buy siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (refund deshabilitada)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (t deshabilitada)
-        (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC SMT: (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.937036991119385
-   checkGoalReached siempre habilitada
-   refund siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 302.3519070148468
- Consultando transiciones
-      Echidna: (5 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-refund()-t())
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-t())
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC SMT: (1 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 5 sin decidir)
-      Tiempo consultando: 627.4821832180023
-
-
-Tiempo (segundos): 4421.570513010025
-Digrafo guardado en resultados/smartpulse/corregidos/EPXCrowdsale_epa_chc_echidna/abstraccion.dot[.pdf]
-
-Ruta archivo contrato: contratos/smartpulse/corregidos/EPXCrowdsale.sol
-Ruta archivos salidas: resultados/smartpulse/corregidos/EPXCrowdsale_epa_chc_echidna
-
-Precondiciones externas: precondiciones/smartpulse/EPXCrowdsale.json
-  SetupCrowdsale: (!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))
-  buy: (tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock))
-  checkGoalReached: isCrowdSaleSetup
-  refund: ((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0))
-  t: true
-  invariante: construido && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[0] == 'U' || bytes(CurrentStatus)[0] == 'S') && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)
-
-Generación explorativa: sí
-Buscar estado inalcanzable: sí
-Buscar habilitación obligada: sí
-Buscar habilitación impedida: sí
-Buscar precondición tautológica: sí
-Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
 Verificar invariante: no
 Utilizar estados predefinidos: no
 
@@ -727,7 +49,7 @@ Explorando desde (init)
         (init) ---_constructor_[¿?]--> (checkGoalReached habilitada)
         (init) ---_constructor_[¿?]--> (refund habilitada)
         (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -735,7 +57,7 @@ Explorando desde (init)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.744859218597412
+      Tiempo consultando: 4.630807876586914
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
@@ -744,25 +66,25 @@ Explorando desde (init)
         (init) ---_constructor_[¿?]--> (SetupCrowdsale deshabilitada)
         (init) ---_constructor_[¿?]--> (t deshabilitada)
         (0 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.904713869094849
+      Tiempo consultando: 4.70813512802124
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.8267581462860107
+      Tiempo consultando: 1.8011648654937744
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.827071189880371
+      Tiempo consultando: 1.8193769454956055
 
 Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
  Explorando mediante ---SetupCrowdsale-->
@@ -774,13 +96,13 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (SetupCrowdsale habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (refund habilitada)
         (3 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 27.420046091079712
+      Tiempo consultando: 24.558494806289673
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -789,13 +111,13 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (t deshabilitada)
         (1 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.794831991195679
+      Tiempo consultando: 5.941831827163696
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -803,12 +125,12 @@ Buscando estados inalcanzables
         (⊤) -----> (checkGoalReached()-t())
         (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
         (1 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 2.9066529273986816
+      Tiempo consultando: 2.9351112842559814
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
@@ -818,7 +140,7 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (checkGoalReached habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (refund habilitada)
         (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -826,7 +148,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.791101932525635
+      Tiempo consultando: 7.211208820343018
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
@@ -835,23 +157,23 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (SetupCrowdsale deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (t deshabilitada)
         (0 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.538264751434326
+      Tiempo consultando: 3.974199056625366
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached()-t())
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy()-checkGoalReached()-t())
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.933074951171875
+      Tiempo consultando: 2.1291849613189697
 
 Explorando desde (buy()-checkGoalReached()-t())
  Explorando mediante ---buy-->
@@ -863,7 +185,7 @@ Explorando desde (buy()-checkGoalReached()-t())
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund habilitada)
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t habilitada)
         (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -879,7 +201,7 @@ Explorando desde (buy()-checkGoalReached()-t())
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 1 descartadas, 4 sin decidir)
-      Tiempo consultando: 30.027700901031494
+      Tiempo consultando: 15.845438003540039
    SetupCrowdsale siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (4 consultas)
@@ -888,7 +210,7 @@ Explorando desde (buy()-checkGoalReached()-t())
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund deshabilitada)
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t deshabilitada)
         (0 confirmadas, 4 sin decidir)
-      CHC SMT aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC SMT: (1 consultas)
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy deshabilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
@@ -900,7 +222,7 @@ Explorando desde (buy()-checkGoalReached()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 2 sin decidir)
-      Tiempo consultando: 16.05507183074951
+      Tiempo consultando: 9.271285057067871
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -909,7 +231,7 @@ Buscando estados inalcanzables
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
         (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -919,23 +241,23 @@ Buscando estados inalcanzables
         (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 1 descartadas, 2 sin decidir)
-      Tiempo consultando: 185.82093119621277
+      Tiempo consultando: 182.30695223808289
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
         (buy()-checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
         (buy()-checkGoalReached()-t()) ---checkGoalReached--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
         (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale habilitada)
         (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
         (3 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 15.374366283416748
+      Tiempo consultando: 17.581378936767578
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -944,7 +266,7 @@ Buscando estados inalcanzables
         (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
         (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
         (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
@@ -953,30 +275,35 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 187.94886708259583
+      Tiempo consultando: 182.37805485725403
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
-        (⊤) -----> (buy()-checkGoalReached()-t())
-        (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 2.245783805847168
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC SMT: (1 consultas)
+        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 2.8593411445617676
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
-        (buy()-checkGoalReached()-t()) ---t--> (t habilitada)
         (buy()-checkGoalReached()-t()) ---t--> (buy habilitada)
+        (buy()-checkGoalReached()-t()) ---t--> (t habilitada)
         (buy()-checkGoalReached()-t()) ---t--> (checkGoalReached habilitada)
         (buy()-checkGoalReached()-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
         (buy()-checkGoalReached()-t()) ---t[¿?]--> (refund habilitada)
         (3 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 107.54759383201599
+      Tiempo consultando: 182.19662618637085
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -985,7 +312,7 @@ Buscando estados inalcanzables
         (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
         (buy()-checkGoalReached()-t()) ---t[¿?]--> (t deshabilitada)
         (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy deshabilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
@@ -994,10 +321,14 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 7.3418869972229
+      Tiempo consultando: 4.375294923782349
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (buy()-checkGoalReached()-t())
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.7680740356445312
  Consultando transiciones
       Echidna: (7 consultas)
         (buy()-checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
@@ -1008,7 +339,7 @@ Buscando estados inalcanzables
         (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
         (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
         (2 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
@@ -1025,19 +356,19 @@ Buscando estados inalcanzables
         (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 5 sin decidir)
-      Tiempo consultando: 226.7003629207611
+      Tiempo consultando: 182.7841067314148
 
 Explorando desde (checkGoalReached()-t())
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
         (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (SetupCrowdsale habilitada)
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy habilitada)
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
         (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1046,7 +377,7 @@ Explorando desde (checkGoalReached()-t())
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 215.87006902694702
+      Tiempo consultando: 177.0438301563263
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1055,25 +386,25 @@ Explorando desde (checkGoalReached()-t())
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
         (1 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.160923004150391
+      Tiempo consultando: 5.067224025726318
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 182.21054077148438
+      Tiempo consultando: 182.22495198249817
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
@@ -1083,7 +414,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-t()) ---t[¿?]--> (buy habilitada)
         (checkGoalReached()-t()) ---t[¿?]--> (refund habilitada)
         (2 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1092,7 +423,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 116.98051500320435
+      Tiempo consultando: 162.67980480194092
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1101,13 +432,13 @@ Buscando estados inalcanzables
         (checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached deshabilitada)
         (checkGoalReached()-t()) ---t[¿?]--> (t deshabilitada)
         (1 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.825432062149048
+      Tiempo consultando: 5.005206108093262
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -1118,7 +449,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
         (checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
         (2 confirmadas, 2 sin decidir)
-      CHC SMT aislado: (2 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC SMT: (1 consultas)
         (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
@@ -1126,7 +457,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 33.62170386314392
+      Tiempo consultando: 33.166409969329834
 
 Explorando desde (checkGoalReached()-refund()-t())
  Explorando mediante ---checkGoalReached-->
@@ -1138,7 +469,7 @@ Explorando desde (checkGoalReached()-refund()-t())
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t habilitada)
         (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1153,7 +484,7 @@ Explorando desde (checkGoalReached()-refund()-t())
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 79.81466484069824
+      Tiempo consultando: 62.46331310272217
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1162,7 +493,7 @@ Explorando desde (checkGoalReached()-refund()-t())
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t deshabilitada)
         (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1171,19 +502,19 @@ Explorando desde (checkGoalReached()-refund()-t())
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 204.78439569473267
+      Tiempo consultando: 182.5718879699707
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 182.271653175354
+      Tiempo consultando: 182.21623396873474
  Explorando mediante ---refund-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
@@ -1193,7 +524,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund habilitada)
         (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t habilitada)
         (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1208,7 +539,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 205.41613698005676
+      Tiempo consultando: 182.75324296951294
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1217,7 +548,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund deshabilitada)
         (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t deshabilitada)
         (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1226,19 +557,19 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 11.935182809829712
+      Tiempo consultando: 7.228790760040283
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 182.20948004722595
+      Tiempo consultando: 182.2113001346588
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
@@ -1248,7 +579,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (refund habilitada)
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (t habilitada)
         (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1263,7 +594,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (t habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 27.381841897964478
+      Tiempo consultando: 14.287333011627197
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -1272,7 +603,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (refund deshabilitada)
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (t deshabilitada)
         (0 confirmadas, 3 sin decidir)
-      CHC SMT aislado: (3 consultas, una por vez)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC SMT: (1 consultas)
@@ -1280,7 +611,7 @@ Buscando estados inalcanzables
       CHC SMT: (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.966843843460083
+      Tiempo consultando: 5.676470041275024
    checkGoalReached siempre habilitada
    refund siempre habilitada
    t siempre habilitada
@@ -1288,12 +619,12 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 1 sin decidir)
-      CHC SMT aislado: (1 consultas, una por vez)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC SMT: (1 consultas)
         (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 182.18720412254333
+      Tiempo consultando: 182.17103099822998
  Consultando transiciones
       Echidna: (5 consultas)
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
@@ -1302,7 +633,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-t())
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 5 sin decidir)
-      CHC SMT aislado: (5 consultas, una por vez)
+      CHC (solc) aislado: (5 consultas, una por vez)
       CHC SMT: (1 consultas)
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
@@ -1319,8 +650,8 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 5 sin decidir)
-      Tiempo consultando: 386.6201231479645
+      Tiempo consultando: 182.76429271697998
 
 
-Tiempo (segundos): 2893.0369560718536
+Tiempo (segundos): 2590.6342380046844
 Digrafo guardado en resultados/smartpulse/corregidos/EPXCrowdsale_epa_chc_echidna/abstraccion.dot[.pdf]

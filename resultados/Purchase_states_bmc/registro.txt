@@ -21,12 +21,14 @@ Precondiciones externas: precondiciones/Purchase.json
   confirmReceived: state == State.Locked
   refundSeller: state == State.Release
 
+Motores: BMC (solc) 180s
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
 Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
+Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: sí
   Buscar funciónes impedidas: sí
@@ -48,46 +50,46 @@ Funciónes encontradas:
  Precondición: ((state == State.Release))
 
 Verificando estados completos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0709388256072998
+      Tiempo consultando: 0.05533909797668457
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
-      BMC: (1 consultas)
+      BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07347822189331055
+      Tiempo consultando: 0.06376099586486816
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (init) ---_constructor_--> (Created)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10430312156677246
+      Tiempo consultando: 0.07230091094970703
 
 Explorando desde (Created)
  Buscando funciones impedidas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (Created) -----> (abort habilitada)
         (Created) -----> (confirmPurchase habilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07266402244567871
+      Tiempo consultando: 0.06521487236022949
   confirmReceived no puede ser invocada
   refundSeller no puede ser invocada
  Explorando mediante ---abort-->
  Explorando mediante ---confirmPurchase-->
  Consultando transiciones
-      BMC: (8 consultas)
+      BMC (solc): (8 consultas)
         (Created) ---abort--> (Inactive)
         (Created) ---confirmPurchase--> (Locked)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21280479431152344
+      Tiempo consultando: 0.15627384185791016
 
 Explorando desde (Inactive)
  Buscando funciones impedidas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07037067413330078
+      Tiempo consultando: 0.05787992477416992
   abort no puede ser invocada
   confirmPurchase no puede ser invocada
   confirmReceived no puede ser invocada
@@ -96,36 +98,36 @@ Explorando desde (Inactive)
 
 Explorando desde (Locked)
  Buscando funciones impedidas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (Locked) -----> (confirmReceived habilitada)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09463691711425781
+      Tiempo consultando: 0.06452584266662598
   abort no puede ser invocada
   confirmPurchase no puede ser invocada
   refundSeller no puede ser invocada
  Explorando mediante ---confirmReceived-->
  Consultando transiciones
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (Locked) ---confirmReceived--> (Release)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13025784492492676
+      Tiempo consultando: 0.1246798038482666
 
 Explorando desde (Release)
  Buscando funciones impedidas
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (Release) -----> (refundSeller habilitada)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07494091987609863
+      Tiempo consultando: 0.061078786849975586
   abort no puede ser invocada
   confirmPurchase no puede ser invocada
   confirmReceived no puede ser invocada
  Explorando mediante ---refundSeller-->
  Consultando transiciones
-      BMC: (4 consultas)
+      BMC (solc): (4 consultas)
         (Release) ---refundSeller--> (Inactive)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1499009132385254
+      Tiempo consultando: 0.10974001884460449
 
 
-Tiempo (segundos): 1.062628984451294
+Tiempo (segundos): 0.8395590782165527
 Digrafo guardado en resultados/Purchase_states_bmc/abstraccion.dot[.pdf]

@@ -101,31 +101,10 @@ contract RockPaperScissors {
 	}
 
 	function consulta_3(int choice) consulta public {
-		// (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana 1)
-		require(p1Choice != -1 && p2Choice == -1);
-		choicePlayer2(choice);
-		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1));  // Consulta 3
-	}
-
-	function consulta_4(int choice) consulta public {
-		// (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana 2)
-		require(p1Choice != -1 && p2Choice == -1);
-		choicePlayer2(choice);
-		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2));  // Consulta 4
-	}
-
-	function consulta_5(int choice) consulta public {
-		// (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana Owner)
-		require(p1Choice != -1 && p2Choice == -1);
-		choicePlayer2(choice);
-		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0));  // Consulta 5
-	}
-
-	function consulta_6(int choice) consulta public {
 		// (Solo apuesta 2) ---choicePlayer2--> (complemento)
 		require(p1Choice != -1 && p2Choice == -1);
 		choicePlayer2(choice);
-		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 6
+		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 3
 	}
 
 	bool consultado = false;

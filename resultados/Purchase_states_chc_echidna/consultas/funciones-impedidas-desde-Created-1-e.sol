@@ -129,25 +129,25 @@ contract Purchase {
 	function consulta_0() consulta public {
 		// (Created) -----> (abort habilitada)
 		require(state == State.Created);
-		assert(!(true || true));  // Consulta 0
+		assert(!(((state == State.Created))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (Created) -----> (confirmPurchase habilitada)
 		require(state == State.Created);
-		assert(!(true || true));  // Consulta 1
+		assert(!(((state == State.Created))));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
 		// (Created) -----> (confirmReceived habilitada)
 		require(state == State.Created);
-		assert(!(true || true));  // Consulta 2
+		assert(!(((state == State.Locked))));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
 		// (Created) -----> (refundSeller habilitada)
 		require(state == State.Created);
-		assert(!(true || true));  // Consulta 3
+		assert(!(((state == State.Release))));  // Consulta 3
 	}
 
 	bool consultado = false;

@@ -168,24 +168,10 @@ contract SimpleAuction {
 	}
 
 	function consulta_1() consulta public {
-		// (auctionEnd()-bid()-t()-withdraw()) ---t--> (withdraw habilitada)
-		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((true))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)));
-		t();
-		assert(!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)));  // Consulta 1
-	}
-
-	function consulta_2() consulta public {
-		// (auctionEnd()-bid()-t()-withdraw()) ---t--> (auctionEnd habilitada)
-		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((true))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)));
-		t();
-		assert(!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)));  // Consulta 2
-	}
-
-	function consulta_3() consulta public {
 		// (auctionEnd()-bid()-t()-withdraw()) ---t--> (t habilitada)
 		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((true))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)));
 		t();
-		assert(!(((true))));  // Consulta 3
+		assert(!(((true))));  // Consulta 1
 	}
 
 	bool consultado = false;

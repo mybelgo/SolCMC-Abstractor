@@ -56,26 +56,5 @@ contract Stack {
 		assert(!(State == StateType.Full));  // Consulta 1
 	}
 
-	function consulta_2() consulta public {
-		// (Empty) ---pop--> (Empty)
-		require(State == StateType.Empty);
-		pop();
-		assert(!(State == StateType.Empty));  // Consulta 2
-	}
-
-	function consulta_3() consulta public {
-		// (Empty) ---pop--> (Normal)
-		require(State == StateType.Empty);
-		pop();
-		assert(!(State == StateType.Normal));  // Consulta 3
-	}
-
-	function consulta_4() consulta public {
-		// (Empty) ---pop--> (Full)
-		require(State == StateType.Empty);
-		pop();
-		assert(!(State == StateType.Full));  // Consulta 4
-	}
-
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

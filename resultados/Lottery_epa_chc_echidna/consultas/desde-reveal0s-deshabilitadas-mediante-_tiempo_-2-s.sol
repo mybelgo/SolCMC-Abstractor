@@ -143,38 +143,24 @@ contract Lottery {
 	}
 
 	function consulta_3(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
-		// (reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
-		require((((status == Status.Reveal0)) && (status==Status.Reveal0)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
-		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(((status == Status.Reveal0)) && (status==Status.Reveal0)));  // Consulta 3
-	}
-
-	function consulta_4(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
-		// (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
-		require((((status == Status.Reveal0)) && (status==Status.Reveal0)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
-		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 4
-	}
-
-	function consulta_5(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
 		// (reveal0(s)) ---_tiempo_--> (reveal1 habilitada)
 		require((((status == Status.Reveal0)) && (status==Status.Reveal0)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(((status == Status.Reveal1)) && (status==Status.Reveal1)));  // Consulta 5
+		assert(!(((status == Status.Reveal1)) && (status==Status.Reveal1)));  // Consulta 3
 	}
 
-	function consulta_6(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
+	function consulta_4(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
 		// (reveal0(s)) ---_tiempo_--> (redeem0_noreveal1 habilitada)
 		require((((status == Status.Reveal0)) && (status==Status.Reveal0)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 6
+		assert(!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 4
 	}
 
-	function consulta_7(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
+	function consulta_5(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
 		// (reveal0(s)) ---_tiempo_--> (win habilitada)
 		require((((status == Status.Reveal0)) && (status==Status.Reveal0)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(((status == Status.Win)) && (status==Status.Win)));  // Consulta 7
+		assert(!(((status == Status.Win)) && (status==Status.Win)));  // Consulta 5
 	}
 
 	bool consultado = false;
