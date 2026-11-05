@@ -14,6 +14,9 @@ MOTORES = {
 # Invocaciones a solc en simultáneo en consultar_transiciones_aisladas (--paralelo N).
 PARALELO = 1
 
+# Secuencias de transacciones por campaña de Echidna (--echidna-limite N); None = default de Echidna.
+ECHIDNA_LIMITE = None
+
 def _truncar_nombre(nombre):
     if len(nombre) <= _MAX_NOMBRE_CONSULTA:
         return nombre
@@ -123,14 +126,14 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
     if len(transiciones_propuestas) == 0: return {}
     registro(f"      {MOTORES['e']}: ({len(transiciones_propuestas)} consultas)")
     
-    subproceso = subprocess.Popen(
-        ['echidna', ruta_archivo_consulta,
+    invocación = ['echidna', ruta_archivo_consulta,
         "--test-mode", "assertion",
         "--format", "text",
         "--shrink-limit", "0",
-        "--timeout", f"{temporizador}"],
-        stdout=subprocess.PIPE, text = True
-    )
+        "--timeout", f"{temporizador}"]
+    if ECHIDNA_LIMITE is not None:
+        invocación += ["--test-limit", f"{ECHIDNA_LIMITE}"]
+    subproceso = subprocess.Popen(invocación, stdout=subprocess.PIPE, text = True)
     
     consultas_respondidas = {}
     

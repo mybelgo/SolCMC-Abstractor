@@ -55,12 +55,14 @@ _SUFIJOS = {
     "_epa_chc_secuencial": ("epa", "chc_secuencial"),
     "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
     "_epa_chc_explorativo": ("epa", "chc_explorativo"),
+    "_epa_chc_echidna_limite500000": ("epa", "chc_echidna_limite500000"),
     "_epa_chc_echidna": ("epa", "chc_echidna"),
     "_epa_chc_300": ("epa", "chc_300"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
     "_states_chc_secuencial": ("states", "chc_secuencial"),
     "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
+    "_states_chc_echidna_limite500000": ("states", "chc_echidna_limite500000"),
     "_states_chc_echidna": ("states", "chc_echidna"),
     "_states_chc_300": ("states", "chc_300"),
     "_states_chc": ("states", "chc"),
@@ -72,6 +74,7 @@ _SUFIJOS = {
 TITULOS = {
     "bmc": "BMC",
     "chc_echidna": "Echidna + CHC 180",
+    "chc_echidna_limite500000": "Echidna 500k + CHC 180",
     "chc": "CHC 180",
     "chc_300": "CHC 300",
     "chc_secuencial": "CHC 180 (secuencial)",
@@ -343,7 +346,8 @@ def main():
     orden_categoria = {"Azure": 0, "SmartPulse": 1, "Otros": 2}
     orden_modo = {"epa": 0, "states": 1}
     variantes = [(motor, TITULOS[motor]) for motor in
-                 ("bmc", "chc_echidna", "chc", "chc_300", "chc_secuencial", "chc_sin_aislar", "chc_explorativo")]
+                 ("bmc", "chc_echidna", "chc_echidna_limite500000", "chc", "chc_300", "chc_secuencial",
+                  "chc_sin_aislar", "chc_explorativo")]
     encabezado = "| Benchmark | Modo | Contrato | Tipo | Contraparte |"
     for _, titulo in variantes:
         encabezado += f" {titulo} | Tiempo (s) |"
@@ -414,6 +418,7 @@ def main():
               "criterio que contra PASCo (ignora `[¿?]`). Detalle en "
               "`comparaciones/<contrato>__<modo>_chc_aislando_vs_sin_aislar[_normalizado].txt`.")
     L.append("- 'CHC (explorativo)' = carpeta `..._epa_chc_explorativo` (sin optimizaciones de poda; línea de base).")
+    L.append("- 'Echidna 500k + CHC 180' = carpeta `..._{epa,states}_chc_echidna_limite500000` (`ECHIDNA_LIMITE=500000`).")
 
     with open(os.path.join(SALIDA, "RESUMEN.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(L) + "\n")

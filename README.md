@@ -74,9 +74,13 @@ Modos: `epa_bmc`, `states_bmc`, `epa_chc`, `states_chc`, `epa_chc_300`, `states_
 `epa_chc_echidna`, `states_chc_echidna`, `epa_chc_explorativo`. Cada uno escribe en
 `resultados/<contrato>_<modo>`. Los scripts por modo viven en `scripts/` y se parametrizan con
 las variables `AISLAR`, `INVARIANTE`, `TIMEOUT`, `PARALELO` y `SUFIJO` (ver `scripts/correr-comun.sh`).
+En los modos `*_echidna`, `ECHIDNA_LIMITE=N` fija las secuencias de transacciones por campaña de
+Echidna (`--echidna-limite N`, carpeta `..._limiteN`) y `ECHIDNA_TIMEOUT=N` sus segundos (default 30);
+Echidna corta en lo primero que se cumpla.
 Por ejemplo:
 ```
 INVARIANTE=0 SUFIJO=_sin_invariante ./correr.sh -m epa_bmc Stack
+ECHIDNA_LIMITE=100000 ECHIDNA_TIMEOUT=600 ./correr.sh -m epa_chc_echidna Lottery
 ```
 
 O correr directamente con flags, dentro del ambiente virtual (`source ambiente/bin/activate`):

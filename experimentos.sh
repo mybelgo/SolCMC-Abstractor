@@ -10,7 +10,8 @@
 #   ./experimentos.sh otros:epa_chc otros:states_chc otros:epa_chc_sin_aislar otros:states_chc_sin_aislar
 #   ./experimentos.sh todos:epa_chc todos:states_chc
 #
-# Las variables TIMEOUT / PARALELO / SUFIJO del entorno se respetan (p.ej. PARALELO=4 ./experimentos.sh ...).
+# Las variables TIMEOUT / PARALELO / SUFIJO / ECHIDNA_LIMITE / ECHIDNA_TIMEOUT del entorno se respetan
+# (p.ej. PARALELO=4 ./experimentos.sh ...).
 # Cada contrato deja una línea de inicio y fin (con duración y exit) en resultados/experimentos.log.
 
 set -u
@@ -18,7 +19,7 @@ cd "$(dirname "$0")" || exit 1
 LOG=resultados/experimentos.log
 mkdir -p resultados
 
-[ $# -gt 0 ] || { sed -n '2,14p' "$0"; exit 1; }
+[ $# -gt 0 ] || { sed -n '2,15p' "$0"; exit 1; }
 
 bitacora() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
 

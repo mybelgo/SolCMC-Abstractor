@@ -51,6 +51,12 @@ def generar_abstraccion():
     # de solc es en segundos reales y con CPU saturada aparecen "sin decidir" espurios.
     if "--paralelo" in sys.argv:
         consultador_transiciones.PARALELO = max(1, int(sys.argv[sys.argv.index("--paralelo")+1]))
+    # Echidna corta en lo primero que ocurra: este límite o el timeout de --motores e <s>.
+    if "--echidna-limite" in sys.argv:
+        i = sys.argv.index("--echidna-limite")+1
+        if i >= len(sys.argv) or not sys.argv[i].isdigit() or int(sys.argv[i]) == 0:
+            sys.exit("--echidna-limite: falta la cantidad de secuencias de transacciones (entero positivo)")
+        consultador_transiciones.ECHIDNA_LIMITE = int(sys.argv[i])
 
     if utilizar_estados_predefinidos:
         registro(f"Ruta estados predefinidos: {sys.argv[3]}")
@@ -78,6 +84,9 @@ def generar_abstraccion():
         estados_predefinidos = [Estado(e.nombre, f"({e.condición}) && ({invariante})", e.parámetros) for e in estados_predefinidos]
     
     registro(f"Motores: {' '.join(f'{MOTORES[m]} {t}s' for m, t in motores)}")
+    if any(m == 'e' for m, _ in motores):
+        límite = consultador_transiciones.ECHIDNA_LIMITE
+        registro(f"  Límite de Echidna: {límite if límite is not None else 'default de Echidna'}")
     registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
     registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
