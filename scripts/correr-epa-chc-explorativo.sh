@@ -1,6 +1,6 @@
 #!/bin/bash
 # Uso: [AISLAR=0] [INVARIANTE=1] [TIMEOUT=N] [PARALELO=N] [SUFIJO=_x] ./correr-epa-chc-explorativo.sh <contrato> [precondiciones] [args extra...]
-# Línea de base sin podas. Timeout por defecto 300, se puede cambiar con TIMEOUT.
+# Línea de base sin podas; timeout por defecto 300 s.
 TIMEOUT=${TIMEOUT:-300}
 source "$(dirname "$0")/correr-comun.sh"
 

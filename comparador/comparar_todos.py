@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
 (variantes epa_* contra el .epa de PASCo y states_* contra el .states de PASCo),
@@ -8,16 +7,14 @@ modo, contrato, veredicto y tiempo de cada variante), incluyendo los contratos
 sin contraparte en PASCo (solo con sus tiempos). Cada comparación individual
 queda también en comparaciones/ como .txt.
 
-Política de emparejamiento (UNA sola contraparte por contrato, por modo):
-  - CONTRAPARTE CLARA: si existe la Fixed en PASCo (stem + 'Fixed') se compara
-    SOLO contra la Fixed; si no, contra la base (stem == nombre del contrato);
-    ALIAS resuelve renombrados (p.ej. 'T' -> 'Time') ya decididos.
-  - DIFÍCIL / AMBIGUO: contratos sin nombre exacto y con varias contrapartes de
-    alfabeto idéntico. NO se comparan: se listan con sus candidatos para decidir
-    luego cuál usar.
-  - SIN CONTRAPARTE: no hay archivo razonable en PASCo; van a la tabla solo con tiempos.
-Además, de cada contrato que SÍ se compara se auto-detectan 'hermanas' (otras
-contrapartes con el mismo alfabeto) para poder revisarlas.
+Política de emparejamiento (una sola contraparte por contrato y modo):
+  - Contraparte clara: la versión Fixed de PASCo (stem + 'Fixed') si existe; si no,
+    la base (stem == nombre del contrato). ALIAS resuelve contratos renombrados.
+  - Ambiguo (DIFICILES): varias contrapartes de alfabeto idéntico; no se compara y
+    se listan los candidatos.
+  - Sin contraparte: no hay archivo en PASCo; la fila solo informa tiempos.
+De cada contrato comparado se listan también las 'hermanas' (otras contrapartes con
+el mismo alfabeto).
 """
 
 import os
@@ -33,24 +30,21 @@ SALIDA = os.path.join(REPO, "comparaciones")
 COMPARADOR = os.path.join(REPO, "comparar_digrafos.py")
 
 # Métodos de arnés (Echidna) que este repo agrega al alfabeto y PASCo no tiene.
-HARNESS = {"remove", "t"}
+METODOS_ARNES = {"remove", "t"}
 
-# Renombrados / ambiguos ya DECIDIDOS por el usuario (se comparan directo contra
-# este stem). El dir de resultados renombra 'T' -> 'Time'.
+# Contraparte elegida manualmente para contratos renombrados ('T' -> 'Time') o ambiguos.
 ALIAS = {
     "CrowdfundingT": "CrowdfundingTime_BaseBalanceFix",  # CrowdfundingFix+EPA+balance
     "AuctionT": "AuctionTime_Fix",                        # AuctionFix+EPA
     "SimpleAuctionT": "SimpleAuctionTime",                # SimpleAuction+EPA
-    # FrequentFlyerRewardsCalculatorFixed.sol == FrequentFlyerRewardsCalculator.sol
-    # (local): solo difieren en un comentario de cabecera; misma contraparte PASCo.
+    # Solo difiere de FrequentFlyerRewardsCalculator.sol en un comentario de cabecera.
     "FrequentFlyerRewardsCalculatorFixed": "FrequentFlyerRewardsCalculator",
 }
 
-# Ambiguos sin decidir (ya no quedan: todos resueltos por el usuario).
+# Contratos ambiguos aún sin contraparte elegida.
 DIFICILES = set()
 
-# Sufijo de carpeta -> (modo, motor). Las variantes '..._sin_aislar' deben listarse
-# antes que su prefijo corto (no colisionan: endswith es exacto).
+# Sufijo de carpeta de resultados -> (modo, motor).
 _SUFIJOS = {
     "_epa_bmc": ("epa", "bmc"),
     "_epa_chc_secuencial": ("epa", "chc_secuencial"),
@@ -149,12 +143,13 @@ def alfabeto(ruta):
         if ident == cd.INIT:
             continue
         metodos.update(ident)
-    metodos -= HARNESS
+    metodos -= METODOS_ARNES
     metodos.discard("constructor")
     return metodos
 
 
 def jaccard(a, b):
+    """Índice de Jaccard entre dos conjuntos (1.0 si ambos son vacíos)."""
     u = a | b
     return len(a & b) / len(u) if u else 1.0
 
@@ -248,8 +243,8 @@ def elegir_stem(contrato, contrapartes):
 
 def candidatos(dot, contrapartes):
     """Ranking de contrapartes por Jaccard de alfabeto. Devuelve (mejor, empatados, siguientes)."""
-    A = alfabeto(dot)
-    puntajes = [(jaccard(A, alfabeto(r)), stem) for stem, r in contrapartes.items()]
+    alfabeto_dot = alfabeto(dot)
+    puntajes = [(jaccard(alfabeto_dot, alfabeto(r)), stem) for stem, r in contrapartes.items()]
     puntajes.sort(key=lambda x: (-x[0], x[1]))
     mejor = puntajes[0][0] if puntajes else 0.0
     empatados = [s for j, s in puntajes if j == mejor]
@@ -270,6 +265,7 @@ def hermanas_de(stem_elegido, contrapartes):
 
 
 def main():
+    """Corre todas las comparaciones y escribe comparaciones/RESUMEN.md."""
     os.makedirs(SALIDA, exist_ok=True)
     for fn in os.listdir(SALIDA):
         if fn.endswith(".txt") or fn == "RESUMEN.md":
@@ -281,7 +277,7 @@ def main():
     }
     dots = dots_repo()
 
-    # resultados[(categoria, modo, contrato)] = {"tipo":.., "stem":.., "bmc": (veredicto,tiempo), "chc": (...)}
+    # resultados[(categoria, modo, contrato)] = {"tipo", "stem", <motor>: (veredicto, tiempo)}
     resultados = {}
     pendientes = {}       # (modo, contrato) -> (mejor, empatados, siguientes)
     hermanas = {}         # contrato -> (stem_elegido, [hermanas])
@@ -314,9 +310,8 @@ def main():
             if h:
                 hermanas[contrato] = (stem, h)
 
-    # Comparación literal (con [¿?]) entre CHC aislando y sin aislar, sin PASCo. La carpeta
-    # `_chc_sin_aislar` se corre con el mismo timeout (180) que `_chc`, así que se empareja
-    # contra `_chc`; si solo existe la histórica `_chc_300`, se usa esa y se anota en la tabla.
+    # Comparación literal (con [¿?]) entre CHC aislando y sin aislar. `_chc_sin_aislar` usa el
+    # mismo timeout que `_chc`; si solo existe la histórica `_chc_300`, se usa esa.
     rutas_chc = {}  # (categoria, modo, contrato) -> {motor: ruta_dot}
     for categoria, contrato, modo, motor, dot in dots:
         if motor in ("chc", "chc_300", "chc_sin_aislar"):
@@ -335,26 +330,27 @@ def main():
             r["base"] = TITULOS[base]
             aislar_vs_sin_aislar[(categoria, modo, contrato)] = r
 
-    # ------------------------------------------------------------------ MARKDOWN
-    L = []
-    L.append("# Resumen de comparaciones")
-    L.append("")
-    L.append("Variantes de este repo (BMC / CHC aislando / CHC sin aislar / CHC explorativo) vs PASCo "
-             "`.epa` / `.states`.")
-    L.append("")
+    # Resumen en Markdown
+    md = []
+    md.append("# Resumen de comparaciones")
+    md.append("")
+    md.append("Variantes de este repo (BMC / CHC aislando / CHC sin aislar / CHC explorativo) "
+              "vs PASCo `.epa` / `.states`.")
+    md.append("")
 
     total_comparaciones = 0
     orden_categoria = {"Azure": 0, "SmartPulse": 1, "Otros": 2}
     orden_modo = {"epa": 0, "states": 1}
     variantes = [(motor, TITULOS[motor]) for motor in
-                 ("bmc", "chc_echidna", "chc_echidna_limite500000", "chc", "chc_300", "chc_secuencial",
-                  "chc_sin_aislar", "chc_explorativo")]
+                 ("bmc", "chc_echidna", "chc_echidna_limite500000", "chc", "chc_300",
+                  "chc_secuencial", "chc_sin_aislar", "chc_explorativo")]
     encabezado = "| Benchmark | Modo | Contrato | Tipo | Contraparte |"
     for _, titulo in variantes:
         encabezado += f" {titulo} | Tiempo (s) |"
-    L.append(encabezado)
-    L.append("|---" * (5 + 2 * len(variantes)) + "|")
-    for clave in sorted(resultados, key=lambda k: (orden_categoria[k[0]], orden_modo[k[1]], k[2])):
+    md.append(encabezado)
+    md.append("|---" * (5 + 2 * len(variantes)) + "|")
+    for clave in sorted(resultados,
+                        key=lambda k: (orden_categoria[k[0]], orden_modo[k[1]], k[2])):
         categoria, modo, contrato = clave
         d = resultados[clave]
         fila = f"| {categoria} | {modo} | {contrato} | {d['tipo']} | {d['stem']} |"
@@ -364,67 +360,73 @@ def main():
             fila += f" {veredicto} | {tiempo_s} |"
             if motor in d and d["stem"] != "sin contraparte":
                 total_comparaciones += 1
-        L.append(fila)
-    L.append("")
+        md.append(fila)
+    md.append("")
 
     if aislar_vs_sin_aislar:
-        L.append("## CHC aislando vs sin aislar")
-        L.append("")
-        L.append("| Benchmark | Modo | Contrato | Base aislando | Inciertas (aislando) | Inciertas (sin aislar) "
-                 "| Literal | Normalizado |")
-        L.append("|---|---|---|---|---|---|---|---|")
+        md.append("## CHC aislando vs sin aislar")
+        md.append("")
+        md.append("| Benchmark | Modo | Contrato | Base aislando | Inciertas (aislando) "
+                  "| Inciertas (sin aislar) | Literal | Normalizado |")
+        md.append("|---|---|---|---|---|---|---|---|")
         for (categoria, modo, contrato), r in aislar_vs_sin_aislar.items():
-            L.append(f"| {categoria} | {modo} | {contrato} | {r['base']} | {r['inciertas_a']} | {r['inciertas_b']} "
-                     f"| {r['veredicto']} | {r['normalizado']} |")
-        L.append("")
+            md.append(f"| {categoria} | {modo} | {contrato} | {r['base']} | {r['inciertas_a']} "
+                      f"| {r['inciertas_b']} | {r['veredicto']} | {r['normalizado']} |")
+        md.append("")
 
     if pendientes:
-        L.append("## Pendientes de decisión")
-        L.append("")
-        L.append("Difíciles: elegí cuál usar y avisame.")
-        L.append("")
+        md.append("## Pendientes de decisión")
+        md.append("")
+        md.append("Contratos ambiguos: hay que elegir manualmente la contraparte.")
+        md.append("")
         for modo, contrato in sorted(pendientes):
             mejor, empatados, siguientes = pendientes[(modo, contrato)]
-            L.append(f"- **{contrato}** ({modo}): empatadas (Jaccard {mejor:.2f}): {', '.join(empatados)}")
+            md.append(f"- **{contrato}** ({modo}): empatadas (Jaccard {mejor:.2f}): "
+                      f"{', '.join(empatados)}")
             if siguientes:
                 sig = ", ".join(f"{s} ({j:.2f})" for j, s in siguientes)
-                L.append(f"  siguientes: {sig}")
-        L.append("")
+                md.append(f"  siguientes: {sig}")
+        md.append("")
 
     if hermanas:
-        L.append("## Hermanas a revisar")
-        L.append("")
-        L.append("Se comparó por nombre exacto, pero hay otra contraparte de igual alfabeto.")
-        L.append("")
+        md.append("## Hermanas a revisar")
+        md.append("")
+        md.append("Se comparó por nombre exacto, pero hay otra contraparte de igual alfabeto.")
+        md.append("")
         for contrato in sorted(hermanas):
             stem, h = hermanas[contrato]
-            L.append(f"- **{contrato}**: elegí '{stem}'; mismo alfabeto que: {', '.join(h)}")
-        L.append("")
+            md.append(f"- **{contrato}**: elegí '{stem}'; mismo alfabeto que: {', '.join(h)}")
+        md.append("")
 
-    L.append("## Notas")
-    L.append("")
-    L.append("- Contraparte clara = Fixed si existe, si no la base; ALIAS ya decididos.")
-    L.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), sin distinguir mayúsculas.")
-    L.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
-    L.append("- 'sin contraparte': no hay archivo en PASCo; la fila solo informa los tiempos.")
-    L.append("- 'CHC 180' = carpeta `..._chc` (`--aislar-consultas --motores s 180`, el default); 'CHC 300' = "
-              "carpeta `..._chc_300` (`--motores s 300`, histórica); 'CHC 180 (sin aislar)' = carpeta "
-              "`..._chc_sin_aislar` (`AISLAR=0`, mismo timeout que `..._chc`).")
-    L.append("- 'Base aislando' en la tabla aislando vs sin aislar indica contra qué carpeta aislada se comparó "
-              "(`_chc` si existe; si no, la histórica `_chc_300`).")
-    L.append("- 'CHC 180 (secuencial)' = carpeta `..._chc_secuencial` (`PARALELO=1`): control para verificar que "
-              "correr las consultas aisladas en paralelo no cambia el resultado de `..._chc`.")
-    L.append("- 'CHC aislando vs sin aislar': 'Literal' compara los dos .dot transición por transición "
-              "sin normalizar y conservando la marca `[¿?]` (sin decidir); 'Normalizado' usa el mismo "
-              "criterio que contra PASCo (ignora `[¿?]`). Detalle en "
+    md.append("## Notas")
+    md.append("")
+    md.append("- Contraparte clara = Fixed si existe, si no la base; ALIAS ya decididos.")
+    md.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), "
+              "sin distinguir mayúsculas.")
+    md.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
+    md.append("- 'sin contraparte': no hay archivo en PASCo; la fila solo informa los tiempos.")
+    md.append("- 'CHC 180' = carpeta `..._chc` (`--aislar-consultas --motores s 180`, el default); "
+              "'CHC 300' = carpeta `..._chc_300` (`--motores s 300`, histórica); "
+              "'CHC 180 (sin aislar)' = carpeta `..._chc_sin_aislar` "
+              "(`AISLAR=0`, mismo timeout que `..._chc`).")
+    md.append("- 'Base aislando' en la tabla aislando vs sin aislar indica contra qué carpeta "
+              "aislada se comparó (`_chc` si existe; si no, la histórica `_chc_300`).")
+    md.append("- 'CHC 180 (secuencial)' = carpeta `..._chc_secuencial` (`PARALELO=1`): control "
+              "para verificar que correr las consultas aisladas en paralelo no cambia el "
+              "resultado de `..._chc`.")
+    md.append("- 'CHC aislando vs sin aislar': 'Literal' compara los dos .dot transición por "
+              "transición sin normalizar y conservando la marca `[¿?]` (sin decidir); "
+              "'Normalizado' usa el mismo criterio que contra PASCo (ignora `[¿?]`). Detalle en "
               "`comparaciones/<contrato>__<modo>_chc_aislando_vs_sin_aislar[_normalizado].txt`.")
-    L.append("- 'CHC (explorativo)' = carpeta `..._epa_chc_explorativo` (sin optimizaciones de poda; línea de base).")
-    L.append("- 'Echidna 500k + CHC 180' = carpeta `..._{epa,states}_chc_echidna_limite500000` (`ECHIDNA_LIMITE=500000`).")
+    md.append("- 'CHC (explorativo)' = carpeta `..._epa_chc_explorativo` "
+              "(sin optimizaciones de poda; línea de base).")
+    md.append("- 'Echidna 500k + CHC 180' = carpeta "
+              "`..._{epa,states}_chc_echidna_limite500000` (`ECHIDNA_LIMITE=500000`).")
 
     with open(os.path.join(SALIDA, "RESUMEN.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(L) + "\n")
+        f.write("\n".join(md) + "\n")
 
-    print("\n".join(L))
+    print("\n".join(md))
     print(f"\nTotal comparaciones: {total_comparaciones}")
     print(f"Archivos escritos en: {SALIDA}")
 

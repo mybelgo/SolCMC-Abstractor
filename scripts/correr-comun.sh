@@ -51,7 +51,6 @@ if [ -n "${ECHIDNA_LIMITE:-}" ]; then
 	sufijo_echidna="_limite$ECHIDNA_LIMITE"
 fi
 
-# Agrega --precondiciones si el segundo nombre no está vacío.
 args_precondiciones() {
 	if [ -n "$1" ]; then echo "--precondiciones precondiciones/$1.json"; fi
 }

@@ -1,5 +1,7 @@
 """Helpers genéricos sin estado: nombres de archivo, carpeta de salidas y operaciones de listas."""
-import os, re, glob
+import glob
+import os
+import re
 from itertools import combinations
 
 
@@ -35,7 +37,8 @@ def reiniciar_carpeta_salidas(ruta_archivos_salidas):
     for ruta in previos:
         os.remove(ruta)
     if previos:
-        print(f"Carpeta de salidas reiniciada: {len(previos)} archivos de una corrida previa borrados")
+        print(f"Carpeta de salidas reiniciada: {len(previos)} archivos de una corrida "
+              "previa borrados")
 
 
 def filtrar(secuencia_original, elementos_filtrados):
@@ -46,6 +49,6 @@ def filtrar(secuencia_original, elementos_filtrados):
 def partes(secuencia):
     """Todos los subconjuntos de la secuencia (como tuplas), por cardinal creciente."""
     resultado = []
-    for cardinal in range(len(secuencia)+1):
+    for cardinal in range(len(secuencia) + 1):
         resultado.extend(combinations(secuencia, cardinal))
     return resultado

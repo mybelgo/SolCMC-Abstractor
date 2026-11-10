@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 comparar_digrafos.py — Compara dos EPAs (grafos dirigidos etiquetados) producidos
 en formatos distintos y decide si representan el MISMO digrafo, explicando las
@@ -35,6 +34,7 @@ Uso:
     python3 comparar_digrafos.py A.dot B.epa
     python3 comparar_digrafos.py --ignorar-etiquetas A.dot B.epa
     python3 comparar_digrafos.py --insensible-mayusculas A.dot B.epa
+    python3 comparar_digrafos.py --modo states A.dot B.states
 """
 
 import argparse
@@ -57,11 +57,9 @@ def normalizar_metodo(token, insensible=False):
     Devuelve '' si no queda nada.
     """
     t = token.strip()
-    # Quitar marcadores tipo [¿?] o cualquier [...] al final/medio.
+    # Quitar marcadores tipo [¿?] o cualquier [...]
     t = re.sub(r"\[[^\]]*\]", "", t)
-    # Cortar en el primer '(' -> descartar argumentos.
     t = t.split("(", 1)[0]
-    # Quitar ';' y espacios sobrantes.
     t = t.replace(";", "").strip()
     if insensible:
         t = t.lower()
@@ -73,9 +71,7 @@ def dividir_tokens(label):
 
     Contempla newline literal '\\n' (formato .dot), newline real (.epa) y ';'.
     """
-    # Unificar separadores: newline real y '\n' literal -> '\n' real.
     unificado = label.replace("\\n", "\n")
-    # Cada línea puede además contener varios ';' (en la práctica uno por línea).
     tokens = []
     for linea in unificado.split("\n"):
         for pieza in linea.split(";"):
@@ -119,7 +115,7 @@ def label_a_identidad_estado(label, insensible=False):
 # Parser de digrafos estilo Graphviz (.dot y .epa)
 # --------------------------------------------------------------------------- #
 def _quitar_comentarios(texto):
-    # Las líneas '// ...' del .epa. (No hay comentarios /* */ en estos archivos.)
+    """Elimina las líneas '// ...' del .epa (estos archivos no tienen comentarios /* */)."""
     lineas = [ln for ln in texto.splitlines() if not ln.lstrip().startswith("//")]
     return "\n".join(lineas)
 
@@ -172,6 +168,7 @@ def _indice_flecha(s):
 
 
 def _quitar_comillas(nombre):
+    """Quita las comillas dobles que rodean a un identificador, si las hay."""
     nombre = nombre.strip()
     if len(nombre) >= 2 and nombre[0] == '"' and nombre[-1] == '"':
         return nombre[1:-1]
@@ -190,7 +187,6 @@ def _extraer_label(attrs):
     while j < len(attrs) and attrs[j] in " \t":
         j += 1
     if j < len(attrs) and attrs[j] == '"':
-        # Leer hasta la comilla de cierre.
         k = j + 1
         buf = []
         while k < len(attrs) and attrs[k] != '"':
@@ -208,26 +204,28 @@ def _porcion_attrs(s):
     b = s.rfind("]")
     if a == -1 or b == -1 or b < a:
         return ""
-    return s[a + 1 : b]
+    return s[a + 1:b]
 
 
 class Digrafo:
+    """Digrafo normalizado: nodos y aristas expresados por su identidad."""
+
     def __init__(self, ruta):
         self.ruta = ruta
         # nombre_de_nodo -> identidad (frozenset o INIT)
         self.id_por_nombre = {}
-        # conjunto de identidades de nodo
         self.nodos = set()
-        # conjunto de (origen_id, metodo, destino_id)
+        # {(origen_id, metodo, destino_id)}
         self.aristas = set()
-        # avisos de parseo
         self.avisos = []
 
 
 def parsear(ruta, insensible=False, modo="epa"):
-    """modo='epa': identidad de nodo = conjunto de métodos (partiendo labels por
-    '(', ';', newline). modo='states': identidad de nodo = el label completo,
-    sin partir (son nombres semánticos únicos, no listas de métodos)."""
+    """Parsea un .dot/.epa/.states a un Digrafo normalizado.
+
+    modo='epa': identidad de nodo = conjunto de métodos del label.
+    modo='states': identidad de nodo = label completo (nombre semántico único).
+    """
     identidad_nodo = label_a_conjunto if modo == "epa" else label_a_identidad_estado
     with open(ruta, "r", encoding="utf-8") as f:
         texto = f.read()
@@ -251,7 +249,6 @@ def parsear(ruta, insensible=False, modo="epa"):
         low = st.lower()
         if low.startswith("rankdir") or low.startswith("node ") or low.startswith("node["):
             continue
-        # Quitar '{' o '}' pegados.
         st = st.strip("{").strip("}").strip()
         if not st:
             continue
@@ -263,7 +260,7 @@ def parsear(ruta, insensible=False, modo="epa"):
         if idx != -1:
             # Arista.
             origen = _quitar_comillas(st[:idx])
-            resto = st[idx + 2 :]
+            resto = st[idx + 2:]
             corte = resto.find("[")
             destino_raw = resto if corte == -1 else resto[:corte]
             destino = _quitar_comillas(destino_raw)
@@ -272,9 +269,8 @@ def parsear(ruta, insensible=False, modo="epa"):
             # Definición de nodo.
             nombre_raw = st if attrs == "" else st[: st.find("[")]
             nombre = _quitar_comillas(nombre_raw)
-            # OJO: el estado vacío se declara como `"" [label=""]` en .dot; un
-            # nombre vacío es válido y su identidad es el conjunto vacío (= Vacio).
-            # La identidad viene del label; si no hay label, usar el nombre.
+            # El estado vacío se declara como `"" [label=""]` en .dot: un nombre vacío es
+            # válido y su identidad es el conjunto vacío.
             base = label if label is not None else nombre
             ident = identidad_nodo(base, insensible)
             previa = g.id_por_nombre.get(nombre)
@@ -297,13 +293,11 @@ def parsear(ruta, insensible=False, modo="epa"):
                 f"{', '.join(sorted(nombres))}"
             )
 
-    # Resolver aristas usando el mapa nombre->identidad.
     for origen, destino, label in edge_stmts:
         oid = _resolver(g, origen, insensible)
         did = _resolver(g, destino, insensible)
         metodos = _metodos_de_arista(label, insensible)
         if not metodos:
-            # Arista sin método reconocible: registrar con etiqueta vacía.
             g.aristas.add((oid, "", did))
         for m in metodos:
             g.aristas.add((oid, m, did))
@@ -315,8 +309,7 @@ def _resolver(g, nombre, insensible):
     """Identidad de un nodo referido por una arista."""
     if nombre in g.id_por_nombre:
         return g.id_por_nombre[nombre]
-    # Fallback: el nombre no fue declarado como nodo. Derivar identidad del
-    # propio nombre e informar (no debería pasar en archivos bien formados).
+    # Nodo no declarado (no ocurre en archivos bien formados): se deriva del nombre y se avisa.
     ident = label_a_conjunto(nombre, insensible)
     g.avisos.append(f"arista refiere a nodo no declarado: '{nombre}'")
     g.id_por_nombre[nombre] = ident
@@ -325,6 +318,7 @@ def _resolver(g, nombre, insensible):
 
 
 def _metodos_de_arista(label, insensible):
+    """Métodos (nombres base, sin repetir y en orden) del label de una arista."""
     crudo = (label or "").strip()
     if crudo == "constructor":
         return ["constructor"]
@@ -333,7 +327,6 @@ def _metodos_de_arista(label, insensible):
         base = normalizar_metodo(tok, insensible)
         if base:
             metodos.append(base)
-    # Preservar unicidad manteniendo un orden estable.
     vistos = set()
     unicos = []
     for m in metodos:
@@ -347,6 +340,7 @@ def _metodos_de_arista(label, insensible):
 # Render y comparación
 # --------------------------------------------------------------------------- #
 def render_id(ident):
+    """Representación legible de la identidad de un nodo."""
     if ident == INIT:
         return "init"
     if len(ident) == 0:
@@ -358,6 +352,7 @@ def render_id(ident):
 
 
 def render_arista(a):
+    """Representación legible de una arista (origen, método, destino)."""
     o, m, d = a
     etq = m if m else "(sin etiqueta)"
     return f"{render_id(o)} ---{etq}--> {render_id(d)}"
@@ -366,9 +361,8 @@ def render_arista(a):
 def comparar(ga, gb, ignorar_etiquetas=False):
     """Devuelve (iguales, informe_str)."""
     lineas = []
-    A, B = ga.ruta, gb.ruta
-    lineas.append(f"A = {A}")
-    lineas.append(f"B = {B}")
+    lineas.append(f"A = {ga.ruta}")
+    lineas.append(f"B = {gb.ruta}")
     lineas.append("")
 
     for etiqueta, g in (("A", ga), ("B", gb)):
@@ -400,7 +394,9 @@ def comparar(ga, gb, ignorar_etiquetas=False):
     if ignorar_etiquetas:
         ea = {(o, d) for (o, _m, d) in ga.aristas}
         eb = {(o, d) for (o, _m, d) in gb.aristas}
-        render = lambda p: f"{render_id(p[0])}  -->  {render_id(p[1])}"
+
+        def render(par):
+            return f"{render_id(par[0])}  -->  {render_id(par[1])}"
     else:
         ea, eb = ga.aristas, gb.aristas
         render = render_arista
@@ -419,7 +415,7 @@ def comparar(ga, gb, ignorar_etiquetas=False):
     nodos_faltantes_b = gb.nodos - ga.nodos
 
     def anotar(arista, faltantes_otro):
-        # Explica si la diferencia se debe a un nodo ausente en el otro grafo.
+        """Indica si la diferencia se debe a un nodo ausente en el otro grafo."""
         if ignorar_etiquetas:
             extremos = (arista[0], arista[1])
         else:
@@ -451,7 +447,7 @@ def comparar(ga, gb, ignorar_etiquetas=False):
         if not aristas_iguales:
             motivos.append("difieren las aristas")
         lineas.append("VEREDICTO: DISTINTOS ✘  (" + "; ".join(motivos) + ")")
-        # Pista útil: misma forma, distintas etiquetas.
+        # Misma conectividad, distintas etiquetas
         if not ignorar_etiquetas and nodos_iguales:
             ua = {(o, d) for (o, _m, d) in ga.aristas}
             ub = {(o, d) for (o, _m, d) in gb.aristas}
@@ -465,6 +461,7 @@ def comparar(ga, gb, ignorar_etiquetas=False):
 
 
 def main(argv=None):
+    """CLI: devuelve 0 si los digrafos son iguales, 1 si difieren y 2 ante un error."""
     p = argparse.ArgumentParser(
         description="Compara dos EPAs (.dot / .epa) y dice si son el mismo digrafo."
     )
