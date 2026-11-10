@@ -27,6 +27,7 @@ import sys
 import comparar_digrafos as cd
 
 REPO = os.path.dirname(os.path.abspath(__file__))
+RESULTADOS = os.path.join(os.path.dirname(REPO), "resultados")
 PASCO = os.path.expanduser("~/projects/PASCo/results-by-contract")
 SALIDA = os.path.join(REPO, "comparaciones")
 COMPARADOR = os.path.join(REPO, "comparar_digrafos.py")
@@ -102,7 +103,7 @@ def dots_repo():
     categoria ∈ {Azure, SmartPulse, Otros} según la carpeta. Ignora respaldos
     históricos ('corrida_previa*')."""
     salida = []
-    base = os.path.join(REPO, "resultados")
+    base = RESULTADOS
     for raiz, dirs, files in os.walk(base):
         dirs[:] = [d for d in dirs if not d.startswith("corrida_previa")]
         if "abstraccion.dot" not in files:
