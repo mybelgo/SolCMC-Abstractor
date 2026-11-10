@@ -133,9 +133,10 @@ abstractor-epa-solcmc-echidna/
 │   └── <Contrato>_<modo>/             # Contratos adicionales
 │
 ├── comparador/                        # Carpeta con scripts de comparación
-│   └── comparaciones/                 # Comparaciones contra PASCo (RESUMEN.md y un .txt por corrida)
+│   ├── comparaciones/                 # Un .txt por comparación contra PASCo
+│   ├── RESUMEN.md                     # Tabla resumen de todas las comparaciones
 │   ├── comparar_digrafos.py           # Compara dos grafos (.dot / .epa / .states)
-│   └── comparar_todos.py              # Compara todos los resultados y regenera comparaciones/RESUMEN.md
+│   └── comparar_todos.py              # Compara todos los resultados y regenera RESUMEN.md
 │
 ├── ambiente/                          # Ambiente virtual Python + herramientas
 │   └── bin/
@@ -388,7 +389,7 @@ Cada contrato deja inicio, fin, duración y código de salida en `resultados/exp
 
 **Opción C — Comparar con PASCo:**
 ```bash
-python3 comparador/comparar_todos.py          # regenera comparaciones/RESUMEN.md y un .txt por corrida
+python3 comparador/comparar_todos.py ~/projects/PASCo/results-by-contract   # regenera comparador/RESUMEN.md y un .txt por corrida
 python3 comparador/comparar_digrafos.py A.dot B.epa
 ```
 

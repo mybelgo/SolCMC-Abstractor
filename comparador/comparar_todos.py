@@ -2,10 +2,13 @@
 """
 comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
 (variantes epa_* contra el .epa de PASCo y states_* contra el .states de PASCo),
-saltando las carpetas k_1, y deja un RESUMEN.md con una única tabla (benchmark,
+saltando las carpetas k_1, y deja comparador/RESUMEN.md con una única tabla (benchmark,
 modo, contrato, veredicto y tiempo de cada variante), incluyendo los contratos
 sin contraparte en PASCo (solo con sus tiempos). Cada comparación individual
-queda también en comparaciones/ como .txt.
+queda en comparador/comparaciones/ como .txt.
+
+Uso:
+    python3 comparador/comparar_todos.py <PASCo/results-by-contract>
 
 Política de emparejamiento (una sola contraparte por contrato y modo):
   - Contraparte clara: la versión Fixed de PASCo (stem + 'Fixed') si existe; si no,
@@ -17,6 +20,7 @@ De cada contrato comparado se listan también las 'hermanas' (otras contrapartes
 el mismo alfabeto).
 """
 
+import argparse
 import os
 import subprocess
 import sys
@@ -25,8 +29,8 @@ import comparar_digrafos as cd
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 RESULTADOS = os.path.join(os.path.dirname(REPO), "resultados")
-PASCO = os.path.expanduser("~/projects/PASCo/results-by-contract")
 SALIDA = os.path.join(REPO, "comparaciones")
+RESUMEN = os.path.join(REPO, "RESUMEN.md")
 COMPARADOR = os.path.join(REPO, "comparar_digrafos.py")
 
 # Métodos de arnés (Echidna) que este repo agrega al alfabeto y PASCo no tiene.
@@ -78,11 +82,11 @@ TITULOS = {
 }
 
 
-def _pasco_por_extension(extension):
+def _pasco_por_extension(ruta_pasco, extension):
     """stem -> ruta del archivo *_Mode.<extension> en PASCo (no k_1)."""
     mapa = {}
     sufijo = f"_Mode.{extension}"
-    for raiz, _dirs, files in os.walk(PASCO):
+    for raiz, _dirs, files in os.walk(ruta_pasco):
         if os.sep + "k_1" + os.sep in raiz + os.sep:
             continue
         for fn in files:
@@ -265,15 +269,23 @@ def hermanas_de(stem_elegido, contrapartes):
 
 
 def main():
-    """Corre todas las comparaciones y escribe comparaciones/RESUMEN.md."""
+    """Corre todas las comparaciones y escribe comparador/RESUMEN.md."""
+    parser = argparse.ArgumentParser(
+        description="Compara todos los resultados de este repo contra los de PASCo.")
+    parser.add_argument("pasco", help="carpeta results-by-contract del repositorio de PASCo")
+    args = parser.parse_args()
+    ruta_pasco = os.path.expanduser(args.pasco)
+    if not os.path.isdir(ruta_pasco):
+        sys.exit(f"No existe la carpeta de PASCo: {ruta_pasco}")
+
     os.makedirs(SALIDA, exist_ok=True)
     for fn in os.listdir(SALIDA):
-        if fn.endswith(".txt") or fn == "RESUMEN.md":
+        if fn.endswith(".txt"):
             os.remove(os.path.join(SALIDA, fn))
 
     contrapartes_por_modo = {
-        "epa": _pasco_por_extension("epa"),
-        "states": _pasco_por_extension("states"),
+        "epa": _pasco_por_extension(ruta_pasco, "epa"),
+        "states": _pasco_por_extension(ruta_pasco, "states"),
     }
     dots = dots_repo()
 
@@ -398,37 +410,13 @@ def main():
             md.append(f"- **{contrato}**: elegí '{stem}'; mismo alfabeto que: {', '.join(h)}")
         md.append("")
 
-    md.append("## Notas")
-    md.append("")
-    md.append("- Contraparte clara = Fixed si existe, si no la base; ALIAS ya decididos.")
-    md.append("- Jaccard sobre alfabeto de métodos, sin arnés (remove/t), "
-              "sin distinguir mayúsculas.")
-    md.append("- Tiempo (s) = contenido de `tiempo.txt` junto al `abstraccion.dot` de este repo.")
-    md.append("- 'sin contraparte': no hay archivo en PASCo; la fila solo informa los tiempos.")
-    md.append("- 'CHC 180' = carpeta `..._chc` (`--aislar-consultas --motores s 180`, el default); "
-              "'CHC 300' = carpeta `..._chc_300` (`--motores s 300`, histórica); "
-              "'CHC 180 (sin aislar)' = carpeta `..._chc_sin_aislar` "
-              "(`AISLAR=0`, mismo timeout que `..._chc`).")
-    md.append("- 'Base aislando' en la tabla aislando vs sin aislar indica contra qué carpeta "
-              "aislada se comparó (`_chc` si existe; si no, la histórica `_chc_300`).")
-    md.append("- 'CHC 180 (secuencial)' = carpeta `..._chc_secuencial` (`PARALELO=1`): control "
-              "para verificar que correr las consultas aisladas en paralelo no cambia el "
-              "resultado de `..._chc`.")
-    md.append("- 'CHC aislando vs sin aislar': 'Literal' compara los dos .dot transición por "
-              "transición sin normalizar y conservando la marca `[¿?]` (sin decidir); "
-              "'Normalizado' usa el mismo criterio que contra PASCo (ignora `[¿?]`). Detalle en "
-              "`comparaciones/<contrato>__<modo>_chc_aislando_vs_sin_aislar[_normalizado].txt`.")
-    md.append("- 'CHC (explorativo)' = carpeta `..._epa_chc_explorativo` "
-              "(sin optimizaciones de poda; línea de base).")
-    md.append("- 'Echidna 500k + CHC 180' = carpeta "
-              "`..._{epa,states}_chc_echidna_limite500000` (`ECHIDNA_LIMITE=500000`).")
-
-    with open(os.path.join(SALIDA, "RESUMEN.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(md) + "\n")
+    with open(RESUMEN, "w", encoding="utf-8") as f:
+        f.write("\n".join(md).rstrip() + "\n")
 
     print("\n".join(md))
     print(f"\nTotal comparaciones: {total_comparaciones}")
-    print(f"Archivos escritos en: {SALIDA}")
+    print(f"Resumen: {RESUMEN}")
+    print(f"Comparaciones individuales: {SALIDA}")
 
 
 if __name__ == "__main__":

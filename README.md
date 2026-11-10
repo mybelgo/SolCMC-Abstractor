@@ -92,11 +92,11 @@ La lista completa de flags (motores, invariantes, precondiciones externas, etc.)
 
 ## Comparar con PASCo
 ```
-python3 ./comparador/comparar_todos.py
+python3 ./comparador/comparar_todos.py <ruta a PASCo>/results-by-contract
 ```
-Compara cada resultado de `resultados/` contra la abstracción de PASCo correspondiente (busca sus
-resultados en `~/projects/PASCo/results-by-contract`, constante `PASCO` del script) y escribe
-un `.txt` por comparación en `comparaciones/`, junto con el resumen `comparaciones/RESUMEN.md`
+Compara cada resultado de `resultados/` contra la abstracción de PASCo correspondiente (el
+argumento es la carpeta `results-by-contract` del repositorio de PASCo) y escribe un `.txt` por
+comparación en `comparador/comparaciones/`, junto con el resumen `comparador/RESUMEN.md`
 (veredicto y tiempo por contrato y variante).
 
 
