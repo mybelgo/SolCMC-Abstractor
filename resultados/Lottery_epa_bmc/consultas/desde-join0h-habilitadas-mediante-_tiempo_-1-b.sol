@@ -123,9 +123,9 @@ contract Lottery {
 
 	function consulta_0(uint avance_numero, uint avance_tiempo, bytes32 h, string memory s) consulta public {
 		// (join0(h)) ---_tiempo_--> (join0 deshabilitada)
-		require((((status == Status.Join0)) && (status==Status.Join0)) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
+		require((((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0)) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		_tiempo_(avance_numero, avance_tiempo);
-		assert(!(!(((status == Status.Join0)) && (status==Status.Join0))));  // Consulta 0
+		assert(!(!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))));  // Consulta 0
 	}
 
 	bool consultado = false;

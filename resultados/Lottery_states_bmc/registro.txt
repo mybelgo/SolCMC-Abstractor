@@ -36,6 +36,7 @@ Precondiciones externas: precondiciones/Lottery.json
   reveal1: status == Status.Reveal1
   redeem0_noreveal1: status == Status.Reveal1 && block_number > end_reveal
   win: status == Status.Win
+  invariante: end_reveal == end_join + 1000
 
 Motores: BMC (solc) 180s
 Generación explorativa: sí
@@ -47,46 +48,46 @@ Aislar consultas (CHC/BMC): no
 Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
 Funciones encontradas:
  Función: join0(bytes32 h)
- Precondición: ((status == Status.Join0)) && (status==Status.Join0)
+ Precondición: ((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0)
  (es pagable)
 
  Función: join1(bytes32 h)
- Precondición: ((status == Status.Join1)) && (status==Status.Join1)
+ Precondición: ((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1)
  (es pagable)
 
  Función: redeem0_nojoin1()
- Precondición: ((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)
+ Precondición: ((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join)
 
  Función: reveal0(string memory s)
- Precondición: ((status == Status.Reveal0)) && (status==Status.Reveal0)
+ Precondición: ((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0)
 
  Función: redeem1_noreveal0()
- Precondición: ((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)
+ Precondición: ((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal)
 
  Función: reveal1(string memory s)
- Precondición: ((status == Status.Reveal1)) && (status==Status.Reveal1)
+ Precondición: ((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)
 
  Función: redeem0_noreveal1()
- Precondición: ((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)
+ Precondición: ((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)
 
  Función: win()
- Precondición: ((status == Status.Win)) && (status==Status.Win)
+ Precondición: ((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win)
 
 Verificando estados completos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0726461410522461
+      Tiempo consultando: 0.08431386947631836
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07085919380187988
+      Tiempo consultando: 0.08483314514160156
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -94,14 +95,14 @@ Explorando desde (init)
       BMC (solc): (8 consultas)
         (init) ---_constructor_--> (Join0)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1285078525543213
+      Tiempo consultando: 0.1310901641845703
 
 Explorando desde (Join0)
  Buscando funciones impedidas
       BMC (solc): (8 consultas)
         (Join0) -----> (join0 habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08738565444946289
+      Tiempo consultando: 0.10120129585266113
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
   reveal0 no puede ser invocada
@@ -116,7 +117,7 @@ Explorando desde (Join0)
         (Join0) ---join0--> (Join1)
         (Join0) ---_tiempo_--> (Join0)
         (2 confirmadas, 14 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15073609352111816
+      Tiempo consultando: 0.18577098846435547
 
 Explorando desde (Join1)
  Buscando funciones impedidas
@@ -124,7 +125,7 @@ Explorando desde (Join1)
         (Join1) -----> (join1 habilitada)
         (Join1) -----> (redeem0_nojoin1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09161376953125
+      Tiempo consultando: 0.09726810455322266
   join0 no puede ser invocada
   reveal0 no puede ser invocada
   redeem1_noreveal0 no puede ser invocada
@@ -140,7 +141,7 @@ Explorando desde (Join1)
         (Join1) ---redeem0_nojoin1--> (End)
         (Join1) ---_tiempo_--> (Join1)
         (3 confirmadas, 21 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.203125
+      Tiempo consultando: 0.24191570281982422
 
 Explorando desde (Reveal0)
  Buscando funciones impedidas
@@ -148,7 +149,7 @@ Explorando desde (Reveal0)
         (Reveal0) -----> (reveal0 habilitada)
         (Reveal0) -----> (redeem1_noreveal0 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0940389633178711
+      Tiempo consultando: 0.10130476951599121
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -164,13 +165,13 @@ Explorando desde (Reveal0)
         (Reveal0) ---redeem1_noreveal0--> (End)
         (Reveal0) ---_tiempo_--> (Reveal0)
         (3 confirmadas, 21 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19910311698913574
+      Tiempo consultando: 0.23553109169006348
 
 Explorando desde (End)
  Buscando funciones impedidas
       BMC (solc): (8 consultas)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09065604209899902
+      Tiempo consultando: 0.10066485404968262
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -184,7 +185,7 @@ Explorando desde (End)
       BMC (solc): (8 consultas)
         (End) ---_tiempo_--> (End)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10928702354431152
+      Tiempo consultando: 0.12620091438293457
 
 Explorando desde (Reveal1)
  Buscando funciones impedidas
@@ -192,7 +193,7 @@ Explorando desde (Reveal1)
         (Reveal1) -----> (reveal1 habilitada)
         (Reveal1) -----> (redeem0_noreveal1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09431719779968262
+      Tiempo consultando: 0.09636092185974121
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -208,14 +209,14 @@ Explorando desde (Reveal1)
         (Reveal1) ---redeem0_noreveal1--> (End)
         (Reveal1) ---_tiempo_--> (Reveal1)
         (3 confirmadas, 21 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.20158004760742188
+      Tiempo consultando: 0.23642897605895996
 
 Explorando desde (Win)
  Buscando funciones impedidas
       BMC (solc): (8 consultas)
         (Win) -----> (win habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09139204025268555
+      Tiempo consultando: 0.09972786903381348
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -230,8 +231,8 @@ Explorando desde (Win)
         (Win) ---win--> (End)
         (Win) ---_tiempo_--> (Win)
         (2 confirmadas, 14 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19020485877990723
+      Tiempo consultando: 0.22452402114868164
 
 
-Tiempo (segundos): 1.8924260139465332
+Tiempo (segundos): 2.1631228923797607
 Digrafo guardado en resultados/Lottery_states_bmc/abstraccion.dot[.pdf]

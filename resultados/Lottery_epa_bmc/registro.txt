@@ -11,6 +11,7 @@ Precondiciones externas: precondiciones/Lottery.json
   reveal1: status == Status.Reveal1
   redeem0_noreveal1: status == Status.Reveal1 && block_number > end_reveal
   win: status == Status.Win
+  invariante: end_reveal == end_join + 1000
 
 Motores: BMC (solc) 180s
 Generación explorativa: sí
@@ -25,30 +26,30 @@ Utilizar estados predefinidos: no
 
 Funciones encontradas:
  Función: join0(bytes32 h)
- Precondición: ((status == Status.Join0)) && (status==Status.Join0)
+ Precondición: ((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0)
  (es pagable)
 
  Función: join1(bytes32 h)
- Precondición: ((status == Status.Join1)) && (status==Status.Join1)
+ Precondición: ((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1)
  (es pagable)
 
  Función: redeem0_nojoin1()
- Precondición: ((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)
+ Precondición: ((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join)
 
  Función: reveal0(string memory s)
- Precondición: ((status == Status.Reveal0)) && (status==Status.Reveal0)
+ Precondición: ((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0)
 
  Función: redeem1_noreveal0()
- Precondición: ((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)
+ Precondición: ((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal)
 
  Función: reveal1(string memory s)
- Precondición: ((status == Status.Reveal1)) && (status==Status.Reveal1)
+ Precondición: ((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)
 
  Función: redeem0_noreveal1()
- Precondición: ((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)
+ Precondición: ((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)
 
  Función: win()
- Precondición: ((status == Status.Win)) && (status==Status.Win)
+ Precondición: ((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win)
 
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -56,7 +57,7 @@ Explorando desde (init)
       BMC (solc): (8 consultas)
         (init) ---_constructor_--> (join0 habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12982606887817383
+      Tiempo consultando: 0.1450800895690918
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
    reveal0 siempre deshabilitada
@@ -67,18 +68,18 @@ Explorando desde (init)
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07318925857543945
+      Tiempo consultando: 0.07719016075134277
    join0 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (join0(h))
+        (⊤ ∧ inv) -----> (join0(h))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07904791831970215
+      Tiempo consultando: 0.09186220169067383
  Consultando transiciones
       BMC (solc): (1 consultas)
         (init) ---_constructor_--> (join0(h))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09515190124511719
+      Tiempo consultando: 0.10559582710266113
 
 Explorando desde (join0(h))
  Explorando mediante ---join0-->
@@ -87,7 +88,7 @@ Explorando desde (join0(h))
         (join0(h)) ---join0--> (join1 habilitada)
         (join0(h)) ---join0--> (redeem0_nojoin1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23560714721679688
+      Tiempo consultando: 0.3299131393432617
    join0 siempre deshabilitada
    reveal0 siempre deshabilitada
    redeem1_noreveal0 siempre deshabilitada
@@ -98,20 +99,20 @@ Explorando desde (join0(h))
       BMC (solc): (2 consultas)
         (join0(h)) ---join0--> (redeem0_nojoin1 deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11148524284362793
+      Tiempo consultando: 0.1377873420715332
    join1 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (2 consultas)
-        (⊤) -----> (join1(h)-redeem0_nojoin1())
-        (⊤) -----> (join1(h))
+        (⊤ ∧ inv) -----> (join1(h)-redeem0_nojoin1())
+        (⊤ ∧ inv) -----> (join1(h))
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09677386283874512
+      Tiempo consultando: 0.10981392860412598
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (join0(h)) ---_tiempo_--> (join0 habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23028111457824707
+      Tiempo consultando: 0.32672691345214844
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
    reveal0 siempre deshabilitada
@@ -122,7 +123,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.084381103515625
+      Tiempo consultando: 0.09854269027709961
    join0 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -131,7 +132,7 @@ Buscando estados inalcanzables
         (join0(h)) ---join0--> (join1(h))
         (join0(h)) ---_tiempo_--> (join0(h))
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19567203521728516
+      Tiempo consultando: 0.29437708854675293
 
 Explorando desde (join1(h)-redeem0_nojoin1())
  Explorando mediante ---join1-->
@@ -140,7 +141,7 @@ Explorando desde (join1(h)-redeem0_nojoin1())
         (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0 habilitada)
         (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24768710136413574
+      Tiempo consultando: 0.3549201488494873
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -151,19 +152,19 @@ Explorando desde (join1(h)-redeem0_nojoin1())
       BMC (solc): (2 consultas)
         (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11205816268920898
+      Tiempo consultando: 0.133375883102417
    reveal0 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (2 consultas)
-        (⊤) -----> (redeem1_noreveal0()-reveal0(s))
-        (⊤) -----> (reveal0(s))
+        (⊤ ∧ inv) -----> (redeem1_noreveal0()-reveal0(s))
+        (⊤ ∧ inv) -----> (reveal0(s))
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0969552993774414
+      Tiempo consultando: 0.11480522155761719
  Explorando mediante ---redeem0_nojoin1-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21773314476013184
+      Tiempo consultando: 0.3113720417022705
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -175,16 +176,16 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> ()
+        (⊤ ∧ inv) -----> ()
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07712912559509277
+      Tiempo consultando: 0.08851313591003418
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1 habilitada)
         (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (redeem0_nojoin1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22615599632263184
+      Tiempo consultando: 0.32944297790527344
    join0 siempre deshabilitada
    reveal0 siempre deshabilitada
    redeem1_noreveal0 siempre deshabilitada
@@ -194,7 +195,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1077890396118164
+      Tiempo consultando: 0.12585806846618652
    join1 siempre habilitada
    redeem0_nojoin1 siempre habilitada
 Buscando estados inalcanzables
@@ -205,27 +206,26 @@ Buscando estados inalcanzables
         (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1--> ()
         (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2519190311431885
+      Tiempo consultando: 0.3827958106994629
 
 Explorando desde (join1(h))
  Explorando mediante ---join1-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (join1(h)) ---join1--> (reveal0 habilitada)
-        (join1(h)) ---join1--> (redeem1_noreveal0 habilitada)
-        (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25121116638183594
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.349621057510376
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
    reveal1 siempre deshabilitada
    redeem0_noreveal1 siempre deshabilitada
    win siempre deshabilitada
   Buscando habilitaciones obligadas
-      BMC (solc): (2 consultas)
-        (join1(h)) ---join1--> (redeem1_noreveal0 deshabilitada)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10981297492980957
+      BMC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09771323204040527
    reveal0 siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---_tiempo_-->
@@ -234,7 +234,7 @@ Buscando estados inalcanzables
         (join1(h)) ---_tiempo_--> (join1 habilitada)
         (join1(h)) ---_tiempo_--> (redeem0_nojoin1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23662519454956055
+      Tiempo consultando: 0.3397359848022461
    join0 siempre deshabilitada
    reveal0 siempre deshabilitada
    redeem1_noreveal0 siempre deshabilitada
@@ -245,17 +245,16 @@ Buscando estados inalcanzables
       BMC (solc): (2 consultas)
         (join1(h)) ---_tiempo_--> (redeem0_nojoin1 deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10737204551696777
+      Tiempo consultando: 0.1301569938659668
    join1 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC (solc): (4 consultas)
-        (join1(h)) ---join1--> (redeem1_noreveal0()-reveal0(s))
+      BMC (solc): (3 consultas)
         (join1(h)) ---join1--> (reveal0(s))
         (join1(h)) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
         (join1(h)) ---_tiempo_--> (join1(h))
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24968194961547852
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.29298877716064453
 
 Explorando desde (redeem1_noreveal0()-reveal0(s))
  Explorando mediante ---reveal0-->
@@ -264,7 +263,7 @@ Explorando desde (redeem1_noreveal0()-reveal0(s))
         (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (reveal1 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (redeem0_noreveal1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2379157543182373
+      Tiempo consultando: 0.3429882526397705
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -274,19 +273,19 @@ Explorando desde (redeem1_noreveal0()-reveal0(s))
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10861897468566895
+      Tiempo consultando: 0.1307659149169922
    reveal1 siempre habilitada
    redeem0_noreveal1 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (redeem0_noreveal1()-reveal1(s))
+        (⊤ ∧ inv) -----> (redeem0_noreveal1()-reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07921099662780762
+      Tiempo consultando: 0.08984613418579102
  Explorando mediante ---redeem1_noreveal0-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2228100299835205
+      Tiempo consultando: 0.30827808380126953
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -303,7 +302,7 @@ Buscando estados inalcanzables
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23433399200439453
+      Tiempo consultando: 0.3336648941040039
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -313,7 +312,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10340499877929688
+      Tiempo consultando: 0.1305069923400879
    reveal0 siempre habilitada
    redeem1_noreveal0 siempre habilitada
 Buscando estados inalcanzables
@@ -323,7 +322,7 @@ Buscando estados inalcanzables
         (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0--> ()
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1926891803741455
+      Tiempo consultando: 0.2945280075073242
 
 Explorando desde (reveal0(s))
  Explorando mediante ---reveal0-->
@@ -331,7 +330,7 @@ Explorando desde (reveal0(s))
       BMC (solc): (8 consultas)
         (reveal0(s)) ---reveal0--> (reveal1 habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23665904998779297
+      Tiempo consultando: 0.3457460403442383
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -342,20 +341,20 @@ Explorando desde (reveal0(s))
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07933807373046875
+      Tiempo consultando: 0.10011720657348633
    reveal1 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (reveal1(s))
+        (⊤ ∧ inv) -----> (reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08041787147521973
+      Tiempo consultando: 0.09127497673034668
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
         (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23111510276794434
+      Tiempo consultando: 0.3517613410949707
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -366,7 +365,7 @@ Buscando estados inalcanzables
       BMC (solc): (2 consultas)
         (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10896897315979004
+      Tiempo consultando: 0.1379997730255127
    reveal0 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -375,14 +374,14 @@ Buscando estados inalcanzables
         (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
         (reveal0(s)) ---_tiempo_--> (reveal0(s))
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19590282440185547
+      Tiempo consultando: 0.31161022186279297
 
 Explorando desde ()
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23034286499023438
+      Tiempo consultando: 0.36679768562316895
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -397,7 +396,7 @@ Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         () ---_tiempo_--> ()
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10787606239318848
+      Tiempo consultando: 0.1478748321533203
 
 Explorando desde (redeem0_noreveal1()-reveal1(s))
  Explorando mediante ---reveal1-->
@@ -405,7 +404,7 @@ Explorando desde (redeem0_noreveal1()-reveal1(s))
       BMC (solc): (8 consultas)
         (redeem0_noreveal1()-reveal1(s)) ---reveal1--> (win habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2367386817932129
+      Tiempo consultando: 0.3277277946472168
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -416,18 +415,18 @@ Explorando desde (redeem0_noreveal1()-reveal1(s))
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09220194816589355
+      Tiempo consultando: 0.09708499908447266
    win siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (win())
+        (⊤ ∧ inv) -----> (win())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07781815528869629
+      Tiempo consultando: 0.08612680435180664
  Explorando mediante ---redeem0_noreveal1-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21091818809509277
+      Tiempo consultando: 0.308887243270874
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -444,7 +443,7 @@ Buscando estados inalcanzables
         (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (reveal1 habilitada)
         (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23177528381347656
+      Tiempo consultando: 0.33472108840942383
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -454,7 +453,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10783195495605469
+      Tiempo consultando: 0.1262359619140625
    reveal1 siempre habilitada
    redeem0_noreveal1 siempre habilitada
 Buscando estados inalcanzables
@@ -464,7 +463,7 @@ Buscando estados inalcanzables
         (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> ()
         (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4372978210449219
+      Tiempo consultando: 0.29485487937927246
 
 Explorando desde (reveal1(s))
  Explorando mediante ---reveal1-->
@@ -472,7 +471,7 @@ Explorando desde (reveal1(s))
       BMC (solc): (8 consultas)
         (reveal1(s)) ---reveal1--> (win habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23779511451721191
+      Tiempo consultando: 0.33843302726745605
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -483,7 +482,7 @@ Explorando desde (reveal1(s))
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0838470458984375
+      Tiempo consultando: 0.09855389595031738
    win siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---_tiempo_-->
@@ -492,7 +491,7 @@ Buscando estados inalcanzables
         (reveal1(s)) ---_tiempo_--> (reveal1 habilitada)
         (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23331189155578613
+      Tiempo consultando: 0.33544492721557617
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -503,7 +502,7 @@ Buscando estados inalcanzables
       BMC (solc): (2 consultas)
         (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10536313056945801
+      Tiempo consultando: 0.13274526596069336
    reveal1 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -512,14 +511,14 @@ Buscando estados inalcanzables
         (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
         (reveal1(s)) ---_tiempo_--> (reveal1(s))
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19474506378173828
+      Tiempo consultando: 0.29086780548095703
 
 Explorando desde (win())
  Explorando mediante ---win-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2845637798309326
+      Tiempo consultando: 0.4018878936767578
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -535,7 +534,7 @@ Buscando estados inalcanzables
       BMC (solc): (8 consultas)
         (win()) ---_tiempo_--> (win habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2395472526550293
+      Tiempo consultando: 0.32740092277526855
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -546,7 +545,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08274483680725098
+      Tiempo consultando: 0.09802603721618652
    win siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -554,8 +553,8 @@ Buscando estados inalcanzables
         (win()) ---win--> ()
         (win()) ---_tiempo_--> (win())
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16833996772766113
+      Tiempo consultando: 0.23280096054077148
 
 
-Tiempo (segundos): 9.158322095870972
+Tiempo (segundos): 12.145868062973022
 Digrafo guardado en resultados/Lottery_epa_bmc/abstraccion.dot[.pdf]

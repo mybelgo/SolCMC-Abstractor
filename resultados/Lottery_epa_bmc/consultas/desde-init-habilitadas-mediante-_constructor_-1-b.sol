@@ -125,7 +125,7 @@ contract Lottery {
 		// (init) ---_constructor_--> (join0 deshabilitada)
 		require(!construido);
 		_constructor_();
-		assert(!(!(((status == Status.Join0)) && (status==Status.Join0))));  // Consulta 0
+		assert(!(!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))));  // Consulta 0
 	}
 
 	bool consultado = false;

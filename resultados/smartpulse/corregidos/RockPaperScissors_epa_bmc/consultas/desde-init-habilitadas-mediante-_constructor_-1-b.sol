@@ -83,14 +83,14 @@ contract RockPaperScissors {
 		// (init) ---_constructor_--> (choicePlayer1 deshabilitada)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(!(((p1Choice == -1)))));  // Consulta 0
+		assert(!(!(((p1Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)))));  // Consulta 0
 	}
 
 	function consulta_1(address payable _player1, address payable _player2, address payable _owner, int choice) consulta public {
 		// (init) ---_constructor_--> (choicePlayer2 deshabilitada)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(!(((p2Choice == -1)))));  // Consulta 1
+		assert(!(!(((p2Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)))));  // Consulta 1
 	}
 
 	bool consultado = false;

@@ -122,9 +122,9 @@ contract Lottery {
 	}
 
 	function consulta_0() consulta public {
-		// (⊤) -----> (complemento)
-		require(true);
-		assert(!(0 + ((status == Status.Join0)?1:0) + ((status == Status.Join1)?1:0) + ((status == Status.Commit0)?1:0) + ((status == Status.Commit1)?1:0) + ((status == Status.Reveal0)?1:0) + ((status == Status.Reveal1)?1:0) + ((status == Status.Win)?1:0) + ((status == Status.End)?1:0) == 0));  // Consulta 0
+		// (⊤ ∧ inv) -----> (complemento)
+		require(end_reveal == end_join + 1000);
+		assert(!(0 + (((status == Status.Join0) && (end_reveal == end_join + 1000))?1:0) + (((status == Status.Join1) && (end_reveal == end_join + 1000))?1:0) + (((status == Status.Commit0) && (end_reveal == end_join + 1000))?1:0) + (((status == Status.Commit1) && (end_reveal == end_join + 1000))?1:0) + (((status == Status.Reveal0) && (end_reveal == end_join + 1000))?1:0) + (((status == Status.Reveal1) && (end_reveal == end_join + 1000))?1:0) + (((status == Status.Win) && (end_reveal == end_join + 1000))?1:0) + (((status == Status.End) && (end_reveal == end_join + 1000))?1:0) == 0));  // Consulta 0
 	}
 
 	bool consultado = false;

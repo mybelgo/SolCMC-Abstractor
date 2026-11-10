@@ -125,56 +125,56 @@ contract Lottery {
 		// (init) ---_constructor_--> (Join0)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.Join0));  // Consulta 0
+		assert(!((status == Status.Join0) && (end_reveal == end_join + 1000)));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (init) ---_constructor_--> (Join1)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.Join1));  // Consulta 1
+		assert(!((status == Status.Join1) && (end_reveal == end_join + 1000)));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
 		// (init) ---_constructor_--> (Commit0)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.Commit0));  // Consulta 2
+		assert(!((status == Status.Commit0) && (end_reveal == end_join + 1000)));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
 		// (init) ---_constructor_--> (Commit1)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.Commit1));  // Consulta 3
+		assert(!((status == Status.Commit1) && (end_reveal == end_join + 1000)));  // Consulta 3
 	}
 
 	function consulta_4() consulta public {
 		// (init) ---_constructor_--> (Reveal0)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.Reveal0));  // Consulta 4
+		assert(!((status == Status.Reveal0) && (end_reveal == end_join + 1000)));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
 		// (init) ---_constructor_--> (Reveal1)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.Reveal1));  // Consulta 5
+		assert(!((status == Status.Reveal1) && (end_reveal == end_join + 1000)));  // Consulta 5
 	}
 
 	function consulta_6() consulta public {
 		// (init) ---_constructor_--> (Win)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.Win));  // Consulta 6
+		assert(!((status == Status.Win) && (end_reveal == end_join + 1000)));  // Consulta 6
 	}
 
 	function consulta_7() consulta public {
 		// (init) ---_constructor_--> (End)
 		require(!construido);
 		_constructor_();
-		assert(!(status == Status.End));  // Consulta 7
+		assert(!((status == Status.End) && (end_reveal == end_join + 1000)));  // Consulta 7
 	}
 
 	bool consultado = false;

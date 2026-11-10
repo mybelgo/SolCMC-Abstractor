@@ -83,49 +83,42 @@ contract RockPaperScissors {
 		// (init) ---_constructor_--> (Sin apuestas)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(p1Choice == -1 && p2Choice == -1));  // Consulta 0
+		assert(!((p1Choice == -1 && p2Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)));  // Consulta 0
 	}
 
 	function consulta_1(address payable _player1, address payable _player2, address payable _owner) consulta public {
 		// (init) ---_constructor_--> (Solo apuesta 2)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(p1Choice != -1 && p2Choice == -1));  // Consulta 1
+		assert(!((p1Choice != -1 && p2Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)));  // Consulta 1
 	}
 
 	function consulta_2(address payable _player1, address payable _player2, address payable _owner) consulta public {
 		// (init) ---_constructor_--> (Solo apuesta 1)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(p1Choice == -1 && p2Choice != -1));  // Consulta 2
+		assert(!((p1Choice == -1 && p2Choice != -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)));  // Consulta 2
 	}
 
 	function consulta_3(address payable _player1, address payable _player2, address payable _owner) consulta public {
 		// (init) ---_constructor_--> (Apuestan ambos y gana 1)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1));  // Consulta 3
+		assert(!((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)));  // Consulta 3
 	}
 
 	function consulta_4(address payable _player1, address payable _player2, address payable _owner) consulta public {
 		// (init) ---_constructor_--> (Apuestan ambos y gana 2)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2));  // Consulta 4
+		assert(!((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)));  // Consulta 4
 	}
 
 	function consulta_5(address payable _player1, address payable _player2, address payable _owner) consulta public {
 		// (init) ---_constructor_--> (Apuestan ambos y gana Owner)
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0));  // Consulta 5
-	}
-
-	function consulta_6(address payable _player1, address payable _player2, address payable _owner) consulta public {
-		// (init) ---_constructor_--> (complemento)
-		require(!construido);
-		_constructor_(_player1, _player2, _owner);
-		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 6
+		assert(!((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2)));  // Consulta 5
 	}
 
 	bool consultado = false;

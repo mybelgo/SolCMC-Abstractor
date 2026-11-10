@@ -27,19 +27,19 @@ Variantes de este repo (BMC / CHC aislando / CHC sin aislar / CHC explorativo) v
 | SmartPulse | epa | EPXCrowdsale | base | EPXCrowdsale | DISTINTOS ✘ | 227,28 | DISTINTOS ✘ | 2.590,63 | DISTINTOS ✘ | 3.208,00 | DISTINTOS ✘ | 2.860,75 | DISTINTOS ✘ | 4.306,32 | DISTINTOS ✘ | 3.233,50 | DISTINTOS ✘ | 10.022,19 | — | — |
 | SmartPulse | epa | EscrowVault | base | EscrowVault | DISTINTOS ✘ | 7,95 | DISTINTOS ✘ | 112,39 | DISTINTOS ✘ | 524,27 | DISTINTOS ✘ | 96,51 | DISTINTOS ✘ | 96,77 | DISTINTOS ✘ | 226,00 | DISTINTOS ✘ | 4.980,33 | — | — |
 | SmartPulse | epa | RefundEscrow | base | RefundEscrow | MISMO ✔ | 8,41 | DISTINTOS ✘ | 670,29 | DISTINTOS ✘ | 906,99 | DISTINTOS ✘ | 646,44 | DISTINTOS ✘ | 1.007,12 | DISTINTOS ✘ | 1.108,00 | DISTINTOS ✘ | 1.715,44 | — | — |
-| SmartPulse | epa | RockPaperScissors | base | RockPaperScissors | MISMO ✔ | 1,86 | MISMO ✔ | 50,29 | MISMO ✔ | 150,40 | MISMO ✔ | 41,72 | MISMO ✔ | 41,89 | MISMO ✔ | 45,39 | MISMO ✔ | 46,67 | — | — |
+| SmartPulse | epa | RockPaperScissors | base | RockPaperScissors | MISMO ✔ | 5,38 | MISMO ✔ | 50,29 | MISMO ✔ | 150,40 | MISMO ✔ | 41,72 | MISMO ✔ | 41,89 | MISMO ✔ | 45,39 | MISMO ✔ | 46,67 | — | — |
 | SmartPulse | epa | SimpleAuctionT | alias | SimpleAuctionTime | MISMO ✔ | 5,64 | MISMO ✔ | 192,42 | MISMO ✔ | 632,12 | MISMO ✔ | 130,66 | MISMO ✔ | 130,92 | MISMO ✔ | 281,92 | MISMO ✔ | 400,10 | — | — |
 | SmartPulse | epa | ValidatorAuction | base | ValidatorAuction | DISTINTOS ✘ | 2.432,16 | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 | SmartPulse | states | EscrowVault | base | EscrowVault | MISMO ✔ | 1,27 | MISMO ✔ | 24,23 | MISMO ✔ | 130,68 | MISMO ✔ | 28,30 | MISMO ✔ | 28,51 | MISMO ✔ | 67,26 | MISMO ✔ | 1.905,74 | — | — |
 | SmartPulse | states | RefundEscrow | base | RefundEscrow | MISMO ✔ | 1,59 | MISMO ✔ | 16,20 | MISMO ✔ | 85,02 | MISMO ✔ | 19,78 | MISMO ✔ | 19,88 | MISMO ✔ | 38,31 | MISMO ✔ | 656,30 | — | — |
-| SmartPulse | states | RockPaperScissors | base | RockPaperScissors | DISTINTOS ✘ | 2,59 | MISMO ✔ | 412,99 | MISMO ✔ | 516,08 | MISMO ✔ | 395,52 | MISMO ✔ | 516,07 | MISMO ✔ | 682,94 | DISTINTOS ✘ | 4.397,63 | — | — |
+| SmartPulse | states | RockPaperScissors | base | RockPaperScissors | MISMO ✔ | 4,76 | MISMO ✔ | 412,99 | MISMO ✔ | 516,08 | MISMO ✔ | 395,52 | MISMO ✔ | 516,07 | MISMO ✔ | 682,94 | DISTINTOS ✘ | 4.397,63 | — | — |
 | SmartPulse | states | ValidatorAuction | base | ValidatorAuction | DISTINTOS ✘ | 196,90 | DISTINTOS ✘ | 9.585,63 | — | — | — | — | — | — | — | — | — | — | — | — |
 | Otros | epa | Casino | — | sin contraparte | — | 2,02 | — | 53,16 | — | 204,54 | — | 15,93 | — | 15,86 | — | 28,87 | — | 32,42 | — | — |
-| Otros | epa | Lottery | — | sin contraparte | — | 9,16 | — | 766,16 | — | 1.323,82 | — | 1.671,25 | — | 2.393,10 | — | 1.848,59 | — | 5.524,92 | — | — |
+| Otros | epa | Lottery | — | sin contraparte | — | 12,15 | — | 766,16 | — | 1.323,82 | — | 1.671,25 | — | 2.393,10 | — | 1.848,59 | — | 5.524,92 | — | — |
 | Otros | epa | Purchase | — | sin contraparte | — | 1,31 | — | 22,58 | — | 95,51 | — | 9,04 | — | 9,02 | — | 11,81 | — | 11,41 | — | — |
 | Otros | epa | Stack | — | sin contraparte | — | 1,44 | — | 743,03 | — | 805,69 | — | 732,29 | — | 1.212,76 | — | 741,43 | — | 746,28 | — | — |
 | Otros | states | Casino | — | sin contraparte | — | 0,69 | — | 14,48 | — | 85,62 | — | 7,06 | — | 7,04 | — | 17,70 | — | 28,15 | — | — |
-| Otros | states | Lottery | — | sin contraparte | — | 1,89 | — | 286,59 | — | 454,46 | — | 268,73 | — | 388,71 | — | 347,63 | — | 2.896,48 | — | — |
+| Otros | states | Lottery | — | sin contraparte | — | 2,16 | — | 286,59 | — | 454,46 | — | 268,73 | — | 388,71 | — | 347,63 | — | 2.896,48 | — | — |
 | Otros | states | Purchase | — | sin contraparte | — | 0,84 | — | 14,58 | — | 77,06 | — | 5,72 | — | 5,76 | — | 9,81 | — | 9,81 | — | — |
 | Otros | states | Stack | — | sin contraparte | — | 0,72 | — | 11,20 | — | 54,17 | — | 5,83 | — | 5,80 | — | 10,65 | — | 13,42 | — | — |
 

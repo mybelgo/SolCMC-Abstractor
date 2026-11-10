@@ -25,6 +25,7 @@ Precondiciones externas: precondiciones/smartpulse/RockPaperScissors.json
   choicePlayer1: p1Choice == -1
   choicePlayer2: p2Choice == -1
   determineWinner: p1Choice != -1 && p2Choice != -1
+  invariante: p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2
 
 Motores: BMC (solc) 180s
 Generación explorativa: sí
@@ -36,38 +37,37 @@ Aislar consultas (CHC/BMC): no
 Usar invariante: sí
 Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
 Funciones encontradas:
  Función: choicePlayer1(int choice)
- Precondición: ((p1Choice == -1))
+ Precondición: ((p1Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2))
 
  Función: choicePlayer2(int choice)
- Precondición: ((p2Choice == -1))
+ Precondición: ((p2Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2))
 
  Función: determineWinner()
- Precondición: ((p1Choice != -1 && p2Choice != -1))
+ Precondición: ((p1Choice != -1 && p2Choice != -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2))
 
 Verificando estados completos:
       BMC (solc): (1 consultas)
-        (⊤) -----> (complemento)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08315086364746094
- Existe estado concreto alcanzable no contemplado
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5461559295654297
+ Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15397977828979492
+      Tiempo consultando: 0.4445040225982666
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      BMC (solc): (7 consultas)
+      BMC (solc): (6 consultas)
         (init) ---_constructor_--> (Sin apuestas)
-        (1 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4295370578765869
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5561099052429199
 
 Explorando desde (Sin apuestas)
  Buscando funciones impedidas
@@ -75,113 +75,96 @@ Explorando desde (Sin apuestas)
         (Sin apuestas) -----> (choicePlayer1 habilitada)
         (Sin apuestas) -----> (choicePlayer2 habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07616305351257324
+      Tiempo consultando: 0.1511061191558838
   determineWinner no puede ser invocada
  Explorando mediante ---choicePlayer1-->
  Explorando mediante ---choicePlayer2-->
  Consultando transiciones
-      BMC (solc): (14 consultas)
+      BMC (solc): (12 consultas)
         (Sin apuestas) ---choicePlayer1--> (Solo apuesta 2)
         (Sin apuestas) ---choicePlayer2--> (Solo apuesta 1)
-        (2 confirmadas, 12 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2253119945526123
+        (2 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5805349349975586
 
 Explorando desde (Solo apuesta 2)
  Buscando funciones impedidas
       BMC (solc): (3 consultas)
         (Solo apuesta 2) -----> (choicePlayer2 habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07452106475830078
+      Tiempo consultando: 0.1527416706085205
   choicePlayer1 no puede ser invocada
   determineWinner no puede ser invocada
  Explorando mediante ---choicePlayer2-->
  Consultando transiciones
-      BMC (solc): (7 consultas)
+      BMC (solc): (6 consultas)
         (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana 1)
         (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana 2)
         (Solo apuesta 2) ---choicePlayer2--> (Apuestan ambos y gana Owner)
-        (Solo apuesta 2) ---choicePlayer2--> (complemento)
-        (4 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15163111686706543
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.32623791694641113
 
 Explorando desde (Solo apuesta 1)
  Buscando funciones impedidas
       BMC (solc): (3 consultas)
         (Solo apuesta 1) -----> (choicePlayer1 habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06987977027893066
+      Tiempo consultando: 0.15311384201049805
   choicePlayer2 no puede ser invocada
   determineWinner no puede ser invocada
  Explorando mediante ---choicePlayer1-->
  Consultando transiciones
-      BMC (solc): (7 consultas)
+      BMC (solc): (6 consultas)
         (Solo apuesta 1) ---choicePlayer1--> (Apuestan ambos y gana 1)
         (Solo apuesta 1) ---choicePlayer1--> (Apuestan ambos y gana 2)
         (Solo apuesta 1) ---choicePlayer1--> (Apuestan ambos y gana Owner)
-        (Solo apuesta 1) ---choicePlayer1--> (complemento)
-        (4 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14769911766052246
+        (3 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.32488107681274414
 
 Explorando desde (Apuestan ambos y gana 1)
  Buscando funciones impedidas
       BMC (solc): (3 consultas)
         (Apuestan ambos y gana 1) -----> (determineWinner habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0722661018371582
+      Tiempo consultando: 0.16262507438659668
   choicePlayer1 no puede ser invocada
   choicePlayer2 no puede ser invocada
  Explorando mediante ---determineWinner-->
  Consultando transiciones
-      BMC (solc): (7 consultas)
+      BMC (solc): (6 consultas)
         (Apuestan ambos y gana 1) ---determineWinner--> (Apuestan ambos y gana 1)
-        (1 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1574552059173584
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3436107635498047
 
 Explorando desde (Apuestan ambos y gana 2)
  Buscando funciones impedidas
       BMC (solc): (3 consultas)
         (Apuestan ambos y gana 2) -----> (determineWinner habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08025193214416504
+      Tiempo consultando: 0.1638031005859375
   choicePlayer1 no puede ser invocada
   choicePlayer2 no puede ser invocada
  Explorando mediante ---determineWinner-->
  Consultando transiciones
-      BMC (solc): (7 consultas)
+      BMC (solc): (6 consultas)
         (Apuestan ambos y gana 2) ---determineWinner--> (Apuestan ambos y gana 2)
-        (1 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16155791282653809
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3421947956085205
 
 Explorando desde (Apuestan ambos y gana Owner)
  Buscando funciones impedidas
       BMC (solc): (3 consultas)
         (Apuestan ambos y gana Owner) -----> (determineWinner habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0763399600982666
+      Tiempo consultando: 0.15947890281677246
   choicePlayer1 no puede ser invocada
   choicePlayer2 no puede ser invocada
  Explorando mediante ---determineWinner-->
  Consultando transiciones
-      BMC (solc): (7 consultas)
+      BMC (solc): (6 consultas)
         (Apuestan ambos y gana Owner) ---determineWinner--> (Apuestan ambos y gana Owner)
-        (1 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16113877296447754
-
-Explorando desde (complemento)
- Buscando funciones impedidas
-      BMC (solc): (3 consultas)
-        (complemento) -----> (determineWinner habilitada)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13341903686523438
-  choicePlayer1 no puede ser invocada
-  choicePlayer2 no puede ser invocada
- Explorando mediante ---determineWinner-->
- Consultando transiciones
-      BMC (solc): (7 consultas)
-        (complemento) ---determineWinner--> (complemento)
-        (1 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3227078914642334
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3452131748199463
 
 
-Tiempo (segundos): 2.5906171798706055
+Tiempo (segundos): 4.76482367515564
 Digrafo guardado en resultados/smartpulse/corregidos/RockPaperScissors_states_bmc/abstraccion.dot[.pdf]

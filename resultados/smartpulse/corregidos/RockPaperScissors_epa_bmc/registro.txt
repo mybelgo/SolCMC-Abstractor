@@ -6,6 +6,7 @@ Precondiciones externas: precondiciones/smartpulse/RockPaperScissors.json
   choicePlayer1: p1Choice == -1
   choicePlayer2: p2Choice == -1
   determineWinner: p1Choice != -1 && p2Choice != -1
+  invariante: p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2
 
 Motores: BMC (solc) 180s
 Generación explorativa: sí
@@ -20,13 +21,13 @@ Utilizar estados predefinidos: no
 
 Funciones encontradas:
  Función: choicePlayer1(int choice)
- Precondición: ((p1Choice == -1))
+ Precondición: ((p1Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2))
 
  Función: choicePlayer2(int choice)
- Precondición: ((p2Choice == -1))
+ Precondición: ((p2Choice == -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2))
 
  Función: determineWinner()
- Precondición: ((p1Choice != -1 && p2Choice != -1))
+ Precondición: ((p1Choice != -1 && p2Choice != -1) && (p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2))
 
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -35,24 +36,24 @@ Explorando desde (init)
         (init) ---_constructor_--> (choicePlayer1 habilitada)
         (init) ---_constructor_--> (choicePlayer2 habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19010496139526367
+      Tiempo consultando: 0.3066539764404297
    determineWinner siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14116120338439941
+      Tiempo consultando: 0.22477173805236816
    choicePlayer1 siempre habilitada
    choicePlayer2 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (choicePlayer1(choice)-choicePlayer2(choice))
+        (⊤ ∧ inv) -----> (choicePlayer1(choice)-choicePlayer2(choice))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06851029396057129
+      Tiempo consultando: 0.1469728946685791
  Consultando transiciones
       BMC (solc): (1 consultas)
         (init) ---_constructor_--> (choicePlayer1(choice)-choicePlayer2(choice))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11621403694152832
+      Tiempo consultando: 0.25362491607666016
 
 Explorando desde (choicePlayer1(choice)-choicePlayer2(choice))
  Explorando mediante ---choicePlayer1-->
@@ -60,43 +61,43 @@ Explorando desde (choicePlayer1(choice)-choicePlayer2(choice))
       BMC (solc): (3 consultas)
         (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer2 habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08631300926208496
+      Tiempo consultando: 0.3729288578033447
    choicePlayer1 siempre deshabilitada
    determineWinner siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07395768165588379
+      Tiempo consultando: 0.16562819480895996
    choicePlayer2 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (choicePlayer2(choice))
+        (⊤ ∧ inv) -----> (choicePlayer2(choice))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0691840648651123
+      Tiempo consultando: 0.14951705932617188
  Explorando mediante ---choicePlayer2-->
   Buscando habilitaciones impedidas
       BMC (solc): (3 consultas)
         (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer1 habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08794498443603516
+      Tiempo consultando: 0.3702538013458252
    choicePlayer2 siempre deshabilitada
    determineWinner siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07312679290771484
+      Tiempo consultando: 0.16711902618408203
    choicePlayer1 siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (choicePlayer1(choice))
+        (⊤ ∧ inv) -----> (choicePlayer1(choice))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06831502914428711
+      Tiempo consultando: 0.15049076080322266
  Consultando transiciones
       BMC (solc): (2 consultas)
         (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer2(choice))
         (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer1(choice))
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08464813232421875
+      Tiempo consultando: 0.46906423568725586
 
 Explorando desde (choicePlayer2(choice))
  Explorando mediante ---choicePlayer2-->
@@ -104,24 +105,24 @@ Explorando desde (choicePlayer2(choice))
       BMC (solc): (3 consultas)
         (choicePlayer2(choice)) ---choicePlayer2--> (determineWinner habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09131503105163574
+      Tiempo consultando: 0.37314510345458984
    choicePlayer1 siempre deshabilitada
    choicePlayer2 siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07297992706298828
+      Tiempo consultando: 0.16892790794372559
    determineWinner siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
-        (⊤) -----> (determineWinner())
+        (⊤ ∧ inv) -----> (determineWinner())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06574106216430664
+      Tiempo consultando: 0.14992690086364746
  Consultando transiciones
       BMC (solc): (1 consultas)
         (choicePlayer2(choice)) ---choicePlayer2--> (determineWinner())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07171130180358887
+      Tiempo consultando: 0.26780200004577637
 
 Explorando desde (choicePlayer1(choice))
  Explorando mediante ---choicePlayer1-->
@@ -129,20 +130,20 @@ Explorando desde (choicePlayer1(choice))
       BMC (solc): (3 consultas)
         (choicePlayer1(choice)) ---choicePlayer1--> (determineWinner habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09527277946472168
+      Tiempo consultando: 0.37398314476013184
    choicePlayer1 siempre deshabilitada
    choicePlayer2 siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07021617889404297
+      Tiempo consultando: 0.17063498497009277
    determineWinner siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       BMC (solc): (1 consultas)
         (choicePlayer1(choice)) ---choicePlayer1--> (determineWinner())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07618880271911621
+      Tiempo consultando: 0.2658207416534424
 
 Explorando desde (determineWinner())
  Explorando mediante ---determineWinner-->
@@ -150,21 +151,21 @@ Explorando desde (determineWinner())
       BMC (solc): (3 consultas)
         (determineWinner()) ---determineWinner--> (determineWinner habilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08821868896484375
+      Tiempo consultando: 0.38033413887023926
    choicePlayer1 siempre deshabilitada
    choicePlayer2 siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07646584510803223
+      Tiempo consultando: 0.17181181907653809
    determineWinner siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       BMC (solc): (1 consultas)
         (determineWinner()) ---determineWinner--> (determineWinner())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07606697082519531
+      Tiempo consultando: 0.2669098377227783
 
 
-Tiempo (segundos): 1.8584678173065186
+Tiempo (segundos): 5.383022785186768
 Digrafo guardado en resultados/smartpulse/corregidos/RockPaperScissors_epa_bmc/abstraccion.dot[.pdf]
