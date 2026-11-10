@@ -1,0 +1,1239 @@
+
+Ruta archivo contrato: contratos/Lottery.sol
+Ruta archivos salidas: resultados/Lottery_epa_chc_echidna_limite500000
+
+Precondiciones externas: precondiciones/Lottery.json
+  join0: status == Status.Join0
+  join1: status == Status.Join1
+  redeem0_nojoin1: status == Status.Join1 && block_number > end_join
+  reveal0: status == Status.Reveal0
+  redeem1_noreveal0: status == Status.Reveal0 && block_number > end_reveal
+  reveal1: status == Status.Reveal1
+  redeem0_noreveal1: status == Status.Reveal1 && block_number > end_reveal
+  win: status == Status.Win
+
+Motores: Echidna 60s CHC (solc) 180s
+  Límite de Echidna: 500000
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: join0(bytes32 h)
+ Precondición: ((status == Status.Join0)) && (status==Status.Join0)
+ (es pagable)
+
+ Función: join1(bytes32 h)
+ Precondición: ((status == Status.Join1)) && (status==Status.Join1)
+ (es pagable)
+
+ Función: redeem0_nojoin1()
+ Precondición: ((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)
+
+ Función: reveal0(string memory s)
+ Precondición: ((status == Status.Reveal0)) && (status==Status.Reveal0)
+
+ Función: redeem1_noreveal0()
+ Precondición: ((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)
+
+ Función: reveal1(string memory s)
+ Precondición: ((status == Status.Reveal1)) && (status==Status.Reveal1)
+
+ Función: redeem0_noreveal1()
+ Precondición: ((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)
+
+ Función: win()
+ Precondición: ((status == Status.Win)) && (status==Status.Win)
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (init) ---_constructor_--> (join0 habilitada)
+        (init) ---_constructor_[¿?]--> (join1 habilitada)
+        (init) ---_constructor_[¿?]--> (redeem0_nojoin1 habilitada)
+        (init) ---_constructor_[¿?]--> (reveal0 habilitada)
+        (init) ---_constructor_[¿?]--> (redeem1_noreveal0 habilitada)
+        (init) ---_constructor_[¿?]--> (reveal1 habilitada)
+        (init) ---_constructor_[¿?]--> (redeem0_noreveal1 habilitada)
+        (init) ---_constructor_[¿?]--> (win habilitada)
+        (1 confirmadas, 7 sin decidir)
+      CHC (solc) aislado: (7 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.265016794204712
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (join0 deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.8974289894104
+   join0 siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (join0(h))
+        (⊤) -----> (join0(h))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 4.081247806549072
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (join0(h))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.6425092220306396
+
+Explorando desde (join0(h))
+ Explorando mediante ---join0-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (join0(h)) ---join0--> (join1 habilitada)
+        (join0(h)) ---join0--> (redeem0_nojoin1 habilitada)
+        (join0(h)) ---join0[¿?]--> (join0 habilitada)
+        (join0(h)) ---join0[¿?]--> (reveal0 habilitada)
+        (join0(h)) ---join0[¿?]--> (redeem1_noreveal0 habilitada)
+        (join0(h)) ---join0[¿?]--> (reveal1 habilitada)
+        (join0(h)) ---join0[¿?]--> (redeem0_noreveal1 habilitada)
+        (join0(h)) ---join0[¿?]--> (win habilitada)
+        (2 confirmadas, 6 sin decidir)
+      CHC (solc) aislado: (6 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 16.860473155975342
+   join0 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (join0(h)) ---join0--> (redeem0_nojoin1 deshabilitada)
+        (join0(h)) ---join0[¿?]--> (join1 deshabilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.09865689277649
+   join1 siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (2 consultas)
+        (⊤) -----> (join1(h))
+        (⊤) -----> (join1(h)-redeem0_nojoin1())
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.6775848865509033
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (join0(h)) ---_tiempo_--> (join0 habilitada)
+        (join0(h)) ---_tiempo_[¿?]--> (join1 habilitada)
+        (join0(h)) ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
+        (join0(h)) ---_tiempo_[¿?]--> (reveal0 habilitada)
+        (join0(h)) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
+        (join0(h)) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (join0(h)) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (join0(h)) ---_tiempo_[¿?]--> (win habilitada)
+        (1 confirmadas, 7 sin decidir)
+      CHC (solc) aislado: (7 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.543936014175415
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (join0(h)) ---_tiempo_[¿?]--> (join0 deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.955077886581421
+   join0 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (3 consultas)
+        (join0(h)) ---_tiempo_--> (join0(h))
+        (join0(h)) ---join0--> (join1(h))
+        (join0(h)) ---join0--> (join1(h)-redeem0_nojoin1())
+        (3 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.815336227416992
+
+Explorando desde (join1(h)-redeem0_nojoin1())
+ Explorando mediante ---join1-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (join0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (join1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (redeem0_nojoin1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (reveal1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (redeem0_noreveal1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (win habilitada)
+        (2 confirmadas, 6 sin decidir)
+      CHC (solc) aislado: (6 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 16.964457988739014
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 deshabilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (reveal0 deshabilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.718175888061523
+   reveal0 siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (2 consultas)
+        (⊤) ---[¿?]--> (redeem1_noreveal0()-reveal0(s))
+        (⊤) ---[¿?]--> (reveal0(s))
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (redeem1_noreveal0()-reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 21.1989848613739
+ Explorando mediante ---redeem0_nojoin1-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (join0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (join1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (redeem0_nojoin1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (reveal0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (redeem1_noreveal0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (reveal1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (redeem0_noreveal1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.282273054122925
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.633639097213745
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (redeem0_nojoin1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (join0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (reveal0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (win habilitada)
+        (2 confirmadas, 6 sin decidir)
+      CHC (solc) aislado: (6 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 18.357714891433716
+   join0 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (join1 deshabilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (redeem0_nojoin1 deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.578613042831421
+   join1 siempre habilitada
+   redeem0_nojoin1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (4 consultas)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
+        (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1--> ()
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0()-reveal0(s))
+        (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0(s))
+        (4 confirmadas, 0 sin decidir)
+      Tiempo consultando: 12.889217138290405
+
+Explorando desde (join1(h))
+ Explorando mediante ---join1-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (join1(h)) ---join1--> (reveal0 habilitada)
+        (join1(h)) ---join1[¿?]--> (join0 habilitada)
+        (join1(h)) ---join1[¿?]--> (join1 habilitada)
+        (join1(h)) ---join1[¿?]--> (redeem0_nojoin1 habilitada)
+        (join1(h)) ---join1[¿?]--> (redeem1_noreveal0 habilitada)
+        (join1(h)) ---join1[¿?]--> (reveal1 habilitada)
+        (join1(h)) ---join1[¿?]--> (redeem0_noreveal1 habilitada)
+        (join1(h)) ---join1[¿?]--> (win habilitada)
+        (1 confirmadas, 7 sin decidir)
+      CHC (solc) aislado: (7 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 18.222902059555054
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (join1(h)) ---join1[¿?]--> (reveal0 deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.71629285812378
+   reveal0 siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (join1(h)) ---_tiempo_--> (join1 habilitada)
+        (join1(h)) ---_tiempo_--> (redeem0_nojoin1 habilitada)
+        (join1(h)) ---_tiempo_[¿?]--> (join0 habilitada)
+        (join1(h)) ---_tiempo_[¿?]--> (reveal0 habilitada)
+        (join1(h)) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
+        (join1(h)) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (join1(h)) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (join1(h)) ---_tiempo_[¿?]--> (win habilitada)
+        (2 confirmadas, 6 sin decidir)
+      CHC (solc) aislado: (6 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.987247943878174
+   join0 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (join1(h)) ---_tiempo_--> (redeem0_nojoin1 deshabilitada)
+        (join1(h)) ---_tiempo_[¿?]--> (join1 deshabilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.170456886291504
+   join1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (3 consultas)
+        (join1(h)) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
+        (join1(h)) ---_tiempo_--> (join1(h))
+        (join1(h)) ---join1--> (reveal0(s))
+        (3 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.2994871139526367
+
+Explorando desde (redeem1_noreveal0()-reveal0(s))
+ Explorando mediante ---reveal0-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (join0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (join1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (redeem0_nojoin1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (reveal0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (redeem1_noreveal0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (reveal1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (redeem0_noreveal1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (redeem0_noreveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 49.86413621902466
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (reveal1 deshabilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (redeem0_noreveal1 deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.895484209060669
+   reveal1 siempre habilitada
+   redeem0_noreveal1 siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (redeem0_noreveal1()-reveal1(s))
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 28.408812999725342
+ Explorando mediante ---redeem1_noreveal0-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (join0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (join1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (redeem0_nojoin1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (reveal0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (redeem1_noreveal0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (reveal1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (redeem0_noreveal1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.31173586845398
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (join0 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (join1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (win habilitada)
+        (2 confirmadas, 6 sin decidir)
+      CHC (solc) aislado: (6 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 18.028273820877075
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (reveal0 deshabilitada)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (redeem1_noreveal0 deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.248707056045532
+   reveal0 siempre habilitada
+   redeem1_noreveal0 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (3 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---redeem1_noreveal0--> ()
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0[¿?]--> (redeem0_noreveal1()-reveal1(s))
+        (2 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 20.13934898376465
+
+Explorando desde (reveal0(s))
+ Explorando mediante ---reveal0-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (reveal0(s)) ---reveal0[¿?]--> (join0 habilitada)
+        (reveal0(s)) ---reveal0[¿?]--> (join1 habilitada)
+        (reveal0(s)) ---reveal0[¿?]--> (redeem0_nojoin1 habilitada)
+        (reveal0(s)) ---reveal0[¿?]--> (reveal0 habilitada)
+        (reveal0(s)) ---reveal0[¿?]--> (redeem1_noreveal0 habilitada)
+        (reveal0(s)) ---reveal0[¿?]--> (reveal1 habilitada)
+        (reveal0(s)) ---reveal0[¿?]--> (redeem0_noreveal1 habilitada)
+        (reveal0(s)) ---reveal0[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (reveal0(s)) ---reveal0--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 23.06178879737854
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (reveal0(s)) ---reveal0[¿?]--> (reveal1 deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.135295867919922
+   reveal1 siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (reveal1(s))
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 60.62403988838196
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
+        (reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
+        (reveal0(s)) ---_tiempo_[¿?]--> (join0 habilitada)
+        (reveal0(s)) ---_tiempo_[¿?]--> (join1 habilitada)
+        (reveal0(s)) ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
+        (reveal0(s)) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (reveal0(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (reveal0(s)) ---_tiempo_[¿?]--> (win habilitada)
+        (2 confirmadas, 6 sin decidir)
+      CHC (solc) aislado: (6 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.95741605758667
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 deshabilitada)
+        (reveal0(s)) ---_tiempo_[¿?]--> (reveal0 deshabilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.651630878448486
+   reveal0 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (3 consultas)
+        (reveal0(s)) ---_tiempo_--> (reveal0(s))
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
+        (reveal0(s)) ---reveal0[¿?]--> (reveal1(s))
+        (2 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (reveal0(s)) ---reveal0--> (reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 19.082982063293457
+
+Explorando desde ()
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        () ---_tiempo_[¿?]--> (join0 habilitada)
+        () ---_tiempo_[¿?]--> (join1 habilitada)
+        () ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
+        () ---_tiempo_[¿?]--> (reveal0 habilitada)
+        () ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
+        () ---_tiempo_[¿?]--> (reveal1 habilitada)
+        () ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        () ---_tiempo_[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 19.66829204559326
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (1 consultas)
+        () ---_tiempo_--> ()
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.8680031299591064
+
+Explorando desde (redeem0_noreveal1()-reveal1(s))
+ Explorando mediante ---reveal1-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (join0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (join1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (redeem0_nojoin1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (reveal0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (redeem1_noreveal0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (reveal1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (redeem0_noreveal1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 7 descartadas, 1 sin decidir)
+      Tiempo consultando: 20.418993949890137
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.434009313583374
+   win siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 23.880571126937866
+ Explorando mediante ---redeem0_noreveal1-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (join0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (join1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (redeem0_nojoin1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (reveal0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (redeem1_noreveal0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (reveal1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (redeem0_noreveal1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.105225801467896
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (join0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (join1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (reveal0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 77.83167600631714
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (reveal1 deshabilitada)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1 deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.78724193572998
+   reveal1 siempre habilitada
+   redeem0_noreveal1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (3 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win())
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1[¿?]--> ()
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1()-reveal1(s))
+        (0 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 110.76791405677795
+
+Explorando desde (reveal1(s))
+ Explorando mediante ---reveal1-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (reveal1(s)) ---reveal1[¿?]--> (join0 habilitada)
+        (reveal1(s)) ---reveal1[¿?]--> (join1 habilitada)
+        (reveal1(s)) ---reveal1[¿?]--> (redeem0_nojoin1 habilitada)
+        (reveal1(s)) ---reveal1[¿?]--> (reveal0 habilitada)
+        (reveal1(s)) ---reveal1[¿?]--> (redeem1_noreveal0 habilitada)
+        (reveal1(s)) ---reveal1[¿?]--> (reveal1 habilitada)
+        (reveal1(s)) ---reveal1[¿?]--> (redeem0_noreveal1 habilitada)
+        (reveal1(s)) ---reveal1[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (reveal1(s)) ---reveal1[¿?]--> (win habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 7 descartadas, 1 sin decidir)
+      Tiempo consultando: 18.354576110839844
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (reveal1(s)) ---reveal1[¿?]--> (win deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.355088949203491
+   win siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 23.97354793548584
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (reveal1(s)) ---_tiempo_[¿?]--> (join0 habilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (join1 habilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (reveal0 habilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (reveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 64.62547397613525
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (reveal1(s)) ---_tiempo_[¿?]--> (reveal1 deshabilitada)
+        (reveal1(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1 deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 33.58285903930664
+   reveal1 siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Echidna: (3 consultas)
+        (reveal1(s)) ---reveal1[¿?]--> (win())
+        (reveal1(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1()-reveal1(s))
+        (reveal1(s)) ---_tiempo_[¿?]--> (reveal1(s))
+        (0 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (reveal1(s)) ---reveal1[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (reveal1(s)) ---_tiempo_--> (reveal1(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 29.74871301651001
+
+Explorando desde (win())
+ Explorando mediante ---win-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (win()) ---win[¿?]--> (join0 habilitada)
+        (win()) ---win[¿?]--> (join1 habilitada)
+        (win()) ---win[¿?]--> (redeem0_nojoin1 habilitada)
+        (win()) ---win[¿?]--> (reveal0 habilitada)
+        (win()) ---win[¿?]--> (redeem1_noreveal0 habilitada)
+        (win()) ---win[¿?]--> (reveal1 habilitada)
+        (win()) ---win[¿?]--> (redeem0_noreveal1 habilitada)
+        (win()) ---win[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.0864679813385
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+   win siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---_tiempo_-->
+  Buscando habilitaciones impedidas
+      Echidna: (8 consultas)
+        (win()) ---_tiempo_[¿?]--> (join0 habilitada)
+        (win()) ---_tiempo_[¿?]--> (join1 habilitada)
+        (win()) ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
+        (win()) ---_tiempo_[¿?]--> (reveal0 habilitada)
+        (win()) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
+        (win()) ---_tiempo_[¿?]--> (reveal1 habilitada)
+        (win()) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
+        (win()) ---_tiempo_[¿?]--> (win habilitada)
+        (0 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (win()) ---_tiempo_[¿?]--> (win habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 7 descartadas, 1 sin decidir)
+      Tiempo consultando: 20.277191877365112
+   join0 siempre deshabilitada
+   join1 siempre deshabilitada
+   redeem0_nojoin1 siempre deshabilitada
+   reveal0 siempre deshabilitada
+   redeem1_noreveal0 siempre deshabilitada
+   reveal1 siempre deshabilitada
+   redeem0_noreveal1 siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (win()) ---_tiempo_[¿?]--> (win deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.809094905853271
+   win siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (⊤) ---[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 24.164857864379883
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (win()) ---win[¿?]--> ()
+        (win()) ---_tiempo_[¿?]--> (win())
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (win()) ---win[¿?]--> ()
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (win()) ---_tiempo_[¿?]--> (win())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 192.74802708625793
+
+
+Tiempo (segundos): 1323.8171699047089
+Digrafo guardado en resultados/Lottery_epa_chc_echidna_limite500000/abstraccion.dot[.pdf]

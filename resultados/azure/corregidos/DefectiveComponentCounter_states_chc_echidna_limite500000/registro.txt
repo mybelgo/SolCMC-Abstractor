@@ -1,0 +1,101 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/DefectiveComponentCounter.sol
+Ruta archivos salidas: resultados/azure/corregidos/DefectiveComponentCounter_states_chc_echidna_limite500000
+Ruta estados predefinidos: estados-predefinidos/azure/DefectiveComponentCounter.json
+
+ Estado: Create
+   Condición: State == StateType.Create
+
+ Estado: ComputeTotal
+   Condición: State == StateType.ComputeTotal
+
+Precondiciones externas: precondiciones/azure/DefectiveComponentCounter.json
+  ComputeTotal: State != StateType.ComputeTotal
+
+Motores: Echidna 60s CHC (solc) 180s
+  Límite de Echidna: 500000
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: ComputeTotal()
+ Precondición: ((State != StateType.ComputeTotal))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.551067113876343
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 16.372963190078735
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (init) ---_constructor_--> (Create)
+        (init) ---_constructor_[¿?]--> (ComputeTotal)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 32.14498519897461
+
+Explorando desde (Create)
+ Buscando funciones impedidas
+      Echidna: (1 consultas)
+        (Create) -----> (ComputeTotal habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.5710248947143555
+ Explorando mediante ---ComputeTotal-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (Create) ---ComputeTotal--> (ComputeTotal)
+        (Create) ---ComputeTotal[¿?]--> (Create)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.391193866729736
+
+Explorando desde (ComputeTotal)
+ Buscando funciones impedidas
+      Echidna: (1 consultas)
+        (ComputeTotal) ---[¿?]--> (ComputeTotal habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 18.035855054855347
+  ComputeTotal no puede ser invocada
+ Consultando transiciones
+
+
+Tiempo (segundos): 105.07157015800476
+Digrafo guardado en resultados/azure/corregidos/DefectiveComponentCounter_states_chc_echidna_limite500000/abstraccion.dot[.pdf]

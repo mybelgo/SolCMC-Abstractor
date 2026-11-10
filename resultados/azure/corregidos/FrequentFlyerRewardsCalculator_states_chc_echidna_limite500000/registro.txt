@@ -1,0 +1,106 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/FrequentFlyerRewardsCalculator.sol
+Ruta archivos salidas: resultados/azure/corregidos/FrequentFlyerRewardsCalculator_states_chc_echidna_limite500000
+Ruta estados predefinidos: estados-predefinidos/azure/FrequentFlyerRewardsCalculator.json
+
+ Estado: SetFlyerAndReward
+   Condición: State == StateType.SetFlyerAndReward
+
+ Estado: MilesAdded
+   Condición: State == StateType.MilesAdded
+
+Precondiciones externas: precondiciones/azure/FrequentFlyerRewardsCalculator.json
+  AddMiles: true
+
+Motores: Echidna 60s CHC (solc) 180s
+  Límite de Echidna: 500000
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: AddMiles(int[] memory miles)
+ Precondición: ((true))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 33.99038004875183
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 36.930886030197144
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (init) ---_constructor_--> (SetFlyerAndReward)
+        (init) ---_constructor_[¿?]--> (MilesAdded)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 26.764474868774414
+
+Explorando desde (SetFlyerAndReward)
+ Buscando funciones impedidas
+      Echidna: (1 consultas)
+        (SetFlyerAndReward) -----> (AddMiles habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.560560941696167
+ Explorando mediante ---AddMiles-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (SetFlyerAndReward) ---AddMiles--> (MilesAdded)
+        (SetFlyerAndReward) ---AddMiles[¿?]--> (SetFlyerAndReward)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 49.655701875686646
+
+Explorando desde (MilesAdded)
+ Buscando funciones impedidas
+      Echidna: (1 consultas)
+        (MilesAdded) -----> (AddMiles habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.6814579963684082
+ Explorando mediante ---AddMiles-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (MilesAdded) ---AddMiles--> (MilesAdded)
+        (MilesAdded) ---AddMiles[¿?]--> (SetFlyerAndReward)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 49.05671811103821
+
+
+Tiempo (segundos): 200.64521312713623
+Digrafo guardado en resultados/azure/corregidos/FrequentFlyerRewardsCalculator_states_chc_echidna_limite500000/abstraccion.dot[.pdf]

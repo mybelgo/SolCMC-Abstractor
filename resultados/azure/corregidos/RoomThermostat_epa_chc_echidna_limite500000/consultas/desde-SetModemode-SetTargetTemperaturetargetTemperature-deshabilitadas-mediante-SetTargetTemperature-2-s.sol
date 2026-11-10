@@ -1,0 +1,61 @@
+contract RoomThermostat {
+    //Set of States
+    enum StateType { Created, InUse}
+    
+    //List of properties
+    StateType public State;
+    address public Installer;
+    address public User;
+    int public TargetTemperature;
+    enum ModeEnum {Off, Cool, Heat, Auto}
+    ModeEnum public  Mode;
+    
+    function _constructor_(address thermostatInstaller, address thermostatUser) el_constructor public
+    {
+        Installer = thermostatInstaller;
+        User = thermostatUser;
+        TargetTemperature = 70;
+        State = StateType.Created;
+    }
+
+    function StartThermostat() fue_construido  public
+    {
+        if (Installer != msg.sender)
+        {
+            revert();
+        }
+
+        State = StateType.InUse;
+    }
+
+    function SetTargetTemperature(int targetTemperature) fue_construido  public
+    {
+        if (User != msg.sender)
+        {
+            revert();
+        }
+        TargetTemperature = targetTemperature;
+    }
+
+    function SetMode(ModeEnum mode) fue_construido  public
+    {
+        if (User != msg.sender)
+        {
+            revert();
+        }
+        Mode = mode;
+    }
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0(int targetTemperature, ModeEnum mode) consulta public {
+		// (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetTargetTemperature--> (StartThermostat habilitada)
+		require((((State == StateType.InUse))) && (((State == StateType.InUse))) && (!(((State == StateType.Created)))));
+		SetTargetTemperature(targetTemperature);
+		assert(!(((State == StateType.Created))));  // Consulta 0
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}

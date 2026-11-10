@@ -1,0 +1,157 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/BasicProvenance.sol
+Ruta archivos salidas: resultados/azure/corregidos/BasicProvenance_epa_chc_echidna_limite500000
+
+Precondiciones externas: precondiciones/azure/BasicProvenance.json
+  TransferResponsibility: State != StateType.Completed
+  Complete: State != StateType.Completed && State != StateType.Created
+
+Motores: Echidna 60s CHC (solc) 180s
+  Límite de Echidna: 500000
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: no
+
+Funciónes encontradas:
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: ((State != StateType.Completed))
+
+ Función: Complete()
+ Precondición: ((State != StateType.Completed && State != StateType.Created))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Echidna: (2 consultas)
+        (init) ---_constructor_--> (TransferResponsibility habilitada)
+        (init) ---_constructor_--> (TransferResponsibility habilitada)
+        (init) ---_constructor_[¿?]--> (Complete habilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.690109729766846
+   Complete siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (TransferResponsibility deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.957670211791992
+   TransferResponsibility siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (TransferResponsibility(newCounterparty))
+        (⊤) -----> (TransferResponsibility(newCounterparty))
+        (⊤) -----> (TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.5055928230285645
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (TransferResponsibility(newCounterparty))
+        (init) ---_constructor_--> (TransferResponsibility(newCounterparty))
+        (init) ---_constructor_--> (TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.51418399810791
+
+Explorando desde (TransferResponsibility(newCounterparty))
+ Explorando mediante ---TransferResponsibility-->
+  Buscando habilitaciones impedidas
+      Echidna: (2 consultas)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.5291640758514404
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility[¿?]--> (TransferResponsibility deshabilitada)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility[¿?]--> (Complete deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.094134092330933
+   TransferResponsibility siempre habilitada
+   Complete siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> (Complete()-TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.5573959350585938
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-TransferResponsibility(newCounterparty))
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.5186691284179688
+
+Explorando desde (Complete()-TransferResponsibility(newCounterparty))
+ Explorando mediante ---TransferResponsibility-->
+  Buscando habilitaciones impedidas
+      Echidna: (2 consultas)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.5584452152252197
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility[¿?]--> (TransferResponsibility deshabilitada)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility[¿?]--> (Complete deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.643850803375244
+   TransferResponsibility siempre habilitada
+   Complete siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Complete-->
+  Buscando habilitaciones impedidas
+      Echidna: (2 consultas)
+        (Complete()-TransferResponsibility(newCounterparty)) ---Complete[¿?]--> (TransferResponsibility habilitada)
+        (Complete()-TransferResponsibility(newCounterparty)) ---Complete[¿?]--> (Complete habilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.981147766113281
+   TransferResponsibility siempre deshabilitada
+   Complete siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.546612024307251
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-TransferResponsibility(newCounterparty))
+        (Complete()-TransferResponsibility(newCounterparty)) ---Complete--> ()
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.5548758506774902
+
+Explorando desde ()
+ Consultando transiciones
+
+
+Tiempo (segundos): 66.66121006011963
+Digrafo guardado en resultados/azure/corregidos/BasicProvenance_epa_chc_echidna_limite500000/abstraccion.dot[.pdf]

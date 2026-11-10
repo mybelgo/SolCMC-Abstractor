@@ -1,0 +1,77 @@
+// https://github.com/j-godoy/PASCo/blob/main/Contracts/CrowdfundingT_BaseBalanceFix.sol
+
+contract CrowdfundingBase {
+    address payable owner;
+    uint max_block;
+    uint goal;
+    uint blockNumber;
+    
+    mapping ( address => uint ) backers;
+    uint countBackers;
+    bool funded;
+    uint balance;
+
+    function _constructor_( address payable _owner , uint _max_block , uint _goal, uint _blockNumber) el_constructor public {
+		countBackers = 0;
+		funded = false;
+		balance = 0;
+        owner = _owner;
+        max_block = _max_block;
+        goal = _goal;
+        balance = 0;
+        blockNumber = _blockNumber;
+    }
+
+    function Donate () fue_construido  public payable {
+        require ( max_block >= blockNumber);
+        require ( backers [msg.sender] == 0);
+        backers [msg.sender] = msg.value;
+        if (msg.value > 0) {
+            countBackers += 1;
+            balance = balance + msg.value;
+        }
+    }
+
+    function GetFunds () fue_construido  public {
+        require (max_block < blockNumber);
+        require (msg.sender == owner);
+        require (goal <= balance);
+        // owner.call.value(balance)("");
+        funded = true;
+        balance = 0;
+    }
+
+    function Claim () fue_construido  public {
+        require (max_block < blockNumber);
+        require (backers[msg.sender] > 0 && !funded);
+        require (goal > balance);
+        require (countBackers > 0);
+        uint val = backers[msg.sender];
+        // msg.sender.call.value(val)("");
+        backers[msg.sender] = 0;
+        countBackers -= 1;
+        balance = balance - val;
+    }
+
+
+    function dummy_balanceGTZero() fue_construido  public {
+        require(balance > 0);
+    }
+
+    function t() fue_construido  public {
+        blockNumber = blockNumber + 1;
+    }
+
+ 
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0() consulta public {
+		// (⊤) -----> (Donate()-GetFunds()-t())
+		require(true);
+		assert(!(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && ((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 0
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}

@@ -1,0 +1,122 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/HelloBlockchain.sol
+Ruta archivos salidas: resultados/azure/corregidos/HelloBlockchain_states_chc_echidna_limite500000
+Ruta estados predefinidos: estados-predefinidos/azure/HelloBlockchain.json
+
+ Estado: Request
+   Condición: State == StateType.Request
+
+ Estado: Respond
+   Condición: State == StateType.Respond
+
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
+Motores: Echidna 60s CHC (solc) 180s
+  Límite de Echidna: 500000
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: SendRequest(uint requestMessageCode)
+ Precondición: ((State == StateType.Respond))
+
+ Función: SendResponse(uint responseMessageCode)
+ Precondición: ((State == StateType.Request))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.7727038860321045
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.754512071609497
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (init) ---_constructor_--> (Respond)
+        (init) ---_constructor_[¿?]--> (Request)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.567340135574341
+
+Explorando desde (Respond)
+ Buscando funciones impedidas
+      Echidna: (2 consultas)
+        (Respond) -----> (SendRequest habilitada)
+        (Respond) ---[¿?]--> (SendResponse habilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.332951068878174
+  SendResponse no puede ser invocada
+ Explorando mediante ---SendRequest-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (Respond) ---SendRequest--> (Request)
+        (Respond) ---SendRequest[¿?]--> (Respond)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.498914957046509
+
+Explorando desde (Request)
+ Buscando funciones impedidas
+      Echidna: (2 consultas)
+        (Request) -----> (SendResponse habilitada)
+        (Request) ---[¿?]--> (SendRequest habilitada)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.3170082569122314
+  SendRequest no puede ser invocada
+ Explorando mediante ---SendResponse-->
+ Consultando transiciones
+      Echidna: (2 consultas)
+        (Request) ---SendResponse--> (Respond)
+        (Request) ---SendResponse[¿?]--> (Request)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.492722034454346
+
+
+Tiempo (segundos): 50.74135184288025
+Digrafo guardado en resultados/azure/corregidos/HelloBlockchain_states_chc_echidna_limite500000/abstraccion.dot[.pdf]

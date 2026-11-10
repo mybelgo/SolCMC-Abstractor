@@ -1,0 +1,218 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/RefrigeratedTransportation.sol
+Ruta archivos salidas: resultados/azure/corregidos/RefrigeratedTransportation_states_chc_echidna_limite500000
+Ruta estados predefinidos: estados-predefinidos/azure/RefrigeratedTransportation.json
+
+ Estado: Created
+   Condición: State == StateType.Created
+
+ Estado: InTransit
+   Condición: State == StateType.InTransit
+
+ Estado: Completed
+   Condición: State == StateType.Completed
+
+ Estado: OutOfCompliance
+   Condición: State == StateType.OutOfCompliance
+
+Precondiciones externas: precondiciones/azure/RefrigeratedTransportation.json
+  IngestTelemetry: State != StateType.Completed && State != StateType.OutOfCompliance
+  TransferResponsibility: State != StateType.Completed && State != StateType.OutOfCompliance
+  Complete: State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created
+
+Motores: Echidna 60s CHC (solc) 180s
+  Límite de Echidna: 500000
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas (CHC/BMC): sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Verificar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciónes impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciónes encontradas:
+ Función: IngestTelemetry(int humidity, int temperature, int timestamp)
+ Precondición: ((State != StateType.Completed && State != StateType.OutOfCompliance))
+
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: ((State != StateType.Completed && State != StateType.OutOfCompliance))
+
+ Función: Complete()
+ Precondición: ((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))
+
+Verificando estados completos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.6631178855896
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.551424980163574
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Echidna: (4 consultas)
+        (init) ---_constructor_--> (Created)
+        (init) ---_constructor_[¿?]--> (InTransit)
+        (init) ---_constructor_[¿?]--> (Completed)
+        (init) ---_constructor_[¿?]--> (OutOfCompliance)
+        (1 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 15.99000597000122
+
+Explorando desde (Created)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Created) -----> (TransferResponsibility habilitada)
+        (Created) -----> (IngestTelemetry habilitada)
+        (Created) ---[¿?]--> (Complete habilitada)
+        (2 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.21031904220581
+  Complete no puede ser invocada
+ Explorando mediante ---IngestTelemetry-->
+ Explorando mediante ---TransferResponsibility-->
+ Consultando transiciones
+      Echidna: (8 consultas)
+        (Created) ---TransferResponsibility--> (InTransit)
+        (Created) ---IngestTelemetry--> (OutOfCompliance)
+        (Created) ---IngestTelemetry--> (Created)
+        (Created) ---IngestTelemetry[¿?]--> (InTransit)
+        (Created) ---IngestTelemetry[¿?]--> (Completed)
+        (Created) ---TransferResponsibility[¿?]--> (Created)
+        (Created) ---TransferResponsibility[¿?]--> (Completed)
+        (Created) ---TransferResponsibility[¿?]--> (OutOfCompliance)
+        (3 confirmadas, 5 sin decidir)
+      CHC (solc) aislado: (5 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.896626949310303
+
+Explorando desde (OutOfCompliance)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (OutOfCompliance) ---[¿?]--> (IngestTelemetry habilitada)
+        (OutOfCompliance) ---[¿?]--> (TransferResponsibility habilitada)
+        (OutOfCompliance) ---[¿?]--> (Complete habilitada)
+        (0 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.173019886016846
+  IngestTelemetry no puede ser invocada
+  TransferResponsibility no puede ser invocada
+  Complete no puede ser invocada
+ Consultando transiciones
+
+Explorando desde (InTransit)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (InTransit) -----> (Complete habilitada)
+        (InTransit) -----> (IngestTelemetry habilitada)
+        (InTransit) -----> (TransferResponsibility habilitada)
+        (3 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.5810396671295166
+ Explorando mediante ---IngestTelemetry-->
+ Explorando mediante ---TransferResponsibility-->
+ Explorando mediante ---Complete-->
+ Consultando transiciones
+      Echidna: (12 consultas)
+        (InTransit) ---IngestTelemetry--> (OutOfCompliance)
+        (InTransit) ---TransferResponsibility--> (InTransit)
+        (InTransit) ---Complete--> (Completed)
+        (InTransit) ---IngestTelemetry--> (InTransit)
+        (InTransit) ---IngestTelemetry[¿?]--> (Created)
+        (InTransit) ---IngestTelemetry[¿?]--> (Completed)
+        (InTransit) ---TransferResponsibility[¿?]--> (Created)
+        (InTransit) ---TransferResponsibility[¿?]--> (Completed)
+        (InTransit) ---TransferResponsibility[¿?]--> (OutOfCompliance)
+        (InTransit) ---Complete[¿?]--> (Created)
+        (InTransit) ---Complete[¿?]--> (InTransit)
+        (InTransit) ---Complete[¿?]--> (OutOfCompliance)
+        (4 confirmadas, 8 sin decidir)
+      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.061712980270386
+
+Explorando desde (Completed)
+ Buscando funciones impedidas
+      Echidna: (3 consultas)
+        (Completed) ---[¿?]--> (IngestTelemetry habilitada)
+        (Completed) ---[¿?]--> (TransferResponsibility habilitada)
+        (Completed) ---[¿?]--> (Complete habilitada)
+        (0 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.730041027069092
+  IngestTelemetry no puede ser invocada
+  TransferResponsibility no puede ser invocada
+  Complete no puede ser invocada
+ Consultando transiciones
+
+
+Tiempo (segundos): 96.86625480651855
+Digrafo guardado en resultados/azure/corregidos/RefrigeratedTransportation_states_chc_echidna_limite500000/abstraccion.dot[.pdf]
