@@ -309,6 +309,18 @@ def _nombres_de_parametros(param_string):
     return {p.split()[-1] for p in [x.strip() for x in param_string.split(',')] if p}
 
 
+def _patron_identificador(nombre):
+    # \b no considera `$` parte de un identificador Solidity
+    return rf'(?<![\w$]){re.escape(nombre)}(?![\w$])'
+
+
+def _parametros_usados(parametros, condición):
+    """Filtra de `parametros` los que no aparecen en `condición`."""
+    return ', '.join(
+        p for p in [x.strip() for x in parametros.split(',')]
+        if p and re.search(_patron_identificador(p.split()[-1]), condición))
+
+
 def _renombrar_parametros_colisionantes(parametros_estado, condición_estado, nombres_prohibidos):
     """Renombra los parámetros del estado de llegada que coinciden con los de la función
     tomada, para que el solver no los identifique con los argumentos de la llamada.
@@ -328,7 +340,7 @@ def _renombrar_parametros_colisionantes(parametros_estado, condición_estado, no
             continue
         if nombre in nombres_prohibidos:
             nuevo_nombre = f"{nombre}_destino"
-            nueva_condición = re.sub(rf'\b{re.escape(nombre)}\b', nuevo_nombre, nueva_condición)
+            nueva_condición = re.sub(_patron_identificador(nombre), nuevo_nombre, nueva_condición)
             nuevos_parametros.append(f"{tipo} {nuevo_nombre}")
         else:
             nuevos_parametros.append(parametro)
@@ -353,7 +365,9 @@ def generar_funcion_de_consulta(indice, transicion):
         estado_llegada.parámetros, estado_llegada.condición, nombres_prohibidos)
 
     parametros = combinar_parametros(
-        parametros_funcion, estado_partida.parámetros, parámetros_llegada)
+        parametros_funcion,
+        _parametros_usados(estado_partida.parámetros, estado_partida.condición),
+        _parametros_usados(parámetros_llegada, condición_llegada))
     nombre_funcion = "" if funcion_tomada is None else funcion_tomada.nombre
     signatura = ("\n\tfunction consulta_" + str(indice) + "(" + parametros + ") "
                  + modificadores + " {")
