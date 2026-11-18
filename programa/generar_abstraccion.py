@@ -109,6 +109,9 @@ def generar_abstraccion():
         límite = consultador_transiciones.ECHIDNA_LIMITE
         registro(f"  Límite de Echidna: "
                  f"{límite if límite is not None else 'default de Echidna'}")
+    if any(m == 'b' for m, _ in motores):
+        registro(f"  Iteraciones de ciclos (BMC): "
+                 f"{consultador_transiciones.BMC_ITERACIONES_CICLOS}")
     registro(f"Debug: {'sí' if debug else 'no'}")
     registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
     registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")

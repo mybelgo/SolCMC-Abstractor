@@ -26,6 +26,10 @@ PARALELO = 1
 # None = default de Echidna.
 ECHIDNA_LIMITE = None
 
+# BMC de solc 0.8.38 desenrolla los ciclos 1 vez por defecto y descarta en silencio lo que
+# requiere más iteraciones.
+BMC_ITERACIONES_CICLOS = 20
+
 
 def _truncar_nombre(nombre):
     """Acorta nombres de archivo largos conservando unicidad mediante un hash."""
@@ -194,6 +198,7 @@ def consultar_transiciones_bmc(transiciones_propuestas, ruta_archivo_consulta, t
     invocación = ['solc', ruta_archivo_consulta,
                   "--model-checker-targets", "assert",
                   "--model-checker-engine", "bmc",
+                  "--model-checker-bmc-loop-iterations", f"{BMC_ITERACIONES_CICLOS}",
                   "--model-checker-show-unproved",
                   "--model-checker-timeout", f"{temporizador*1000}"]
     try:

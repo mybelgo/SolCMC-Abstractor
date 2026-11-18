@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from consultador_transiciones import BMC_ITERACIONES_CICLOS
+
 PATRON_FUNCION = re.compile(r'([ \t]*)function consulta_(\d+)\(.*?\n[ \t]*\}\n', re.DOTALL)
 
 
@@ -72,6 +74,9 @@ def main():
                           '--model-checker-engine', args.motor,
                           '--model-checker-show-unproved',
                           '--model-checker-timeout', str(args.timeout)]
+            if args.motor == 'bmc':
+                invocacion += ['--model-checker-bmc-loop-iterations',
+                               str(BMC_ITERACIONES_CICLOS)]
             subprocess.run(invocacion)
     finally:
         if borrar_al_final:
