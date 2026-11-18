@@ -147,7 +147,8 @@ Las podas y las verificaciones usan consultas sin llamada a función. La consult
 llegada que coinciden con los de `f` se renombran con el sufijo `_destino` para que no se
 identifiquen con los argumentos de la llamada. El modificador `consulta` permite ejecutar una
 sola consulta por instancia del contrato. Cada lote se guarda en
-`consultas/<lote>-<i>-<motor>.sol`, donde `i` es la posición del motor en la cascada.
+`consultas/<lote>-<i>-<motor>.sol`, donde `i` es la posición del motor en la cascada. La carpeta
+`consultas/` se borra al terminar, salvo con `--debug`.
 
 ### 3.4 Motores
 
@@ -234,6 +235,7 @@ Los scripts respetan estas variables de entorno, salvo que el modo las fije (por
 | `SUFIJO=_x` | Sufijo de la carpeta de resultados. | — |
 | `ECHIDNA_LIMITE=N` | Secuencias de transacciones por campaña de Echidna; agrega `_limiteN` a la carpeta. | el de Echidna (50.000) |
 | `ECHIDNA_TIMEOUT=N` | Segundos por campaña de Echidna. | 30 |
+| `DEBUG=1` | Pasa `--debug`: conserva `consultas/` al terminar. | 0 |
 
 ## 5. Referencia de `generar_abstraccion.py`
 
@@ -270,6 +272,7 @@ python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockcha
 | `--paralelo N` | Consultas aisladas en simultáneo; por defecto 1. |
 | `--echidna-limite N` | Secuencias de transacciones por campaña de Echidna (`--test-limit`). |
 | `--guardar-ast` | Guarda el AST del contrato preparado en `contrato-preparado.sol.ast.json` y termina, sin construir la abstracción. |
+| `--debug` | Conserva `consultas/` al terminar; sin él se borra. |
 
 Ejemplos de `--motores`: `s 180` (solo CHC), `b 180` (solo BMC), `s 180 b 180` (BMC decide lo que
 CHC dejó sin decidir).
@@ -302,7 +305,7 @@ Al empezar, cada corrida borra las salidas de una corrida anterior en la misma c
 |---|---|
 | `abstraccion.dot`, `abstraccion.dot.pdf` | El grafo (sección 3.5). |
 | `contrato-preparado.sol` | El contrato instrumentado (sección 3.1). |
-| `consultas/` | Los archivos de consultas de cada lote y motor. |
+| `consultas/` | Los archivos de consultas de cada lote y motor. Solo con `--debug` (`DEBUG=1` en los scripts). |
 | `registro.txt` | La configuración, las funciones y precondiciones extraídas y, para cada lote y motor, las transiciones confirmadas, descartadas y sin decidir, con el tiempo de cada lote. |
 | `tiempo.txt` | Segundos de análisis: desde que terminó la extracción de funciones hasta la última consulta. No incluye la preparación del contrato ni el dibujo del grafo. |
 

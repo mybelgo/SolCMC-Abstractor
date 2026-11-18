@@ -41,6 +41,16 @@ def reiniciar_carpeta_salidas(ruta_archivos_salidas):
               "previa borrados")
 
 
+def borrar_carpeta_consultas(ruta_archivos_salidas):
+    """Borra consultas/ y su contenido."""
+    carpeta = f"{ruta_archivos_salidas}/consultas"
+    if not os.path.isdir(carpeta):
+        return
+    for ruta in glob.glob(f"{carpeta}/*"):
+        os.remove(ruta)
+    os.rmdir(carpeta)
+
+
 def filtrar(secuencia_original, elementos_filtrados):
     """Elementos de la secuencia que no están en elementos_filtrados, conservando el orden."""
     return [e for e in secuencia_original if e not in elementos_filtrados]

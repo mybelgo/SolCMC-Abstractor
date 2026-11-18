@@ -14,7 +14,8 @@ from consultador_transiciones import (
 from preparador_contratos import (
     aplicar_precondiciones_externas, obtener_funciones_mutadoras, preparar_contrato)
 from tipos import Estado, Transición
-from utilidades import filtrar, partes, reiniciar_carpeta_salidas, sanitizar_nombre
+from utilidades import (
+    borrar_carpeta_consultas, filtrar, partes, reiniciar_carpeta_salidas, sanitizar_nombre)
 
 # Las funciones con prefijo `f_` implementan los flags homónimos (p.ej. --verificar-invariante).
 
@@ -45,6 +46,7 @@ def generar_abstraccion():
     usar_invariante = "--usar-invariante" in sys.argv
     verificar_invariante = "--verificar-invariante" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
+    debug = "--debug" in sys.argv
     aislar_consultas = "--aislar-consultas" in sys.argv
     motores = [('e', 30), ('s', 180)]
     if "--motores" in sys.argv:
@@ -107,6 +109,7 @@ def generar_abstraccion():
         límite = consultador_transiciones.ECHIDNA_LIMITE
         registro(f"  Límite de Echidna: "
                  f"{límite if límite is not None else 'default de Echidna'}")
+    registro(f"Debug: {'sí' if debug else 'no'}")
     registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
     registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
@@ -117,7 +120,6 @@ def generar_abstraccion():
     if aislar_consultas:
         registro(f"  Consultas aisladas en paralelo: {consultador_transiciones.PARALELO}")
     registro(f"Usar invariante: {'sí' if usar_invariante else 'no'}")
-    registro(f"Verificar invariante: {'sí' if verificar_invariante else 'no'}")
     registro(f"Utilizar estados predefinidos: {'sí' if utilizar_estados_predefinidos else 'no'}")
     if utilizar_estados_predefinidos:
         registro(f"  Buscar funciones impedidas: {'sí' if buscar_funciones_impedidas else 'no'}")
@@ -552,3 +554,5 @@ def f_verificar_estados_disjuntos(estados_predefinidos):
 
 if __name__ == "__main__":
     generar_abstraccion()
+    if "--debug" not in sys.argv:
+        borrar_carpeta_consultas(sys.argv[2])

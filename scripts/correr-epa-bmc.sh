@@ -7,6 +7,6 @@ source "$(dirname "$0")/correr-comun.sh"
 contrato=$1
 precondiciones=$2
 
-args="--generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica $args_invariante --motores b $TIMEOUT $(args_precondiciones "$precondiciones")"
+args="--generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada --buscar-habilitación-impedida --buscar-precondición-tautológica $args_invariante $args_debug --motores b $TIMEOUT $(args_precondiciones "$precondiciones")"
 
 python3 programa/generar_abstraccion.py contratos/$contrato.sol resultados/${contrato}_epa_bmc$SUFIJO $args "${@:3}"

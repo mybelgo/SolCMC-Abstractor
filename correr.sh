@@ -24,6 +24,7 @@
 # modo las fije (p.ej. epa_chc_300 fija TIMEOUT y SUFIJO). INVARIANTE=0|1 pasa o no --usar-invariante
 # (default: 1 en BMC, 0 en CHC). En los modos *_echidna, ECHIDNA_LIMITE=N fija las secuencias de
 # transacciones por campaña (carpeta ..._chc_echidna_limiteN) y ECHIDNA_TIMEOUT=N sus segundos (30).
+# DEBUG=1 conserva la carpeta consultas/ al terminar.
 #
 # Ejemplos:
 #   ./correr.sh -m epa_bmc epa_chc epa_chc_echidna Stack Stack
@@ -31,13 +32,14 @@
 #   ./correr.sh -m epa_chc_300 azure/corregidos/AssetTransfer
 #   INVARIANTE=0 SUFIJO=_sin_invariante ./correr.sh -m epa_bmc Stack
 #   ECHIDNA_LIMITE=100000 ECHIDNA_TIMEOUT=600 ./correr.sh -m epa_chc_echidna Lottery
+#   DEBUG=1 ./correr.sh -m epa_chc azure/corregidos/HelloBlockchain
 #   ./correr.sh Casino                      # modo por defecto
 
 set -u
 cd "$(dirname "$0")" || exit 1
 SCRIPTS=scripts
 
-uso() { sed -n '2,34p' "$0"; exit 1; }
+uso() { sed -n '2,36p' "$0"; exit 1; }
 
 # modo -> "script|VAR=valor VAR=valor"
 configuracion_de_modo() {

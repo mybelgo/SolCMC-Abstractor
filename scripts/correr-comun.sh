@@ -42,6 +42,8 @@ fi
 
 args_invariante=""
 [ "$INVARIANTE" = "1" ] && args_invariante="--usar-invariante"
+args_debug=""
+[ "${DEBUG:-0}" = "1" ] && args_debug="--debug"
 
 ECHIDNA_TIMEOUT=${ECHIDNA_TIMEOUT:-30}
 args_echidna=""
