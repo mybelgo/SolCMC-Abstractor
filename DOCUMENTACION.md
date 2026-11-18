@@ -127,7 +127,7 @@ Con `--usar-invariante`, el invariante se conjuga con las precondiciones externa
 funciones que figuran en el JSON y con cada estado predefinido, y reemplaza a `true` como estado
 de partida en la búsqueda de estados inalcanzables y en la verificación de completitud.
 `--verificar-invariante` comprueba que el constructor lo establezca y que cada función lo
-preserve, y solo informa el resultado en el registro.
+preserve, informa el resultado en el registro y termina sin construir la abstracción.
 
 ### 3.3 Consultas
 
@@ -265,11 +265,11 @@ python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockcha
 | `--verificar-estados-completos`, `--verificar-estados-disjuntos`, `--buscar-funciones-impedidas` | Verificaciones de estados predefinidos (sección 3.2); requieren el flag anterior. |
 | `--precondiciones <archivo.json>` | Precondiciones externas e invariante. |
 | `--usar-invariante` | Usa el invariante del JSON de precondiciones (sección 3.2). |
-| `--verificar-invariante` | Comprueba que el invariante sea inductivo; requiere `--usar-invariante`. |
+| `--verificar-invariante` | Comprueba que el invariante del JSON de precondiciones sea inductivo y termina, sin construir la abstracción. |
 | `--aislar-consultas` | Una invocación de `solc` por consulta (CHC y BMC). |
 | `--paralelo N` | Consultas aisladas en simultáneo; por defecto 1. |
 | `--echidna-limite N` | Secuencias de transacciones por campaña de Echidna (`--test-limit`). |
-| `--guardar-ast` | Guarda el AST del contrato preparado en `contrato-preparado.sol.ast.json`. |
+| `--guardar-ast` | Guarda el AST del contrato preparado en `contrato-preparado.sol.ast.json` y termina, sin construir la abstracción. |
 
 Ejemplos de `--motores`: `s 180` (solo CHC), `b 180` (solo BMC), `s 180 b 180` (BMC decide lo que
 CHC dejó sin decidir).

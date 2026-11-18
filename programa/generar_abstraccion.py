@@ -43,7 +43,7 @@ def generar_abstraccion():
     verificar_estados_completos = (utilizar_estados_predefinidos
                                    and "--verificar-estados-completos" in sys.argv)
     usar_invariante = "--usar-invariante" in sys.argv
-    verificar_invariante = usar_invariante and "--verificar-invariante" in sys.argv
+    verificar_invariante = "--verificar-invariante" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
     aislar_consultas = "--aislar-consultas" in sys.argv
     motores = [('e', 30), ('s', 180)]
@@ -144,6 +144,17 @@ def generar_abstraccion():
             registro(" (es pagable)")
         registro("")
 
+    if guardar_ast:
+        registro(f"AST guardado en {ruta_contrato_preparado}.ast.json")
+    if verificar_invariante:
+        if "invariante" in precondiciones_externas:
+            f_verificar_invariante(funciones_originales, función_constructora,
+                                   precondiciones_externas["invariante"])
+        else:
+            registro("No hay invariante para verificar en las precondiciones externas")
+    if guardar_ast or verificar_invariante:
+        return
+
     tiempo_inicial = time.time()
 
     funciones_tautológicas = []
@@ -151,9 +162,6 @@ def generar_abstraccion():
         funciones_tautológicas = [f for f in funciones if f.precondición == "true || true"]
 
     funciones_deshabilitables = filtrar(funciones_originales, funciones_tautológicas)
-
-    if verificar_invariante and invariante != "true":
-        f_verificar_invariante(funciones_originales, función_constructora, invariante)
 
     funciones_impedidas = {}
     if utilizar_estados_predefinidos:
