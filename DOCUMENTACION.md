@@ -153,8 +153,9 @@ sola consulta por instancia del contrato. Cada lote se guarda en
 ### 3.4 Motores
 
 Los motores de `--motores` se aplican en cascada: cada uno recibe solo las consultas que los
-anteriores dejaron sin decidir. Por defecto se usa `e 30 s 180`, es decir, Echidna 30 s y
-después CHC 180 s.
+anteriores dejaron sin decidir. Por defecto se usa `e 50000 s 180`, es decir, Echidna con 50.000
+secuencias de transacciones y después CHC 180 s. El número de cada motor es su presupuesto:
+segundos para CHC y BMC, secuencias de transacciones para Echidna.
 
 | Código | Motor | Puede |
 |---|---|---|
@@ -170,17 +171,21 @@ estados inalcanzables, que el invariante permite descartar.
 
 SolCMC se invoca como
 `solc <archivo> --model-checker-targets assert --model-checker-engine {chc|bmc} --model-checker-show-unproved --model-checker-timeout <ms>`.
+Con BMC se agrega `--model-checker-bmc-loop-iterations 20` (constante `BMC_ITERACIONES_CICLOS` de
+`consultador_transiciones.py`): por defecto BMC recorre cada ciclo una sola vez y descarta sin
+aviso las transiciones que requieren más iteraciones.
 Un aviso "Assertion violation happens here" confirma la consulta, "might happen" la deja sin
 decidir y la ausencia de aviso la descarta. Si `solc` falla, todas las consultas del archivo
 quedan sin decidir y la invocación se registra.
 
 Echidna se invoca como
-`echidna <archivo> --test-mode assertion --format text --shrink-limit 0 --timeout <s> [--test-limit N]`.
+`echidna <archivo> --test-mode assertion --format text --shrink-limit 0 --seed 1 --test-limit <N>`.
 Cada `consulta_N` falsificada se confirma y el resto queda sin decidir. La campaña termina al
-confirmar todas las consultas, al agotar el timeout o al llegar al límite de secuencias de
-transacciones (50.000 por defecto en Echidna, configurable con `--echidna-limite`). Con ese
-límite el timeout de 30 s casi nunca corta. No se fija semilla, así que qué consultas confirma
-Echidna puede variar entre corridas; las que no confirma pasan al motor siguiente.
+confirmar todas las consultas o al llegar a las `N` secuencias de transacciones de
+`--motores e <N>`; no tiene límite de tiempo, porque Echidna no acepta `--seed` junto con
+`--timeout`. Con la semilla fija (la constante `ECHIDNA_SEMILLA` de `consultador_transiciones.py`)
+Echidna confirma las mismas consultas en cada corrida. Las que no confirma pasan al motor
+siguiente.
 
 Con `--aislar-consultas`, CHC y BMC verifican cada consulta en un archivo aparte
 (`...-q<i>.sol`, con las demás comentadas y borrado al terminar). CHC infiere un único invariante
@@ -214,7 +219,7 @@ todos pasan el JSON de precondiciones con `--precondiciones`.
 | `epa_chc_300` | `states_chc_300` | ídem con 300 s |
 | `epa_chc_secuencial` | `states_chc_secuencial` | ídem con 180 s y una consulta a la vez (control del paralelismo) |
 | `epa_chc_sin_aislar` | `states_chc_sin_aislar` | CHC 180 s sin aislar consultas |
-| `epa_chc_echidna` | `states_chc_echidna` | Echidna 30 s y después CHC 180 s, aislado y en paralelo |
+| `epa_chc_echidna` | `states_chc_echidna` | Echidna 50.000 secuencias y después CHC 180 s, aislado y en paralelo |
 | `epa_chc_explorativo` | — | CHC 300 s, aislado y en paralelo, sin podas (línea de base) |
 
 Los modos `epa` exploran desde `init` y, salvo `epa_chc_explorativo`, usan las cuatro podas de
@@ -233,8 +238,7 @@ Los scripts respetan estas variables de entorno, salvo que el modo las fije (por
 | `TIMEOUT=N` | Segundos por invocación de CHC o BMC. | 180 (300 en `epa_chc_explorativo`) |
 | `PARALELO=N` | Consultas aisladas en simultáneo. | 6 |
 | `SUFIJO=_x` | Sufijo de la carpeta de resultados. | — |
-| `ECHIDNA_LIMITE=N` | Secuencias de transacciones por campaña de Echidna; agrega `_limiteN` a la carpeta. | el de Echidna (50.000) |
-| `ECHIDNA_TIMEOUT=N` | Segundos por campaña de Echidna. | 30 |
+| `ECHIDNA_LIMITE=N` | Secuencias de transacciones por campaña de Echidna; si se da, agrega `_limiteN` a la carpeta. | 50.000 |
 | `DEBUG=1` | Pasa `--debug`: conserva `consultas/` al terminar. | 0 |
 
 ## 5. Referencia de `generar_abstraccion.py`
@@ -260,7 +264,7 @@ python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockcha
 
 | Flag | Efecto |
 |---|---|
-| `--motores <m> <s> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su timeout en segundos. Por defecto, `e 30 s 180`. |
+| `--motores <m> <n> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su presupuesto: segundos para `s` y `b`, secuencias de transacciones para `e`. Por defecto, `e 50000 s 180`. |
 | `--generación-explorativa` | Explora desde `init` en lugar de tomar todos los candidatos como estados de partida. |
 | `--buscar-estado-inalcanzable`, `--buscar-habilitación-impedida`, `--buscar-habilitación-obligada`, `--buscar-precondición-tautológica` | Podas (sección 3.2). |
 | `--utilizar-estados-predefinidos` | Usa los estados del JSON pasado como tercer argumento. |
@@ -270,7 +274,6 @@ python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockcha
 | `--verificar-invariante` | Comprueba que el invariante del JSON de precondiciones sea inductivo y termina, sin construir la abstracción. |
 | `--aislar-consultas` | Una invocación de `solc` por consulta (CHC y BMC). |
 | `--paralelo N` | Consultas aisladas en simultáneo; por defecto 1. |
-| `--echidna-limite N` | Secuencias de transacciones por campaña de Echidna (`--test-limit`). |
 | `--guardar-ast` | Guarda el AST del contrato preparado en `contrato-preparado.sol.ast.json` y termina, sin construir la abstracción. |
 | `--debug` | Conserva `consultas/` al terminar; sin él se borra. |
 
@@ -359,13 +362,12 @@ tabla `ALIAS` del script resuelve los contratos renombrados. Cada comparación q
     todos:epa_chc_300 todos:states_chc_300 todos:epa_chc_secuencial todos:states_chc_secuencial \
     todos:epa_chc_sin_aislar todos:states_chc_sin_aislar todos:epa_chc_echidna todos:states_chc_echidna
 ./experimentos.sh azure:epa_chc_explorativo
-ECHIDNA_LIMITE=500000 ECHIDNA_TIMEOUT=60 ./experimentos.sh todos:epa_chc_echidna todos:states_chc_echidna
+ECHIDNA_LIMITE=500000 ./experimentos.sh todos:epa_chc_echidna todos:states_chc_echidna
 python3 comparador/comparar_todos.py <PASCo>/results-by-contract
 ```
 
-En `resultados/`, la variante `epa_chc_explorativo` solo existe para Azure. Los timeouts son en
-tiempo real, así que las consultas sin decidir dependen de la máquina y de `PARALELO`, y Echidna
-no usa una semilla fija.
+En `resultados/`, la variante `epa_chc_explorativo` solo existe para Azure. Los timeouts de CHC y
+BMC son en tiempo real, así que las consultas sin decidir dependen de la máquina y de `PARALELO`.
 
 ## 9. Limitaciones conocidas
 

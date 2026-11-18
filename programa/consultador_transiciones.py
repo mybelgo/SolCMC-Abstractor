@@ -22,9 +22,8 @@ MOTORES = {
 # Invocaciones a solc en simultáneo en consultar_transiciones_aisladas (--paralelo N).
 PARALELO = 1
 
-# Secuencias de transacciones por campaña de Echidna (--echidna-limite N);
-# None = default de Echidna.
-ECHIDNA_LIMITE = None
+# Con semilla fija y solo --test-limit (sin --timeout), Echidna confirma lo mismo en cada corrida.
+ECHIDNA_SEMILLA = 1
 
 # BMC de solc 0.8.38 desenrolla los ciclos 1 vez por defecto y descarta en silencio lo que
 # requiere más iteraciones.
@@ -55,7 +54,7 @@ def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_ar
     transiciones_inciertas = transiciones_propuestas
     tiempo_inicial = time.time()
 
-    for (índice, (motor, tiempo)) in enumerate(motores):
+    for (índice, (motor, presupuesto)) in enumerate(motores):
         ruta = f"{ruta_archivo_consulta[:-4]}-{índice+1}-{motor}.sol"
         with open(ruta, 'w') as archivo_consulta:
             archivo_consulta.write(
@@ -63,13 +62,15 @@ def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_ar
 
         if motor in ("s", "b") and aislar_consultas:
             respuestas.update(
-                consultar_transiciones_aisladas(motor, transiciones_inciertas, ruta, tiempo))
+                consultar_transiciones_aisladas(motor, transiciones_inciertas, ruta, presupuesto))
         elif motor == "s":
-            respuestas.update(consultar_transiciones_chc_smt(transiciones_inciertas, ruta, tiempo))
+            respuestas.update(
+                consultar_transiciones_chc_smt(transiciones_inciertas, ruta, presupuesto))
         elif motor == "b":
-            respuestas.update(consultar_transiciones_bmc(transiciones_inciertas, ruta, tiempo))
+            respuestas.update(consultar_transiciones_bmc(transiciones_inciertas, ruta, presupuesto))
         elif motor == "e":
-            respuestas.update(consultar_transiciones_echidna(transiciones_inciertas, ruta, tiempo))
+            respuestas.update(
+                consultar_transiciones_echidna(transiciones_inciertas, ruta, presupuesto))
 
         transiciones_inciertas = [t for t in respuestas if respuestas[t] is None]
         if not transiciones_inciertas:
@@ -150,7 +151,7 @@ def consultar_transiciones_aisladas(motor, transiciones_propuestas, ruta_archivo
     return consultas_respondidas
 
 
-def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consulta, temporizador):
+def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consulta, secuencias):
     """Corre Echidna en modo assertion: una consulta falsificada es una transición
     alcanzable; el resto queda sin decidir (Echidna no puede descartar)."""
     if len(transiciones_propuestas) == 0:
@@ -161,9 +162,8 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
                   "--test-mode", "assertion",
                   "--format", "text",
                   "--shrink-limit", "0",
-                  "--timeout", f"{temporizador}"]
-    if ECHIDNA_LIMITE is not None:
-        invocación += ["--test-limit", f"{ECHIDNA_LIMITE}"]
+                  "--seed", f"{ECHIDNA_SEMILLA}",
+                  "--test-limit", f"{secuencias}"]
     subproceso = subprocess.Popen(invocación, stdout=subprocess.PIPE, text=True)
 
     consultas_respondidas = {}
@@ -180,6 +180,7 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
             imprimir_transicion(transicion, False)
             if len(consultas_respondidas) == len(transiciones_propuestas):
                 subproceso.terminate()
+    subproceso.wait()
 
     for transicion in transiciones_propuestas:
         if transicion not in consultas_respondidas:

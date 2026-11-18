@@ -48,7 +48,7 @@ def generar_abstraccion():
     guardar_ast = "--guardar-ast" in sys.argv
     debug = "--debug" in sys.argv
     aislar_consultas = "--aislar-consultas" in sys.argv
-    motores = [('e', 30), ('s', 180)]
+    motores = [('e', 50000), ('s', 180)]
     if "--motores" in sys.argv:
         motores = []
         i = sys.argv.index("--motores") + 1
@@ -58,7 +58,8 @@ def generar_abstraccion():
                 sys.exit(f"--motores: motor desconocido '{motor}'. Válidos: "
                          + ", ".join(f"{c} ({n})" for c, n in MOTORES.items()))
             if i + 1 >= len(sys.argv) or not sys.argv[i + 1].isdigit():
-                sys.exit(f"--motores: falta el timeout en segundos después de '{motor}'")
+                sys.exit(f"--motores: falta el presupuesto después de '{motor}' "
+                         "(segundos para s y b, secuencias de transacciones para e)")
             motores.append((motor, int(sys.argv[i + 1])))
             i += 2
         if not motores:
@@ -67,13 +68,6 @@ def generar_abstraccion():
     # de solc es en segundos reales y con CPU saturada aparecen "sin decidir" espurios.
     if "--paralelo" in sys.argv:
         consultador_transiciones.PARALELO = max(1, int(sys.argv[sys.argv.index("--paralelo") + 1]))
-    # Echidna corta en lo primero que ocurra: este límite o el timeout de --motores e <s>.
-    if "--echidna-limite" in sys.argv:
-        i = sys.argv.index("--echidna-limite") + 1
-        if i >= len(sys.argv) or not sys.argv[i].isdigit() or int(sys.argv[i]) == 0:
-            sys.exit("--echidna-limite: falta la cantidad de secuencias de transacciones "
-                     "(entero positivo)")
-        consultador_transiciones.ECHIDNA_LIMITE = int(sys.argv[i])
 
     if utilizar_estados_predefinidos:
         registro(f"Ruta estados predefinidos: {sys.argv[3]}")
@@ -104,11 +98,10 @@ def generar_abstraccion():
             Estado(e.nombre, f"({e.condición}) && ({invariante})", e.parámetros)
             for e in estados_predefinidos]
 
-    registro(f"Motores: {' '.join(f'{MOTORES[m]} {t}s' for m, t in motores)}")
+    registro("Motores: " + " → ".join(
+        f"[{MOTORES[m]}: {p} {'seq' if m == 'e' else 's'}]" for m, p in motores))
     if any(m == 'e' for m, _ in motores):
-        límite = consultador_transiciones.ECHIDNA_LIMITE
-        registro(f"  Límite de Echidna: "
-                 f"{límite if límite is not None else 'default de Echidna'}")
+        registro(f"  Semilla de Echidna: {consultador_transiciones.ECHIDNA_SEMILLA}")
     if any(m == 'b' for m, _ in motores):
         registro(f"  Iteraciones de ciclos (BMC): "
                  f"{consultador_transiciones.BMC_ITERACIONES_CICLOS}")

@@ -17,13 +17,13 @@
 #   epa_chc_300          states_chc_300          idem con 300 s                         ..._chc_300
 #   epa_chc_secuencial   states_chc_secuencial   idem 180 s con PARALELO=1 (control)    ..._chc_secuencial
 #   epa_chc_sin_aislar   states_chc_sin_aislar   180 s sin --aislar-consultas           ..._chc_sin_aislar
-#   epa_chc_echidna      states_chc_echidna      Echidna 30 s + CHC 180 s aislado       ..._chc_echidna
+#   epa_chc_echidna      states_chc_echidna      Echidna 50000 secuencias + CHC 180 s   ..._chc_echidna
 #   epa_chc_explorativo  (no hay)                CHC 300 s sin podas (linea de base)    ..._chc_explorativo
 #
 # Las variables TIMEOUT / PARALELO / SUFIJO / AISLAR / INVARIANTE del entorno se respetan salvo que el
 # modo las fije (p.ej. epa_chc_300 fija TIMEOUT y SUFIJO). INVARIANTE=0|1 pasa o no --usar-invariante
 # (default: 1 en BMC, 0 en CHC). En los modos *_echidna, ECHIDNA_LIMITE=N fija las secuencias de
-# transacciones por campaña (carpeta ..._chc_echidna_limiteN) y ECHIDNA_TIMEOUT=N sus segundos (30).
+# transacciones por campaña (default 50000; si se da, la carpeta es ..._chc_echidna_limiteN).
 # DEBUG=1 conserva la carpeta consultas/ al terminar.
 #
 # Ejemplos:
@@ -31,7 +31,7 @@
 #   ./correr.sh -m states_chc states_bmc Stack Stack Stack
 #   ./correr.sh -m epa_chc_300 azure/corregidos/AssetTransfer
 #   INVARIANTE=0 SUFIJO=_sin_invariante ./correr.sh -m epa_bmc Stack
-#   ECHIDNA_LIMITE=100000 ECHIDNA_TIMEOUT=600 ./correr.sh -m epa_chc_echidna Lottery
+#   ECHIDNA_LIMITE=100000 ./correr.sh -m epa_chc_echidna Lottery
 #   DEBUG=1 ./correr.sh -m epa_chc azure/corregidos/HelloBlockchain
 #   ./correr.sh Casino                      # modo por defecto
 
