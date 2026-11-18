@@ -22,7 +22,7 @@
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
 source ambiente/bin/activate
-export LD_LIBRARY_PATH=./lib
+export LD_LIBRARY_PATH="$PWD/ambiente/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 
 AISLAR=${AISLAR:-1}
 TIMEOUT=${TIMEOUT:-180}

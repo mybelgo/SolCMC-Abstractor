@@ -20,12 +20,12 @@ Hace falta Python 3 (y Homebrew en macOS):
 ```
 Si faltan Graphviz (el comando `dot`), `curl` o el módulo `venv` de Python, el script los instala
 con `apt-get` (pide `sudo`) o con Homebrew. Después crea el ambiente virtual `ambiente/` con
-Slither, z3 5.4.1 y los binarios oficiales de `solc` 0.8.38 y Echidna 2.4.0 para el sistema
-(Linux o macOS, x86_64 o arm64). Las versiones están fijadas al principio del script.
+Slither y los binarios oficiales de `solc` 0.8.23 y Echidna 2.4.0 para el sistema (Linux x86_64
+o macOS). Las versiones están fijadas al principio del script.
 
-Esta versión de `solc` no trae z3: SMTChecker usa el ejecutable `z3` del PATH (el paquete
-`z3-solver` lo instala en `ambiente/bin`), y sin él CHC y BMC no pueden correr (todas las
-consultas quedan sin decidir).
+En macOS, `solc` 0.8.23 trae z3 4.12.1 integrado (el binario es x86_64 y en Apple Silicon corre
+con Rosetta 2). En Linux, `solc` carga z3 como biblioteca (`libz3.so.4.12`): el script instala el
+paquete `z3-solver` 4.12.1 y la enlaza en `ambiente/lib`.
 
 ## Uso
 

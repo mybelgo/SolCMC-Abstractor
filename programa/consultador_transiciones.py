@@ -25,8 +25,7 @@ PARALELO = 1
 # Con semilla fija y solo --test-limit (sin --timeout), Echidna confirma lo mismo en cada corrida.
 ECHIDNA_SEMILLA = 1
 
-# BMC de solc 0.8.38 desenrolla los ciclos 1 vez por defecto y descarta en silencio lo que
-# requiere más iteraciones.
+# BMC desenrolla los ciclos 1 vez por defecto y descarta lo que requiere más iteraciones.
 BMC_ITERACIONES_CICLOS = 20
 
 
