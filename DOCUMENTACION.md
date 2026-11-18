@@ -362,8 +362,7 @@ python3 comparador/comparar_todos.py <PASCo>/results-by-contract
 
 En `resultados/`, la variante `epa_chc_explorativo` solo existe para Azure. Los timeouts son en
 tiempo real, así que las consultas sin decidir dependen de la máquina y de `PARALELO`, y Echidna
-no usa una semilla fija. Los experimentos se corrieron con `solc` 0.8.13. El ambiente de macOS
-instala Echidna con Homebrew (2.2.6 en el ambiente actual) y el de Linux descarga la 2.2.1.
+no usa una semilla fija.
 
 ## 9. Limitaciones conocidas
 

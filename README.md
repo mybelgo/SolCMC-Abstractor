@@ -14,30 +14,18 @@ configuración, los formatos de entrada y salida y cómo reproducir los experime
 
 ## Instalación
 
-Hace falta Python 3 y Graphviz instalado en el sistema (el comando `dot`). Los scripts de
-preparación crean el ambiente virtual `ambiente/` con Echidna, Slither y `solc` 0.8.13, la
-versión con la que se corrieron los experimentos.
-
-**Linux.** `solc` busca `libz3.so.4.8`, pero Debian y Ubuntu instalan z3 como `libz3.so.4`
-([parche de Debian](https://sources.debian.org/patches/z3/4.8.10-1/01-soname.patch/)), así que
-hay que crear el enlace:
+Hace falta Python 3 (y Homebrew en macOS):
 ```
-sudo apt install libz3-4 graphviz
-sudo ln --symbolic -T /usr/lib/x86_64-linux-gnu/libz3.so.4 /usr/lib/x86_64-linux-gnu/libz3.so.4.8
 ./preparar-ambiente.sh
 ```
-`preparar-ambiente.sh` descarga Echidna 2.2.1, instala Slither y selecciona `solc` 0.8.13 con
-`solc-select`. Según la [documentación de SMTChecker](https://docs.soliditylang.org/en/latest/smtchecker.html),
-z3 4.8.16 o posterior requiere `solc` 0.8.14 o posterior; en ese caso hay que cambiar la versión
-en el script.
+Si faltan Graphviz (el comando `dot`), `curl` o el módulo `venv` de Python, el script los instala
+con `apt-get` (pide `sudo`) o con Homebrew. Después crea el ambiente virtual `ambiente/` con
+Slither, z3 5.4.1 y los binarios oficiales de `solc` 0.8.38 y Echidna 2.4.0 para el sistema
+(Linux o macOS, x86_64 o arm64). Las versiones están fijadas al principio del script.
 
-**macOS** (requiere Homebrew):
-```
-brew install graphviz
-./preparar-ambiente-mac.sh
-```
-El script instala Echidna con Homebrew, las dependencias de Python y el binario oficial de `solc`
-0.8.13 como `ambiente/bin/solc`.
+Esta versión de `solc` no trae z3: SMTChecker usa el ejecutable `z3` del PATH (el paquete
+`z3-solver` lo instala en `ambiente/bin`), y sin él CHC y BMC no pueden correr (todas las
+consultas quedan sin decidir).
 
 ## Uso
 
