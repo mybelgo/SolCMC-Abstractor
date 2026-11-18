@@ -206,28 +206,8 @@ def consultar_transiciones_bmc(transiciones_propuestas, ruta_archivo_consulta, t
         imprimir_resumen_respuestas(consultas_sin_decidir)
         return consultas_sin_decidir
 
-    consultas_respondidas = {}
-
-    advertencias = salida_subproceso.split("Warning: ")
-    for advertencia in advertencias:
-        if advertencia.startswith("BMC: Assertion violation"):
-            incertidumbre = advertencia.find("violation might happen") > -1
-            linea_consulta = None
-            for linea in advertencia.splitlines():
-                if "// Consulta " in linea:
-                    linea_consulta = linea
-                    break
-            if linea_consulta is None:
-                continue
-            indice_de_consulta = int(linea_consulta.split()[-1])
-            transicion = transiciones_propuestas[indice_de_consulta]
-            consultas_respondidas[transicion] = True if not incertidumbre else None
-            imprimir_transicion(transicion, incertidumbre)
-
-    for transicion in transiciones_propuestas:
-        if transicion not in consultas_respondidas:
-            consultas_respondidas[transicion] = False
-
+    consultas_respondidas = interpretar_salida_smtchecker(
+        salida_subproceso, "BMC", transiciones_propuestas)
     imprimir_resumen_respuestas(consultas_respondidas)
     return consultas_respondidas
 
@@ -252,25 +232,44 @@ def consultar_transiciones_chc_smt(transiciones_propuestas, ruta_archivo_consult
         imprimir_resumen_respuestas(consultas_sin_decidir)
         return consultas_sin_decidir
 
+    consultas_respondidas = interpretar_salida_smtchecker(
+        salida_subproceso, "CHC", transiciones_propuestas)
+    imprimir_resumen_respuestas(consultas_respondidas)
+    return consultas_respondidas
+
+
+_PATRON_MARCADOR_CONSULTA = re.compile(r'// Consulta (\d+)\b')
+_PATRON_ANALISIS_FALLIDO = re.compile(r'analysis was not possible')
+
+
+def interpretar_salida_smtchecker(salida, motor, transiciones_propuestas):
+    """{transición: True | False | None} a partir del stderr de solc para `motor` (CHC/BMC).
+
+    Una consulta sin advertencia se descarta solo si la salida es la esperada; si el solver
+    no pudo correr o un marcador no corresponde a ninguna consulta, queda sin decidir."""
     consultas_respondidas = {}
+    salida_inesperada = bool(_PATRON_ANALISIS_FALLIDO.search(salida))
 
-    advertencias = salida_subproceso.split("Warning: ")
-    for advertencia in advertencias:
-        if advertencia.startswith("CHC: Assertion violation"):
-            incertidumbre = advertencia.find("violation might happen") > -1
-            linea_chc = advertencia.splitlines()[-3]
-            if not linea_chc:
-                linea_chc = advertencia.splitlines()[-5]
-            indice_de_consulta = int(linea_chc.split()[-1])
-            transicion = transiciones_propuestas[indice_de_consulta]
-            consultas_respondidas[transicion] = True if not incertidumbre else None
-            imprimir_transicion(transicion, incertidumbre)
+    for advertencia in salida.split("Warning: "):
+        if not advertencia.startswith(f"{motor}: Assertion violation"):
+            continue
+        marcador = _PATRON_MARCADOR_CONSULTA.search(advertencia)
+        if marcador is None:  # assert propio del contrato
+            continue
+        if int(marcador.group(1)) >= len(transiciones_propuestas):
+            salida_inesperada = True
+            continue
+        incertidumbre = "violation might happen" in advertencia
+        transicion = transiciones_propuestas[int(marcador.group(1))]
+        consultas_respondidas[transicion] = None if incertidumbre else True
+        imprimir_transicion(transicion, incertidumbre)
 
+    if salida_inesperada:
+        registro(f"      Salida de {motor} inesperada: las consultas sin advertencia "
+                 "quedan sin decidir")
     for transicion in transiciones_propuestas:
         if transicion not in consultas_respondidas:
-            consultas_respondidas[transicion] = False
-
-    imprimir_resumen_respuestas(consultas_respondidas)
+            consultas_respondidas[transicion] = None if salida_inesperada else False
     return consultas_respondidas
 
 
