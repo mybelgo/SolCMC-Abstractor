@@ -351,6 +351,25 @@ def _renombrar_parametros_colisionantes(parametros_estado, condición_estado, no
     return ', '.join(nuevos_parametros), nueva_condición
 
 
+_PATRON_LITERAL_BOOLEANO_ENTRE_PARENTESIS = re.compile(r'\(\s*(true|false)\s*\)')
+
+
+def sanear_literales_booleanos(condición):
+    """Quita los paréntesis que envuelven a un literal booleano: Slither (y por ende Echidna)
+    falla al plegar constantes como `((true)) && x` ("Invalid literal for Fraction: 'tru'")."""
+    def reemplazar(m):
+        anterior = m.string[:m.start()].rstrip()[-1:]
+        if anterior and (anterior.isalnum() or anterior in '_$)]'):  # argumento: f(true)
+            return m.group(0)
+        return m.group(1)
+
+    while True:
+        saneada = _PATRON_LITERAL_BOOLEANO_ENTRE_PARENTESIS.sub(reemplazar, condición)
+        if saneada == condición:
+            return saneada
+        condición = saneada
+
+
 def generar_funcion_de_consulta(indice, transicion):
     """Función Solidity `consulta_<indice>` cuya aserción falla sii la transición es
     alcanzable: asume el estado de partida, invoca la función y niega el de llegada."""
@@ -377,11 +396,12 @@ def generar_funcion_de_consulta(indice, transicion):
                  + modificadores + " {")
     comentario_transicion = ("\n\t\t// (" + estado_partida.nombre + ") ---" + nombre_funcion
                              + "--> (" + estado_llegada.nombre + ")")
-    condicion = "\n\t\trequire(" + estado_partida.condición.replace("\n", " ") + ");"
+    condicion = ("\n\t\trequire(" + sanear_literales_booleanos(
+        estado_partida.condición.replace("\n", " ")) + ");")
     ejecucion = ("" if funcion_tomada is None
                  else "\n\t\t" + funcion_tomada.nombre
                  + "(" + funcion_tomada.argumentos_sin_tipos + ");")
-    verificar = ("\n\t\tassert(!(" + condición_llegada.replace("\n", " ")
+    verificar = ("\n\t\tassert(!(" + sanear_literales_booleanos(condición_llegada.replace("\n", " "))
                  + "));  // Consulta " + str(indice))
     clausurar = "\n\t}\n"
 
