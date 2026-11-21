@@ -21,7 +21,8 @@ Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
   transferPrimary: true
   invariante: _beneficiary != address(this)
 
-Motores: CHC (solc) 180s
+Motores: [CHC (solc): 180 s]
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -29,9 +30,8 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -58,12 +58,12 @@ Funciones encontradas:
 Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2548360824584961
+      Tiempo consultando: 0.2438828945159912
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25867509841918945
+      Tiempo consultando: 0.25301098823547363
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -71,7 +71,7 @@ Explorando desde (init)
       CHC (solc): (3 consultas)
         (init) ---_constructor_--> (Active)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6185050010681152
+      Tiempo consultando: 0.8239040374755859
 
 Explorando desde (Active)
  Buscando funciones impedidas
@@ -81,7 +81,7 @@ Explorando desde (Active)
         (Active) -----> (close habilitada)
         (Active) -----> (enableRefunds habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7930500507354736
+      Tiempo consultando: 2.066951036453247
   beneficiaryWithdraw no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---transferPrimary-->
@@ -95,7 +95,7 @@ Explorando desde (Active)
         (Active) ---close--> (Closed)
         (Active) ---enableRefunds--> (Refunding)
         (4 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 23.35791301727295
+      Tiempo consultando: 14.220093965530396
 
 Explorando desde (Closed)
  Buscando funciones impedidas
@@ -103,7 +103,7 @@ Explorando desde (Closed)
         (Closed) -----> (transferPrimary habilitada)
         (Closed) -----> (beneficiaryWithdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 58.67409801483154
+      Tiempo consultando: 5.147814989089966
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -115,15 +115,15 @@ Explorando desde (Closed)
         (Closed) ---transferPrimary--> (Closed)
         (Closed) ---beneficiaryWithdraw--> (Closed)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.758174896240234
+      Tiempo consultando: 5.00150203704834
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
       CHC (solc): (6 consultas)
         (Refunding) -----> (transferPrimary habilitada)
-        (Refunding) ---[¿?]--> (withdraw habilitada)
-        (1 confirmadas, 4 descartadas, 1 sin decidir)
-      Tiempo consultando: 196.37505197525024
+        (Refunding) -----> (withdraw habilitada)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.951521158218384
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -132,11 +132,11 @@ Explorando desde (Refunding)
  Explorando mediante ---withdraw-->
  Consultando transiciones
       CHC (solc): (6 consultas)
-        (Refunding) ---transferPrimary[¿?]--> (Refunding)
-        (Refunding) ---withdraw[¿?]--> (Refunding)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 361.20065784454346
+        (Refunding) ---transferPrimary--> (Refunding)
+        (Refunding) ---withdraw--> (Refunding)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.088379144668579
 
 
-Tiempo (segundos): 656.3001427650452
+Tiempo (segundos): 49.799835205078125
 Digrafo guardado en resultados/smartpulse/corregidos/RefundEscrow_states_chc_sin_aislar/abstraccion.dot[.pdf]

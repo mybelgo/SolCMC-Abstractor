@@ -20,7 +20,8 @@ Precondiciones externas: precondiciones/azure/RefrigeratedTransportation.json
   TransferResponsibility: State != StateType.Completed && State != StateType.OutOfCompliance
   Complete: State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created
 
-Motores: CHC (solc) 180s
+Motores: [CHC (solc): 180 s]
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -28,9 +29,8 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -47,12 +47,12 @@ Funciones encontradas:
 Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.20504403114318848
+      Tiempo consultando: 0.18908095359802246
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.20436310768127441
+      Tiempo consultando: 0.18929195404052734
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -60,7 +60,7 @@ Explorando desde (init)
       CHC (solc): (4 consultas)
         (init) ---_constructor_--> (Created)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.9079470634460449
+      Tiempo consultando: 0.8681960105895996
 
 Explorando desde (Created)
  Buscando funciones impedidas
@@ -68,7 +68,7 @@ Explorando desde (Created)
         (Created) -----> (IngestTelemetry habilitada)
         (Created) -----> (TransferResponsibility habilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.6609537601470947
+      Tiempo consultando: 0.7010889053344727
   Complete no puede ser invocada
  Explorando mediante ---IngestTelemetry-->
  Explorando mediante ---TransferResponsibility-->
@@ -78,13 +78,13 @@ Explorando desde (Created)
         (Created) ---IngestTelemetry--> (OutOfCompliance)
         (Created) ---TransferResponsibility--> (InTransit)
         (3 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.933817148208618
+      Tiempo consultando: 4.62069296836853
 
 Explorando desde (OutOfCompliance)
  Buscando funciones impedidas
       CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3489339351654053
+      Tiempo consultando: 0.41473388671875
   IngestTelemetry no puede ser invocada
   TransferResponsibility no puede ser invocada
   Complete no puede ser invocada
@@ -97,7 +97,7 @@ Explorando desde (InTransit)
         (InTransit) -----> (TransferResponsibility habilitada)
         (InTransit) -----> (Complete habilitada)
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.797615051269531
+      Tiempo consultando: 3.824272871017456
  Explorando mediante ---IngestTelemetry-->
  Explorando mediante ---TransferResponsibility-->
  Explorando mediante ---Complete-->
@@ -108,18 +108,18 @@ Explorando desde (InTransit)
         (InTransit) ---TransferResponsibility--> (InTransit)
         (InTransit) ---Complete--> (Completed)
         (4 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 18.170763969421387
+      Tiempo consultando: 15.946680068969727
 
 Explorando desde (Completed)
  Buscando funciones impedidas
       CHC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.35030603408813477
+      Tiempo consultando: 0.4254641532897949
   IngestTelemetry no puede ser invocada
   TransferResponsibility no puede ser invocada
   Complete no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 30.58899974822998
+Tiempo (segundos): 27.183098077774048
 Digrafo guardado en resultados/azure/corregidos/RefrigeratedTransportation_states_chc_sin_aislar/abstraccion.dot[.pdf]

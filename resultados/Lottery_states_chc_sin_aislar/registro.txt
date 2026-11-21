@@ -36,8 +36,10 @@ Precondiciones externas: precondiciones/Lottery.json
   reveal1: status == Status.Reveal1
   redeem0_noreveal1: status == Status.Reveal1 && block_number > end_reveal
   win: status == Status.Win
+  invariante: end_reveal == end_join + 1000
 
-Motores: CHC (solc) 180s
+Motores: [CHC (solc): 180 s]
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -45,9 +47,8 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -81,12 +82,12 @@ Funciones encontradas:
 Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.25318193435668945
+      Tiempo consultando: 0.2470698356628418
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.26085996627807617
+      Tiempo consultando: 0.25250887870788574
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -94,14 +95,14 @@ Explorando desde (init)
       CHC (solc): (8 consultas)
         (init) ---_constructor_--> (Join0)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4985859394073486
+      Tiempo consultando: 2.3224141597747803
 
 Explorando desde (Join0)
  Buscando funciones impedidas
       CHC (solc): (8 consultas)
         (Join0) -----> (join0 habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4330341815948486
+      Tiempo consultando: 1.6456799507141113
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
   reveal0 no puede ser invocada
@@ -116,7 +117,7 @@ Explorando desde (Join0)
         (Join0) ---join0--> (Join1)
         (Join0) ---_tiempo_--> (Join0)
         (2 confirmadas, 14 descartadas, 0 sin decidir)
-      Tiempo consultando: 16.59378719329834
+      Tiempo consultando: 6.918511867523193
 
 Explorando desde (Join1)
  Buscando funciones impedidas
@@ -124,7 +125,7 @@ Explorando desde (Join1)
         (Join1) -----> (join1 habilitada)
         (Join1) -----> (redeem0_nojoin1 habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 88.39915704727173
+      Tiempo consultando: 8.35731315612793
   join0 no puede ser invocada
   reveal0 no puede ser invocada
   redeem1_noreveal0 no puede ser invocada
@@ -136,19 +137,19 @@ Explorando desde (Join1)
  Explorando mediante ---_tiempo_-->
  Consultando transiciones
       CHC (solc): (24 consultas)
-        (Join1) ---join1[¿?]--> (Reveal0)
-        (Join1) ---redeem0_nojoin1[¿?]--> (End)
-        (Join1) ---_tiempo_[¿?]--> (Join1)
-        (0 confirmadas, 21 descartadas, 3 sin decidir)
-      Tiempo consultando: 546.7413508892059
+        (Join1) ---join1--> (Reveal0)
+        (Join1) ---redeem0_nojoin1--> (End)
+        (Join1) ---_tiempo_--> (Join1)
+        (3 confirmadas, 21 descartadas, 0 sin decidir)
+      Tiempo consultando: 186.68367886543274
 
 Explorando desde (Reveal0)
  Buscando funciones impedidas
       CHC (solc): (8 consultas)
         (Reveal0) -----> (reveal0 habilitada)
-        (Reveal0) ---[¿?]--> (redeem1_noreveal0 habilitada)
-        (1 confirmadas, 6 descartadas, 1 sin decidir)
-      Tiempo consultando: 192.13027620315552
+        (Reveal0) -----> (redeem1_noreveal0 habilitada)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 14.39800500869751
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -160,17 +161,17 @@ Explorando desde (Reveal0)
  Explorando mediante ---_tiempo_-->
  Consultando transiciones
       CHC (solc): (24 consultas)
-        (Reveal0) ---reveal0[¿?]--> (Reveal1)
-        (Reveal0) ---redeem1_noreveal0[¿?]--> (End)
-        (Reveal0) ---_tiempo_[¿?]--> (Reveal0)
-        (0 confirmadas, 21 descartadas, 3 sin decidir)
-      Tiempo consultando: 546.6451370716095
+        (Reveal0) ---reveal0--> (Reveal1)
+        (Reveal0) ---redeem1_noreveal0--> (End)
+        (Reveal0) ---_tiempo_--> (Reveal0)
+        (3 confirmadas, 21 descartadas, 0 sin decidir)
+      Tiempo consultando: 252.43209385871887
 
 Explorando desde (End)
  Buscando funciones impedidas
       CHC (solc): (8 consultas)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1559669971466064
+      Tiempo consultando: 1.3388402462005615
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -184,15 +185,15 @@ Explorando desde (End)
       CHC (solc): (8 consultas)
         (End) ---_tiempo_--> (End)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 158.35317397117615
+      Tiempo consultando: 8.60523271560669
 
 Explorando desde (Reveal1)
  Buscando funciones impedidas
       CHC (solc): (8 consultas)
-        (Reveal1) ---[¿?]--> (reveal1 habilitada)
-        (Reveal1) ---[¿?]--> (redeem0_noreveal1 habilitada)
-        (0 confirmadas, 6 descartadas, 2 sin decidir)
-      Tiempo consultando: 361.21094393730164
+        (Reveal1) -----> (reveal1 habilitada)
+        (Reveal1) -----> (redeem0_noreveal1 habilitada)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 24.36685800552368
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -204,18 +205,18 @@ Explorando desde (Reveal1)
  Explorando mediante ---_tiempo_-->
  Consultando transiciones
       CHC (solc): (24 consultas)
-        (Reveal1) ---reveal1[¿?]--> (Win)
-        (Reveal1) ---redeem0_noreveal1[¿?]--> (End)
-        (Reveal1) ---_tiempo_[¿?]--> (Reveal1)
-        (0 confirmadas, 21 descartadas, 3 sin decidir)
-      Tiempo consultando: 546.6708438396454
+        (Reveal1) ---reveal1--> (Win)
+        (Reveal1) ---redeem0_noreveal1--> (End)
+        (Reveal1) ---_tiempo_--> (Reveal1)
+        (3 confirmadas, 21 descartadas, 0 sin decidir)
+      Tiempo consultando: 483.1689977645874
 
 Explorando desde (Win)
  Buscando funciones impedidas
       CHC (solc): (8 consultas)
-        (Win) ---[¿?]--> (win habilitada)
-        (0 confirmadas, 7 descartadas, 1 sin decidir)
-      Tiempo consultando: 71.66545104980469
+        (Win) -----> (win habilitada)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.32057809829712
   join0 no puede ser invocada
   join1 no puede ser invocada
   redeem0_nojoin1 no puede ser invocada
@@ -227,11 +228,11 @@ Explorando desde (Win)
  Explorando mediante ---_tiempo_-->
  Consultando transiciones
       CHC (solc): (16 consultas)
-        (Win) ---win[¿?]--> (End)
-        (Win) ---_tiempo_[¿?]--> (Win)
-        (0 confirmadas, 14 descartadas, 2 sin decidir)
-      Tiempo consultando: 363.4548029899597
+        (Win) ---win--> (End)
+        (Win) ---_tiempo_--> (Win)
+        (2 confirmadas, 14 descartadas, 0 sin decidir)
+      Tiempo consultando: 90.01319909095764
 
 
-Tiempo (segundos): 2896.483289003372
+Tiempo (segundos): 1094.0766892433167
 Digrafo guardado en resultados/Lottery_states_chc_sin_aislar/abstraccion.dot[.pdf]
