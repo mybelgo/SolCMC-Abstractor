@@ -2,7 +2,7 @@
 """
 comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
 (variantes epa_* contra el .epa de PASCo y states_* contra el .states de PASCo),
-saltando las carpetas k_1, y deja comparador/RESUMEN.md con una única tabla (benchmark,
+saltando las carpetas k_1 y las de contrato terminadas en _<número>, y deja comparador/RESUMEN.md con una única tabla (benchmark,
 modo, contrato, veredicto y tiempo de cada variante), incluyendo los contratos
 sin contraparte en PASCo (solo con sus tiempos). Cada comparación individual
 queda en comparador/comparaciones/ como .txt.
@@ -22,6 +22,7 @@ el mismo alfabeto).
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 
@@ -83,11 +84,14 @@ TITULOS = {
 
 
 def _pasco_por_extension(ruta_pasco, extension):
-    """stem -> ruta del archivo *_Mode.<extension> en PASCo (no k_1)."""
+    """stem -> ruta del archivo *_Mode.<extension> en PASCo.
+    Se saltean las carpetas de contrato terminadas en _<número>: 
+    son corridas con otra cota k que repiten el stem."""
     mapa = {}
     sufijo = f"_Mode.{extension}"
     for raiz, _dirs, files in os.walk(ruta_pasco):
-        if os.sep + "k_1" + os.sep in raiz + os.sep:
+        carpeta_contrato = os.path.relpath(raiz, ruta_pasco).split(os.sep)[0]
+        if re.search(r"_\d+$", carpeta_contrato):
             continue
         for fn in files:
             if fn.endswith(sufijo):
