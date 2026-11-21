@@ -69,14 +69,14 @@ contract CrowdfundingBase {
 
 	function consulta_0() consulta public payable {
 		// (Donate()-t()) ---Donate--> (GetFunds habilitada)
-		require(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0))));
+		require(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0))));
 		Donate();
 		assert(!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)));  // Consulta 0
 	}
 
 	function consulta_1() consulta public payable {
 		// (Donate()-t()) ---Donate--> (Claim habilitada)
-		require(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0))));
+		require(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0))));
 		Donate();
 		assert(!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0)));  // Consulta 1
 	}

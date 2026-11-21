@@ -121,13 +121,13 @@ contract Lottery {
 		block_timestamp += avance_tiempo;
 	}
 
-	function consulta_0(bytes32 h) consulta public {
+	function consulta_0() consulta public {
 		// (Reveal0) -----> (join0 habilitada)
 		require(status == Status.Reveal0);
 		assert(!(((status == Status.Join0)) && (status==Status.Join0)));  // Consulta 0
 	}
 
-	function consulta_1(bytes32 h) consulta public {
+	function consulta_1() consulta public {
 		// (Reveal0) -----> (join1 habilitada)
 		require(status == Status.Reveal0);
 		assert(!(((status == Status.Join1)) && (status==Status.Join1)));  // Consulta 1
@@ -140,27 +140,21 @@ contract Lottery {
 	}
 
 	function consulta_3() consulta public {
-		// (Reveal0) -----> (redeem1_noreveal0 habilitada)
-		require(status == Status.Reveal0);
-		assert(!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 3
-	}
-
-	function consulta_4(string memory s) consulta public {
 		// (Reveal0) -----> (reveal1 habilitada)
 		require(status == Status.Reveal0);
-		assert(!(((status == Status.Reveal1)) && (status==Status.Reveal1)));  // Consulta 4
+		assert(!(((status == Status.Reveal1)) && (status==Status.Reveal1)));  // Consulta 3
+	}
+
+	function consulta_4() consulta public {
+		// (Reveal0) -----> (redeem0_noreveal1 habilitada)
+		require(status == Status.Reveal0);
+		assert(!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
-		// (Reveal0) -----> (redeem0_noreveal1 habilitada)
-		require(status == Status.Reveal0);
-		assert(!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 5
-	}
-
-	function consulta_6() consulta public {
 		// (Reveal0) -----> (win habilitada)
 		require(status == Status.Reveal0);
-		assert(!(((status == Status.Win)) && (status==Status.Win)));  // Consulta 6
+		assert(!(((status == Status.Win)) && (status==Status.Win)));  // Consulta 5
 	}
 
 	bool consultado = false;

@@ -185,7 +185,7 @@ contract SimpleAuction {
 		// (init) ---_constructor_--> (t habilitada)
 		require(!construido);
 		_constructor_(_time, _biddingTime, _auctionStart, _highestBidderA);
-		assert(!(((true))));  // Consulta 3
+		assert(!(true));  // Consulta 3
 	}
 
 	bool consultado = false;

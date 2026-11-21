@@ -61,7 +61,7 @@ contract SimpleMarketplace {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(int price, int offerPrice) consulta public {
+	function consulta_0(int price) consulta public {
 		// (init) ---_constructor_--> (MakeOffer deshabilitada)
 		require(!construido);
 		_constructor_(price);

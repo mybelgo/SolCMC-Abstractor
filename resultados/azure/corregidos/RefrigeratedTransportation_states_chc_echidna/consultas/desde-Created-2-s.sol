@@ -110,45 +110,38 @@ contract RefrigeratedTransportation {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(int humidity, int temperature, int timestamp) consulta public {
-		// (Created) ---IngestTelemetry--> (Created)
-		require(State == StateType.Created);
-		IngestTelemetry(humidity, temperature, timestamp);
-		assert(!(State == StateType.Created));  // Consulta 0
-	}
-
-	function consulta_1(int humidity, int temperature, int timestamp) consulta public {
 		// (Created) ---IngestTelemetry--> (InTransit)
 		require(State == StateType.Created);
 		IngestTelemetry(humidity, temperature, timestamp);
-		assert(!(State == StateType.InTransit));  // Consulta 1
+		assert(!(State == StateType.InTransit));  // Consulta 0
 	}
 
-	function consulta_2(int humidity, int temperature, int timestamp) consulta public {
+	function consulta_1(int humidity, int temperature, int timestamp) consulta public {
 		// (Created) ---IngestTelemetry--> (Completed)
 		require(State == StateType.Created);
 		IngestTelemetry(humidity, temperature, timestamp);
-		assert(!(State == StateType.Completed));  // Consulta 2
+		assert(!(State == StateType.Completed));  // Consulta 1
 	}
 
-	function consulta_3(address newCounterparty) consulta public {
+	function consulta_2(address newCounterparty) consulta public {
 		// (Created) ---TransferResponsibility--> (Created)
 		require(State == StateType.Created);
 		TransferResponsibility(newCounterparty);
-		assert(!(State == StateType.Created));  // Consulta 3
+		assert(!(State == StateType.Created));  // Consulta 2
 	}
 
-	function consulta_4(address newCounterparty) consulta public {
+	function consulta_3(address newCounterparty) consulta public {
 		// (Created) ---TransferResponsibility--> (Completed)
 		require(State == StateType.Created);
 		TransferResponsibility(newCounterparty);
-		assert(!(State == StateType.Completed));  // Consulta 4
+		assert(!(State == StateType.Completed));  // Consulta 3
 	}
 
-	function consulta_5(address newCounterparty) consulta public {
+	function consulta_4(address newCounterparty) consulta public {
 		// (Created) ---TransferResponsibility--> (OutOfCompliance)
 		require(State == StateType.Created);
 		TransferResponsibility(newCounterparty);
-		assert(!(State == StateType.OutOfCompliance));  // Consulta 5
+		assert(!(State == StateType.OutOfCompliance));  // Consulta 4
 	}
 
 	bool consultado = false;

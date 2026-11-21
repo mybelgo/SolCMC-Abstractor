@@ -11,8 +11,11 @@ Precondiciones externas: precondiciones/Lottery.json
   reveal1: status == Status.Reveal1
   redeem0_noreveal1: status == Status.Reveal1 && block_number > end_reveal
   win: status == Status.Win
+  invariante: end_reveal == end_join + 1000
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -21,7 +24,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -80,7 +82,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.446794033050537
+      Tiempo consultando: 1.8086280822753906
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
    reveal0 siempre deshabilitada
@@ -96,34 +98,38 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8418989181518555
+      Tiempo consultando: 1.4792540073394775
    join0 siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (join0(h))
-        (⊤) -----> (join0(h))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.9029879570007324
+      Tiempo consultando: 1.2906010150909424
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (join0(h))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.7993919849395752
+      Tiempo consultando: 1.2908120155334473
 
 Explorando desde (join0(h))
  Explorando mediante ---join0-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
         (join0(h)) ---join0--> (join1 habilitada)
-        (join0(h)) ---join0--> (redeem0_nojoin1 habilitada)
         (join0(h)) ---join0[¿?]--> (join0 habilitada)
+        (join0(h)) ---join0[¿?]--> (redeem0_nojoin1 habilitada)
         (join0(h)) ---join0[¿?]--> (reveal0 habilitada)
         (join0(h)) ---join0[¿?]--> (redeem1_noreveal0 habilitada)
         (join0(h)) ---join0[¿?]--> (reveal1 habilitada)
         (join0(h)) ---join0[¿?]--> (redeem0_noreveal1 habilitada)
         (join0(h)) ---join0[¿?]--> (win habilitada)
-        (2 confirmadas, 6 sin decidir)
-      CHC (solc) aislado: (6 consultas, una por vez)
+        (1 confirmadas, 7 sin decidir)
+      CHC (solc) aislado: (7 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (join0(h)) ---join0--> (redeem0_nojoin1 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -134,10 +140,8 @@ Explorando desde (join0(h))
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9666149616241455
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.147428274154663
    join0 siempre deshabilitada
    reveal0 siempre deshabilitada
    redeem1_noreveal0 siempre deshabilitada
@@ -153,14 +157,14 @@ Explorando desde (join0(h))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.480518102645874
+      Tiempo consultando: 1.6096110343933105
    join1 siempre habilitada
 Buscando estados inalcanzables
       Echidna: (2 consultas)
-        (⊤) -----> (join1(h)-redeem0_nojoin1())
         (⊤) -----> (join1(h))
+        (⊤) -----> (join1(h)-redeem0_nojoin1())
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.9277639389038086
+      Tiempo consultando: 1.2750380039215088
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
@@ -189,7 +193,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.3325037956237793
+      Tiempo consultando: 2.2327640056610107
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
    reveal0 siempre deshabilitada
@@ -205,31 +209,32 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.1039810180664062
+      Tiempo consultando: 1.5655930042266846
    join0 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
         (join0(h)) ---_tiempo_--> (join0(h))
+        (join0(h)) ---_tiempo_--> (join0(h))
         (join0(h)) ---join0--> (join1(h))
         (join0(h)) ---join0--> (join1(h)-redeem0_nojoin1())
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 2.2013418674468994
+      Tiempo consultando: 0.7785940170288086
 
 Explorando desde (join1(h)-redeem0_nojoin1())
  Explorando mediante ---join1-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
         (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0 habilitada)
-        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 habilitada)
         (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (join0 habilitada)
         (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (join1 habilitada)
         (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (redeem0_nojoin1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (redeem1_noreveal0 habilitada)
         (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (reveal1 habilitada)
         (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (redeem0_noreveal1 habilitada)
         (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (win habilitada)
-        (2 confirmadas, 6 sin decidir)
-      CHC (solc) aislado: (6 consultas, una por vez)
+        (1 confirmadas, 7 sin decidir)
+      CHC (solc) aislado: (7 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -237,13 +242,16 @@ Explorando desde (join1(h)-redeem0_nojoin1())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.1573619842529297
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.7946648597717285
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -262,7 +270,7 @@ Explorando desde (join1(h)-redeem0_nojoin1())
         (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 11.46728801727295
+      Tiempo consultando: 3.8243069648742676
    reveal0 siempre habilitada
 Buscando estados inalcanzables
       Echidna: (2 consultas)
@@ -277,7 +285,7 @@ Buscando estados inalcanzables
         (⊤) -----> (reveal0(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 11.900392055511475
+      Tiempo consultando: 4.496293783187866
  Explorando mediante ---redeem0_nojoin1-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
@@ -308,7 +316,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.2958180904388428
+      Tiempo consultando: 2.1525039672851562
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -322,12 +330,12 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.7207469940185547
+      Tiempo consultando: 1.2592692375183105
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
-        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1 habilitada)
         (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (redeem0_nojoin1 habilitada)
+        (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1 habilitada)
         (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (join0 habilitada)
         (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (reveal0 habilitada)
         (join1(h)-redeem0_nojoin1()) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
@@ -349,7 +357,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.0761568546295166
+      Tiempo consultando: 2.0778348445892334
    join0 siempre deshabilitada
    reveal0 siempre deshabilitada
    redeem1_noreveal0 siempre deshabilitada
@@ -367,7 +375,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.2168960571289062
+      Tiempo consultando: 1.6797242164611816
    join1 siempre habilitada
    redeem0_nojoin1 siempre habilitada
 Buscando estados inalcanzables
@@ -375,15 +383,18 @@ Buscando estados inalcanzables
       Echidna: (4 consultas)
         (join1(h)-redeem0_nojoin1()) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
         (join1(h)-redeem0_nojoin1()) ---redeem0_nojoin1--> ()
-        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0()-reveal0(s))
+        (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (redeem1_noreveal0()-reveal0(s))
         (join1(h)-redeem0_nojoin1()) ---join1[¿?]--> (reveal0(s))
-        (3 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
+        (2 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0()-reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.2917890548706055
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.498522043228149
 
 Explorando desde (join1(h))
  Explorando mediante ---join1-->
@@ -414,7 +425,7 @@ Explorando desde (join1(h))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.5327720642089844
+      Tiempo consultando: 2.5912399291992188
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -430,7 +441,7 @@ Explorando desde (join1(h))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0335700511932373
+      Tiempo consultando: 1.6435492038726807
    reveal0 siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---_tiempo_-->
@@ -459,7 +470,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.147752046585083
+      Tiempo consultando: 2.1399338245391846
    join0 siempre deshabilitada
    reveal0 siempre deshabilitada
    redeem1_noreveal0 siempre deshabilitada
@@ -475,16 +486,16 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.185791015625
+      Tiempo consultando: 1.7103290557861328
    join1 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
         (join1(h)) ---_tiempo_--> (join1(h)-redeem0_nojoin1())
-        (join1(h)) ---join1--> (reveal0(s))
         (join1(h)) ---_tiempo_--> (join1(h))
+        (join1(h)) ---join1--> (reveal0(s))
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1423962116241455
+      Tiempo consultando: 0.7675158977508545
 
 Explorando desde (redeem1_noreveal0()-reveal0(s))
  Explorando mediante ---reveal0-->
@@ -519,7 +530,7 @@ Explorando desde (redeem1_noreveal0()-reveal0(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 39.188523054122925
+      Tiempo consultando: 9.472775936126709
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -537,7 +548,7 @@ Explorando desde (redeem1_noreveal0()-reveal0(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.2512569427490234
+      Tiempo consultando: 1.7089638710021973
    reveal1 siempre habilitada
    redeem0_noreveal1 siempre habilitada
 Buscando estados inalcanzables
@@ -549,7 +560,7 @@ Buscando estados inalcanzables
         (⊤) -----> (redeem0_noreveal1()-reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 21.808556079864502
+      Tiempo consultando: 7.451062917709351
  Explorando mediante ---redeem1_noreveal0-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
@@ -580,7 +591,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.0366921424865723
+      Tiempo consultando: 2.1707260608673096
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -594,16 +605,16 @@ Buscando estados inalcanzables
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
+        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (join0 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (join1 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (redeem0_nojoin1 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (reveal0 habilitada)
-        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (redeem1_noreveal0 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (reveal1 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (redeem0_noreveal1 habilitada)
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_[¿?]--> (win habilitada)
-        (0 confirmadas, 8 sin decidir)
-      CHC (solc) aislado: (8 consultas, una por vez)
+        (1 confirmadas, 7 sin decidir)
+      CHC (solc) aislado: (7 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -614,16 +625,13 @@ Buscando estados inalcanzables
         (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (reveal0 habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (redeem1_noreveal0()-reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.820372104644775
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.535468101501465
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -641,7 +649,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.183241844177246
+      Tiempo consultando: 1.6545500755310059
    reveal0 siempre habilitada
    redeem1_noreveal0 siempre habilitada
 Buscando estados inalcanzables
@@ -656,7 +664,7 @@ Buscando estados inalcanzables
         (redeem1_noreveal0()-reveal0(s)) ---reveal0--> (redeem0_noreveal1()-reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.535894870758057
+      Tiempo consultando: 6.765959024429321
 
 Explorando desde (reveal0(s))
  Explorando mediante ---reveal0-->
@@ -690,7 +698,7 @@ Explorando desde (reveal0(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.239275693893433
+      Tiempo consultando: 6.134767293930054
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -706,7 +714,7 @@ Explorando desde (reveal0(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.001568078994751
+      Tiempo consultando: 1.601168155670166
    reveal1 siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
@@ -717,7 +725,7 @@ Buscando estados inalcanzables
         (⊤) -----> (reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 52.053771018981934
+      Tiempo consultando: 5.898751258850098
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
@@ -744,7 +752,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.940016031265259
+      Tiempo consultando: 2.0756678581237793
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -753,34 +761,34 @@ Buscando estados inalcanzables
    win siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 deshabilitada)
         (reveal0(s)) ---_tiempo_[¿?]--> (reveal0 deshabilitada)
-        (reveal0(s)) ---_tiempo_[¿?]--> (redeem1_noreveal0 deshabilitada)
-        (0 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0 deshabilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 17.9307119846344
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6427028179168701
    reveal0 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
-        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
         (reveal0(s)) ---reveal0[¿?]--> (reveal1(s))
+        (reveal0(s)) ---_tiempo_[¿?]--> (redeem1_noreveal0()-reveal0(s))
         (reveal0(s)) ---_tiempo_[¿?]--> (reveal0(s))
-        (1 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (0 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
         (reveal0(s)) ---reveal0--> (reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
+        (reveal0(s)) ---_tiempo_--> (redeem1_noreveal0()-reveal0(s))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
         (reveal0(s)) ---_tiempo_--> (reveal0(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.686662912368774
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.3063390254974365
 
 Explorando desde ()
  Explorando mediante ---_tiempo_-->
@@ -813,7 +821,7 @@ Explorando desde ()
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.212541103363037
+      Tiempo consultando: 2.4207711219787598
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -828,7 +836,7 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         () ---_tiempo_--> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.402683973312378
+      Tiempo consultando: 0.5085282325744629
 
 Explorando desde (redeem0_noreveal1()-reveal1(s))
  Explorando mediante ---reveal1-->
@@ -859,10 +867,10 @@ Explorando desde (redeem0_noreveal1()-reveal1(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 7 descartadas, 1 sin decidir)
-      Tiempo consultando: 5.427213668823242
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1--> (win habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 13.003602981567383
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -878,7 +886,7 @@ Explorando desde (redeem0_noreveal1()-reveal1(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9257581233978271
+      Tiempo consultando: 1.5891718864440918
    win siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
@@ -886,10 +894,10 @@ Buscando estados inalcanzables
         (0 confirmadas, 1 sin decidir)
       CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (win())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 14.534923076629639
+        (⊤) -----> (win())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.787616968154907
  Explorando mediante ---redeem0_noreveal1-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
@@ -920,7 +928,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9648568630218506
+      Tiempo consultando: 2.1509110927581787
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -963,7 +971,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 61.02241635322571
+      Tiempo consultando: 9.135076761245728
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -981,7 +989,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.174359083175659
+      Tiempo consultando: 1.6572511196136475
    reveal1 siempre habilitada
    redeem0_noreveal1 siempre habilitada
 Buscando estados inalcanzables
@@ -993,16 +1001,16 @@ Buscando estados inalcanzables
         (0 confirmadas, 3 sin decidir)
       CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (redeem0_noreveal1()-reveal1(s)) ---reveal1[¿?]--> (win())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (redeem0_noreveal1()-reveal1(s)) ---reveal1--> (win())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> ()
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 98.76273608207703
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.779984951019287
 
 Explorando desde (reveal1(s))
  Explorando mediante ---reveal1-->
@@ -1033,10 +1041,10 @@ Explorando desde (reveal1(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (reveal1(s)) ---reveal1[¿?]--> (win habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 7 descartadas, 1 sin decidir)
-      Tiempo consultando: 3.7377097606658936
+        (reveal1(s)) ---reveal1--> (win habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.241672039031982
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -1052,18 +1060,9 @@ Explorando desde (reveal1(s))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8934657573699951
+      Tiempo consultando: 1.5884900093078613
    win siempre habilitada
 Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (win())
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (win())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 14.554800033569336
  Explorando mediante ---_tiempo_-->
   Buscando habilitaciones impedidas
       Echidna: (8 consultas)
@@ -1096,7 +1095,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 48.59331703186035
+      Tiempo consultando: 7.371350049972534
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -1115,7 +1114,7 @@ Buscando estados inalcanzables
         (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1 deshabilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 22.315521717071533
+      Tiempo consultando: 5.076400995254517
    reveal1 siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -1126,16 +1125,16 @@ Buscando estados inalcanzables
         (0 confirmadas, 3 sin decidir)
       CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (reveal1(s)) ---reveal1[¿?]--> (win())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (reveal1(s)) ---reveal1--> (win())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (reveal1(s)) ---_tiempo_--> (reveal1(s))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 17.50502586364746
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.059321880340576
 
 Explorando desde (win())
  Explorando mediante ---win-->
@@ -1168,7 +1167,7 @@ Explorando desde (win())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9387500286102295
+      Tiempo consultando: 2.1508259773254395
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -1207,10 +1206,10 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (win()) ---_tiempo_[¿?]--> (win habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 7 descartadas, 1 sin decidir)
-      Tiempo consultando: 4.485879182815552
+        (win()) ---_tiempo_--> (win habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.415534734725952
    join0 siempre deshabilitada
    join1 siempre deshabilitada
    redeem0_nojoin1 siempre deshabilitada
@@ -1226,18 +1225,9 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9607651233673096
+      Tiempo consultando: 1.5666632652282715
    win siempre habilitada
 Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (win())
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (win())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 14.646417140960693
  Consultando transiciones
       Echidna: (2 consultas)
         (win()) ---win[¿?]--> ()
@@ -1245,14 +1235,14 @@ Buscando estados inalcanzables
         (0 confirmadas, 2 sin decidir)
       CHC (solc) aislado: (2 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (win()) ---win[¿?]--> ()
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (win()) ---win--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (win()) ---_tiempo_[¿?]--> (win())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 182.19254875183105
+        (win()) ---_tiempo_--> (win())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.392369985580444
 
 
-Tiempo (segundos): 766.1558620929718
+Tiempo (segundos): 216.44580578804016
 Digrafo guardado en resultados/Lottery_epa_chc_echidna/abstraccion.dot[.pdf]

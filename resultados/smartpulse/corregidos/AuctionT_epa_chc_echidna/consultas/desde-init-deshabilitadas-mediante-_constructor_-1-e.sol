@@ -109,7 +109,7 @@ contract Auction {
 		// (init) ---_constructor_--> (t habilitada)
 		require(!construido);
 		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
-		assert(!(((true))));  // Consulta 3
+		assert(!(true));  // Consulta 3
 	}
 
 	bool consultado = false;

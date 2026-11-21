@@ -61,7 +61,7 @@ contract FrequentFlyerRewardsCalculator {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(int[] memory miles) consulta public {
+	function consulta_0() consulta public {
 		// (MilesAdded) -----> (AddMiles habilitada)
 		require(State == StateType.MilesAdded);
 		assert(!(((true))));  // Consulta 0

@@ -188,21 +188,21 @@ contract DigitalLocker {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier, uint imageCode, address thirdPartyRequestor_destino, uint expirationTimestamp_destino) consulta public {
+	function consulta_0(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
 		// (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
 		require((((State == StateType.AvailableToShare))) && (((State == StateType.AvailableToShare))) && (((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.DocumentReview)))));
 		ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp);
 		assert(!((((State == StateType.SharingWithThirdParty))) && (((State == StateType.SharingWithThirdParty))) && (((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.DocumentReview))))));  // Consulta 0
 	}
 
-	function consulta_1(address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_1() consulta public {
 		// (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
 		require((((State == StateType.AvailableToShare))) && (((State == StateType.AvailableToShare))) && (((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.DocumentReview)))));
 		RequestLockerAccess();
 		assert(!((((State == StateType.SharingRequestPending))) && (((State == StateType.SharingRequestPending))) && (((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.DocumentReview))))));  // Consulta 1
 	}
 
-	function consulta_2(address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_2() consulta public {
 		// (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---Terminate--> ()
 		require((((State == StateType.AvailableToShare))) && (((State == StateType.AvailableToShare))) && (((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.DocumentReview)))));
 		Terminate();

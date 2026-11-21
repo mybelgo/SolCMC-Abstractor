@@ -87,25 +87,25 @@ contract Auction {
 	function consulta_0() consulta public {
 		// (⊤) -----> (AuctionEnd()-Bid()-Withdraw()-t())
 		require(true);
-		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && ((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true)))));  // Consulta 0
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && ((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (⊤) -----> (AuctionEnd()-Withdraw()-t())
 		require(true);
-		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber)))))));  // Consulta 1
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && (auctionStart + biddingTime) >= blockNumber)))))));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
 		// (⊤) -----> (Bid()-Withdraw()-t())
 		require(true);
-		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime))))))));  // Consulta 2
+		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime))))))));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
 		// (⊤) -----> (Withdraw()-t())
 		require(true);
-		assert(!((((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber)))))));  // Consulta 3
+		assert(!((((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber)))))));  // Consulta 3
 	}
 
 	bool consultado = false;

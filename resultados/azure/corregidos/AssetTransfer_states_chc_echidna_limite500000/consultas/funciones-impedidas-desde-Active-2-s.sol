@@ -199,7 +199,7 @@ contract AssetTransfer {
 		assert(!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))));  // Consulta 2
 	}
 
-	function consulta_3(uint256 offerPrice) consulta public {
+	function consulta_3() consulta public {
 		// (Active) -----> (ModifyOffer habilitada)
 		require(State == StateType.Active);
 		assert(!(((State == StateType.OfferPlaced))));  // Consulta 3

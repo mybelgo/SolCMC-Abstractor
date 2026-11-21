@@ -52,28 +52,28 @@ contract BasicProvenance {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address newCounterparty, address newCounterparty_destino) consulta public {
+	function consulta_0(address newCounterparty) consulta public {
 		// (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed)))));  // Consulta 0
 	}
 
-	function consulta_1(address newCounterparty, address newCounterparty_destino) consulta public {
+	function consulta_1(address newCounterparty) consulta public {
 		// (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete())
 		require((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.Created))) && (!(((State != StateType.Completed))))));  // Consulta 1
 	}
 
-	function consulta_2(address newCounterparty, address newCounterparty_destino) consulta public {
+	function consulta_2(address newCounterparty) consulta public {
 		// (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created))))));  // Consulta 2
 	}
 
-	function consulta_3(address newCounterparty, address newCounterparty_destino) consulta public {
+	function consulta_3(address newCounterparty) consulta public {
 		// (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> ()
 		require((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);

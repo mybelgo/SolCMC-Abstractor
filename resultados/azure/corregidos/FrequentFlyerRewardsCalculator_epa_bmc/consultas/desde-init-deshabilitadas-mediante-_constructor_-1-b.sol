@@ -61,7 +61,7 @@ contract FrequentFlyerRewardsCalculator {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete State; delete AirlineRepresentative; delete Flyer; delete RewardsPerMile; delete Miles; delete IndexCalculatedUpto; delete TotalRewards; _; }
 
-	function consulta_0(address flyer, int rewardsPerMile, int[] memory miles) consulta public {
+	function consulta_0(address flyer, int rewardsPerMile) consulta public {
 		// (init) ---_constructor_--> (AddMiles habilitada)
 		require(!construido);
 		_constructor_(flyer, rewardsPerMile);

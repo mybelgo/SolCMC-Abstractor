@@ -121,7 +121,7 @@ contract Lottery {
 		block_timestamp += avance_tiempo;
 	}
 
-	function consulta_0(string memory s, bytes32 h, string memory s_destino) consulta public {
+	function consulta_0(string memory s) consulta public {
 		// (reveal0(s)) ---reveal0--> (reveal1 deshabilitada)
 		require((((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		reveal0(s);

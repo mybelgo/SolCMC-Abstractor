@@ -109,112 +109,112 @@ contract RefrigeratedTransportation {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_0(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance)))));  // Consulta 0
 	}
 
-	function consulta_1(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_1(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete()-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 1
 	}
 
-	function consulta_2(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_2(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete()-IngestTelemetry(humidity, temperature, timestamp))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 2
 	}
 
-	function consulta_3(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_3(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))))));  // Consulta 3
 	}
 
-	function consulta_4(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_4(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete())
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 4
 	}
 
-	function consulta_5(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_5(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 5
 	}
 
-	function consulta_6(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_6(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry(humidity, temperature, timestamp))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 6
 	}
 
-	function consulta_7(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_7(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> ()
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!((!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 7
 	}
 
-	function consulta_8(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_8(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance)))));  // Consulta 8
 	}
 
-	function consulta_9(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_9(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 9
 	}
 
-	function consulta_10(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_10(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-IngestTelemetry(humidity, temperature, timestamp))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 10
 	}
 
-	function consulta_11(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_11(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))))));  // Consulta 11
 	}
 
-	function consulta_12(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_12(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete())
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 12
 	}
 
-	function consulta_13(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_13(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 13
 	}
 
-	function consulta_14(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_14(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry(humidity, temperature, timestamp))
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 14
 	}
 
-	function consulta_15(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_15(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> ()
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);

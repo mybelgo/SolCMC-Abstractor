@@ -131,14 +131,14 @@ contract Casino {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(Coin _guess, uint amount, bytes32 _hashedNumber, uint secretNumber) consulta public payable {
+	function consulta_0() consulta public payable {
 		// (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---addToPot--> (createGame habilitada)
 		require((true || true) && (((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)) && (((state != State.BET_PLACED)) && (state != State.BET_PLACED)) && (!(((state == State.IDLE)) && (state == State.IDLE))) && (!(((state == State.BET_PLACED)) && (state == State.BET_PLACED))));
 		addToPot();
 		assert(!(((state == State.IDLE)) && (state == State.IDLE)));  // Consulta 0
 	}
 
-	function consulta_1(Coin _guess, uint amount, bytes32 _hashedNumber, uint secretNumber) consulta public payable {
+	function consulta_1() consulta public payable {
 		// (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---addToPot--> (decideBet habilitada)
 		require((true || true) && (((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)) && (((state != State.BET_PLACED)) && (state != State.BET_PLACED)) && (!(((state == State.IDLE)) && (state == State.IDLE))) && (!(((state == State.BET_PLACED)) && (state == State.BET_PLACED))));
 		addToPot();

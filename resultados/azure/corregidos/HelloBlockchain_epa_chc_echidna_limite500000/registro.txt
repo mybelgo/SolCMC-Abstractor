@@ -6,8 +6,9 @@ Precondiciones externas: precondiciones/azure/HelloBlockchain.json
   SendRequest: State == StateType.Respond
   SendResponse: State == StateType.Request
 
-Motores: Echidna 60s CHC (solc) 180s
-  Límite de Echidna: 500000
+Motores: [Echidna: 500000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -16,7 +17,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -31,14 +31,13 @@ Explorando desde (init)
   Buscando habilitaciones impedidas
       Echidna: (2 consultas)
         (init) ---_constructor_--> (SendRequest habilitada)
-        (init) ---_constructor_--> (SendRequest habilitada)
         (init) ---_constructor_[¿?]--> (SendResponse habilitada)
         (1 confirmadas, 1 sin decidir)
       CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.4115629196167
+      Tiempo consultando: 6.406649112701416
    SendResponse siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (1 consultas)
@@ -48,18 +47,18 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.317837238311768
+      Tiempo consultando: 6.425746917724609
    SendRequest siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (SendRequest(requestMessageCode))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.7375071048736572
+      Tiempo consultando: 3.4127118587493896
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (SendRequest(requestMessageCode))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.506734848022461
+      Tiempo consultando: 3.4085659980773926
 
 Explorando desde (SendRequest(requestMessageCode))
  Explorando mediante ---SendRequest-->
@@ -72,7 +71,7 @@ Explorando desde (SendRequest(requestMessageCode))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.781861066818237
+      Tiempo consultando: 6.64098596572876
    SendRequest siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (1 consultas)
@@ -82,18 +81,18 @@ Explorando desde (SendRequest(requestMessageCode))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.3167142868042
+      Tiempo consultando: 6.47318696975708
    SendResponse siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (SendResponse(responseMessageCode))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.629007339477539
+      Tiempo consultando: 3.4068498611450195
  Consultando transiciones
       Echidna: (1 consultas)
         (SendRequest(requestMessageCode)) ---SendRequest--> (SendResponse(responseMessageCode))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.836144208908081
+      Tiempo consultando: 3.4026551246643066
 
 Explorando desde (SendResponse(responseMessageCode))
  Explorando mediante ---SendResponse-->
@@ -106,7 +105,7 @@ Explorando desde (SendResponse(responseMessageCode))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.900581121444702
+      Tiempo consultando: 6.542244911193848
    SendResponse siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (1 consultas)
@@ -116,15 +115,15 @@ Explorando desde (SendResponse(responseMessageCode))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.220340251922607
+      Tiempo consultando: 6.444767951965332
    SendRequest siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (1 consultas)
         (SendResponse(responseMessageCode)) ---SendResponse--> (SendRequest(requestMessageCode))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.829740047454834
+      Tiempo consultando: 3.4043099880218506
 
 
-Tiempo (segundos): 69.49454736709595
+Tiempo (segundos): 55.9707088470459
 Digrafo guardado en resultados/azure/corregidos/HelloBlockchain_epa_chc_echidna_limite500000/abstraccion.dot[.pdf]

@@ -188,7 +188,7 @@ contract DigitalLocker {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint lockerIdentifier, uint imageCode, address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier_destino, uint imageCode_destino) consulta public {
+	function consulta_0(uint lockerIdentifier, uint imageCode) consulta public {
 		// (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
 		require((((State == StateType.DocumentReview))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated)))));
 		UploadDocuments(lockerIdentifier, imageCode);

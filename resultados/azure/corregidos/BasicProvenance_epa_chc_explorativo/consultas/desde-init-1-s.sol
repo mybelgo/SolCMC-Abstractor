@@ -52,28 +52,28 @@ contract BasicProvenance {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address supplyChainOwner, address supplyChainObserver, address newCounterparty) consulta public {
+	function consulta_0(address supplyChainOwner, address supplyChainObserver) consulta public {
 		// (init) ---_constructor_--> (Complete()-TransferResponsibility(newCounterparty))
 		require(!construido);
 		_constructor_(supplyChainOwner, supplyChainObserver);
 		assert(!((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed)))));  // Consulta 0
 	}
 
-	function consulta_1(address supplyChainOwner, address supplyChainObserver, address newCounterparty) consulta public {
+	function consulta_1(address supplyChainOwner, address supplyChainObserver) consulta public {
 		// (init) ---_constructor_--> (Complete())
 		require(!construido);
 		_constructor_(supplyChainOwner, supplyChainObserver);
 		assert(!((((State != StateType.Completed && State != StateType.Created))) && (!(((State != StateType.Completed))))));  // Consulta 1
 	}
 
-	function consulta_2(address supplyChainOwner, address supplyChainObserver, address newCounterparty) consulta public {
+	function consulta_2(address supplyChainOwner, address supplyChainObserver) consulta public {
 		// (init) ---_constructor_--> (TransferResponsibility(newCounterparty))
 		require(!construido);
 		_constructor_(supplyChainOwner, supplyChainObserver);
 		assert(!((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created))))));  // Consulta 2
 	}
 
-	function consulta_3(address supplyChainOwner, address supplyChainObserver, address newCounterparty) consulta public {
+	function consulta_3(address supplyChainOwner, address supplyChainObserver) consulta public {
 		// (init) ---_constructor_--> ()
 		require(!construido);
 		_constructor_(supplyChainOwner, supplyChainObserver);

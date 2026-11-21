@@ -11,8 +11,9 @@ Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
   transferPrimary: true
   invariante: _beneficiary != address(this)
 
-Motores: Echidna 60s CHC (solc) 180s
-  Límite de Echidna: 500000
+Motores: [Echidna: 500000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -21,7 +22,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -48,10 +48,10 @@ Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
       Echidna: (6 consultas)
+        (init) ---_constructor_--> (enableRefunds habilitada)
+        (init) ---_constructor_--> (deposit habilitada)
         (init) ---_constructor_--> (close habilitada)
         (init) ---_constructor_--> (transferPrimary habilitada)
-        (init) ---_constructor_--> (deposit habilitada)
-        (init) ---_constructor_--> (enableRefunds habilitada)
         (init) ---_constructor_[¿?]--> (beneficiaryWithdraw habilitada)
         (init) ---_constructor_[¿?]--> (withdraw habilitada)
         (4 confirmadas, 2 sin decidir)
@@ -61,7 +61,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.177778959274292
+      Tiempo consultando: 8.255681037902832
    beneficiaryWithdraw siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -81,7 +81,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.115886926651001
+      Tiempo consultando: 8.258002996444702
    transferPrimary siempre habilitada
    deposit siempre habilitada
    close siempre habilitada
@@ -90,21 +90,21 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.610637903213501
+      Tiempo consultando: 3.4659440517425537
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.59083890914917
+      Tiempo consultando: 3.479145050048828
 
 Explorando desde (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
  Explorando mediante ---transferPrimary-->
   Buscando habilitaciones impedidas
       Echidna: (6 consultas)
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (transferPrimary habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (enableRefunds habilitada)
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (close habilitada)
+        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (transferPrimary habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (deposit habilitada)
+        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (close habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary[¿?]--> (beneficiaryWithdraw habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary[¿?]--> (withdraw habilitada)
         (4 confirmadas, 2 sin decidir)
@@ -114,7 +114,7 @@ Explorando desde (close()-deposit(refundee)-enableRefunds()-transferPrimary(reci
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.986073732376099
+      Tiempo consultando: 10.028012037277222
    beneficiaryWithdraw siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -134,7 +134,7 @@ Explorando desde (close()-deposit(refundee)-enableRefunds()-transferPrimary(reci
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.393579006195068
+      Tiempo consultando: 9.92881989479065
    transferPrimary siempre habilitada
    deposit siempre habilitada
    close siempre habilitada
@@ -145,8 +145,8 @@ Buscando estados inalcanzables
       Echidna: (6 consultas)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (close habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (transferPrimary habilitada)
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (deposit habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (enableRefunds habilitada)
+        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (deposit habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit[¿?]--> (beneficiaryWithdraw habilitada)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit[¿?]--> (withdraw habilitada)
         (4 confirmadas, 2 sin decidir)
@@ -156,7 +156,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.59125804901123
+      Tiempo consultando: 10.67107105255127
    beneficiaryWithdraw siempre deshabilitada
    withdraw siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -176,7 +176,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.536124229431152
+      Tiempo consultando: 9.86493706703186
    transferPrimary siempre habilitada
    deposit siempre habilitada
    close siempre habilitada
@@ -202,7 +202,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.270193815231323
+      Tiempo consultando: 9.80801510810852
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -216,19 +216,14 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.663479804992676
+      Tiempo consultando: 8.186763763427734
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
       Echidna: (2 consultas)
         (⊤) -----> (transferPrimary(recipient))
-        (⊤) ---[¿?]--> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (1 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
         (⊤) -----> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.584185123443604
+        (2 confirmadas, 0 sin decidir)
+      Tiempo consultando: 6.498358964920044
  Explorando mediante ---enableRefunds-->
   Buscando habilitaciones impedidas
       Echidna: (6 consultas)
@@ -249,7 +244,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.822139739990234
+      Tiempo consultando: 10.013511896133423
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -263,44 +258,30 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.29103708267212
+      Tiempo consultando: 8.350435972213745
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (transferPrimary(recipient)-withdraw(payee))
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
         (⊤) -----> (transferPrimary(recipient)-withdraw(payee))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 16.334585189819336
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 6.4769299030303955
  Consultando transiciones
       Echidna: (6 consultas)
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---close--> (transferPrimary(recipient))
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (transferPrimary(recipient))
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---transferPrimary--> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
+        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (transferPrimary(recipient))
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---close[¿?]--> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds[¿?]--> (transferPrimary(recipient)-withdraw(payee))
-        (4 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
-      CHC (solc): (1 consultas)
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---close--> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
+        (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---close--> (transferPrimary(recipient))
         (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---enableRefunds--> (transferPrimary(recipient)-withdraw(payee))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 20.192105054855347
+        (6 confirmadas, 0 sin decidir)
+      Tiempo consultando: 3.707705020904541
 
 Explorando desde (beneficiaryWithdraw()-transferPrimary(recipient))
  Explorando mediante ---transferPrimary-->
   Buscando habilitaciones impedidas
       Echidna: (6 consultas)
-        (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary--> (transferPrimary habilitada)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary--> (beneficiaryWithdraw habilitada)
+        (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary--> (transferPrimary habilitada)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary[¿?]--> (deposit habilitada)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary[¿?]--> (close habilitada)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary[¿?]--> (enableRefunds habilitada)
@@ -316,7 +297,7 @@ Explorando desde (beneficiaryWithdraw()-transferPrimary(recipient))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.213428974151611
+      Tiempo consultando: 10.119133949279785
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -332,7 +313,7 @@ Explorando desde (beneficiaryWithdraw()-transferPrimary(recipient))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.689617156982422
+      Tiempo consultando: 8.634328126907349
    transferPrimary siempre habilitada
    beneficiaryWithdraw siempre habilitada
 Buscando estados inalcanzables
@@ -359,7 +340,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 15.569761753082275
+      Tiempo consultando: 11.078450202941895
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -373,27 +354,21 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.201929807662964
+      Tiempo consultando: 8.104159832000732
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
-        (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary[¿?]--> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw[¿?]--> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw[¿?]--> (transferPrimary(recipient))
-        (0 confirmadas, 3 sin decidir)
-      CHC (solc) aislado: (3 consultas, una por vez)
-      CHC (solc): (1 consultas)
+        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (transferPrimary(recipient))
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---transferPrimary--> (beneficiaryWithdraw()-transferPrimary(recipient))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw[¿?]--> (beneficiaryWithdraw()-transferPrimary(recipient))
+        (2 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (beneficiaryWithdraw()-transferPrimary(recipient))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (transferPrimary(recipient))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.032175779342651
+      Tiempo consultando: 10.167012929916382
 
 Explorando desde (transferPrimary(recipient))
  Explorando mediante ---transferPrimary-->
@@ -418,7 +393,7 @@ Explorando desde (transferPrimary(recipient))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.919981002807617
+      Tiempo consultando: 10.412704706192017
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -432,30 +407,27 @@ Explorando desde (transferPrimary(recipient))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.421125888824463
+      Tiempo consultando: 8.016722202301025
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (1 consultas)
         (transferPrimary(recipient)) ---transferPrimary--> (transferPrimary(recipient))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.6371052265167236
+      Tiempo consultando: 3.4961092472076416
 
 Explorando desde (transferPrimary(recipient)-withdraw(payee))
  Explorando mediante ---transferPrimary-->
   Buscando habilitaciones impedidas
       Echidna: (6 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary[¿?]--> (transferPrimary habilitada)
+        (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary--> (withdraw habilitada)
+        (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary--> (transferPrimary habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary[¿?]--> (deposit habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary[¿?]--> (close habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary[¿?]--> (enableRefunds habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary[¿?]--> (beneficiaryWithdraw habilitada)
-        (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary[¿?]--> (withdraw habilitada)
-        (0 confirmadas, 6 sin decidir)
-      CHC (solc) aislado: (6 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary--> (transferPrimary habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 sin decidir)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -464,11 +436,8 @@ Explorando desde (transferPrimary(recipient)-withdraw(payee))
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary--> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 40.91529703140259
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.273528099060059
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
@@ -484,24 +453,21 @@ Explorando desde (transferPrimary(recipient)-withdraw(payee))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.26875901222229
+      Tiempo consultando: 8.557368993759155
    transferPrimary siempre habilitada
    withdraw siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---withdraw-->
   Buscando habilitaciones impedidas
       Echidna: (6 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (transferPrimary habilitada)
+        (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (withdraw habilitada)
+        (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (transferPrimary habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (deposit habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (close habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (enableRefunds habilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (beneficiaryWithdraw habilitada)
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (withdraw habilitada)
-        (0 confirmadas, 6 sin decidir)
-      CHC (solc) aislado: (6 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (transferPrimary habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (2 confirmadas, 4 sin decidir)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -510,49 +476,32 @@ Buscando estados inalcanzables
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (withdraw habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 4 descartadas, 2 sin decidir)
-      Tiempo consultando: 192.70130681991577
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.68626093864441
    deposit siempre deshabilitada
    close siempre deshabilitada
    enableRefunds siempre deshabilitada
    beneficiaryWithdraw siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
+        (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (withdraw deshabilitada)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (transferPrimary deshabilitada)
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (withdraw deshabilitada)
-        (0 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (1 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (withdraw deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 190.5147340297699
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.135557889938354
    transferPrimary siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary[¿?]--> (transferPrimary(recipient)-withdraw(payee))
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (transferPrimary(recipient)-withdraw(payee))
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (transferPrimary(recipient))
-        (0 confirmadas, 3 sin decidir)
-      CHC (solc) aislado: (3 consultas, una por vez)
-      CHC (solc): (1 consultas)
         (transferPrimary(recipient)-withdraw(payee)) ---transferPrimary--> (transferPrimary(recipient)-withdraw(payee))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (transferPrimary(recipient)-withdraw(payee)) ---withdraw[¿?]--> (transferPrimary(recipient)-withdraw(payee))
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
         (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (transferPrimary(recipient))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 206.71876907348633
+        (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (transferPrimary(recipient)-withdraw(payee))
+        (3 confirmadas, 0 sin decidir)
+      Tiempo consultando: 2.6537411212921143
 
 
-Tiempo (segundos): 906.9897129535675
+Tiempo (segundos): 226.33551216125488
 Digrafo guardado en resultados/smartpulse/corregidos/RefundEscrow_epa_chc_echidna_limite500000/abstraccion.dot[.pdf]

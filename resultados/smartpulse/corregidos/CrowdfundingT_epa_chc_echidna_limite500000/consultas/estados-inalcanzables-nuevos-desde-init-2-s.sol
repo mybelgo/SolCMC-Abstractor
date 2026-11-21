@@ -70,7 +70,7 @@ contract CrowdfundingBase {
 	function consulta_0() consulta public {
 		// (⊤) -----> (Donate()-GetFunds()-t())
 		require(true);
-		assert(!(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && ((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 0
+		assert(!(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && ((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 0
 	}
 
 	bool consultado = false;

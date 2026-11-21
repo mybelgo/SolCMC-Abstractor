@@ -232,97 +232,97 @@ contract RefundEscrow {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete _state; delete _beneficiary; delete _primary; delete depositsCount; _; }
 
-	function consulta_0(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_0(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 0
 	}
 
-	function consulta_1(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_1(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close()-deposit(refundee)-enableRefunds())
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 1
 	}
 
-	function consulta_2(address recipient, address refundee, address payable payee) consulta public {
+	function consulta_2(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close()-enableRefunds()-transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 2
 	}
 
-	function consulta_3(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_3(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (deposit(refundee)-enableRefunds()-transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 3
 	}
 
-	function consulta_4(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_4(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close()-deposit(refundee)-transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 4
 	}
 
-	function consulta_5(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_5(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close()-enableRefunds())
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 5
 	}
 
-	function consulta_6(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_6(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (deposit(refundee)-enableRefunds())
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 6
 	}
 
-	function consulta_7(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_7(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close()-deposit(refundee))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 7
 	}
 
-	function consulta_8(address recipient, address refundee, address payable payee) consulta public {
+	function consulta_8(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (enableRefunds()-transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 8
 	}
 
-	function consulta_9(address recipient, address refundee, address payable payee) consulta public {
+	function consulta_9(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close()-transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 9
 	}
 
-	function consulta_10(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_10(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (deposit(refundee)-transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 10
 	}
 
-	function consulta_11(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_11(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (enableRefunds())
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 11
 	}
 
-	function consulta_12(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_12(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (close())
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 12
 	}
 
-	function consulta_13(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_13(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (deposit(refundee))
 		require(_beneficiary != address(this));
 		assert(!((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 13
 	}
 
-	function consulta_14(address recipient, address refundee, address payable payee) consulta public {
+	function consulta_14(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> (transferPrimary(recipient))
 		require(_beneficiary != address(this));
 		assert(!((((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 14
 	}
 
-	function consulta_15(address refundee, address recipient, address payable payee) consulta public {
+	function consulta_15(address payable payee) consulta public {
 		// (⊤ ∧ inv) -----> ()
 		require(_beneficiary != address(this));
 		assert(!((!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((true) && (_beneficiary != address(this))))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)))));  // Consulta 15

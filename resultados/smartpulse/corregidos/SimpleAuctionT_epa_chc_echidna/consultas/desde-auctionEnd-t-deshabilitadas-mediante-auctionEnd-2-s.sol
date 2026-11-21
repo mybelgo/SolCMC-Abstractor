@@ -162,21 +162,21 @@ contract SimpleAuction {
 
 	function consulta_0() consulta public {
 		// (auctionEnd()-t()) ---auctionEnd--> (bid habilitada)
-		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((true))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));
+		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && true && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));
 		auctionEnd();
 		assert(!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (auctionEnd()-t()) ---auctionEnd--> (withdraw habilitada)
-		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((true))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));
+		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && true && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));
 		auctionEnd();
 		assert(!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
 		// (auctionEnd()-t()) ---auctionEnd--> (auctionEnd habilitada)
-		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((true))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));
+		require((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && true && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));
 		auctionEnd();
 		assert(!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)));  // Consulta 2
 	}

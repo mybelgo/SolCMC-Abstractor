@@ -232,7 +232,7 @@ contract RefundEscrow {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete _state; delete _beneficiary; delete _primary; delete depositsCount; _; }
 
-	function consulta_0(address recipient, address refundee, address payable payee, address recipient_destino) consulta public {
+	function consulta_0(address recipient, address payable payee) consulta public {
 		// (transferPrimary(recipient)) ---transferPrimary--> (transferPrimary(recipient))
 		require((((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		transferPrimary(recipient);

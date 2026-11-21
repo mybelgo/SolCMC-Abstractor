@@ -79,22 +79,16 @@ contract RockPaperScissors {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(int choice) consulta public {
+	function consulta_0() consulta public {
 		// (Apuestan ambos y gana 2) -----> (choicePlayer1 habilitada)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
 		assert(!(((p1Choice == -1))));  // Consulta 0
 	}
 
-	function consulta_1(int choice) consulta public {
+	function consulta_1() consulta public {
 		// (Apuestan ambos y gana 2) -----> (choicePlayer2 habilitada)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
 		assert(!(((p2Choice == -1))));  // Consulta 1
-	}
-
-	function consulta_2() consulta public {
-		// (Apuestan ambos y gana 2) -----> (determineWinner habilitada)
-		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
-		assert(!(((p1Choice != -1 && p2Choice != -1))));  // Consulta 2
 	}
 
 	bool consultado = false;

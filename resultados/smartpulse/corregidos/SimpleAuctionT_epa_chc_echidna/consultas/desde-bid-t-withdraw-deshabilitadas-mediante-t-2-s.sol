@@ -162,7 +162,7 @@ contract SimpleAuction {
 
 	function consulta_0() consulta public {
 		// (bid()-t()-withdraw()) ---t--> (auctionEnd habilitada)
-		require((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((true))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))));
+		require((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))));
 		t();
 		assert(!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)));  // Consulta 0
 	}

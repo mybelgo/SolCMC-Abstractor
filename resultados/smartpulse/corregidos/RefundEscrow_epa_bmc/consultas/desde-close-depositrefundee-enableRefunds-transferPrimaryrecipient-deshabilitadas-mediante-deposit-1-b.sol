@@ -232,42 +232,42 @@ contract RefundEscrow {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete _state; delete _beneficiary; delete _primary; delete depositsCount; _; }
 
-	function consulta_0(address refundee, address recipient, address payable payee) consulta public payable {
+	function consulta_0(address refundee, address payable payee) consulta public payable {
 		// (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (transferPrimary habilitada)
 		require((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		deposit(refundee);
 		assert(!(((true) && (_beneficiary != address(this)))));  // Consulta 0
 	}
 
-	function consulta_1(address refundee, address recipient, address payable payee, address refundee_destino) consulta public payable {
+	function consulta_1(address refundee, address payable payee) consulta public payable {
 		// (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (deposit habilitada)
 		require((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		deposit(refundee);
 		assert(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)));  // Consulta 1
 	}
 
-	function consulta_2(address refundee, address recipient, address payable payee) consulta public payable {
+	function consulta_2(address refundee, address payable payee) consulta public payable {
 		// (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (close habilitada)
 		require((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		deposit(refundee);
 		assert(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)));  // Consulta 2
 	}
 
-	function consulta_3(address refundee, address recipient, address payable payee) consulta public payable {
+	function consulta_3(address refundee, address payable payee) consulta public payable {
 		// (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (enableRefunds habilitada)
 		require((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		deposit(refundee);
 		assert(!(((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)));  // Consulta 3
 	}
 
-	function consulta_4(address refundee, address recipient, address payable payee) consulta public payable {
+	function consulta_4(address refundee, address payable payee) consulta public payable {
 		// (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (beneficiaryWithdraw habilitada)
 		require((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		deposit(refundee);
 		assert(!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0)));  // Consulta 4
 	}
 
-	function consulta_5(address refundee, address recipient, address payable payee) consulta public payable {
+	function consulta_5(address refundee, address payable payee) consulta public payable {
 		// (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)) ---deposit--> (withdraw habilitada)
 		require((((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)) && (((true) && (_beneficiary != address(this)))) && (!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		deposit(refundee);

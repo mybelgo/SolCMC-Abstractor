@@ -52,7 +52,7 @@ contract BasicProvenance {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete State; delete InitiatingCounterparty; delete Counterparty; delete PreviousCounterparty; delete SupplyChainOwner; delete SupplyChainObserver; _; }
 
-	function consulta_0(address supplyChainOwner, address supplyChainObserver, address newCounterparty) consulta public {
+	function consulta_0(address supplyChainOwner, address supplyChainObserver) consulta public {
 		// (init) ---_constructor_--> (TransferResponsibility deshabilitada)
 		require(!construido);
 		_constructor_(supplyChainOwner, supplyChainObserver);

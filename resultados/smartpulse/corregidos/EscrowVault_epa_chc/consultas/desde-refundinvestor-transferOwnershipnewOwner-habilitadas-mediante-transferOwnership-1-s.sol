@@ -169,14 +169,14 @@ contract EscrowVault is Ownable {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address newOwner, address payable investor, uint256 _amount) consulta public {
+	function consulta_0(address newOwner, uint256 _amount) consulta public {
 		// (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund deshabilitada)
 		require((((state == State.Refunding)) && (state == State.Refunding)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))));
 		transferOwnership(newOwner);
 		assert(!(!(((state == State.Refunding)) && (state == State.Refunding))));  // Consulta 0
 	}
 
-	function consulta_1(address newOwner, address payable investor, uint256 _amount, address newOwner_destino) consulta public {
+	function consulta_1(address newOwner, uint256 _amount) consulta public {
 		// (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership deshabilitada)
 		require((((state == State.Refunding)) && (state == State.Refunding)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))));
 		transferOwnership(newOwner);

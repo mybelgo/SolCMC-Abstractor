@@ -131,13 +131,13 @@ contract Casino {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(Coin _guess) consulta public {
+	function consulta_0() consulta public {
 		// (Idle) -----> (placeBet habilitada)
 		require(state == State.IDLE);
 		assert(!(((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)));  // Consulta 0
 	}
 
-	function consulta_1(uint secretNumber) consulta public {
+	function consulta_1() consulta public {
 		// (Idle) -----> (decideBet habilitada)
 		require(state == State.IDLE);
 		assert(!(((state == State.BET_PLACED)) && (state == State.BET_PLACED)));  // Consulta 1

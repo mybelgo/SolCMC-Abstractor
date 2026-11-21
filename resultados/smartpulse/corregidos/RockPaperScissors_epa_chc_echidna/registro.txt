@@ -6,8 +6,11 @@ Precondiciones externas: precondiciones/smartpulse/RockPaperScissors.json
   choicePlayer1: p1Choice == -1
   choicePlayer2: p2Choice == -1
   determineWinner: p1Choice != -1 && p2Choice != -1
+  invariante: p1Choice >= -1 && p1Choice <= 2 && p2Choice >= -1 && p2Choice <= 2 && payoffMatrix[0][0] <= 2 && payoffMatrix[0][1] <= 2 && payoffMatrix[0][2] <= 2 && payoffMatrix[1][0] <= 2 && payoffMatrix[1][1] <= 2 && payoffMatrix[1][2] <= 2 && payoffMatrix[2][0] <= 2 && payoffMatrix[2][1] <= 2 && payoffMatrix[2][2] <= 2
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -16,7 +19,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -33,17 +35,15 @@ Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
-        (init) ---_constructor_--> (choicePlayer1 habilitada)
-        (init) ---_constructor_--> (choicePlayer1 habilitada)
         (init) ---_constructor_--> (choicePlayer2 habilitada)
-        (init) ---_constructor_--> (choicePlayer2 habilitada)
+        (init) ---_constructor_--> (choicePlayer1 habilitada)
         (init) ---_constructor_[¿?]--> (determineWinner habilitada)
         (2 confirmadas, 1 sin decidir)
       CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.783850908279419
+      Tiempo consultando: 1.3632397651672363
    determineWinner siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
@@ -56,19 +56,19 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8357460498809814
+      Tiempo consultando: 1.36098313331604
    choicePlayer1 siempre habilitada
    choicePlayer2 siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (choicePlayer1(choice)-choicePlayer2(choice))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3711190223693848
+      Tiempo consultando: 1.0064139366149902
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (choicePlayer1(choice)-choicePlayer2(choice))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.4884929656982422
+      Tiempo consultando: 1.1256649494171143
 
 Explorando desde (choicePlayer1(choice)-choicePlayer2(choice))
  Explorando mediante ---choicePlayer1-->
@@ -84,7 +84,7 @@ Explorando desde (choicePlayer1(choice)-choicePlayer2(choice))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.736968994140625
+      Tiempo consultando: 1.345332145690918
    choicePlayer1 siempre deshabilitada
    determineWinner siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -95,13 +95,18 @@ Explorando desde (choicePlayer1(choice)-choicePlayer2(choice))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6321218013763428
+      Tiempo consultando: 1.2785186767578125
    choicePlayer2 siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (choicePlayer2(choice))
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
         (⊤) -----> (choicePlayer2(choice))
-        (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3405749797821045
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6037721633911133
  Explorando mediante ---choicePlayer2-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
@@ -115,7 +120,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6962299346923828
+      Tiempo consultando: 1.337886095046997
    choicePlayer2 siempre deshabilitada
    determineWinner siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -126,40 +131,38 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6224799156188965
+      Tiempo consultando: 1.2788238525390625
    choicePlayer1 siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (choicePlayer1(choice))
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
         (⊤) -----> (choicePlayer1(choice))
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.199035167694092
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 1.0437090396881104
  Consultando transiciones
       Echidna: (2 consultas)
         (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer1(choice))
         (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer2(choice))
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.7939379215240479
+      Tiempo consultando: 1.1383991241455078
 
 Explorando desde (choicePlayer2(choice))
  Explorando mediante ---choicePlayer2-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
-        (choicePlayer2(choice)) ---choicePlayer2--> (determineWinner habilitada)
         (choicePlayer2(choice)) ---choicePlayer2[¿?]--> (choicePlayer1 habilitada)
         (choicePlayer2(choice)) ---choicePlayer2[¿?]--> (choicePlayer2 habilitada)
-        (1 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (choicePlayer2(choice)) ---choicePlayer2[¿?]--> (determineWinner habilitada)
+        (0 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7103760242462158
+      CHC (solc): (1 consultas)
+        (choicePlayer2(choice)) ---choicePlayer2--> (determineWinner habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.7336111068725586
    choicePlayer1 siempre deshabilitada
    choicePlayer2 siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -170,16 +173,13 @@ Explorando desde (choicePlayer2(choice))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5816388130187988
+      Tiempo consultando: 1.268799066543579
    determineWinner siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (determineWinner())
-        (⊤) -----> (determineWinner())
-        (⊤) -----> (determineWinner())
-        (⊤) -----> (determineWinner())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3459479808807373
+      Tiempo consultando: 1.0138230323791504
  Consultando transiciones
       Echidna: (1 consultas)
         (choicePlayer2(choice)) ---choicePlayer2[¿?]--> (determineWinner())
@@ -189,26 +189,23 @@ Buscando estados inalcanzables
         (choicePlayer2(choice)) ---choicePlayer2--> (determineWinner())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.736717939376831
+      Tiempo consultando: 2.477660894393921
 
 Explorando desde (choicePlayer1(choice))
  Explorando mediante ---choicePlayer1-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
+        (choicePlayer1(choice)) ---choicePlayer1--> (determineWinner habilitada)
         (choicePlayer1(choice)) ---choicePlayer1[¿?]--> (choicePlayer1 habilitada)
         (choicePlayer1(choice)) ---choicePlayer1[¿?]--> (choicePlayer2 habilitada)
-        (choicePlayer1(choice)) ---choicePlayer1[¿?]--> (determineWinner habilitada)
-        (0 confirmadas, 3 sin decidir)
-      CHC (solc) aislado: (3 consultas, una por vez)
+        (1 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (choicePlayer1(choice)) ---choicePlayer1--> (determineWinner habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.44006609916687
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.327726125717163
    choicePlayer1 siempre deshabilitada
    choicePlayer2 siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -219,33 +216,35 @@ Explorando desde (choicePlayer1(choice))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6286449432373047
+      Tiempo consultando: 1.2712557315826416
    determineWinner siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (1 consultas)
+        (choicePlayer1(choice)) ---choicePlayer1[¿?]--> (determineWinner())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
         (choicePlayer1(choice)) ---choicePlayer1--> (determineWinner())
-        (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.8246469497680664
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6249189376831055
 
 Explorando desde (determineWinner())
  Explorando mediante ---determineWinner-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
+        (determineWinner()) ---determineWinner--> (determineWinner habilitada)
         (determineWinner()) ---determineWinner[¿?]--> (choicePlayer1 habilitada)
         (determineWinner()) ---determineWinner[¿?]--> (choicePlayer2 habilitada)
-        (determineWinner()) ---determineWinner[¿?]--> (determineWinner habilitada)
-        (0 confirmadas, 3 sin decidir)
-      CHC (solc) aislado: (3 consultas, una por vez)
+        (1 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (determineWinner()) ---determineWinner--> (determineWinner habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.799793243408203
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3193011283874512
    choicePlayer1 siempre deshabilitada
    choicePlayer2 siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -256,15 +255,15 @@ Explorando desde (determineWinner())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8959941864013672
+      Tiempo consultando: 1.3339221477508545
    determineWinner siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (1 consultas)
         (determineWinner()) ---determineWinner--> (determineWinner())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.8100950717926025
+      Tiempo consultando: 0.8448359966278076
 
 
-Tiempo (segundos): 50.2882182598114
+Tiempo (segundos): 31.102923154830933
 Digrafo guardado en resultados/smartpulse/corregidos/RockPaperScissors_epa_chc_echidna/abstraccion.dot[.pdf]

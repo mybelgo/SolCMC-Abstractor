@@ -121,7 +121,7 @@ contract Lottery {
 		block_timestamp += avance_tiempo;
 	}
 
-	function consulta_0(bytes32 h) consulta public {
+	function consulta_0() consulta public {
 		// (init) ---_constructor_--> (join0 deshabilitada)
 		require(!construido);
 		_constructor_();

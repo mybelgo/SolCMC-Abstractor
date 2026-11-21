@@ -181,21 +181,21 @@ contract AssetTransfer {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 price, address inspector, address appraiser, uint256 offerPrice) consulta public {
+	function consulta_0(uint256 price) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Terminate deshabilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		Modify(price);
 		assert(!(!(((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted)))));  // Consulta 0
 	}
 
-	function consulta_1(uint256 price, address inspector, address appraiser, uint256 offerPrice, uint256 price_destino) consulta public {
+	function consulta_1(uint256 price) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Modify deshabilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		Modify(price);
 		assert(!(!(((State == StateType.Active)))));  // Consulta 1
 	}
 
-	function consulta_2(uint256 price, address inspector, address appraiser, uint256 offerPrice) consulta public {
+	function consulta_2(uint256 price) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (MakeOffer deshabilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		Modify(price);

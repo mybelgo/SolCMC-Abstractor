@@ -121,21 +121,21 @@ contract Lottery {
 		block_timestamp += avance_tiempo;
 	}
 
-	function consulta_0(string memory s, bytes32 h, string memory s_destino) consulta public {
+	function consulta_0(string memory s) consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---reveal1--> (win())
 		require((((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1)) && (status==Status.Reveal1)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		reveal1(s);
 		assert(!((((status == Status.Win)) && (status==Status.Win)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1)))));  // Consulta 0
 	}
 
-	function consulta_1(string memory s, bytes32 h) consulta public {
+	function consulta_1() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> ()
 		require((((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1)) && (status==Status.Reveal1)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!((!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win)))));  // Consulta 1
 	}
 
-	function consulta_2(uint avance_numero, uint avance_tiempo, string memory s, bytes32 h) consulta public {
+	function consulta_2(uint avance_numero, uint avance_tiempo) consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---_tiempo_--> (redeem0_noreveal1()-reveal1(s))
 		require((((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1)) && (status==Status.Reveal1)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Join1)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		_tiempo_(avance_numero, avance_tiempo);

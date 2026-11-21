@@ -169,7 +169,7 @@ contract EscrowVault is Ownable {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address investor) consulta public {
+	function consulta_0() consulta public {
 		// (Refunding) -----> (deposit habilitada)
 		require(state == State.Refunding);
 		assert(!((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)));  // Consulta 0
@@ -205,13 +205,13 @@ contract EscrowVault is Ownable {
 		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 5
 	}
 
-	function consulta_6(address payable investor) consulta public {
+	function consulta_6() consulta public {
 		// (Refunding) -----> (refund habilitada)
 		require(state == State.Refunding);
 		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 6
 	}
 
-	function consulta_7(address newOwner) consulta public {
+	function consulta_7() consulta public {
 		// (Refunding) -----> (transferOwnership habilitada)
 		require(state == State.Refunding);
 		assert(!(((true))));  // Consulta 7

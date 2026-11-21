@@ -188,14 +188,14 @@ contract DigitalLocker {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address bankAgent, uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_0(address bankAgent) consulta public {
 		// (init) ---_constructor_--> (UploadDocuments habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
 		assert(!(((State == StateType.DocumentReview))));  // Consulta 0
 	}
 
-	function consulta_1(address bankAgent, address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+	function consulta_1(address bankAgent) consulta public {
 		// (init) ---_constructor_--> (ShareWithThirdParty habilitada)
 		require(!construido);
 		_constructor_(bankAgent);

@@ -86,7 +86,7 @@ contract Auction {
 
 	function consulta_0() consulta public payable {
 		// (Bid()-t()) ---Bid--> (AuctionEnd habilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0)))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0)))));
 		Bid();
 		assert(!((((!ended && blockNumber > (auctionStart + biddingTime))))));  // Consulta 0
 	}

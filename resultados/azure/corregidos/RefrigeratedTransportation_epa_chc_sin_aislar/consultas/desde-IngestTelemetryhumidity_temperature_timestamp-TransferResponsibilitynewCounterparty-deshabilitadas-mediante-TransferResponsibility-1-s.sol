@@ -109,21 +109,21 @@ contract RefrigeratedTransportation {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address newCounterparty, int humidity, int temperature, int timestamp) consulta public {
+	function consulta_0(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry habilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance))));  // Consulta 0
 	}
 
-	function consulta_1(address newCounterparty, int humidity, int temperature, int timestamp, address newCounterparty_destino) consulta public {
+	function consulta_1(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);
 		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance))));  // Consulta 1
 	}
 
-	function consulta_2(address newCounterparty, int humidity, int temperature, int timestamp) consulta public {
+	function consulta_2(address newCounterparty) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		TransferResponsibility(newCounterparty);

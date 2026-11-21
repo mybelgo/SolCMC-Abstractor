@@ -50,7 +50,7 @@ contract RoomThermostat {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete State; delete Installer; delete User; delete TargetTemperature; delete Mode; _; }
 
-	function consulta_0(ModeEnum mode, int targetTemperature) consulta public {
+	function consulta_0() consulta public {
 		// (StartThermostat()) ---StartThermostat--> (SetMode(mode)-SetTargetTemperature(targetTemperature))
 		require((((State == StateType.Created))) && (!(((State == StateType.InUse)))) && (!(((State == StateType.InUse)))));
 		StartThermostat();

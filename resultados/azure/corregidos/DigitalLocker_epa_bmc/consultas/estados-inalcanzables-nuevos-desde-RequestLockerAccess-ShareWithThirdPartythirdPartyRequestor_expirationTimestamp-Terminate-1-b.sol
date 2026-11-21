@@ -188,7 +188,7 @@ contract DigitalLocker {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete Owner; delete BankAgent; delete LockerIdentifier; delete CurrentAuthorizedUser; delete ExpirationTimestamp; delete ImageCode; delete ThirdPartyRequestor; delete HasIntendedPurpose; delete LockerStatus; delete RejectionReasonCode; delete State; _; }
 
-	function consulta_0(address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_0() consulta public {
 		// (⊤) -----> ()
 		require(true);
 		assert(!((!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.Requested)))) && (!(((State == StateType.SharingRequestPending)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State == StateType.SharingWithThirdParty)))) && (!(((State == StateType.AvailableToShare)))) && (!(((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated)))) && (!(((State == StateType.DocumentReview))))));  // Consulta 0

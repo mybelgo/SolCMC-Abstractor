@@ -69,16 +69,16 @@ contract CrowdfundingBase {
 
 	function consulta_0() consulta public {
 		// (GetFunds()-t()) ---GetFunds--> (GetFunds()-t())
-		require(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0))));
+		require(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0))));
 		GetFunds();
-		assert(!(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 0
+		assert(!(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (GetFunds()-t()) ---t--> (GetFunds()-t())
-		require(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0))));
+		require(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0))));
 		t();
-		assert(!(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 1
+		assert(!(((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block >= blockNumber))) && (max_block >= blockNumber))) && (!(((balance > 0)) && (balance > 0)))));  // Consulta 1
 	}
 
 	bool consultado = false;

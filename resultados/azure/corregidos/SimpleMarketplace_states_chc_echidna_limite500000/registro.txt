@@ -17,8 +17,9 @@ Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
   Reject: State == StateType.OfferPlaced
   AcceptOffer: State == StateType.OfferPlaced
 
-Motores: Echidna 60s CHC (solc) 180s
-  Límite de Echidna: 500000
+Motores: [Echidna: 500000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -27,9 +28,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -51,7 +51,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.393270969390869
+      Tiempo consultando: 5.5669331550598145
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -61,7 +61,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.450561046600342
+      Tiempo consultando: 5.557406902313232
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -77,7 +77,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.307004928588867
+      Tiempo consultando: 6.417809963226318
 
 Explorando desde (ItemAvailable)
  Buscando funciones impedidas
@@ -92,7 +92,7 @@ Explorando desde (ItemAvailable)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.867364883422852
+      Tiempo consultando: 5.536298990249634
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Explorando mediante ---MakeOffer-->
@@ -108,20 +108,20 @@ Explorando desde (ItemAvailable)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.368520021438599
+      Tiempo consultando: 6.553293943405151
 
 Explorando desde (OfferPlaced)
  Buscando funciones impedidas
       Echidna: (3 consultas)
-        (OfferPlaced) -----> (AcceptOffer habilitada)
         (OfferPlaced) -----> (Reject habilitada)
+        (OfferPlaced) -----> (AcceptOffer habilitada)
         (OfferPlaced) ---[¿?]--> (MakeOffer habilitada)
         (2 confirmadas, 1 sin decidir)
       CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.463616847991943
+      Tiempo consultando: 5.331315994262695
   MakeOffer no puede ser invocada
  Explorando mediante ---Reject-->
  Explorando mediante ---AcceptOffer-->
@@ -144,7 +144,7 @@ Explorando desde (OfferPlaced)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.858245134353638
+      Tiempo consultando: 5.789098024368286
 
 Explorando desde (Accepted)
  Buscando funciones impedidas
@@ -161,12 +161,12 @@ Explorando desde (Accepted)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.977583885192871
+      Tiempo consultando: 5.603949069976807
   MakeOffer no puede ser invocada
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 54.692890882492065
+Tiempo (segundos): 46.3579421043396
 Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_states_chc_echidna_limite500000/abstraccion.dot[.pdf]

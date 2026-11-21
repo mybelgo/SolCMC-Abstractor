@@ -121,14 +121,14 @@ contract Lottery {
 		block_timestamp += avance_tiempo;
 	}
 
-	function consulta_0(bytes32 h, string memory s) consulta public payable {
+	function consulta_0(bytes32 h) consulta public payable {
 		// (join1(h)-redeem0_nojoin1()) ---join1--> (reveal0 deshabilitada)
 		require((((status == Status.Join1)) && (status==Status.Join1)) && (((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		join1(h);
 		assert(!(!(((status == Status.Reveal0)) && (status==Status.Reveal0))));  // Consulta 0
 	}
 
-	function consulta_1(bytes32 h, string memory s) consulta public payable {
+	function consulta_1(bytes32 h) consulta public payable {
 		// (join1(h)-redeem0_nojoin1()) ---join1--> (redeem1_noreveal0 deshabilitada)
 		require((((status == Status.Join1)) && (status==Status.Join1)) && (((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)) && (!(((status == Status.Join0)) && (status==Status.Join0))) && (!(((status == Status.Reveal1 && block_number > end_reveal)) && (status==Status.Reveal1 && block_number > end_reveal))) && (!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0)) && (status==Status.Reveal0))) && (!(((status == Status.Reveal1)) && (status==Status.Reveal1))) && (!(((status == Status.Win)) && (status==Status.Win))));
 		join1(h);

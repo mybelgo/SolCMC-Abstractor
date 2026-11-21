@@ -16,7 +16,9 @@ Precondiciones externas: precondiciones/azure/BasicProvenance.json
   TransferResponsibility: State != StateType.Completed
   Complete: State != StateType.Completed && State != StateType.Created
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -25,9 +27,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -46,7 +47,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1747019290924072
+      Tiempo consultando: 0.9704420566558838
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -56,7 +57,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1702020168304443
+      Tiempo consultando: 0.9776749610900879
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -72,12 +73,11 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3752532005310059
+      Tiempo consultando: 1.095954179763794
 
 Explorando desde (Created)
  Buscando funciones impedidas
       Echidna: (2 consultas)
-        (Created) -----> (TransferResponsibility habilitada)
         (Created) -----> (TransferResponsibility habilitada)
         (Created) ---[¿?]--> (Complete habilitada)
         (1 confirmadas, 1 sin decidir)
@@ -85,7 +85,7 @@ Explorando desde (Created)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.208420991897583
+      Tiempo consultando: 0.9537017345428467
   Complete no puede ser invocada
  Explorando mediante ---TransferResponsibility-->
  Consultando transiciones
@@ -100,7 +100,7 @@ Explorando desde (Created)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.316396951675415
+      Tiempo consultando: 1.07269287109375
 
 Explorando desde (InTransit)
  Buscando funciones impedidas
@@ -108,13 +108,13 @@ Explorando desde (InTransit)
         (InTransit) -----> (TransferResponsibility habilitada)
         (InTransit) -----> (Complete habilitada)
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.141550064086914
+      Tiempo consultando: 0.902655839920044
  Explorando mediante ---TransferResponsibility-->
  Explorando mediante ---Complete-->
  Consultando transiciones
       Echidna: (6 consultas)
-        (InTransit) ---TransferResponsibility--> (InTransit)
         (InTransit) ---Complete--> (Completed)
+        (InTransit) ---TransferResponsibility--> (InTransit)
         (InTransit) ---TransferResponsibility[¿?]--> (Created)
         (InTransit) ---TransferResponsibility[¿?]--> (Completed)
         (InTransit) ---Complete[¿?]--> (Created)
@@ -130,7 +130,7 @@ Explorando desde (InTransit)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.386206865310669
+      Tiempo consultando: 1.1156229972839355
 
 Explorando desde (Completed)
  Buscando funciones impedidas
@@ -144,11 +144,11 @@ Explorando desde (Completed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3106489181518555
+      Tiempo consultando: 0.9914181232452393
   TransferResponsibility no puede ser invocada
   Complete no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 10.088577032089233
+Tiempo (segundos): 8.081836938858032
 Digrafo guardado en resultados/azure/corregidos/BasicProvenance_states_chc_echidna/abstraccion.dot[.pdf]

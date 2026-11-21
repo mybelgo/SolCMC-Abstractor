@@ -121,7 +121,7 @@ contract Lottery {
 		block_timestamp += avance_tiempo;
 	}
 
-	function consulta_0(bytes32 h) consulta public {
+	function consulta_0() consulta public {
 		// (Join0) -----> (join1 habilitada)
 		require(status == Status.Join0);
 		assert(!(((status == Status.Join1)) && (status==Status.Join1)));  // Consulta 0
@@ -133,7 +133,7 @@ contract Lottery {
 		assert(!(((status == Status.Join1 && block_number > end_join)) && (status==Status.Join1 && block_number > end_join)));  // Consulta 1
 	}
 
-	function consulta_2(string memory s) consulta public {
+	function consulta_2() consulta public {
 		// (Join0) -----> (reveal0 habilitada)
 		require(status == Status.Join0);
 		assert(!(((status == Status.Reveal0)) && (status==Status.Reveal0)));  // Consulta 2
@@ -145,7 +145,7 @@ contract Lottery {
 		assert(!(((status == Status.Reveal0 && block_number > end_reveal)) && (status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 3
 	}
 
-	function consulta_4(string memory s) consulta public {
+	function consulta_4() consulta public {
 		// (Join0) -----> (reveal1 habilitada)
 		require(status == Status.Join0);
 		assert(!(((status == Status.Reveal1)) && (status==Status.Reveal1)));  // Consulta 4

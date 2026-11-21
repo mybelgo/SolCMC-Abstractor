@@ -21,8 +21,9 @@ Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
   transferPrimary: true
   invariante: _beneficiary != address(this)
 
-Motores: Echidna 60s CHC (solc) 180s
-  Límite de Echidna: 500000
+Motores: [Echidna: 500000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -31,9 +32,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -65,7 +65,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.322819709777832
+      Tiempo consultando: 7.220163106918335
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -75,7 +75,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.358649015426636
+      Tiempo consultando: 7.162741184234619
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -91,15 +91,15 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.178614854812622
+      Tiempo consultando: 7.833712816238403
 
 Explorando desde (Active)
  Buscando funciones impedidas
       Echidna: (6 consultas)
-        (Active) -----> (deposit habilitada)
         (Active) -----> (transferPrimary habilitada)
-        (Active) -----> (enableRefunds habilitada)
+        (Active) -----> (deposit habilitada)
         (Active) -----> (close habilitada)
+        (Active) -----> (enableRefunds habilitada)
         (Active) ---[¿?]--> (beneficiaryWithdraw habilitada)
         (Active) ---[¿?]--> (withdraw habilitada)
         (4 confirmadas, 2 sin decidir)
@@ -109,7 +109,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.670883178710938
+      Tiempo consultando: 7.056868314743042
   beneficiaryWithdraw no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---transferPrimary-->
@@ -118,8 +118,8 @@ Explorando desde (Active)
  Explorando mediante ---enableRefunds-->
  Consultando transiciones
       Echidna: (12 consultas)
-        (Active) ---deposit--> (Active)
         (Active) ---transferPrimary--> (Active)
+        (Active) ---deposit--> (Active)
         (Active) ---close--> (Closed)
         (Active) ---enableRefunds--> (Refunding)
         (Active) ---transferPrimary[¿?]--> (Refunding)
@@ -149,7 +149,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.999908924102783
+      Tiempo consultando: 9.284179210662842
 
 Explorando desde (Closed)
  Buscando funciones impedidas
@@ -171,7 +171,7 @@ Explorando desde (Closed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.618891954421997
+      Tiempo consultando: 7.844381809234619
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -197,7 +197,7 @@ Explorando desde (Closed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.770770072937012
+      Tiempo consultando: 8.332592010498047
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
@@ -219,7 +219,7 @@ Explorando desde (Refunding)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.772778987884521
+      Tiempo consultando: 7.816965103149414
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -245,8 +245,8 @@ Explorando desde (Refunding)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.317100048065186
+      Tiempo consultando: 8.821046113967896
 
 
-Tiempo (segundos): 85.01885795593262
+Tiempo (segundos): 71.37503433227539
 Digrafo guardado en resultados/smartpulse/corregidos/RefundEscrow_states_chc_echidna_limite500000/abstraccion.dot[.pdf]

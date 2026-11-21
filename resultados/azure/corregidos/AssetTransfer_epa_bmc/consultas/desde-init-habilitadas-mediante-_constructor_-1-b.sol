@@ -188,14 +188,14 @@ contract AssetTransfer {
 		assert(!(!(((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted)))));  // Consulta 0
 	}
 
-	function consulta_1(uint256 price, uint256 price_destino) consulta public {
+	function consulta_1(uint256 price) consulta public {
 		// (init) ---_constructor_--> (Modify deshabilitada)
 		require(!construido);
 		_constructor_(price);
 		assert(!(!(((State == StateType.Active)))));  // Consulta 1
 	}
 
-	function consulta_2(uint256 price, address inspector, address appraiser, uint256 offerPrice) consulta public {
+	function consulta_2(uint256 price) consulta public {
 		// (init) ---_constructor_--> (MakeOffer deshabilitada)
 		require(!construido);
 		_constructor_(price);

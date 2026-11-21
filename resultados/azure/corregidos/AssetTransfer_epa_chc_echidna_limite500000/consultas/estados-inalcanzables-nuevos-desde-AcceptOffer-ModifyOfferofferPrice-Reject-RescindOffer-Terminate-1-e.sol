@@ -181,7 +181,7 @@ contract AssetTransfer {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address inspector, address appraiser, uint256 offerPrice, uint256 price) consulta public {
+	function consulta_0() consulta public {
 		// (⊤) -----> (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
 		require(true);
 		assert(!((((State == StateType.PendingInspection || State == StateType.Inspected))) && (((State == StateType.PendingInspection || State == StateType.Appraised))) && (((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted))) && (((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.Active)))) && (!(((State == StateType.Active)))) && (!(((State == StateType.OfferPlaced))))));  // Consulta 0

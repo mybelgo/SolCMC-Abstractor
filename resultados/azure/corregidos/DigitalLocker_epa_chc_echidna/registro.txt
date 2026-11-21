@@ -14,7 +14,9 @@ Precondiciones externas: precondiciones/azure/DigitalLocker.json
   RevokeAccessFromThirdParty: State == StateType.SharingWithThirdParty
   Terminate: State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -23,7 +25,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -86,7 +87,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0813329219818115
+      Tiempo consultando: 1.8174498081207275
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -103,19 +104,18 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.55464506149292
+      Tiempo consultando: 1.3431591987609863
    BeginReviewProcess siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (BeginReviewProcess())
-        (⊤) -----> (BeginReviewProcess())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3438599109649658
+      Tiempo consultando: 1.0805110931396484
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (BeginReviewProcess())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.4217877388000488
+      Tiempo consultando: 1.1063258647918701
 
 Explorando desde (BeginReviewProcess())
  Explorando mediante ---BeginReviewProcess-->
@@ -149,7 +149,7 @@ Explorando desde (BeginReviewProcess())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.643669843673706
+      Tiempo consultando: 1.9527039527893066
    BeginReviewProcess siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -166,25 +166,25 @@ Explorando desde (BeginReviewProcess())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6151149272918701
+      Tiempo consultando: 1.3429310321807861
    UploadDocuments siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (UploadDocuments(lockerIdentifier, imageCode))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3853230476379395
+      Tiempo consultando: 1.0833792686462402
  Consultando transiciones
       Echidna: (1 consultas)
         (BeginReviewProcess()) ---BeginReviewProcess--> (UploadDocuments(lockerIdentifier, imageCode))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.445061206817627
+      Tiempo consultando: 1.1104717254638672
 
 Explorando desde (UploadDocuments(lockerIdentifier, imageCode))
  Explorando mediante ---UploadDocuments-->
   Buscando habilitaciones impedidas
       Echidna: (9 consultas)
-        (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (RequestLockerAccess habilitada)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (Terminate habilitada)
+        (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (RequestLockerAccess habilitada)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (ShareWithThirdParty habilitada)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments[¿?]--> (BeginReviewProcess habilitada)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments[¿?]--> (UploadDocuments habilitada)
@@ -207,7 +207,7 @@ Explorando desde (UploadDocuments(lockerIdentifier, imageCode))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4158201217651367
+      Tiempo consultando: 1.844862937927246
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -228,7 +228,7 @@ Explorando desde (UploadDocuments(lockerIdentifier, imageCode))
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8865163326263428
+      Tiempo consultando: 1.5740461349487305
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
@@ -236,20 +236,20 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.6541030406951904
+      Tiempo consultando: 1.0852129459381104
  Consultando transiciones
       Echidna: (1 consultas)
         (UploadDocuments(lockerIdentifier, imageCode)) ---UploadDocuments--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.6325747966766357
+      Tiempo consultando: 1.1504299640655518
 
 Explorando desde (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
  Explorando mediante ---ShareWithThirdParty-->
   Buscando habilitaciones impedidas
       Echidna: (9 consultas)
-        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (ReleaseLockerAccess habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (RevokeAccessFromThirdParty habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (Terminate habilitada)
+        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (ReleaseLockerAccess habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty[¿?]--> (BeginReviewProcess habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty[¿?]--> (UploadDocuments habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty[¿?]--> (ShareWithThirdParty habilitada)
@@ -271,7 +271,7 @@ Explorando desde (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor,
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.412397861480713
+      Tiempo consultando: 1.870638132095337
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -292,21 +292,26 @@ Explorando desde (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor,
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9871208667755127
+      Tiempo consultando: 1.5507168769836426
    ReleaseLockerAccess siempre habilitada
    RevokeAccessFromThirdParty siempre habilitada
    Terminate siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
         (⊤) -----> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
-        (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.368293046951294
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.429914951324463
  Explorando mediante ---RequestLockerAccess-->
   Buscando habilitaciones impedidas
       Echidna: (9 consultas)
-        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest habilitada)
-        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (RejectSharingRequest habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (Terminate habilitada)
+        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (RejectSharingRequest habilitada)
+        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess[¿?]--> (BeginReviewProcess habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess[¿?]--> (UploadDocuments habilitada)
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess[¿?]--> (ShareWithThirdParty habilitada)
@@ -328,7 +333,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.392557144165039
+      Tiempo consultando: 1.6800541877746582
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -349,7 +354,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8820209503173828
+      Tiempo consultando: 1.4666531085968018
    AcceptSharingRequest siempre habilitada
    RejectSharingRequest siempre habilitada
    Terminate siempre habilitada
@@ -357,7 +362,7 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3812799453735352
+      Tiempo consultando: 0.6525959968566895
  Explorando mediante ---Terminate-->
   Buscando habilitaciones impedidas
       Echidna: (9 consultas)
@@ -391,7 +396,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6496031284332275
+      Tiempo consultando: 2.00225567817688
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -406,22 +411,22 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3906972408294678
+      Tiempo consultando: 0.6684138774871826
  Consultando transiciones
       Echidna: (3 consultas)
+        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---Terminate--> ()
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
         (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---ShareWithThirdParty--> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
-        (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()) ---Terminate--> ()
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.7348899841308594
+      Tiempo consultando: 0.5608508586883545
 
 Explorando desde (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
  Explorando mediante ---ReleaseLockerAccess-->
   Buscando habilitaciones impedidas
       Echidna: (9 consultas)
-        (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (Terminate habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (RequestLockerAccess habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (ShareWithThirdParty habilitada)
+        (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (Terminate habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess[¿?]--> (BeginReviewProcess habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess[¿?]--> (UploadDocuments habilitada)
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess[¿?]--> (AcceptSharingRequest habilitada)
@@ -443,7 +448,7 @@ Explorando desde (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4419188499450684
+      Tiempo consultando: 1.719188928604126
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -464,7 +469,7 @@ Explorando desde (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9280459880828857
+      Tiempo consultando: 1.4714999198913574
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
@@ -496,7 +501,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.4125008583068848
+      Tiempo consultando: 1.7027976512908936
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -517,7 +522,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8819561004638672
+      Tiempo consultando: 1.474212884902954
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
@@ -555,7 +560,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.679321050643921
+      Tiempo consultando: 1.9951863288879395
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -569,19 +574,19 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
+        (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---Terminate--> ()
         (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
-        (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.8289928436279297
+      Tiempo consultando: 0.6042041778564453
 
 Explorando desde (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
  Explorando mediante ---AcceptSharingRequest-->
   Buscando habilitaciones impedidas
       Echidna: (9 consultas)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (Terminate habilitada)
-        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (ReleaseLockerAccess habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (RevokeAccessFromThirdParty habilitada)
+        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (ReleaseLockerAccess habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest[¿?]--> (BeginReviewProcess habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest[¿?]--> (UploadDocuments habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest[¿?]--> (ShareWithThirdParty habilitada)
@@ -603,7 +608,7 @@ Explorando desde (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.394737958908081
+      Tiempo consultando: 1.6832168102264404
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -624,7 +629,7 @@ Explorando desde (AcceptSharingRequest()-RejectSharingRequest()-Terminate())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8869292736053467
+      Tiempo consultando: 1.4761648178100586
    ReleaseLockerAccess siempre habilitada
    RevokeAccessFromThirdParty siempre habilitada
    Terminate siempre habilitada
@@ -632,9 +637,9 @@ Buscando estados inalcanzables
  Explorando mediante ---RejectSharingRequest-->
   Buscando habilitaciones impedidas
       Echidna: (9 consultas)
-        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RequestLockerAccess habilitada)
-        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (Terminate habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (ShareWithThirdParty habilitada)
+        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (Terminate habilitada)
+        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RequestLockerAccess habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest[¿?]--> (BeginReviewProcess habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest[¿?]--> (UploadDocuments habilitada)
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest[¿?]--> (AcceptSharingRequest habilitada)
@@ -656,7 +661,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.44675612449646
+      Tiempo consultando: 1.6932899951934814
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    AcceptSharingRequest siempre deshabilitada
@@ -677,7 +682,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9256162643432617
+      Tiempo consultando: 1.4767248630523682
    ShareWithThirdParty siempre habilitada
    RequestLockerAccess siempre habilitada
    Terminate siempre habilitada
@@ -715,7 +720,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.6809659004211426
+      Tiempo consultando: 1.9858150482177734
    BeginReviewProcess siempre deshabilitada
    UploadDocuments siempre deshabilitada
    ShareWithThirdParty siempre deshabilitada
@@ -729,15 +734,15 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (3 consultas)
-        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---Terminate--> ()
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate())
         (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
+        (AcceptSharingRequest()-RejectSharingRequest()-Terminate()) ---Terminate--> ()
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.7843601703643799
+      Tiempo consultando: 0.6043188571929932
 
 Explorando desde ()
  Consultando transiciones
 
 
-Tiempo (segundos): 59.60664701461792
+Tiempo (segundos): 48.27021384239197
 Digrafo guardado en resultados/azure/corregidos/DigitalLocker_epa_chc_echidna/abstraccion.dot[.pdf]

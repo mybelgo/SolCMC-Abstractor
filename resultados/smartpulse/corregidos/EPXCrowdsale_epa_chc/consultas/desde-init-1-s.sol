@@ -285,7 +285,7 @@ contract EPXCrowdsale is owned, safeMath {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 _blockNumber, uint256 _fundingStartBlock, uint256 _fundingEndBlock) consulta public {
+	function consulta_0(uint256 _blockNumber) consulta public {
 		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
 		require(!construido);
 		_constructor_(_blockNumber);

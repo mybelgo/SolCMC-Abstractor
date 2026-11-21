@@ -194,7 +194,7 @@ contract DigitalLocker {
 		assert(!(((State == StateType.Requested))));  // Consulta 0
 	}
 
-	function consulta_1(uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_1() consulta public {
 		// (AvailableToShare) -----> (UploadDocuments habilitada)
 		require(State == StateType.AvailableToShare);
 		assert(!(((State == StateType.DocumentReview))));  // Consulta 1

@@ -378,17 +378,10 @@ contract AssetTransfer {
 	}
 
 	function consulta_28() consulta public {
-		// (BuyerAccepted) ---Accept--> (Accepted)
-		require(State == StateType.BuyerAccepted);
-		Accept();
-		assert(!(State == StateType.Accepted));  // Consulta 28
-	}
-
-	function consulta_29() consulta public {
 		// (BuyerAccepted) ---Accept--> (Terminated)
 		require(State == StateType.BuyerAccepted);
 		Accept();
-		assert(!(State == StateType.Terminated));  // Consulta 29
+		assert(!(State == StateType.Terminated));  // Consulta 28
 	}
 
 	bool consultado = false;

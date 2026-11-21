@@ -181,35 +181,35 @@ contract AssetTransfer {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address inspector, address appraiser, uint256 offerPrice, uint256 price) consulta public {
+	function consulta_0(address inspector, address appraiser, uint256 offerPrice) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Modify habilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		MakeOffer(inspector, appraiser, offerPrice);
 		assert(!(((State == StateType.Active))));  // Consulta 0
 	}
 
-	function consulta_1(address inspector, address appraiser, uint256 offerPrice, uint256 price, address inspector_destino, address appraiser_destino, uint256 offerPrice_destino) consulta public {
+	function consulta_1(address inspector, address appraiser, uint256 offerPrice) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (MakeOffer habilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		MakeOffer(inspector, appraiser, offerPrice);
 		assert(!(((State == StateType.Active))));  // Consulta 1
 	}
 
-	function consulta_2(address inspector, address appraiser, uint256 offerPrice, uint256 price) consulta public {
+	function consulta_2(address inspector, address appraiser, uint256 offerPrice) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Accept habilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		MakeOffer(inspector, appraiser, offerPrice);
 		assert(!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))));  // Consulta 2
 	}
 
-	function consulta_3(address inspector, address appraiser, uint256 offerPrice, uint256 price) consulta public {
+	function consulta_3(address inspector, address appraiser, uint256 offerPrice) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (MarkAppraised habilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		MakeOffer(inspector, appraiser, offerPrice);
 		assert(!(((State == StateType.PendingInspection || State == StateType.Inspected))));  // Consulta 3
 	}
 
-	function consulta_4(address inspector, address appraiser, uint256 offerPrice, uint256 price) consulta public {
+	function consulta_4(address inspector, address appraiser, uint256 offerPrice) consulta public {
 		// (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (MarkInspected habilitada)
 		require((((State == StateType.Active))) && (((State == StateType.Active))) && (((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))) && (!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.PendingInspection || State == StateType.Inspected)))) && (!(((State == StateType.PendingInspection || State == StateType.Appraised)))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted)))) && (!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted)))));
 		MakeOffer(inspector, appraiser, offerPrice);

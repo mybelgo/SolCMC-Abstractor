@@ -61,21 +61,21 @@ contract SimpleMarketplace {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete InstanceOwner; delete AskingPrice; delete State; delete InstanceBuyer; delete OfferPrice; _; }
 
-	function consulta_0(int offerPrice) consulta public {
+	function consulta_0() consulta public {
 		// (AcceptOffer()-Reject()) ---AcceptOffer--> (MakeOffer habilitada)
 		require((((State == StateType.OfferPlaced))) && (((State == StateType.OfferPlaced))) && (!(((State == StateType.ItemAvailable)))));
 		AcceptOffer();
 		assert(!(((State == StateType.ItemAvailable))));  // Consulta 0
 	}
 
-	function consulta_1(int offerPrice) consulta public {
+	function consulta_1() consulta public {
 		// (AcceptOffer()-Reject()) ---AcceptOffer--> (Reject habilitada)
 		require((((State == StateType.OfferPlaced))) && (((State == StateType.OfferPlaced))) && (!(((State == StateType.ItemAvailable)))));
 		AcceptOffer();
 		assert(!(((State == StateType.OfferPlaced))));  // Consulta 1
 	}
 
-	function consulta_2(int offerPrice) consulta public {
+	function consulta_2() consulta public {
 		// (AcceptOffer()-Reject()) ---AcceptOffer--> (AcceptOffer habilitada)
 		require((((State == StateType.OfferPlaced))) && (((State == StateType.OfferPlaced))) && (!(((State == StateType.ItemAvailable)))));
 		AcceptOffer();

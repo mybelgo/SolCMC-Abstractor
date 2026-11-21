@@ -232,14 +232,14 @@ contract RefundEscrow {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address recipient, address refundee, address payable payee) consulta public {
+	function consulta_0(address payable payee) consulta public {
 		// (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (transferPrimary deshabilitada)
 		require((((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)) && (((true))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		beneficiaryWithdraw();
 		assert(!(!(((true)))));  // Consulta 0
 	}
 
-	function consulta_1(address recipient, address refundee, address payable payee) consulta public {
+	function consulta_1(address payable payee) consulta public {
 		// (beneficiaryWithdraw()-transferPrimary(recipient)) ---beneficiaryWithdraw--> (beneficiaryWithdraw deshabilitada)
 		require((((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)) && (((true))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0))));
 		beneficiaryWithdraw();

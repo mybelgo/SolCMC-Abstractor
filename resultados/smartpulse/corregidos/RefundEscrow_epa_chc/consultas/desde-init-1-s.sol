@@ -232,7 +232,7 @@ contract RefundEscrow {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address payable beneficiary, address refundee, address recipient, address payable payee) consulta public {
+	function consulta_0(address payable beneficiary, address payable payee) consulta public {
 		// (init) ---_constructor_--> (close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient))
 		require(!construido);
 		_constructor_(beneficiary);

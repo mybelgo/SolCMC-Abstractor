@@ -57,14 +57,14 @@ contract RoomThermostat {
 		assert(!(((State == StateType.Created))));  // Consulta 0
 	}
 
-	function consulta_1(address thermostatInstaller, address thermostatUser, int targetTemperature) consulta public {
+	function consulta_1(address thermostatInstaller, address thermostatUser) consulta public {
 		// (init) ---_constructor_--> (SetTargetTemperature habilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);
 		assert(!(((State == StateType.InUse))));  // Consulta 1
 	}
 
-	function consulta_2(address thermostatInstaller, address thermostatUser, ModeEnum mode) consulta public {
+	function consulta_2(address thermostatInstaller, address thermostatUser) consulta public {
 		// (init) ---_constructor_--> (SetMode habilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);

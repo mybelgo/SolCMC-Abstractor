@@ -86,16 +86,16 @@ contract Auction {
 
 	function consulta_0() consulta public {
 		// (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (AuctionEnd deshabilitada)
-		require(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))));
+		require(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))));
 		Withdraw();
 		assert(!(!((((!ended && blockNumber > (auctionStart + biddingTime)))))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (AuctionEnd()-Withdraw()-t()) ---Withdraw--> (t deshabilitada)
-		require(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))));
+		require(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))));
 		Withdraw();
-		assert(!(!(((true)))));  // Consulta 1
+		assert(!(!true));  // Consulta 1
 	}
 
 	bool consultado = false;

@@ -10,7 +10,8 @@ Precondiciones externas: precondiciones/smartpulse/EPXCrowdsale.json
   t: true
   invariante: construido && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[0] == 'U' || bytes(CurrentStatus)[0] == 'S') && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)
 
-Motores: CHC (solc) 180s
+Motores: [CHC (solc): 180 s]
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -19,7 +20,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 1
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -56,7 +56,7 @@ Explorando desde (init)
         (init) ---_constructor_--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 10.138589143753052
+      Tiempo consultando: 11.59932804107666
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
@@ -67,7 +67,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 5.002179145812988
+      Tiempo consultando: 1.8359301090240479
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -76,14 +76,14 @@ Buscando estados inalcanzables
         (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0311150550842285
+      Tiempo consultando: 1.0020270347595215
  Consultando transiciones
       CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6821389198303223
+      Tiempo consultando: 1.8969237804412842
 
 Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
  Explorando mediante ---SetupCrowdsale-->
@@ -92,49 +92,49 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (buy habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 28.07617211341858
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 158.70843482017517
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 7.528828859329224
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.322566032409668
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       CHC (solc) aislado: (2 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (⊤) -----> (buy()-checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 2.439662218093872
+        (⊤) -----> (checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.224208116531372
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       CHC (solc) aislado: (5 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (SetupCrowdsale habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -142,10 +142,10 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 3 descartadas, 2 sin decidir)
-      Tiempo consultando: 12.061142921447754
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.200763940811157
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
@@ -156,23 +156,23 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.6305699348449707
+      Tiempo consultando: 2.2186522483825684
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy()-checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t[¿?]--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 3 sin decidir)
-      Tiempo consultando: 2.7524631023406982
+        (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 15.201988220214844
 
 Explorando desde (buy()-checkGoalReached()-t())
  Explorando mediante ---buy-->
@@ -181,170 +181,138 @@ Explorando desde (buy()-checkGoalReached()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---buy--> (buy habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---buy--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---buy--> (refund habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 4 sin decidir)
-      Tiempo consultando: 27.53858208656311
+        (buy()-checkGoalReached()-t()) ---buy--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 380.87216305732727
    SetupCrowdsale siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC (solc) aislado: (4 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---buy--> (buy deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---buy--> (refund deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 2 sin decidir)
-      Tiempo consultando: 13.782518148422241
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 224.58314490318298
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC (solc) aislado: (4 consultas, una por vez)
+      CHC (solc) aislado: (2 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 3 sin decidir)
-      Tiempo consultando: 185.29737496376038
+        (⊤) -----> (checkGoalReached()-refund()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 16.065532207489014
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
       CHC (solc) aislado: (5 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (buy habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 4 sin decidir)
-      Tiempo consultando: 186.2305691242218
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 193.64508295059204
    SetupCrowdsale siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC (solc) aislado: (4 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (refund deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 2 sin decidir)
-      Tiempo consultando: 186.77620697021484
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.862033128738403
+   buy siempre habilitada
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC (solc) aislado: (3 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 3 sin decidir)
-      Tiempo consultando: 182.85583305358887
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       CHC (solc) aislado: (5 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---t--> (buy habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---t--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 61.23503613471985
+        (buy()-checkGoalReached()-t()) ---t--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 17.232656002044678
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 5.368963003158569
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.0753889083862305
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC (solc) aislado: (2 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 2.464258909225464
  Consultando transiciones
-      CHC (solc) aislado: (8 consultas, una por vez)
+      CHC (solc) aislado: (6 consultas, una por vez)
       CHC (solc): (1 consultas)
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-refund()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---buy[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---buy--> (buy()-checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (buy()-checkGoalReached()-t()) ---buy[¿?]--> (checkGoalReached()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (buy()-checkGoalReached()-t()) ---checkGoalReached--> (buy()-checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (buy()-checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (buy()-checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 1 descartadas, 7 sin decidir)
-      Tiempo consultando: 231.2859010696411
+        (buy()-checkGoalReached()-t()) ---t--> (checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 557.9985671043396
 
 Explorando desde (checkGoalReached()-t())
  Explorando mediante ---checkGoalReached-->
@@ -355,16 +323,16 @@ Explorando desde (checkGoalReached()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---checkGoalReached--> (refund habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 220.5836260318756
+        (checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 131.1659278869629
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -372,83 +340,65 @@ Explorando desde (checkGoalReached()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---checkGoalReached--> (refund deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 6.398860931396484
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.317593097686768
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC (solc) aislado: (2 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.79815983772278
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       CHC (solc) aislado: (5 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (buy habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---t--> (buy habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---t--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 167.09418487548828
+        (checkGoalReached()-t()) ---t--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 156.6320309638977
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (buy deshabilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---t--> (buy deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 6.30160117149353
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.7687742710113525
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC (solc) aislado: (2 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 2.440486192703247
  Consultando transiciones
       CHC (solc) aislado: (4 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached()-refund()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (buy()-checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-t()) ---t[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 4 sin decidir)
-      Tiempo consultando: 33.75397706031799
+        (checkGoalReached()-t()) ---t--> (checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 21.947344303131104
 
 Explorando desde (checkGoalReached()-refund()-t())
  Explorando mediante ---checkGoalReached-->
@@ -459,41 +409,39 @@ Explorando desde (checkGoalReached()-refund()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (refund habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 79.05847311019897
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 477.55194211006165
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
       CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached deshabilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (refund deshabilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 202.96753787994385
-   checkGoalReached siempre habilitada
+        (0 confirmadas, 1 descartadas, 2 sin decidir)
+      Tiempo consultando: 365.6798892021179
    t siempre habilitada
 Buscando estados inalcanzables
       CHC (solc) aislado: (2 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.80805897712708
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.274709939956665
  Explorando mediante ---refund-->
   Buscando habilitaciones impedidas
       CHC (solc) aislado: (5 consultas, una por vez)
@@ -502,16 +450,16 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---refund--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (refund habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---refund--> (refund habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 203.30269718170166
+        (checkGoalReached()-refund()-t()) ---refund--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 393.0850088596344
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -524,19 +472,10 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 1 sin decidir)
-      Tiempo consultando: 9.895869016647339
+      Tiempo consultando: 182.49626183509827
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC (solc) aislado: (2 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.79904198646545
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       CHC (solc) aislado: (5 consultas, una por vez)
@@ -545,16 +484,16 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---t--> (checkGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (checkGoalReached()-refund()-t()) ---t[¿?]--> (refund habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 2 descartadas, 3 sin decidir)
-      Tiempo consultando: 25.19038677215576
+        (checkGoalReached()-refund()-t()) ---t--> (t habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 2 descartadas, 1 sin decidir)
+      Tiempo consultando: 203.9447009563446
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -566,37 +505,31 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.919721841812134
+      Tiempo consultando: 3.0258677005767822
    checkGoalReached siempre habilitada
    refund siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 180.3998966217041
  Consultando transiciones
       CHC (solc) aislado: (5 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---checkGoalReached--> (checkGoalReached()-refund()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (checkGoalReached()-refund()-t()) ---checkGoalReached[¿?]--> (checkGoalReached()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---refund--> (checkGoalReached()-refund()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---refund[¿?]--> (checkGoalReached()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (checkGoalReached()-refund()-t()) ---refund--> (checkGoalReached()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (checkGoalReached()-refund()-t()) ---t[¿?]--> (checkGoalReached()-refund()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 5 sin decidir)
-      Tiempo consultando: 384.58150696754456
+        (checkGoalReached()-refund()-t()) ---t--> (checkGoalReached()-refund()-t())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 584.2494919300079
 
 
-Tiempo (segundos): 3233.4984991550446
+Tiempo (segundos): 4178.692498922348
 Digrafo guardado en resultados/smartpulse/corregidos/EPXCrowdsale_epa_chc_secuencial/abstraccion.dot[.pdf]

@@ -109,19 +109,19 @@ contract RefrigeratedTransportation {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address newCounterparty, int humidity, int temperature, int timestamp) consulta public {
+	function consulta_0() consulta public {
 		// (⊤) -----> (Complete()-TransferResponsibility(newCounterparty))
 		require(true);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 0
 	}
 
-	function consulta_1(int humidity, int temperature, int timestamp, address newCounterparty) consulta public {
+	function consulta_1() consulta public {
 		// (⊤) -----> (Complete()-IngestTelemetry(humidity, temperature, timestamp))
 		require(true);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 1
 	}
 
-	function consulta_2(int humidity, int temperature, int timestamp, address newCounterparty) consulta public {
+	function consulta_2() consulta public {
 		// (⊤) -----> (Complete())
 		require(true);
 		assert(!((((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance)))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance))))));  // Consulta 2

@@ -137,25 +137,25 @@ contract Casino {
 		assert(!(true || true));  // Consulta 0
 	}
 
-	function consulta_1(uint amount) consulta public {
+	function consulta_1() consulta public {
 		// (Idle) -----> (removeFromPot habilitada)
 		require(state == State.IDLE);
 		assert(!(((state != State.BET_PLACED)) && (state != State.BET_PLACED)));  // Consulta 1
 	}
 
-	function consulta_2(bytes32 _hashedNumber) consulta public {
+	function consulta_2() consulta public {
 		// (Idle) -----> (createGame habilitada)
 		require(state == State.IDLE);
 		assert(!(((state == State.IDLE)) && (state == State.IDLE)));  // Consulta 2
 	}
 
-	function consulta_3(Coin _guess) consulta public {
+	function consulta_3() consulta public {
 		// (Idle) -----> (placeBet habilitada)
 		require(state == State.IDLE);
 		assert(!(((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)));  // Consulta 3
 	}
 
-	function consulta_4(uint secretNumber) consulta public {
+	function consulta_4() consulta public {
 		// (Idle) -----> (decideBet habilitada)
 		require(state == State.IDLE);
 		assert(!(((state == State.BET_PLACED)) && (state == State.BET_PLACED)));  // Consulta 4

@@ -406,31 +406,38 @@ contract AssetTransfer {
 	}
 
 	function consulta_32() consulta public {
-		// (Appraised) ---MarkInspected--> (BuyerAccepted)
+		// (Appraised) ---MarkInspected--> (NotionalAcceptance)
 		require(State == StateType.Appraised);
 		MarkInspected();
-		assert(!(State == StateType.BuyerAccepted));  // Consulta 32
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 32
 	}
 
 	function consulta_33() consulta public {
-		// (Appraised) ---MarkInspected--> (SellerAccepted)
+		// (Appraised) ---MarkInspected--> (BuyerAccepted)
 		require(State == StateType.Appraised);
 		MarkInspected();
-		assert(!(State == StateType.SellerAccepted));  // Consulta 33
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 33
 	}
 
 	function consulta_34() consulta public {
-		// (Appraised) ---MarkInspected--> (Accepted)
+		// (Appraised) ---MarkInspected--> (SellerAccepted)
 		require(State == StateType.Appraised);
 		MarkInspected();
-		assert(!(State == StateType.Accepted));  // Consulta 34
+		assert(!(State == StateType.SellerAccepted));  // Consulta 34
 	}
 
 	function consulta_35() consulta public {
+		// (Appraised) ---MarkInspected--> (Accepted)
+		require(State == StateType.Appraised);
+		MarkInspected();
+		assert(!(State == StateType.Accepted));  // Consulta 35
+	}
+
+	function consulta_36() consulta public {
 		// (Appraised) ---MarkInspected--> (Terminated)
 		require(State == StateType.Appraised);
 		MarkInspected();
-		assert(!(State == StateType.Terminated));  // Consulta 35
+		assert(!(State == StateType.Terminated));  // Consulta 36
 	}
 
 	bool consultado = false;

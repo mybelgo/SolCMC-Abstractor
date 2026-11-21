@@ -25,7 +25,9 @@ Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
   refund: state == State.Refunding
   transferOwnership: true
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -34,9 +36,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -74,7 +75,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7896020412445068
+      Tiempo consultando: 1.6880667209625244
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -84,7 +85,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7972850799560547
+      Tiempo consultando: 1.6955511569976807
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -103,15 +104,15 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9489068984985352
+      Tiempo consultando: 1.8020350933074951
 
 Explorando desde (Active)
  Buscando funciones impedidas
       Echidna: (8 consultas)
-        (Active) -----> (enableRefunds habilitada)
-        (Active) -----> (transferOwnership habilitada)
-        (Active) -----> (setGoalReached habilitada)
         (Active) -----> (deposit habilitada)
+        (Active) -----> (enableRefunds habilitada)
+        (Active) -----> (setGoalReached habilitada)
+        (Active) -----> (transferOwnership habilitada)
         (Active) ---[¿?]--> (withdraw habilitada)
         (Active) ---[¿?]--> (withdrawAll habilitada)
         (Active) ---[¿?]--> (close habilitada)
@@ -127,7 +128,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8808379173278809
+      Tiempo consultando: 1.7119429111480713
   withdraw no puede ser invocada
   withdrawAll no puede ser invocada
   close no puede ser invocada
@@ -140,8 +141,8 @@ Explorando desde (Active)
       Echidna: (16 consultas)
         (Active) ---transferOwnership--> (Active)
         (Active) ---setGoalReached--> (GoalReached)
-        (Active) ---deposit--> (Active)
         (Active) ---enableRefunds--> (Refunding)
+        (Active) ---deposit--> (Active)
         (Active) ---deposit[¿?]--> (Refunding)
         (Active) ---deposit[¿?]--> (GoalReached)
         (Active) ---deposit[¿?]--> (Closed)
@@ -181,15 +182,15 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 12 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.368272304534912
+      Tiempo consultando: 2.5900959968566895
 
 Explorando desde (GoalReached)
  Buscando funciones impedidas
       Echidna: (8 consultas)
-        (GoalReached) -----> (transferOwnership habilitada)
-        (GoalReached) -----> (close habilitada)
         (GoalReached) -----> (deposit habilitada)
         (GoalReached) -----> (withdrawAll habilitada)
+        (GoalReached) -----> (close habilitada)
+        (GoalReached) -----> (transferOwnership habilitada)
         (GoalReached) -----> (withdraw habilitada)
         (GoalReached) ---[¿?]--> (setGoalReached habilitada)
         (GoalReached) ---[¿?]--> (enableRefunds habilitada)
@@ -203,7 +204,7 @@ Explorando desde (GoalReached)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9486517906188965
+      Tiempo consultando: 1.7634809017181396
   setGoalReached no puede ser invocada
   enableRefunds no puede ser invocada
   refund no puede ser invocada
@@ -215,9 +216,9 @@ Explorando desde (GoalReached)
  Consultando transiciones
       Echidna: (20 consultas)
         (GoalReached) ---close--> (Closed)
-        (GoalReached) ---transferOwnership--> (GoalReached)
-        (GoalReached) ---deposit--> (GoalReached)
         (GoalReached) ---withdrawAll--> (GoalReached)
+        (GoalReached) ---deposit--> (GoalReached)
+        (GoalReached) ---transferOwnership--> (GoalReached)
         (GoalReached) ---deposit[¿?]--> (Active)
         (GoalReached) ---deposit[¿?]--> (Refunding)
         (GoalReached) ---deposit[¿?]--> (Closed)
@@ -270,7 +271,7 @@ Explorando desde (GoalReached)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 15 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.163670063018799
+      Tiempo consultando: 3.709077835083008
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
@@ -298,7 +299,7 @@ Explorando desde (Refunding)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0696167945861816
+      Tiempo consultando: 1.817244052886963
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -332,7 +333,7 @@ Explorando desde (Refunding)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.057645797729492
+      Tiempo consultando: 1.9011168479919434
 
 Explorando desde (Closed)
  Buscando funciones impedidas
@@ -362,7 +363,7 @@ Explorando desde (Closed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.252919912338257
+      Tiempo consultando: 2.2491331100463867
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -386,8 +387,8 @@ Explorando desde (Closed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9376840591430664
+      Tiempo consultando: 1.7737751007080078
 
 
-Tiempo (segundos): 24.22614812850952
+Tiempo (segundos): 22.70480513572693
 Digrafo guardado en resultados/smartpulse/corregidos/EscrowVault_states_chc_echidna/abstraccion.dot[.pdf]

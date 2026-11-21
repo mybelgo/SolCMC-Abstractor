@@ -195,14 +195,14 @@ contract DigitalLocker {
 		assert(!(((State == StateType.Requested))));  // Consulta 0
 	}
 
-	function consulta_1(address bankAgent, uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_1(address bankAgent) consulta public {
 		// (init) ---_constructor_--> (UploadDocuments habilitada)
 		require(!construido);
 		_constructor_(bankAgent);
 		assert(!(((State == StateType.DocumentReview))));  // Consulta 1
 	}
 
-	function consulta_2(address bankAgent, address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+	function consulta_2(address bankAgent) consulta public {
 		// (init) ---_constructor_--> (ShareWithThirdParty habilitada)
 		require(!construido);
 		_constructor_(bankAgent);

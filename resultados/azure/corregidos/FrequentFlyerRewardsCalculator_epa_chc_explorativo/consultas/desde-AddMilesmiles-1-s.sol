@@ -61,18 +61,18 @@ contract FrequentFlyerRewardsCalculator {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(int[] memory miles, int[] memory miles_destino) consulta public {
+	function consulta_0(int[] memory miles) consulta public {
 		// (AddMiles(miles)) ---AddMiles--> (AddMiles(miles))
-		require((((true))));
+		require(true);
 		AddMiles(miles);
-		assert(!((((true)))));  // Consulta 0
+		assert(!(true));  // Consulta 0
 	}
 
-	function consulta_1(int[] memory miles, int[] memory miles_destino) consulta public {
+	function consulta_1(int[] memory miles) consulta public {
 		// (AddMiles(miles)) ---AddMiles--> ()
-		require((((true))));
+		require(true);
 		AddMiles(miles);
-		assert(!((!(((true))))));  // Consulta 1
+		assert(!((!true)));  // Consulta 1
 	}
 
 	bool consultado = false;

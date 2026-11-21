@@ -7,8 +7,9 @@ Precondiciones externas: precondiciones/azure/RefrigeratedTransportation.json
   TransferResponsibility: State != StateType.Completed && State != StateType.OutOfCompliance
   Complete: State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created
 
-Motores: Echidna 60s CHC (solc) 180s
-  Límite de Echidna: 500000
+Motores: [Echidna: 500000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -17,7 +18,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -34,9 +34,7 @@ Explorando desde (init)
  Explorando mediante ---_constructor_-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
-        (init) ---_constructor_--> (IngestTelemetry habilitada)
         (init) ---_constructor_--> (TransferResponsibility habilitada)
-        (init) ---_constructor_--> (IngestTelemetry habilitada)
         (init) ---_constructor_--> (IngestTelemetry habilitada)
         (init) ---_constructor_[¿?]--> (Complete habilitada)
         (2 confirmadas, 1 sin decidir)
@@ -44,7 +42,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 16.874499082565308
+      Tiempo consultando: 13.264153242111206
    Complete siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
@@ -57,22 +55,20 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 15.628273010253906
+      Tiempo consultando: 12.437258005142212
    IngestTelemetry siempre habilitada
    TransferResponsibility siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
-        (⊤) -----> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
-        (⊤) -----> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
-        (⊤) -----> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.7406821250915527
+      Tiempo consultando: 3.434253215789795
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
+        (init) ---_constructor_--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.752617120742798
+      Tiempo consultando: 3.901237964630127
 
 Explorando desde (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
  Explorando mediante ---IngestTelemetry-->
@@ -86,14 +82,14 @@ Explorando desde (IngestTelemetry(humidity, temperature, timestamp)-TransferResp
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.635841846466064
+      Tiempo consultando: 10.77504014968872
    Complete siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
-        (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry deshabilitada)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility deshabilitada)
+        (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry deshabilitada)
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.6965789794921875
+      Tiempo consultando: 0.46216607093811035
 Buscando estados inalcanzables
       Echidna: (3 consultas)
         (⊤) -----> ()
@@ -106,15 +102,16 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.886167049407959
+      Tiempo consultando: 8.375148057937622
  Explorando mediante ---TransferResponsibility-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
+        (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry habilitada)
+        (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry habilitada)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
-        (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry habilitada)
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.7687671184539795
+      Tiempo consultando: 0.4880540370941162
   Buscando habilitaciones obligadas
       Echidna: (3 consultas)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility[¿?]--> (IngestTelemetry deshabilitada)
@@ -129,7 +126,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.250666856765747
+      Tiempo consultando: 9.825830936431885
    IngestTelemetry siempre habilitada
    TransferResponsibility siempre habilitada
    Complete siempre habilitada
@@ -137,14 +134,14 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.7302958965301514
+      Tiempo consultando: 3.4429969787597656
  Consultando transiciones
       Echidna: (3 consultas)
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> ()
         (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.7712948322296143
+      Tiempo consultando: 2.7015838623046875
 
 Explorando desde ()
  Consultando transiciones
@@ -153,18 +150,18 @@ Explorando desde (Complete()-IngestTelemetry(humidity, temperature, timestamp)-T
  Explorando mediante ---IngestTelemetry-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
-        (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry habilitada)
+        (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility habilitada)
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 7.907847881317139
+      Tiempo consultando: 3.4646718502044678
   Buscando habilitaciones obligadas
       Echidna: (3 consultas)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete deshabilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility deshabilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry deshabilitada)
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.835916042327881
+      Tiempo consultando: 0.4746739864349365
 Buscando estados inalcanzables
       Echidna: (3 consultas)
         (⊤) ---[¿?]--> (Complete()-TransferResponsibility(newCounterparty))
@@ -179,15 +176,15 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 12.922017097473145
+      Tiempo consultando: 8.299766778945923
  Explorando mediante ---TransferResponsibility-->
   Buscando habilitaciones impedidas
       Echidna: (3 consultas)
-        (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility habilitada)
+        (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete habilitada)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (IngestTelemetry habilitada)
         (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.8491120338439941
+      Tiempo consultando: 0.507282018661499
   Buscando habilitaciones obligadas
       Echidna: (3 consultas)
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility[¿?]--> (IngestTelemetry deshabilitada)
@@ -202,7 +199,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 14.328984022140503
+      Tiempo consultando: 9.790726900100708
    IngestTelemetry siempre habilitada
    TransferResponsibility siempre habilitada
    Complete siempre habilitada
@@ -222,7 +219,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 13.91660213470459
+      Tiempo consultando: 8.729420900344849
    IngestTelemetry siempre deshabilitada
    TransferResponsibility siempre deshabilitada
    Complete siempre deshabilitada
@@ -230,8 +227,8 @@ Buscando estados inalcanzables
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (5 consultas)
-        (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---Complete--> ()
+        (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> ()
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
         (Complete()-IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry[¿?]--> (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty))
@@ -240,8 +237,8 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 16.923193216323853
+      Tiempo consultando: 10.302778244018555
 
 
-Tiempo (segundos): 164.43141722679138
+Tiempo (segundos): 110.68143224716187
 Digrafo guardado en resultados/azure/corregidos/RefrigeratedTransportation_epa_chc_echidna_limite500000/abstraccion.dot[.pdf]

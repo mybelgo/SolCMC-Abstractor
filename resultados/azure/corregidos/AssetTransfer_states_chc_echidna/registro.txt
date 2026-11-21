@@ -45,7 +45,9 @@ Precondiciones externas: precondiciones/azure/AssetTransfer.json
   MarkAppraised: State == StateType.PendingInspection || State == StateType.Inspected
   MarkInspected: State == StateType.PendingInspection || State == StateType.Appraised
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -54,9 +56,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -99,7 +100,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7510290145874023
+      Tiempo consultando: 1.453136920928955
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -109,7 +110,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7024459838867188
+      Tiempo consultando: 1.4218859672546387
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -146,14 +147,14 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.240738868713379
+      Tiempo consultando: 1.8858628273010254
 
 Explorando desde (Active)
  Buscando funciones impedidas
       Echidna: (10 consultas)
         (Active) -----> (MakeOffer habilitada)
-        (Active) -----> (Modify habilitada)
         (Active) -----> (Terminate habilitada)
+        (Active) -----> (Modify habilitada)
         (Active) ---[¿?]--> (AcceptOffer habilitada)
         (Active) ---[¿?]--> (Reject habilitada)
         (Active) ---[¿?]--> (Accept habilitada)
@@ -178,7 +179,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.124232053756714
+      Tiempo consultando: 1.73887300491333
   AcceptOffer no puede ser invocada
   Reject no puede ser invocada
   Accept no puede ser invocada
@@ -192,8 +193,8 @@ Explorando desde (Active)
  Consultando transiciones
       Echidna: (30 consultas)
         (Active) ---MakeOffer--> (OfferPlaced)
-        (Active) ---Terminate--> (Terminated)
         (Active) ---Modify--> (Active)
+        (Active) ---Terminate--> (Terminated)
         (Active) ---Terminate[¿?]--> (Active)
         (Active) ---Terminate[¿?]--> (OfferPlaced)
         (Active) ---Terminate[¿?]--> (PendingInspection)
@@ -278,7 +279,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 27 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.7317068576812744
+      Tiempo consultando: 3.294332981109619
 
 Explorando desde (Terminated)
  Buscando funciones impedidas
@@ -316,7 +317,7 @@ Explorando desde (Terminated)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.22348690032959
+      Tiempo consultando: 1.863710880279541
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -332,11 +333,11 @@ Explorando desde (Terminated)
 Explorando desde (OfferPlaced)
  Buscando funciones impedidas
       Echidna: (10 consultas)
-        (OfferPlaced) -----> (AcceptOffer habilitada)
         (OfferPlaced) -----> (RescindOffer habilitada)
+        (OfferPlaced) -----> (Terminate habilitada)
+        (OfferPlaced) -----> (AcceptOffer habilitada)
         (OfferPlaced) -----> (Reject habilitada)
         (OfferPlaced) -----> (ModifyOffer habilitada)
-        (OfferPlaced) -----> (Terminate habilitada)
         (OfferPlaced) ---[¿?]--> (Modify habilitada)
         (OfferPlaced) ---[¿?]--> (MakeOffer habilitada)
         (OfferPlaced) ---[¿?]--> (Accept habilitada)
@@ -355,7 +356,7 @@ Explorando desde (OfferPlaced)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8608791828155518
+      Tiempo consultando: 1.5010051727294922
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   Accept no puede ser invocada
@@ -368,10 +369,11 @@ Explorando desde (OfferPlaced)
  Explorando mediante ---RescindOffer-->
  Consultando transiciones
       Echidna: (50 consultas)
-        (OfferPlaced) ---RescindOffer--> (Active)
-        (OfferPlaced) ---ModifyOffer--> (OfferPlaced)
+        (OfferPlaced) ---Terminate--> (Terminated)
         (OfferPlaced) ---Reject--> (Active)
         (OfferPlaced) ---AcceptOffer--> (PendingInspection)
+        (OfferPlaced) ---RescindOffer--> (Active)
+        (OfferPlaced) ---ModifyOffer--> (OfferPlaced)
         (OfferPlaced) ---Terminate[¿?]--> (Active)
         (OfferPlaced) ---Terminate[¿?]--> (OfferPlaced)
         (OfferPlaced) ---Terminate[¿?]--> (PendingInspection)
@@ -381,7 +383,6 @@ Explorando desde (OfferPlaced)
         (OfferPlaced) ---Terminate[¿?]--> (BuyerAccepted)
         (OfferPlaced) ---Terminate[¿?]--> (SellerAccepted)
         (OfferPlaced) ---Terminate[¿?]--> (Accepted)
-        (OfferPlaced) ---Terminate[¿?]--> (Terminated)
         (OfferPlaced) ---AcceptOffer[¿?]--> (Active)
         (OfferPlaced) ---AcceptOffer[¿?]--> (OfferPlaced)
         (OfferPlaced) ---AcceptOffer[¿?]--> (Inspected)
@@ -418,29 +419,8 @@ Explorando desde (OfferPlaced)
         (OfferPlaced) ---RescindOffer[¿?]--> (SellerAccepted)
         (OfferPlaced) ---RescindOffer[¿?]--> (Accepted)
         (OfferPlaced) ---RescindOffer[¿?]--> (Terminated)
-        (4 confirmadas, 46 sin decidir)
-      CHC (solc) aislado: (46 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (OfferPlaced) ---Terminate--> (Terminated)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (5 confirmadas, 45 sin decidir)
+      CHC (solc) aislado: (45 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -513,17 +493,35 @@ Explorando desde (OfferPlaced)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 45 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.848022937774658
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 45 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.41473913192749
 
 Explorando desde (PendingInspection)
  Buscando funciones impedidas
       Echidna: (10 consultas)
         (PendingInspection) -----> (Reject habilitada)
-        (PendingInspection) -----> (MarkAppraised habilitada)
-        (PendingInspection) -----> (MarkInspected habilitada)
         (PendingInspection) -----> (RescindOffer habilitada)
         (PendingInspection) -----> (Terminate habilitada)
+        (PendingInspection) -----> (MarkInspected habilitada)
+        (PendingInspection) -----> (MarkAppraised habilitada)
         (PendingInspection) ---[¿?]--> (Modify habilitada)
         (PendingInspection) ---[¿?]--> (MakeOffer habilitada)
         (PendingInspection) ---[¿?]--> (AcceptOffer habilitada)
@@ -542,7 +540,7 @@ Explorando desde (PendingInspection)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.883180856704712
+      Tiempo consultando: 1.5134100914001465
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -555,9 +553,10 @@ Explorando desde (PendingInspection)
  Explorando mediante ---MarkInspected-->
  Consultando transiciones
       Echidna: (50 consultas)
-        (PendingInspection) ---Reject--> (Active)
-        (PendingInspection) ---Terminate--> (Terminated)
+        (PendingInspection) ---MarkInspected--> (Inspected)
         (PendingInspection) ---RescindOffer--> (Active)
+        (PendingInspection) ---Terminate--> (Terminated)
+        (PendingInspection) ---Reject--> (Active)
         (PendingInspection) ---Terminate[¿?]--> (Active)
         (PendingInspection) ---Terminate[¿?]--> (OfferPlaced)
         (PendingInspection) ---Terminate[¿?]--> (PendingInspection)
@@ -598,15 +597,14 @@ Explorando desde (PendingInspection)
         (PendingInspection) ---MarkInspected[¿?]--> (Active)
         (PendingInspection) ---MarkInspected[¿?]--> (OfferPlaced)
         (PendingInspection) ---MarkInspected[¿?]--> (PendingInspection)
-        (PendingInspection) ---MarkInspected[¿?]--> (Inspected)
         (PendingInspection) ---MarkInspected[¿?]--> (Appraised)
         (PendingInspection) ---MarkInspected[¿?]--> (NotionalAcceptance)
         (PendingInspection) ---MarkInspected[¿?]--> (BuyerAccepted)
         (PendingInspection) ---MarkInspected[¿?]--> (SellerAccepted)
         (PendingInspection) ---MarkInspected[¿?]--> (Accepted)
         (PendingInspection) ---MarkInspected[¿?]--> (Terminated)
-        (3 confirmadas, 47 sin decidir)
-      CHC (solc) aislado: (47 consultas, una por vez)
+        (4 confirmadas, 46 sin decidir)
+      CHC (solc) aislado: (46 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -689,9 +687,6 @@ Explorando desde (PendingInspection)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (PendingInspection) ---MarkInspected--> (Inspected)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
@@ -703,24 +698,24 @@ Explorando desde (PendingInspection)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (2 confirmadas, 45 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.96070408821106
+        (1 confirmadas, 45 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.280050039291382
 
 Explorando desde (Appraised)
  Buscando funciones impedidas
       Echidna: (10 consultas)
-        (Appraised) -----> (Reject habilitada)
-        (Appraised) -----> (MarkInspected habilitada)
         (Appraised) -----> (Terminate habilitada)
-        (Appraised) -----> (RescindOffer habilitada)
+        (Appraised) -----> (MarkInspected habilitada)
+        (Appraised) -----> (Reject habilitada)
         (Appraised) ---[¿?]--> (Modify habilitada)
         (Appraised) ---[¿?]--> (MakeOffer habilitada)
         (Appraised) ---[¿?]--> (AcceptOffer habilitada)
         (Appraised) ---[¿?]--> (Accept habilitada)
         (Appraised) ---[¿?]--> (ModifyOffer habilitada)
+        (Appraised) ---[¿?]--> (RescindOffer habilitada)
         (Appraised) ---[¿?]--> (MarkAppraised habilitada)
-        (4 confirmadas, 6 sin decidir)
-      CHC (solc) aislado: (6 consultas, una por vez)
+        (3 confirmadas, 7 sin decidir)
+      CHC (solc) aislado: (7 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -732,9 +727,12 @@ Explorando desde (Appraised)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
+        (Appraised) -----> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9376182556152344
+        (1 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.3074240684509277
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -874,26 +872,23 @@ Explorando desde (Appraised)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (4 confirmadas, 36 descartadas, 0 sin decidir)
-      Tiempo consultando: 24.886959075927734
+      Tiempo consultando: 6.699663877487183
 
 Explorando desde (Inspected)
  Buscando funciones impedidas
       Echidna: (10 consultas)
+        (Inspected) -----> (Terminate habilitada)
         (Inspected) -----> (Reject habilitada)
-        (Inspected) -----> (MarkAppraised habilitada)
         (Inspected) -----> (RescindOffer habilitada)
-        (Inspected) ---[¿?]--> (Terminate habilitada)
+        (Inspected) -----> (MarkAppraised habilitada)
         (Inspected) ---[¿?]--> (Modify habilitada)
         (Inspected) ---[¿?]--> (MakeOffer habilitada)
         (Inspected) ---[¿?]--> (AcceptOffer habilitada)
         (Inspected) ---[¿?]--> (Accept habilitada)
         (Inspected) ---[¿?]--> (ModifyOffer habilitada)
         (Inspected) ---[¿?]--> (MarkInspected habilitada)
-        (3 confirmadas, 7 sin decidir)
-      CHC (solc) aislado: (7 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (Inspected) -----> (Terminate habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 sin decidir)
+      CHC (solc) aislado: (6 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -906,8 +901,8 @@ Explorando desde (Inspected)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 30.50478506088257
+        (0 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.5557498931884766
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -1047,7 +1042,7 @@ Explorando desde (Inspected)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (4 confirmadas, 36 descartadas, 0 sin decidir)
-      Tiempo consultando: 36.63042712211609
+      Tiempo consultando: 6.4396820068359375
 
 Explorando desde (NotionalAcceptance)
  Buscando funciones impedidas
@@ -1089,7 +1084,7 @@ Explorando desde (NotionalAcceptance)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (4 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 43.187694787979126
+      Tiempo consultando: 4.8378870487213135
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -1230,7 +1225,7 @@ Explorando desde (NotionalAcceptance)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (5 confirmadas, 35 descartadas, 0 sin decidir)
-      Tiempo consultando: 54.65574407577515
+      Tiempo consultando: 9.21943211555481
 
 Explorando desde (BuyerAccepted)
  Buscando funciones impedidas
@@ -1271,7 +1266,7 @@ Explorando desde (BuyerAccepted)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (3 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 34.20124125480652
+      Tiempo consultando: 6.698453903198242
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
   AcceptOffer no puede ser invocada
@@ -1380,7 +1375,7 @@ Explorando desde (BuyerAccepted)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (3 confirmadas, 27 descartadas, 0 sin decidir)
-      Tiempo consultando: 65.7357189655304
+      Tiempo consultando: 11.242382049560547
 
 Explorando desde (SellerAccepted)
  Buscando funciones impedidas
@@ -1420,7 +1415,7 @@ Explorando desde (SellerAccepted)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 54.30047798156738
+      Tiempo consultando: 8.075033187866211
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -1498,7 +1493,7 @@ Explorando desde (SellerAccepted)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 18 descartadas, 0 sin decidir)
-      Tiempo consultando: 15.276664018630981
+      Tiempo consultando: 8.685671091079712
 
 Explorando desde (Accepted)
  Buscando funciones impedidas
@@ -1536,7 +1531,7 @@ Explorando desde (Accepted)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 10 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.253368854522705
+      Tiempo consultando: 1.885530710220337
   Terminate no puede ser invocada
   Modify no puede ser invocada
   MakeOffer no puede ser invocada
@@ -1550,5 +1545,5 @@ Explorando desde (Accepted)
  Consultando transiciones
 
 
-Tiempo (segundos): 398.9238660335541
+Tiempo (segundos): 93.02192306518555
 Digrafo guardado en resultados/azure/corregidos/AssetTransfer_states_chc_echidna/abstraccion.dot[.pdf]

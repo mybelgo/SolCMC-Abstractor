@@ -87,7 +87,7 @@ contract Auction {
 	function consulta_0() consulta public {
 		// (⊤) -----> ()
 		require(true);
-		assert(!((!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0)))) && (!(((true))))));  // Consulta 0
+		assert(!((!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0)))) && (!true)));  // Consulta 0
 	}
 
 	bool consultado = false;

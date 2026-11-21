@@ -131,14 +131,14 @@ contract Casino {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete operator; delete player; delete pot; delete bet; delete hashedNumber; delete guess; delete state; _; }
 
-	function consulta_0(uint amount) consulta public {
+	function consulta_0() consulta public {
 		// (init) ---_constructor_--> (removeFromPot deshabilitada)
 		require(!construido);
 		_constructor_();
 		assert(!(!(((state != State.BET_PLACED)) && (state != State.BET_PLACED))));  // Consulta 0
 	}
 
-	function consulta_1(bytes32 _hashedNumber) consulta public {
+	function consulta_1() consulta public {
 		// (init) ---_constructor_--> (createGame deshabilitada)
 		require(!construido);
 		_constructor_();

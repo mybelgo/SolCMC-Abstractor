@@ -117,52 +117,59 @@ contract RefrigeratedTransportation {
 	}
 
 	function consulta_1(int humidity, int temperature, int timestamp) consulta public {
+		// (InTransit) ---IngestTelemetry--> (InTransit)
+		require(State == StateType.InTransit);
+		IngestTelemetry(humidity, temperature, timestamp);
+		assert(!(State == StateType.InTransit));  // Consulta 1
+	}
+
+	function consulta_2(int humidity, int temperature, int timestamp) consulta public {
 		// (InTransit) ---IngestTelemetry--> (Completed)
 		require(State == StateType.InTransit);
 		IngestTelemetry(humidity, temperature, timestamp);
-		assert(!(State == StateType.Completed));  // Consulta 1
-	}
-
-	function consulta_2(address newCounterparty) consulta public {
-		// (InTransit) ---TransferResponsibility--> (Created)
-		require(State == StateType.InTransit);
-		TransferResponsibility(newCounterparty);
-		assert(!(State == StateType.Created));  // Consulta 2
+		assert(!(State == StateType.Completed));  // Consulta 2
 	}
 
 	function consulta_3(address newCounterparty) consulta public {
-		// (InTransit) ---TransferResponsibility--> (Completed)
+		// (InTransit) ---TransferResponsibility--> (Created)
 		require(State == StateType.InTransit);
 		TransferResponsibility(newCounterparty);
-		assert(!(State == StateType.Completed));  // Consulta 3
+		assert(!(State == StateType.Created));  // Consulta 3
 	}
 
 	function consulta_4(address newCounterparty) consulta public {
+		// (InTransit) ---TransferResponsibility--> (Completed)
+		require(State == StateType.InTransit);
+		TransferResponsibility(newCounterparty);
+		assert(!(State == StateType.Completed));  // Consulta 4
+	}
+
+	function consulta_5(address newCounterparty) consulta public {
 		// (InTransit) ---TransferResponsibility--> (OutOfCompliance)
 		require(State == StateType.InTransit);
 		TransferResponsibility(newCounterparty);
-		assert(!(State == StateType.OutOfCompliance));  // Consulta 4
-	}
-
-	function consulta_5() consulta public {
-		// (InTransit) ---Complete--> (Created)
-		require(State == StateType.InTransit);
-		Complete();
-		assert(!(State == StateType.Created));  // Consulta 5
+		assert(!(State == StateType.OutOfCompliance));  // Consulta 5
 	}
 
 	function consulta_6() consulta public {
-		// (InTransit) ---Complete--> (InTransit)
+		// (InTransit) ---Complete--> (Created)
 		require(State == StateType.InTransit);
 		Complete();
-		assert(!(State == StateType.InTransit));  // Consulta 6
+		assert(!(State == StateType.Created));  // Consulta 6
 	}
 
 	function consulta_7() consulta public {
+		// (InTransit) ---Complete--> (InTransit)
+		require(State == StateType.InTransit);
+		Complete();
+		assert(!(State == StateType.InTransit));  // Consulta 7
+	}
+
+	function consulta_8() consulta public {
 		// (InTransit) ---Complete--> (OutOfCompliance)
 		require(State == StateType.InTransit);
 		Complete();
-		assert(!(State == StateType.OutOfCompliance));  // Consulta 7
+		assert(!(State == StateType.OutOfCompliance));  // Consulta 8
 	}
 
 	bool consultado = false;

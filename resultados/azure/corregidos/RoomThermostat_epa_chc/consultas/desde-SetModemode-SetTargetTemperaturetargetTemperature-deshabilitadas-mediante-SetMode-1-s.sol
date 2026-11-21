@@ -50,21 +50,21 @@ contract RoomThermostat {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(ModeEnum mode, int targetTemperature) consulta public {
+	function consulta_0(ModeEnum mode) consulta public {
 		// (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (StartThermostat habilitada)
 		require((((State == StateType.InUse))) && (((State == StateType.InUse))) && (!(((State == StateType.Created)))));
 		SetMode(mode);
 		assert(!(((State == StateType.Created))));  // Consulta 0
 	}
 
-	function consulta_1(ModeEnum mode, int targetTemperature) consulta public {
+	function consulta_1(ModeEnum mode) consulta public {
 		// (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetTargetTemperature habilitada)
 		require((((State == StateType.InUse))) && (((State == StateType.InUse))) && (!(((State == StateType.Created)))));
 		SetMode(mode);
 		assert(!(((State == StateType.InUse))));  // Consulta 1
 	}
 
-	function consulta_2(ModeEnum mode, int targetTemperature, ModeEnum mode_destino) consulta public {
+	function consulta_2(ModeEnum mode) consulta public {
 		// (SetMode(mode)-SetTargetTemperature(targetTemperature)) ---SetMode--> (SetMode habilitada)
 		require((((State == StateType.InUse))) && (((State == StateType.InUse))) && (!(((State == StateType.Created)))));
 		SetMode(mode);

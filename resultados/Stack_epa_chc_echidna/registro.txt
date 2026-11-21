@@ -7,7 +7,9 @@ Precondiciones externas: precondiciones/Stack.json
   pop: State != StateType.Empty
   invariante: limit > 1 && (State == StateType.Empty) == (size == 0) && (State == StateType.Normal) == (size > 0 && size < limit) && (State == StateType.Full) == (size == limit)
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -16,7 +18,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -37,7 +38,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2348570823669434
+      Tiempo consultando: 0.9951109886169434
    pop siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (1 consultas)
@@ -47,27 +48,28 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2452569007873535
+      Tiempo consultando: 0.9845004081726074
    push siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (push())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.0491161346435547
+      Tiempo consultando: 0.8087911605834961
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (push())
+        (init) ---_constructor_--> (push())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1127679347991943
+      Tiempo consultando: 0.8877346515655518
 
 Explorando desde (push())
  Explorando mediante ---push-->
   Buscando habilitaciones impedidas
       Echidna: (2 consultas)
-        (push()) ---push--> (pop habilitada)
         (push()) ---push--> (push habilitada)
+        (push()) ---push--> (pop habilitada)
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.129159927368164
+      Tiempo consultando: 0.89031982421875
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
         (push()) ---push[¿?]--> (push deshabilitada)
@@ -79,19 +81,19 @@ Explorando desde (push())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4206480979919434
+      Tiempo consultando: 1.3137688636779785
    push siempre habilitada
    pop siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (pop()-push())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.0678269863128662
+      Tiempo consultando: 0.8094682693481445
  Consultando transiciones
       Echidna: (1 consultas)
         (push()) ---push--> (pop()-push())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1514220237731934
+      Tiempo consultando: 0.8769190311431885
 
 Explorando desde (pop()-push())
  Explorando mediante ---push-->
@@ -100,7 +102,7 @@ Explorando desde (pop()-push())
         (pop()-push()) ---push--> (pop habilitada)
         (pop()-push()) ---push--> (push habilitada)
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1908280849456787
+      Tiempo consultando: 0.925548791885376
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
         (pop()-push()) ---push--> (push deshabilitada)
@@ -110,25 +112,21 @@ Explorando desde (pop()-push())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.150054931640625
+      Tiempo consultando: 0.9486038684844971
    pop siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (pop())
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
         (⊤) -----> (pop())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.9507689476013184
+        (1 confirmadas, 0 sin decidir)
+      Tiempo consultando: 0.8168680667877197
  Explorando mediante ---pop-->
   Buscando habilitaciones impedidas
       Echidna: (2 consultas)
-        (pop()-push()) ---pop--> (push habilitada)
         (pop()-push()) ---pop--> (pop habilitada)
+        (pop()-push()) ---pop--> (push habilitada)
+        (pop()-push()) ---pop--> (push habilitada)
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.0747227668762207
+      Tiempo consultando: 0.8475971221923828
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
         (pop()-push()) ---pop--> (pop deshabilitada)
@@ -139,18 +137,19 @@ Buscando estados inalcanzables
         (pop()-push()) ---pop[¿?]--> (push deshabilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.46319103240967
+      Tiempo consultando: 181.15620613098145
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> ()
+        (⊤) -----> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.0861759185791016
+      Tiempo consultando: 0.8029220104217529
  Consultando transiciones
       Echidna: (6 consultas)
         (pop()-push()) ---pop--> (push())
+        (pop()-push()) ---push--> (pop())
         (pop()-push()) ---push--> (pop()-push())
         (pop()-push()) ---pop--> (pop()-push())
-        (pop()-push()) ---push--> (pop())
         (pop()-push()) ---pop[¿?]--> (pop())
         (pop()-push()) ---pop[¿?]--> ()
         (4 confirmadas, 2 sin decidir)
@@ -161,16 +160,16 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.50176692008972
+      Tiempo consultando: 181.2143018245697
 
 Explorando desde (pop())
  Explorando mediante ---pop-->
   Buscando habilitaciones impedidas
       Echidna: (2 consultas)
-        (pop()) ---pop--> (push habilitada)
         (pop()) ---pop--> (pop habilitada)
+        (pop()) ---pop--> (push habilitada)
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.1623661518096924
+      Tiempo consultando: 0.4759230613708496
   Buscando habilitaciones obligadas
       Echidna: (2 consultas)
         (pop()) ---pop[¿?]--> (push deshabilitada)
@@ -183,7 +182,7 @@ Explorando desde (pop())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.48492789268494
+      Tiempo consultando: 181.16229796409607
    pop siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -196,8 +195,8 @@ Buscando estados inalcanzables
         (pop()) ---pop[¿?]--> (pop())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.53951478004456
+      Tiempo consultando: 181.16958689689636
 
 
-Tiempo (segundos): 743.0267219543457
+Tiempo (segundos): 737.0895857810974
 Digrafo guardado en resultados/Stack_epa_chc_echidna/abstraccion.dot[.pdf]

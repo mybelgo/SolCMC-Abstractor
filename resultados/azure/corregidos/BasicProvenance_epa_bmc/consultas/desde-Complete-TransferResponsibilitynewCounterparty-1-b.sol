@@ -52,14 +52,14 @@ contract BasicProvenance {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete State; delete InitiatingCounterparty; delete Counterparty; delete PreviousCounterparty; delete SupplyChainOwner; delete SupplyChainObserver; _; }
 
-	function consulta_0(address newCounterparty, address newCounterparty_destino) consulta public {
+	function consulta_0(address newCounterparty) consulta public {
 		// (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete()-TransferResponsibility(newCounterparty))
 		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
 		TransferResponsibility(newCounterparty);
 		assert(!((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed)))));  // Consulta 0
 	}
 
-	function consulta_1(address newCounterparty) consulta public {
+	function consulta_1() consulta public {
 		// (Complete()-TransferResponsibility(newCounterparty)) ---Complete--> ()
 		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
 		Complete();

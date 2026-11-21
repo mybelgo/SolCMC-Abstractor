@@ -50,14 +50,14 @@ contract RoomThermostat {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address thermostatInstaller, address thermostatUser, int targetTemperature) consulta public {
+	function consulta_0(address thermostatInstaller, address thermostatUser) consulta public {
 		// (init) ---_constructor_--> (SetTargetTemperature habilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);
 		assert(!(((State == StateType.InUse))));  // Consulta 0
 	}
 
-	function consulta_1(address thermostatInstaller, address thermostatUser, ModeEnum mode) consulta public {
+	function consulta_1(address thermostatInstaller, address thermostatUser) consulta public {
 		// (init) ---_constructor_--> (SetMode habilitada)
 		require(!construido);
 		_constructor_(thermostatInstaller, thermostatUser);

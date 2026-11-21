@@ -8,8 +8,9 @@ Precondiciones externas: precondiciones/Purchase.json
   confirmReceived: state == State.Locked
   refundSeller: state == State.Release
 
-Motores: Echidna 60s CHC (solc) 180s
-  Límite de Echidna: 500000
+Motores: [Echidna: 500000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -18,7 +19,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -50,7 +50,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.153940916061401
+      Tiempo consultando: 6.256452798843384
    confirmReceived siempre deshabilitada
    refundSeller siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -64,19 +64,19 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.156989097595215
+      Tiempo consultando: 6.291839122772217
    abort siempre habilitada
    confirmPurchase siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (abort()-confirmPurchase())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.562065839767456
+      Tiempo consultando: 3.4188218116760254
  Consultando transiciones
       Echidna: (1 consultas)
         (init) ---_constructor_--> (abort()-confirmPurchase())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.570521831512451
+      Tiempo consultando: 3.4233458042144775
 
 Explorando desde (abort()-confirmPurchase())
  Explorando mediante ---abort-->
@@ -97,7 +97,7 @@ Explorando desde (abort()-confirmPurchase())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.219665288925171
+      Tiempo consultando: 6.902132987976074
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -107,7 +107,7 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.5502748489379883
+      Tiempo consultando: 3.4346230030059814
  Explorando mediante ---confirmPurchase-->
   Buscando habilitaciones impedidas
       Echidna: (4 consultas)
@@ -124,7 +124,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.9564049243927
+      Tiempo consultando: 7.91540002822876
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    refundSeller siempre deshabilitada
@@ -136,19 +136,19 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.411232948303223
+      Tiempo consultando: 6.516755819320679
    confirmReceived siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (confirmReceived())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 6.569056034088135
+      Tiempo consultando: 3.435519218444824
  Consultando transiciones
       Echidna: (2 consultas)
         (abort()-confirmPurchase()) ---abort--> ()
         (abort()-confirmPurchase()) ---confirmPurchase--> (confirmReceived())
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 0.6688239574432373
+      Tiempo consultando: 1.0026800632476807
 
 Explorando desde ()
  Consultando transiciones
@@ -170,7 +170,7 @@ Explorando desde (confirmReceived())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.057144165039062
+      Tiempo consultando: 7.190627098083496
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -182,7 +182,7 @@ Explorando desde (confirmReceived())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.165309906005859
+      Tiempo consultando: 6.236227035522461
    refundSeller siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
@@ -193,12 +193,12 @@ Buscando estados inalcanzables
         (⊤) -----> (refundSeller())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.934139251708984
+      Tiempo consultando: 7.030361175537109
  Consultando transiciones
       Echidna: (1 consultas)
         (confirmReceived()) ---confirmReceived--> (refundSeller())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.552379846572876
+      Tiempo consultando: 3.4400131702423096
 
 Explorando desde (refundSeller())
  Explorando mediante ---refundSeller-->
@@ -219,7 +219,7 @@ Explorando desde (refundSeller())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.394454002380371
+      Tiempo consultando: 7.314321756362915
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -230,8 +230,8 @@ Buscando estados inalcanzables
       Echidna: (1 consultas)
         (refundSeller()) ---refundSeller--> ()
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 3.5709362030029297
+      Tiempo consultando: 0.7644968032836914
 
 
-Tiempo (segundos): 95.5067572593689
+Tiempo (segundos): 80.57715606689453
 Digrafo guardado en resultados/Purchase_epa_chc_echidna_limite500000/abstraccion.dot[.pdf]

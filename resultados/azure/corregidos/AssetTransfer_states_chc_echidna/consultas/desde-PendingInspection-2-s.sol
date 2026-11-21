@@ -462,52 +462,45 @@ contract AssetTransfer {
 	}
 
 	function consulta_40() consulta public {
-		// (PendingInspection) ---MarkInspected--> (Inspected)
-		require(State == StateType.PendingInspection);
-		MarkInspected();
-		assert(!(State == StateType.Inspected));  // Consulta 40
-	}
-
-	function consulta_41() consulta public {
 		// (PendingInspection) ---MarkInspected--> (Appraised)
 		require(State == StateType.PendingInspection);
 		MarkInspected();
-		assert(!(State == StateType.Appraised));  // Consulta 41
+		assert(!(State == StateType.Appraised));  // Consulta 40
 	}
 
-	function consulta_42() consulta public {
+	function consulta_41() consulta public {
 		// (PendingInspection) ---MarkInspected--> (NotionalAcceptance)
 		require(State == StateType.PendingInspection);
 		MarkInspected();
-		assert(!(State == StateType.NotionalAcceptance));  // Consulta 42
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 41
 	}
 
-	function consulta_43() consulta public {
+	function consulta_42() consulta public {
 		// (PendingInspection) ---MarkInspected--> (BuyerAccepted)
 		require(State == StateType.PendingInspection);
 		MarkInspected();
-		assert(!(State == StateType.BuyerAccepted));  // Consulta 43
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 42
 	}
 
-	function consulta_44() consulta public {
+	function consulta_43() consulta public {
 		// (PendingInspection) ---MarkInspected--> (SellerAccepted)
 		require(State == StateType.PendingInspection);
 		MarkInspected();
-		assert(!(State == StateType.SellerAccepted));  // Consulta 44
+		assert(!(State == StateType.SellerAccepted));  // Consulta 43
 	}
 
-	function consulta_45() consulta public {
+	function consulta_44() consulta public {
 		// (PendingInspection) ---MarkInspected--> (Accepted)
 		require(State == StateType.PendingInspection);
 		MarkInspected();
-		assert(!(State == StateType.Accepted));  // Consulta 45
+		assert(!(State == StateType.Accepted));  // Consulta 44
 	}
 
-	function consulta_46() consulta public {
+	function consulta_45() consulta public {
 		// (PendingInspection) ---MarkInspected--> (Terminated)
 		require(State == StateType.PendingInspection);
 		MarkInspected();
-		assert(!(State == StateType.Terminated));  // Consulta 46
+		assert(!(State == StateType.Terminated));  // Consulta 45
 	}
 
 	bool consultado = false;

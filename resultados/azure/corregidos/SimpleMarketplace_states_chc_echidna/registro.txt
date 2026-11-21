@@ -17,7 +17,9 @@ Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
   Reject: State == StateType.OfferPlaced
   AcceptOffer: State == StateType.OfferPlaced
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -26,9 +28,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -50,7 +51,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.218034029006958
+      Tiempo consultando: 1.0081241130828857
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -60,7 +61,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4557688236236572
+      Tiempo consultando: 1.0139400959014893
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -76,12 +77,11 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3187110424041748
+      Tiempo consultando: 1.0903420448303223
 
 Explorando desde (ItemAvailable)
  Buscando funciones impedidas
       Echidna: (3 consultas)
-        (ItemAvailable) -----> (MakeOffer habilitada)
         (ItemAvailable) -----> (MakeOffer habilitada)
         (ItemAvailable) ---[¿?]--> (Reject habilitada)
         (ItemAvailable) ---[¿?]--> (AcceptOffer habilitada)
@@ -92,7 +92,7 @@ Explorando desde (ItemAvailable)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.242074966430664
+      Tiempo consultando: 0.9996011257171631
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Explorando mediante ---MakeOffer-->
@@ -108,7 +108,7 @@ Explorando desde (ItemAvailable)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3188540935516357
+      Tiempo consultando: 1.0900022983551025
 
 Explorando desde (OfferPlaced)
  Buscando funciones impedidas
@@ -121,14 +121,14 @@ Explorando desde (OfferPlaced)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2471680641174316
+      Tiempo consultando: 0.9826619625091553
   MakeOffer no puede ser invocada
  Explorando mediante ---Reject-->
  Explorando mediante ---AcceptOffer-->
  Consultando transiciones
       Echidna: (6 consultas)
-        (OfferPlaced) ---AcceptOffer--> (Accepted)
         (OfferPlaced) ---Reject--> (ItemAvailable)
+        (OfferPlaced) ---AcceptOffer--> (Accepted)
         (OfferPlaced) ---Reject[¿?]--> (OfferPlaced)
         (OfferPlaced) ---Reject[¿?]--> (Accepted)
         (OfferPlaced) ---AcceptOffer[¿?]--> (ItemAvailable)
@@ -144,7 +144,7 @@ Explorando desde (OfferPlaced)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2849769592285156
+      Tiempo consultando: 1.053816795349121
 
 Explorando desde (Accepted)
  Buscando funciones impedidas
@@ -161,12 +161,12 @@ Explorando desde (Accepted)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2874140739440918
+      Tiempo consultando: 1.0145447254180908
   MakeOffer no puede ser invocada
   Reject no puede ser invocada
   AcceptOffer no puede ser invocada
  Consultando transiciones
 
 
-Tiempo (segundos): 10.378453969955444
+Tiempo (segundos): 8.254819869995117
 Digrafo guardado en resultados/azure/corregidos/SimpleMarketplace_states_chc_echidna/abstraccion.dot[.pdf]

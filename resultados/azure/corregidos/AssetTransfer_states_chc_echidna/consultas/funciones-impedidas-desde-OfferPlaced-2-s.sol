@@ -181,13 +181,13 @@ contract AssetTransfer {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 price) consulta public {
+	function consulta_0() consulta public {
 		// (OfferPlaced) -----> (Modify habilitada)
 		require(State == StateType.OfferPlaced);
 		assert(!(((State == StateType.Active))));  // Consulta 0
 	}
 
-	function consulta_1(address inspector, address appraiser, uint256 offerPrice) consulta public {
+	function consulta_1() consulta public {
 		// (OfferPlaced) -----> (MakeOffer habilitada)
 		require(State == StateType.OfferPlaced);
 		assert(!(((State == StateType.Active))));  // Consulta 1

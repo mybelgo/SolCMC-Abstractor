@@ -181,7 +181,7 @@ contract AssetTransfer {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 price, address inspector, address appraiser, uint256 offerPrice, uint256 price_destino) consulta public {
+	function consulta_0(uint256 price) consulta public {
 		// (init) ---_constructor_--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
 		require(!construido);
 		_constructor_(price);

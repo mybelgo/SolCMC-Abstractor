@@ -131,21 +131,21 @@ contract Casino {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete operator; delete player; delete pot; delete bet; delete hashedNumber; delete guess; delete state; _; }
 
-	function consulta_0(Coin _guess, uint amount, bytes32 _hashedNumber, uint secretNumber) consulta public payable {
+	function consulta_0() consulta public payable {
 		// (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---addToPot--> (addToPot()-placeBet(_guess)-removeFromPot(amount))
 		require((true || true) && (((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)) && (((state != State.BET_PLACED)) && (state != State.BET_PLACED)) && (!(((state == State.IDLE)) && (state == State.IDLE))) && (!(((state == State.BET_PLACED)) && (state == State.BET_PLACED))));
 		addToPot();
 		assert(!((true || true) && (((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)) && (((state != State.BET_PLACED)) && (state != State.BET_PLACED)) && (!(((state == State.IDLE)) && (state == State.IDLE))) && (!(((state == State.BET_PLACED)) && (state == State.BET_PLACED)))));  // Consulta 0
 	}
 
-	function consulta_1(uint amount, Coin _guess, bytes32 _hashedNumber, uint secretNumber, uint amount_destino) consulta public {
+	function consulta_1(uint amount) consulta public {
 		// (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---removeFromPot--> (addToPot()-placeBet(_guess)-removeFromPot(amount))
 		require((true || true) && (((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)) && (((state != State.BET_PLACED)) && (state != State.BET_PLACED)) && (!(((state == State.IDLE)) && (state == State.IDLE))) && (!(((state == State.BET_PLACED)) && (state == State.BET_PLACED))));
 		removeFromPot(amount);
 		assert(!((true || true) && (((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)) && (((state != State.BET_PLACED)) && (state != State.BET_PLACED)) && (!(((state == State.IDLE)) && (state == State.IDLE))) && (!(((state == State.BET_PLACED)) && (state == State.BET_PLACED)))));  // Consulta 1
 	}
 
-	function consulta_2(Coin _guess, uint amount, bytes32 _hashedNumber, uint secretNumber, Coin _guess_destino) consulta public payable {
+	function consulta_2(Coin _guess) consulta public payable {
 		// (addToPot()-placeBet(_guess)-removeFromPot(amount)) ---placeBet--> (addToPot()-decideBet(secretNumber))
 		require((true || true) && (((state == State.GAME_AVAILABLE)) && (state == State.GAME_AVAILABLE)) && (((state != State.BET_PLACED)) && (state != State.BET_PLACED)) && (!(((state == State.IDLE)) && (state == State.IDLE))) && (!(((state == State.BET_PLACED)) && (state == State.BET_PLACED))));
 		placeBet(_guess);

@@ -33,7 +33,9 @@ Precondiciones externas: precondiciones/azure/DigitalLocker.json
   RevokeAccessFromThirdParty: State == StateType.SharingWithThirdParty
   Terminate: State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated
 
-Motores: BMC (solc) 180s
+Motores: [BMC (solc): 180 s]
+  Iteraciones de ciclos (BMC): 20
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -41,9 +43,8 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
 Usar invariante: sí
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -78,12 +79,12 @@ Funciones encontradas:
 Verificando estados completos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06579089164733887
+      Tiempo consultando: 0.04466700553894043
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06802201271057129
+      Tiempo consultando: 0.043998003005981445
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -91,14 +92,14 @@ Explorando desde (init)
       BMC (solc): (6 consultas)
         (init) ---_constructor_--> (Requested)
         (1 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09215593338012695
+      Tiempo consultando: 0.06647896766662598
 
 Explorando desde (Requested)
  Buscando funciones impedidas
       BMC (solc): (9 consultas)
         (Requested) -----> (BeginReviewProcess habilitada)
         (1 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07984328269958496
+      Tiempo consultando: 0.055684804916381836
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
   AcceptSharingRequest no puede ser invocada
@@ -112,14 +113,14 @@ Explorando desde (Requested)
       BMC (solc): (6 consultas)
         (Requested) ---BeginReviewProcess--> (DocumentReview)
         (1 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09868097305297852
+      Tiempo consultando: 0.06925010681152344
 
 Explorando desde (DocumentReview)
  Buscando funciones impedidas
       BMC (solc): (9 consultas)
         (DocumentReview) -----> (UploadDocuments habilitada)
         (1 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08471798896789551
+      Tiempo consultando: 0.05605196952819824
   BeginReviewProcess no puede ser invocada
   ShareWithThirdParty no puede ser invocada
   AcceptSharingRequest no puede ser invocada
@@ -133,7 +134,7 @@ Explorando desde (DocumentReview)
       BMC (solc): (6 consultas)
         (DocumentReview) ---UploadDocuments--> (AvailableToShare)
         (1 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10988306999206543
+      Tiempo consultando: 0.07709598541259766
 
 Explorando desde (AvailableToShare)
  Buscando funciones impedidas
@@ -142,7 +143,7 @@ Explorando desde (AvailableToShare)
         (AvailableToShare) -----> (RequestLockerAccess habilitada)
         (AvailableToShare) -----> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.084136962890625
+      Tiempo consultando: 0.05743098258972168
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   AcceptSharingRequest no puede ser invocada
@@ -158,7 +159,7 @@ Explorando desde (AvailableToShare)
         (AvailableToShare) ---RequestLockerAccess--> (SharingRequestPending)
         (AvailableToShare) ---Terminate--> (Terminated)
         (3 confirmadas, 15 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19251203536987305
+      Tiempo consultando: 0.14653587341308594
 
 Explorando desde (SharingWithThirdParty)
  Buscando funciones impedidas
@@ -167,7 +168,7 @@ Explorando desde (SharingWithThirdParty)
         (SharingWithThirdParty) -----> (RevokeAccessFromThirdParty habilitada)
         (SharingWithThirdParty) -----> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09402704238891602
+      Tiempo consultando: 0.05745887756347656
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
@@ -183,7 +184,7 @@ Explorando desde (SharingWithThirdParty)
         (SharingWithThirdParty) ---RevokeAccessFromThirdParty--> (AvailableToShare)
         (SharingWithThirdParty) ---Terminate--> (Terminated)
         (3 confirmadas, 15 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19060611724853516
+      Tiempo consultando: 0.1453249454498291
 
 Explorando desde (SharingRequestPending)
  Buscando funciones impedidas
@@ -192,7 +193,7 @@ Explorando desde (SharingRequestPending)
         (SharingRequestPending) -----> (RejectSharingRequest habilitada)
         (SharingRequestPending) -----> (Terminate habilitada)
         (3 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08440995216369629
+      Tiempo consultando: 0.05665707588195801
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
@@ -208,13 +209,13 @@ Explorando desde (SharingRequestPending)
         (SharingRequestPending) ---RejectSharingRequest--> (AvailableToShare)
         (SharingRequestPending) ---Terminate--> (Terminated)
         (3 confirmadas, 15 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.17325687408447266
+      Tiempo consultando: 0.12811493873596191
 
 Explorando desde (Terminated)
  Buscando funciones impedidas
       BMC (solc): (9 consultas)
         (0 confirmadas, 9 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08497381210327148
+      Tiempo consultando: 0.0539400577545166
   BeginReviewProcess no puede ser invocada
   UploadDocuments no puede ser invocada
   ShareWithThirdParty no puede ser invocada
@@ -227,5 +228,5 @@ Explorando desde (Terminated)
  Consultando transiciones
 
 
-Tiempo (segundos): 1.5193347930908203
+Tiempo (segundos): 1.0635850429534912
 Digrafo guardado en resultados/azure/corregidos/DigitalLocker_states_bmc/abstraccion.dot[.pdf]

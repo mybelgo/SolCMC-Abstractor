@@ -86,23 +86,23 @@ contract Auction {
 
 	function consulta_0() consulta public payable {
 		// (Bid()-Withdraw()-t()) ---Bid--> (Bid deshabilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
 		Bid();
 		assert(!(!((((!ended && (auctionStart + biddingTime) >= blockNumber))))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public payable {
 		// (Bid()-Withdraw()-t()) ---Bid--> (Withdraw deshabilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
 		Bid();
 		assert(!(!(((pendingReturnsCount > 0)))));  // Consulta 1
 	}
 
 	function consulta_2() consulta public payable {
 		// (Bid()-Withdraw()-t()) ---Bid--> (t deshabilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
 		Bid();
-		assert(!(!(((true)))));  // Consulta 2
+		assert(!(!true));  // Consulta 2
 	}
 
 	bool consultado = false;

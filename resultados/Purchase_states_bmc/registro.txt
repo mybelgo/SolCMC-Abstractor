@@ -21,7 +21,9 @@ Precondiciones externas: precondiciones/Purchase.json
   confirmReceived: state == State.Locked
   refundSeller: state == State.Release
 
-Motores: BMC (solc) 180s
+Motores: [BMC (solc): 180 s]
+  Iteraciones de ciclos (BMC): 20
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -29,9 +31,8 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
 Usar invariante: sí
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -52,12 +53,12 @@ Funciones encontradas:
 Verificando estados completos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05533909797668457
+      Tiempo consultando: 0.03519010543823242
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06376099586486816
+      Tiempo consultando: 0.03558993339538574
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -65,7 +66,7 @@ Explorando desde (init)
       BMC (solc): (4 consultas)
         (init) ---_constructor_--> (Created)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07230091094970703
+      Tiempo consultando: 0.051915884017944336
 
 Explorando desde (Created)
  Buscando funciones impedidas
@@ -73,7 +74,7 @@ Explorando desde (Created)
         (Created) -----> (abort habilitada)
         (Created) -----> (confirmPurchase habilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06521487236022949
+      Tiempo consultando: 0.04037117958068848
   confirmReceived no puede ser invocada
   refundSeller no puede ser invocada
  Explorando mediante ---abort-->
@@ -83,13 +84,13 @@ Explorando desde (Created)
         (Created) ---abort--> (Inactive)
         (Created) ---confirmPurchase--> (Locked)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15627384185791016
+      Tiempo consultando: 0.1155080795288086
 
 Explorando desde (Inactive)
  Buscando funciones impedidas
       BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05787992477416992
+      Tiempo consultando: 0.03782033920288086
   abort no puede ser invocada
   confirmPurchase no puede ser invocada
   confirmReceived no puede ser invocada
@@ -101,7 +102,7 @@ Explorando desde (Locked)
       BMC (solc): (4 consultas)
         (Locked) -----> (confirmReceived habilitada)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06452584266662598
+      Tiempo consultando: 0.039845943450927734
   abort no puede ser invocada
   confirmPurchase no puede ser invocada
   refundSeller no puede ser invocada
@@ -110,14 +111,14 @@ Explorando desde (Locked)
       BMC (solc): (4 consultas)
         (Locked) ---confirmReceived--> (Release)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1246798038482666
+      Tiempo consultando: 0.07262110710144043
 
 Explorando desde (Release)
  Buscando funciones impedidas
       BMC (solc): (4 consultas)
         (Release) -----> (refundSeller habilitada)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.061078786849975586
+      Tiempo consultando: 0.03940320014953613
   abort no puede ser invocada
   confirmPurchase no puede ser invocada
   confirmReceived no puede ser invocada
@@ -126,8 +127,8 @@ Explorando desde (Release)
       BMC (solc): (4 consultas)
         (Release) ---refundSeller--> (Inactive)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10974001884460449
+      Tiempo consultando: 0.08274102210998535
 
 
-Tiempo (segundos): 0.8395590782165527
+Tiempo (segundos): 0.5536320209503174
 Digrafo guardado en resultados/Purchase_states_bmc/abstraccion.dot[.pdf]

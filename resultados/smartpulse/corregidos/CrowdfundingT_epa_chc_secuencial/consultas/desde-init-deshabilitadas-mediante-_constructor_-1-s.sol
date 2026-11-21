@@ -99,7 +99,7 @@ contract CrowdfundingBase {
 		// (init) ---_constructor_--> (t habilitada)
 		require(!construido);
 		_constructor_(_owner, _max_block, _goal, _blockNumber);
-		assert(!(((true))));  // Consulta 4
+		assert(!(true));  // Consulta 4
 	}
 
 	bool consultado = false;

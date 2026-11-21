@@ -187,7 +187,7 @@ contract EscrowVault is Ownable {
 		assert(!(((state == State.GoalReached)) && (state == State.GoalReached)));  // Consulta 2
 	}
 
-	function consulta_3(address payable investor) consulta public {
+	function consulta_3() consulta public {
 		// (Active) -----> (refund habilitada)
 		require(state == State.Active);
 		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 3

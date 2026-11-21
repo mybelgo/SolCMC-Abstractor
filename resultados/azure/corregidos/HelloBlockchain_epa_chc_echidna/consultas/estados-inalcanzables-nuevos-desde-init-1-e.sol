@@ -44,7 +44,7 @@ contract HelloBlockchain {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint requestMessageCode, uint responseMessageCode) consulta public {
+	function consulta_0() consulta public {
 		// (⊤) -----> (SendRequest(requestMessageCode))
 		require(true);
 		assert(!((((State == StateType.Respond))) && (!(((State == StateType.Request))))));  // Consulta 0

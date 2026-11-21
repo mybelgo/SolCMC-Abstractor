@@ -155,24 +155,17 @@ contract Purchase {
 	}
 
 	function consulta_4() consulta public payable {
-		// (Created) ---confirmPurchase--> (Locked)
-		require(state == State.Created);
-		confirmPurchase();
-		assert(!(state == State.Locked));  // Consulta 4
-	}
-
-	function consulta_5() consulta public payable {
 		// (Created) ---confirmPurchase--> (Release)
 		require(state == State.Created);
 		confirmPurchase();
-		assert(!(state == State.Release));  // Consulta 5
+		assert(!(state == State.Release));  // Consulta 4
 	}
 
-	function consulta_6() consulta public payable {
+	function consulta_5() consulta public payable {
 		// (Created) ---confirmPurchase--> (Inactive)
 		require(state == State.Created);
 		confirmPurchase();
-		assert(!(state == State.Inactive));  // Consulta 6
+		assert(!(state == State.Inactive));  // Consulta 5
 	}
 
 	bool consultado = false;

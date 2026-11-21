@@ -52,7 +52,7 @@ contract BasicProvenance {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete State; delete InitiatingCounterparty; delete Counterparty; delete PreviousCounterparty; delete SupplyChainOwner; delete SupplyChainObserver; _; }
 
-	function consulta_0(address newCounterparty) consulta public {
+	function consulta_0() consulta public {
 		// (InTransit) -----> (TransferResponsibility habilitada)
 		require(State == StateType.InTransit);
 		assert(!(((State != StateType.Completed))));  // Consulta 0

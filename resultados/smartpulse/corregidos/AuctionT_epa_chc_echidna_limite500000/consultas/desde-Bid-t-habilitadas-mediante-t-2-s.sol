@@ -85,10 +85,17 @@ contract Auction {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
-		// (Bid()-t()) ---t--> (t deshabilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0)))));
+		// (Bid()-t()) ---t--> (Bid deshabilitada)
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0)))));
 		t();
-		assert(!(!(((true)))));  // Consulta 0
+		assert(!(!((((!ended && (auctionStart + biddingTime) >= blockNumber))))));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
+		// (Bid()-t()) ---t--> (t deshabilitada)
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0)))));
+		t();
+		assert(!(!true));  // Consulta 1
 	}
 
 	bool consultado = false;

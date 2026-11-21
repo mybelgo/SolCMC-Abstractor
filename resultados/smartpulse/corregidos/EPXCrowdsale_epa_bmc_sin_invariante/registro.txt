@@ -10,7 +10,9 @@ Precondiciones externas: precondiciones/smartpulse/EPXCrowdsale.json
   t: true
   invariante: construido && admin == owner && (bytes(CurrentStatus).length == 18 || bytes(CurrentStatus).length == 29 || (bytes(CurrentStatus).length == 27 && (bytes(CurrentStatus)[0] == 'I' || bytes(CurrentStatus)[0] == 'C')) || (bytes(CurrentStatus).length == 28 && (bytes(CurrentStatus)[0] == 'U' || bytes(CurrentStatus)[0] == 'S') && (bytes(CurrentStatus)[13] == 'P' || bytes(CurrentStatus)[13] == '(' || bytes(CurrentStatus)[13] == 't'))) && (isCrowdSaleSetup || (bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber <= fundingEndBlock && blockNumber >= fundingStartBlock)) && (!isCrowdSaleClosed || !(amountRaisedInWei < fundingMinCapInWei && blockNumber < fundingStartBlock)) && (!isCrowdSaleClosed || (amountRaisedInWei < fundingMinCapInWei && blockNumber > fundingEndBlock) || (amountRaisedInWei >= fundingMinCapInWei && tokensRemaining == 0) || (amountRaisedInWei >= fundingMinCapInWei && blockNumber > fundingEndBlock && tokensRemaining > 0)) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || !(bytes(CurrentStatus).length == 27 && bytes(CurrentStatus)[0] == 'C')) && (!areFundsReleasedToBeneficiary || isCrowdSaleSetup) && (isCrowdSaleSetup || (tokensRemaining == 0 && fundingStartBlock == 0 && fundingEndBlock == 0 && fundingMinCapInWei == 0)) && (!isCrowdSaleClosed || isCrowdSaleSetup) && (!(tokensRemaining > 0 || fundingStartBlock > 0 || fundingEndBlock > 0 || fundingMinCapInWei > 0) || isCrowdSaleSetup)
 
-Motores: BMC (solc) 180s
+Motores: [BMC (solc): 180 s]
+  Iteraciones de ciclos (BMC): 20
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -18,7 +20,6 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -45,26 +46,26 @@ Explorando desde (init)
         (init) ---_constructor_--> (SetupCrowdsale habilitada)
         (init) ---_constructor_--> (t habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.26954102516174316
+      Tiempo consultando: 0.2173318862915039
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1917271614074707
+      Tiempo consultando: 0.14820408821105957
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1647489070892334
+      Tiempo consultando: 0.12771368026733398
  Consultando transiciones
       BMC (solc): (1 consultas)
         (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1933760643005371
+      Tiempo consultando: 0.15592503547668457
 
 Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
  Explorando mediante ---SetupCrowdsale-->
@@ -75,7 +76,7 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (t habilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4927670955657959
+      Tiempo consultando: 0.3969259262084961
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
@@ -83,7 +84,7 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (checkGoalReached deshabilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4230830669403076
+      Tiempo consultando: 0.3343789577484131
    t siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (7 consultas)
@@ -93,7 +94,7 @@ Buscando estados inalcanzables
         (⊤) -----> (buy()-t())
         (⊤) -----> (t())
         (5 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23514580726623535
+      Tiempo consultando: 0.17822527885437012
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       BMC (solc): (5 consultas)
@@ -102,21 +103,21 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (refund habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (t habilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22420501708984375
+      Tiempo consultando: 0.17403101921081543
    checkGoalReached siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (buy deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (refund deshabilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21341228485107422
+      Tiempo consultando: 0.1631460189819336
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (2 consultas)
         (⊤) -----> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t())
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1827249526977539
+      Tiempo consultando: 0.1359407901763916
  Consultando transiciones
       BMC (solc): (9 consultas)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---SetupCrowdsale--> (buy()-checkGoalReached()-t())
@@ -126,7 +127,7 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (6 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8394680023193359
+      Tiempo consultando: 0.6618971824645996
 
 Explorando desde (buy()-checkGoalReached()-t())
  Explorando mediante ---buy-->
@@ -138,7 +139,7 @@ Explorando desde (buy()-checkGoalReached()-t())
         (buy()-checkGoalReached()-t()) ---buy--> (refund habilitada)
         (buy()-checkGoalReached()-t()) ---buy--> (t habilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3104767799377441
+      Tiempo consultando: 1.0536119937896729
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
         (buy()-checkGoalReached()-t()) ---buy--> (SetupCrowdsale deshabilitada)
@@ -146,14 +147,14 @@ Explorando desde (buy()-checkGoalReached()-t())
         (buy()-checkGoalReached()-t()) ---buy--> (checkGoalReached deshabilitada)
         (buy()-checkGoalReached()-t()) ---buy--> (refund deshabilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3413779735565186
+      Tiempo consultando: 1.1065599918365479
    t siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (6 consultas)
         (⊤) -----> (checkGoalReached()-refund()-t())
         (⊤) -----> (refund()-t())
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24695086479187012
+      Tiempo consultando: 0.1669466495513916
  Explorando mediante ---checkGoalReached-->
   Buscando habilitaciones impedidas
       BMC (solc): (5 consultas)
@@ -161,13 +162,13 @@ Buscando estados inalcanzables
         (buy()-checkGoalReached()-t()) ---checkGoalReached--> (checkGoalReached habilitada)
         (buy()-checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7225639820098877
+      Tiempo consultando: 0.5811920166015625
    SetupCrowdsale siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.47821903228759766
+      Tiempo consultando: 0.3861360549926758
    buy siempre habilitada
    checkGoalReached siempre habilitada
    t siempre habilitada
@@ -180,14 +181,14 @@ Buscando estados inalcanzables
         (buy()-checkGoalReached()-t()) ---t--> (refund habilitada)
         (buy()-checkGoalReached()-t()) ---t--> (t habilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22718191146850586
+      Tiempo consultando: 0.17377710342407227
    SetupCrowdsale siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
         (buy()-checkGoalReached()-t()) ---t--> (buy deshabilitada)
         (buy()-checkGoalReached()-t()) ---t--> (refund deshabilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2109372615814209
+      Tiempo consultando: 0.16181302070617676
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -207,7 +208,7 @@ Buscando estados inalcanzables
         (buy()-checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
         (buy()-checkGoalReached()-t()) ---t--> (checkGoalReached()-t())
         (13 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.4345250129699707
+      Tiempo consultando: 2.7404770851135254
 
 Explorando desde (checkGoalReached()-t())
  Explorando mediante ---checkGoalReached-->
@@ -217,14 +218,14 @@ Explorando desde (checkGoalReached()-t())
         (checkGoalReached()-t()) ---checkGoalReached--> (refund habilitada)
         (checkGoalReached()-t()) ---checkGoalReached--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7259070873260498
+      Tiempo consultando: 0.5827591419219971
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (3 consultas)
         (checkGoalReached()-t()) ---checkGoalReached--> (refund deshabilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.4918079376220703
+      Tiempo consultando: 0.38817906379699707
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -236,14 +237,14 @@ Buscando estados inalcanzables
         (checkGoalReached()-t()) ---t--> (refund habilitada)
         (checkGoalReached()-t()) ---t--> (t habilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23487615585327148
+      Tiempo consultando: 0.17350101470947266
    SetupCrowdsale siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
         (checkGoalReached()-t()) ---t--> (buy deshabilitada)
         (checkGoalReached()-t()) ---t--> (refund deshabilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2119452953338623
+      Tiempo consultando: 0.1610548496246338
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -255,7 +256,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-t()) ---t--> (buy()-checkGoalReached()-t())
         (checkGoalReached()-t()) ---t--> (checkGoalReached()-t())
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5337607860565186
+      Tiempo consultando: 0.41964173316955566
 
 Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t())
  Explorando mediante ---SetupCrowdsale-->
@@ -267,7 +268,7 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---SetupCrowdsale--> (refund habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---SetupCrowdsale--> (t habilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.49441981315612793
+      Tiempo consultando: 0.4006049633026123
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---SetupCrowdsale--> (SetupCrowdsale deshabilitada)
@@ -275,7 +276,7 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---SetupCrowdsale--> (checkGoalReached deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---SetupCrowdsale--> (refund deshabilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.49513792991638184
+      Tiempo consultando: 0.3942573070526123
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---refund-->
@@ -285,14 +286,14 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund--> (refund habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2683730125427246
+      Tiempo consultando: 0.20526790618896484
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (3 consultas)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund--> (refund deshabilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21925997734069824
+      Tiempo consultando: 0.16834616661071777
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -303,13 +304,13 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---t--> (refund habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---t--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2292337417602539
+      Tiempo consultando: 0.1735210418701172
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1979379653930664
+      Tiempo consultando: 0.14836692810058594
    SetupCrowdsale siempre habilitada
    refund siempre habilitada
    t siempre habilitada
@@ -323,7 +324,7 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---refund--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t())
         (6 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1656420230865479
+      Tiempo consultando: 0.9315218925476074
 
 Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t())
  Explorando mediante ---SetupCrowdsale-->
@@ -334,7 +335,7 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---SetupCrowdsale--> (checkGoalReached habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---SetupCrowdsale--> (t habilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.49953269958496094
+      Tiempo consultando: 0.3948640823364258
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
@@ -342,7 +343,7 @@ Explorando desde (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---SetupCrowdsale--> (buy deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---SetupCrowdsale--> (checkGoalReached deshabilitada)
         (3 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.41754984855651855
+      Tiempo consultando: 0.335360050201416
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---buy-->
@@ -354,7 +355,7 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---buy--> (refund habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---buy--> (t habilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.31821608543396
+      Tiempo consultando: 1.0604960918426514
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---buy--> (SetupCrowdsale deshabilitada)
@@ -362,7 +363,7 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---buy--> (checkGoalReached deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---buy--> (refund deshabilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3307299613952637
+      Tiempo consultando: 1.0592329502105713
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -373,14 +374,14 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---t--> (refund habilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---t--> (t habilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22980189323425293
+      Tiempo consultando: 0.17303705215454102
    checkGoalReached siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---t--> (buy deshabilitada)
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---t--> (refund deshabilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.20539021492004395
+      Tiempo consultando: 0.16178297996520996
    SetupCrowdsale siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -402,7 +403,7 @@ Buscando estados inalcanzables
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t())
         (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t()) ---t--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
         (15 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.8996617794036865
+      Tiempo consultando: 3.126474142074585
 
 Explorando desde (checkGoalReached()-refund()-t())
  Explorando mediante ---checkGoalReached-->
@@ -412,14 +413,14 @@ Explorando desde (checkGoalReached()-refund()-t())
         (checkGoalReached()-refund()-t()) ---checkGoalReached--> (refund habilitada)
         (checkGoalReached()-refund()-t()) ---checkGoalReached--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7286241054534912
+      Tiempo consultando: 0.5797951221466064
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (3 consultas)
         (checkGoalReached()-refund()-t()) ---checkGoalReached--> (refund deshabilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.49031996726989746
+      Tiempo consultando: 0.3887012004852295
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -430,14 +431,14 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---refund--> (refund habilitada)
         (checkGoalReached()-refund()-t()) ---refund--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.26503777503967285
+      Tiempo consultando: 0.20316815376281738
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (3 consultas)
         (checkGoalReached()-refund()-t()) ---refund--> (refund deshabilitada)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.21877717971801758
+      Tiempo consultando: 0.1671149730682373
    checkGoalReached siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -448,13 +449,13 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---t--> (refund habilitada)
         (checkGoalReached()-refund()-t()) ---t--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.24290013313293457
+      Tiempo consultando: 0.17140507698059082
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (3 consultas)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19199419021606445
+      Tiempo consultando: 0.1464519500732422
    checkGoalReached siempre habilitada
    refund siempre habilitada
    t siempre habilitada
@@ -467,7 +468,7 @@ Buscando estados inalcanzables
         (checkGoalReached()-refund()-t()) ---refund--> (checkGoalReached()-t())
         (checkGoalReached()-refund()-t()) ---t--> (checkGoalReached()-refund()-t())
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5629820823669434
+      Tiempo consultando: 0.44346117973327637
 
 Explorando desde (refund()-t())
  Explorando mediante ---refund-->
@@ -476,7 +477,7 @@ Explorando desde (refund()-t())
         (refund()-t()) ---refund--> (refund habilitada)
         (refund()-t()) ---refund--> (t habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.26178407669067383
+      Tiempo consultando: 0.20252323150634766
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
@@ -484,7 +485,7 @@ Explorando desde (refund()-t())
       BMC (solc): (2 consultas)
         (refund()-t()) ---refund--> (refund deshabilitada)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.20025396347045898
+      Tiempo consultando: 0.15337204933166504
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -493,14 +494,14 @@ Buscando estados inalcanzables
         (refund()-t()) ---t--> (refund habilitada)
         (refund()-t()) ---t--> (t habilitada)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23201203346252441
+      Tiempo consultando: 0.17174983024597168
    SetupCrowdsale siempre deshabilitada
    buy siempre deshabilitada
    checkGoalReached siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1838979721069336
+      Tiempo consultando: 0.13757109642028809
    refund siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -510,7 +511,7 @@ Buscando estados inalcanzables
         (refund()-t()) ---refund--> (t())
         (refund()-t()) ---t--> (refund()-t())
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2594151496887207
+      Tiempo consultando: 0.19881010055541992
 
 Explorando desde (buy()-t())
  Explorando mediante ---buy-->
@@ -522,7 +523,7 @@ Explorando desde (buy()-t())
         (buy()-t()) ---buy--> (refund habilitada)
         (buy()-t()) ---buy--> (t habilitada)
         (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.322356939315796
+      Tiempo consultando: 1.0559091567993164
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
         (buy()-t()) ---buy--> (SetupCrowdsale deshabilitada)
@@ -530,7 +531,7 @@ Explorando desde (buy()-t())
         (buy()-t()) ---buy--> (checkGoalReached deshabilitada)
         (buy()-t()) ---buy--> (refund deshabilitada)
         (4 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3360092639923096
+      Tiempo consultando: 1.0574560165405273
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
@@ -540,7 +541,7 @@ Buscando estados inalcanzables
         (buy()-t()) ---t--> (refund habilitada)
         (buy()-t()) ---t--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22182297706604004
+      Tiempo consultando: 0.17339301109313965
    SetupCrowdsale siempre deshabilitada
    checkGoalReached siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -548,7 +549,7 @@ Buscando estados inalcanzables
         (buy()-t()) ---t--> (buy deshabilitada)
         (buy()-t()) ---t--> (refund deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19884705543518066
+      Tiempo consultando: 0.15275096893310547
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -566,7 +567,7 @@ Buscando estados inalcanzables
         (buy()-t()) ---t--> (buy()-t())
         (buy()-t()) ---t--> (t())
         (12 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.272487163543701
+      Tiempo consultando: 2.6149256229400635
 
 Explorando desde (t())
  Explorando mediante ---t-->
@@ -576,7 +577,7 @@ Explorando desde (t())
         (t()) ---t--> (refund habilitada)
         (t()) ---t--> (t habilitada)
         (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.2278299331665039
+      Tiempo consultando: 0.17390704154968262
    SetupCrowdsale siempre deshabilitada
    checkGoalReached siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -584,7 +585,7 @@ Explorando desde (t())
         (t()) ---t--> (buy deshabilitada)
         (t()) ---t--> (refund deshabilitada)
         (2 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.20341801643371582
+      Tiempo consultando: 0.15433502197265625
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
@@ -593,8 +594,8 @@ Buscando estados inalcanzables
         (t()) ---t--> (buy()-t())
         (t()) ---t--> (t())
         (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.23642325401306152
+      Tiempo consultando: 0.17916202545166016
 
 
-Tiempo (segundos): 35.477789878845215
+Tiempo (segundos): 28.06312870979309
 Digrafo guardado en resultados/smartpulse/corregidos/EPXCrowdsale_epa_bmc_sin_invariante/abstraccion.dot[.pdf]

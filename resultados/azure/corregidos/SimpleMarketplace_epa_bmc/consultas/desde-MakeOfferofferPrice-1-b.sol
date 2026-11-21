@@ -61,7 +61,7 @@ contract SimpleMarketplace {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete InstanceOwner; delete AskingPrice; delete State; delete InstanceBuyer; delete OfferPrice; _; }
 
-	function consulta_0(int offerPrice, int offerPrice_destino) consulta public {
+	function consulta_0(int offerPrice) consulta public {
 		// (MakeOffer(offerPrice)) ---MakeOffer--> (AcceptOffer()-Reject())
 		require((((State == StateType.ItemAvailable))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced)))));
 		MakeOffer(offerPrice);

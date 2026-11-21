@@ -68,10 +68,17 @@ contract CrowdfundingBase {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
-		// (Donate()-t()) ---t--> (t deshabilitada)
-		require(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && (((true))) && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0))));
+		// (Donate()-t()) ---t--> (Donate deshabilitada)
+		require(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0))));
 		t();
-		assert(!(!(((true)))));  // Consulta 0
+		assert(!(!((((max_block >= blockNumber))) && (max_block >= blockNumber))));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
+		// (Donate()-t()) ---t--> (t deshabilitada)
+		require(((((max_block >= blockNumber))) && (max_block >= blockNumber)) && true && (!((((max_block < blockNumber && !funded && goal > balance && countBackers > 0))) && (max_block < blockNumber) && (!funded) && (goal > balance) && (countBackers > 0))) && (!((((max_block < blockNumber && goal <= balance))) && (max_block < blockNumber) && (goal <= balance))) && (!(((balance > 0)) && (balance > 0))));
+		t();
+		assert(!(!true));  // Consulta 1
 	}
 
 	bool consultado = false;

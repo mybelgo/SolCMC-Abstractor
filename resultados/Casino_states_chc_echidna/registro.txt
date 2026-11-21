@@ -18,7 +18,9 @@ Precondiciones externas: precondiciones/Casino.json
   placeBet: state == State.GAME_AVAILABLE
   decideBet: state == State.BET_PLACED
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -27,9 +29,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -59,7 +60,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5050890445709229
+      Tiempo consultando: 1.2397730350494385
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -69,7 +70,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.481889009475708
+      Tiempo consultando: 1.2401700019836426
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -85,13 +86,13 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.502600908279419
+      Tiempo consultando: 1.2580010890960693
 
 Explorando desde (Idle)
  Buscando funciones impedidas
       Echidna: (5 consultas)
-        (Idle) -----> (createGame habilitada)
         (Idle) -----> (removeFromPot habilitada)
+        (Idle) -----> (createGame habilitada)
         (Idle) -----> (addToPot habilitada)
         (Idle) ---[¿?]--> (placeBet habilitada)
         (Idle) ---[¿?]--> (decideBet habilitada)
@@ -102,7 +103,7 @@ Explorando desde (Idle)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5703191757202148
+      Tiempo consultando: 1.211395025253296
   placeBet no puede ser invocada
   decideBet no puede ser invocada
  Explorando mediante ---addToPot-->
@@ -110,8 +111,8 @@ Explorando desde (Idle)
  Explorando mediante ---createGame-->
  Consultando transiciones
       Echidna: (9 consultas)
-        (Idle) ---createGame--> (GameAvailable)
         (Idle) ---addToPot--> (Idle)
+        (Idle) ---createGame--> (GameAvailable)
         (Idle) ---removeFromPot--> (Idle)
         (Idle) ---addToPot[¿?]--> (GameAvailable)
         (Idle) ---addToPot[¿?]--> (BetPlaced)
@@ -134,14 +135,14 @@ Explorando desde (Idle)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7602171897888184
+      Tiempo consultando: 1.4229121208190918
 
 Explorando desde (GameAvailable)
  Buscando funciones impedidas
       Echidna: (5 consultas)
         (GameAvailable) -----> (addToPot habilitada)
-        (GameAvailable) -----> (removeFromPot habilitada)
         (GameAvailable) -----> (placeBet habilitada)
+        (GameAvailable) -----> (removeFromPot habilitada)
         (GameAvailable) ---[¿?]--> (createGame habilitada)
         (GameAvailable) ---[¿?]--> (decideBet habilitada)
         (3 confirmadas, 2 sin decidir)
@@ -151,7 +152,7 @@ Explorando desde (GameAvailable)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5781440734863281
+      Tiempo consultando: 1.2366979122161865
   createGame no puede ser invocada
   decideBet no puede ser invocada
  Explorando mediante ---addToPot-->
@@ -183,7 +184,7 @@ Explorando desde (GameAvailable)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7240221500396729
+      Tiempo consultando: 1.417508840560913
 
 Explorando desde (BetPlaced)
  Buscando funciones impedidas
@@ -202,7 +203,7 @@ Explorando desde (BetPlaced)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.64925217628479
+      Tiempo consultando: 1.2830960750579834
   removeFromPot no puede ser invocada
   createGame no puede ser invocada
   placeBet no puede ser invocada
@@ -210,8 +211,8 @@ Explorando desde (BetPlaced)
  Explorando mediante ---decideBet-->
  Consultando transiciones
       Echidna: (6 consultas)
-        (BetPlaced) ---addToPot--> (BetPlaced)
         (BetPlaced) ---decideBet--> (Idle)
+        (BetPlaced) ---addToPot--> (BetPlaced)
         (BetPlaced) ---addToPot[¿?]--> (Idle)
         (BetPlaced) ---addToPot[¿?]--> (GameAvailable)
         (BetPlaced) ---decideBet[¿?]--> (GameAvailable)
@@ -227,8 +228,8 @@ Explorando desde (BetPlaced)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.698889970779419
+      Tiempo consultando: 1.363976001739502
 
 
-Tiempo (segundos): 14.478079319000244
+Tiempo (segundos): 11.67573618888855
 Digrafo guardado en resultados/Casino_states_chc_echidna/abstraccion.dot[.pdf]

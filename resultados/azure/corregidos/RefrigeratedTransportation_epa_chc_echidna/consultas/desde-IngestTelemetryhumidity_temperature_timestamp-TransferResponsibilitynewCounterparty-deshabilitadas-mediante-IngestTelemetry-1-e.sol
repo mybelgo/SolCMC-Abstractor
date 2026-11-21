@@ -109,21 +109,21 @@ contract RefrigeratedTransportation {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(int humidity, int temperature, int timestamp, address newCounterparty, int humidity_destino, int temperature_destino, int timestamp_destino) consulta public {
+	function consulta_0(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (IngestTelemetry habilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance))));  // Consulta 0
 	}
 
-	function consulta_1(int humidity, int temperature, int timestamp, address newCounterparty) consulta public {
+	function consulta_1(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (TransferResponsibility habilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);
 		assert(!(((State != StateType.Completed && State != StateType.OutOfCompliance))));  // Consulta 1
 	}
 
-	function consulta_2(int humidity, int temperature, int timestamp, address newCounterparty) consulta public {
+	function consulta_2(int humidity, int temperature, int timestamp) consulta public {
 		// (IngestTelemetry(humidity, temperature, timestamp)-TransferResponsibility(newCounterparty)) ---IngestTelemetry--> (Complete habilitada)
 		require((((State != StateType.Completed && State != StateType.OutOfCompliance))) && (((State != StateType.Completed && State != StateType.OutOfCompliance))) && (!(((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created)))));
 		IngestTelemetry(humidity, temperature, timestamp);

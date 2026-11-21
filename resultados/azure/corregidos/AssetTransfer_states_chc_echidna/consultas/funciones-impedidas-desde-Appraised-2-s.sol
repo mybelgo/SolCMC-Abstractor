@@ -181,13 +181,13 @@ contract AssetTransfer {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(uint256 price) consulta public {
+	function consulta_0() consulta public {
 		// (Appraised) -----> (Modify habilitada)
 		require(State == StateType.Appraised);
 		assert(!(((State == StateType.Active))));  // Consulta 0
 	}
 
-	function consulta_1(address inspector, address appraiser, uint256 offerPrice) consulta public {
+	function consulta_1() consulta public {
 		// (Appraised) -----> (MakeOffer habilitada)
 		require(State == StateType.Appraised);
 		assert(!(((State == StateType.Active))));  // Consulta 1
@@ -205,16 +205,22 @@ contract AssetTransfer {
 		assert(!(((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))));  // Consulta 3
 	}
 
-	function consulta_4(uint256 offerPrice) consulta public {
+	function consulta_4() consulta public {
 		// (Appraised) -----> (ModifyOffer habilitada)
 		require(State == StateType.Appraised);
 		assert(!(((State == StateType.OfferPlaced))));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
+		// (Appraised) -----> (RescindOffer habilitada)
+		require(State == StateType.Appraised);
+		assert(!(((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))));  // Consulta 5
+	}
+
+	function consulta_6() consulta public {
 		// (Appraised) -----> (MarkAppraised habilitada)
 		require(State == StateType.Appraised);
-		assert(!(((State == StateType.PendingInspection || State == StateType.Inspected))));  // Consulta 5
+		assert(!(((State == StateType.PendingInspection || State == StateType.Inspected))));  // Consulta 6
 	}
 
 	bool consultado = false;

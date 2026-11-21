@@ -147,5 +147,12 @@ contract Purchase {
 		assert(!(((state == State.Locked))));  // Consulta 2
 	}
 
+	function consulta_3() consulta public {
+		// (confirmReceived()) ---confirmReceived--> (refundSeller habilitada)
+		require((((state == State.Locked))) && (!(((state == State.Created)))) && (!(((state == State.Created)))) && (!(((state == State.Release)))));
+		confirmReceived();
+		assert(!(((state == State.Release))));  // Consulta 3
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

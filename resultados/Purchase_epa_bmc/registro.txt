@@ -8,7 +8,9 @@ Precondiciones externas: precondiciones/Purchase.json
   confirmReceived: state == State.Locked
   refundSeller: state == State.Release
 
-Motores: BMC (solc) 180s
+Motores: [BMC (solc): 180 s]
+  Iteraciones de ciclos (BMC): 20
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -16,7 +18,6 @@ Buscar habilitación impedida: sí
 Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): no
 Usar invariante: sí
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -40,32 +41,32 @@ Explorando desde (init)
         (init) ---_constructor_--> (abort habilitada)
         (init) ---_constructor_--> (confirmPurchase habilitada)
         (2 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07553791999816895
+      Tiempo consultando: 0.05248594284057617
    confirmReceived siempre deshabilitada
    refundSeller siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0609591007232666
+      Tiempo consultando: 0.04037666320800781
    abort siempre habilitada
    confirmPurchase siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> (abort()-confirmPurchase())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0556180477142334
+      Tiempo consultando: 0.03470778465270996
  Consultando transiciones
       BMC (solc): (1 consultas)
         (init) ---_constructor_--> (abort()-confirmPurchase())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06425595283508301
+      Tiempo consultando: 0.04064011573791504
 
 Explorando desde (abort()-confirmPurchase())
  Explorando mediante ---abort-->
   Buscando habilitaciones impedidas
       BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.12031006813049316
+      Tiempo consultando: 0.08620285987854004
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -75,32 +76,32 @@ Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> ()
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.060803890228271484
+      Tiempo consultando: 0.03453683853149414
  Explorando mediante ---confirmPurchase-->
   Buscando habilitaciones impedidas
       BMC (solc): (4 consultas)
         (abort()-confirmPurchase()) ---confirmPurchase--> (confirmReceived habilitada)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09726214408874512
+      Tiempo consultando: 0.07062721252441406
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    refundSeller siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06631708145141602
+      Tiempo consultando: 0.040489912033081055
    confirmReceived siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> (confirmReceived())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0591578483581543
+      Tiempo consultando: 0.03469705581665039
  Consultando transiciones
       BMC (solc): (2 consultas)
         (abort()-confirmPurchase()) ---abort--> ()
         (abort()-confirmPurchase()) ---confirmPurchase--> (confirmReceived())
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0991659164428711
+      Tiempo consultando: 0.07212519645690918
 
 Explorando desde ()
  Consultando transiciones
@@ -111,32 +112,32 @@ Explorando desde (confirmReceived())
       BMC (solc): (4 consultas)
         (confirmReceived()) ---confirmReceived--> (refundSeller habilitada)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11052417755126953
+      Tiempo consultando: 0.07886290550231934
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06722879409790039
+      Tiempo consultando: 0.04207015037536621
    refundSeller siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> (refundSeller())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05754518508911133
+      Tiempo consultando: 0.03513288497924805
  Consultando transiciones
       BMC (solc): (1 consultas)
         (confirmReceived()) ---confirmReceived--> (refundSeller())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10457110404968262
+      Tiempo consultando: 0.05179905891418457
 
 Explorando desde (refundSeller())
  Explorando mediante ---refundSeller-->
   Buscando habilitaciones impedidas
       BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.11634397506713867
+      Tiempo consultando: 0.08513617515563965
    abort siempre deshabilitada
    confirmPurchase siempre deshabilitada
    confirmReceived siempre deshabilitada
@@ -147,8 +148,8 @@ Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (refundSeller()) ---refundSeller--> ()
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08406901359558105
+      Tiempo consultando: 0.05672001838684082
 
 
-Tiempo (segundos): 1.3130011558532715
+Tiempo (segundos): 0.86090087890625
 Digrafo guardado en resultados/Purchase_epa_bmc/abstraccion.dot[.pdf]

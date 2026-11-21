@@ -121,56 +121,56 @@ contract Lottery {
 		block_timestamp += avance_tiempo;
 	}
 
-	function consulta_0(string memory s, bytes32 h) consulta public {
+	function consulta_0() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (join0 habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0)));  // Consulta 0
 	}
 
-	function consulta_1(string memory s, bytes32 h) consulta public {
+	function consulta_1() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (join1 habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1)));  // Consulta 1
 	}
 
-	function consulta_2(string memory s, bytes32 h) consulta public {
+	function consulta_2() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (redeem0_nojoin1 habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join)));  // Consulta 2
 	}
 
-	function consulta_3(string memory s, bytes32 h) consulta public {
+	function consulta_3() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (reveal0 habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0)));  // Consulta 3
 	}
 
-	function consulta_4(string memory s, bytes32 h) consulta public {
+	function consulta_4() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (redeem1_noreveal0 habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal)));  // Consulta 4
 	}
 
-	function consulta_5(string memory s, bytes32 h) consulta public {
+	function consulta_5() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (reveal1 habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!(((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)));  // Consulta 5
 	}
 
-	function consulta_6(string memory s, bytes32 h) consulta public {
+	function consulta_6() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (redeem0_noreveal1 habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();
 		assert(!(((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)));  // Consulta 6
 	}
 
-	function consulta_7(string memory s, bytes32 h) consulta public {
+	function consulta_7() consulta public {
 		// (redeem0_noreveal1()-reveal1(s)) ---redeem0_noreveal1--> (win habilitada)
 		require((((status == Status.Reveal1 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1 && block_number > end_reveal)) && (((status == Status.Reveal1) && (end_reveal == end_join + 1000)) && (status==Status.Reveal1)) && (!(((status == Status.Join0) && (end_reveal == end_join + 1000)) && (status==Status.Join0))) && (!(((status == Status.Join1) && (end_reveal == end_join + 1000)) && (status==Status.Join1))) && (!(((status == Status.Join1 && block_number > end_join) && (end_reveal == end_join + 1000)) && (status==Status.Join1 && block_number > end_join))) && (!(((status == Status.Reveal0 && block_number > end_reveal) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0 && block_number > end_reveal))) && (!(((status == Status.Reveal0) && (end_reveal == end_join + 1000)) && (status==Status.Reveal0))) && (!(((status == Status.Win) && (end_reveal == end_join + 1000)) && (status==Status.Win))));
 		redeem0_noreveal1();

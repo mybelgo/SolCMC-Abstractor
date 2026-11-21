@@ -9,7 +9,9 @@ Precondiciones externas: precondiciones/smartpulse/CrowdfundingT.json
   dummy_balanceGTZero: balance > 0
   t: true
 
-Motores: Echidna 30s CHC (solc) 180s
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -18,7 +20,6 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: no
 
 Funciones encontradas:
@@ -57,21 +58,20 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.032978057861328
+      Tiempo consultando: 1.6553831100463867
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
       Echidna: (3 consultas)
+        (init) ---_constructor_--> (GetFunds deshabilitada)
         (init) ---_constructor_--> (Donate deshabilitada)
-        (init) ---_constructor_--> (GetFunds deshabilitada)
-        (init) ---_constructor_--> (GetFunds deshabilitada)
         (init) ---_constructor_[¿?]--> (t deshabilitada)
         (2 confirmadas, 1 sin decidir)
       CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6423366069793701
+      Tiempo consultando: 1.2989401817321777
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (4 consultas)
@@ -87,40 +87,39 @@ Buscando estados inalcanzables
         (⊤) -----> (GetFunds()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.0953528881073
+      Tiempo consultando: 1.6290638446807861
  Consultando transiciones
       Echidna: (3 consultas)
-        (init) ---_constructor_--> (t())
         (init) ---_constructor_--> (Donate()-t())
+        (init) ---_constructor_--> (t())
+        (init) ---_constructor_[¿?]--> (GetFunds()-t())
+        (2 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
         (init) ---_constructor_--> (GetFunds()-t())
-        (3 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.442507028579712
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.639491081237793
 
 Explorando desde (GetFunds()-t())
  Explorando mediante ---GetFunds-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
+        (GetFunds()-t()) ---GetFunds--> (t habilitada)
+        (GetFunds()-t()) ---GetFunds--> (GetFunds habilitada)
         (GetFunds()-t()) ---GetFunds[¿?]--> (Donate habilitada)
-        (GetFunds()-t()) ---GetFunds[¿?]--> (GetFunds habilitada)
         (GetFunds()-t()) ---GetFunds[¿?]--> (Claim habilitada)
         (GetFunds()-t()) ---GetFunds[¿?]--> (dummy_balanceGTZero habilitada)
-        (GetFunds()-t()) ---GetFunds[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC (solc) aislado: (5 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (GetFunds()-t()) ---GetFunds--> (GetFunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (GetFunds()-t()) ---GetFunds--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.2411282062530518
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.310831069946289
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
@@ -135,34 +134,28 @@ Explorando desde (GetFunds()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5013046264648438
+      Tiempo consultando: 1.2023780345916748
    GetFunds siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
+        (GetFunds()-t()) ---t--> (t habilitada)
+        (GetFunds()-t()) ---t--> (GetFunds habilitada)
         (GetFunds()-t()) ---t[¿?]--> (Donate habilitada)
-        (GetFunds()-t()) ---t[¿?]--> (GetFunds habilitada)
         (GetFunds()-t()) ---t[¿?]--> (Claim habilitada)
         (GetFunds()-t()) ---t[¿?]--> (dummy_balanceGTZero habilitada)
-        (GetFunds()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC (solc) aislado: (5 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (GetFunds()-t()) ---t--> (GetFunds habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (GetFunds()-t()) ---t--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.2134950160980225
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2882719039916992
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
@@ -177,7 +170,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4621732234954834
+      Tiempo consultando: 1.2074248790740967
    GetFunds siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -186,7 +179,7 @@ Buscando estados inalcanzables
         (GetFunds()-t()) ---t--> (GetFunds()-t())
         (GetFunds()-t()) ---GetFunds--> (GetFunds()-t())
         (2 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.368283987045288
+      Tiempo consultando: 0.82417893409729
 
 Explorando desde (Donate()-t())
  Explorando mediante ---Donate-->
@@ -204,7 +197,7 @@ Explorando desde (Donate()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6809792518615723
+      Tiempo consultando: 1.300452709197998
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -222,14 +215,14 @@ Explorando desde (Donate()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.1594018936157227
+      Tiempo consultando: 2.2680671215057373
    Donate siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (1 consultas)
         (⊤) -----> (Donate()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.2364411354064941
+      Tiempo consultando: 0.9628109931945801
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
@@ -244,46 +237,72 @@ Buscando estados inalcanzables
         (Donate()-t()) ---t--> (GetFunds habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (Donate()-t()) ---t[¿?]--> (Claim habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.295320749282837
-   Claim siempre deshabilitada
+        (1 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 7.1100099086761475
    dummy_balanceGTZero siempre deshabilitada
   Buscando habilitaciones obligadas
-      Echidna: (3 consultas)
+      Echidna: (4 consultas)
+        (Donate()-t()) ---t--> (Claim deshabilitada)
         (Donate()-t()) ---t--> (GetFunds deshabilitada)
-        (Donate()-t()) ---t--> (Donate deshabilitada)
+        (Donate()-t()) ---t[¿?]--> (Donate deshabilitada)
         (Donate()-t()) ---t[¿?]--> (t deshabilitada)
-        (2 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
+        (2 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (Donate()-t()) ---t--> (Donate deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.4667809009552002
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.566573143005371
    t siempre habilitada
 Buscando estados inalcanzables
+      Echidna: (4 consultas)
+        (⊤) ---[¿?]--> (Claim()-Donate()-GetFunds()-t())
+        (⊤) ---[¿?]--> (Claim()-GetFunds()-t())
+        (⊤) ---[¿?]--> (Claim()-Donate()-t())
+        (⊤) ---[¿?]--> (Claim()-t())
+        (0 confirmadas, 4 sin decidir)
+      CHC (solc) aislado: (4 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) ---[¿?]--> (Claim()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 3 descartadas, 1 sin decidir)
+      Tiempo consultando: 10.445070028305054
  Consultando transiciones
-      Echidna: (5 consultas)
-        (Donate()-t()) ---Donate--> (Donate()-t())
+      Echidna: (6 consultas)
         (Donate()-t()) ---t--> (Donate()-t())
-        (Donate()-t()) ---Donate[¿?]--> (Donate()-dummy_balanceGTZero()-t())
+        (Donate()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
+        (Donate()-t()) ---Donate[¿?]--> (Donate()-t())
+        (Donate()-t()) ---t[¿?]--> (Claim()-t())
         (Donate()-t()) ---t[¿?]--> (GetFunds()-t())
         (Donate()-t()) ---t[¿?]--> (t())
-        (2 confirmadas, 3 sin decidir)
-      CHC (solc) aislado: (3 consultas, una por vez)
+        (2 confirmadas, 4 sin decidir)
+      CHC (solc) aislado: (4 consultas, una por vez)
       CHC (solc): (1 consultas)
-        (Donate()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
+        (Donate()-t()) ---Donate--> (Donate()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Donate()-t()) ---t[¿?]--> (Claim()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (Donate()-t()) ---t--> (GetFunds()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (Donate()-t()) ---t--> (t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.2413668632507324
+        (3 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 8.871708869934082
 
 Explorando desde (t())
  Explorando mediante ---t-->
@@ -305,7 +324,7 @@ Explorando desde (t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.603013277053833
+      Tiempo consultando: 1.3774220943450928
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
@@ -318,23 +337,22 @@ Explorando desde (t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.3753647804260254
+      Tiempo consultando: 1.1464080810546875
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (1 consultas)
         (t()) ---t--> (t())
-        (t()) ---t--> (t())
         (1 confirmadas, 0 sin decidir)
-      Tiempo consultando: 1.3058476448059082
+      Tiempo consultando: 1.0486979484558105
 
 Explorando desde (Donate()-dummy_balanceGTZero()-t())
  Explorando mediante ---Donate-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (t habilitada)
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (dummy_balanceGTZero habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (Donate habilitada)
+        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (dummy_balanceGTZero habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---Donate[¿?]--> (GetFunds habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---Donate[¿?]--> (Claim habilitada)
         (3 confirmadas, 2 sin decidir)
@@ -344,7 +362,7 @@ Explorando desde (Donate()-dummy_balanceGTZero()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8778743743896484
+      Tiempo consultando: 1.437950849533081
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -357,21 +375,21 @@ Explorando desde (Donate()-dummy_balanceGTZero()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (Donate()-dummy_balanceGTZero()-t()) ---Donate[¿?]--> (dummy_balanceGTZero deshabilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.3419101238250732
+        (0 confirmadas, 2 descartadas, 1 sin decidir)
+      Tiempo consultando: 181.15853214263916
    Donate siempre habilitada
-   dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---dummy_balanceGTZero-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
-        (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate habilitada)
+        (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (GetFunds habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (Claim habilitada)
         (3 confirmadas, 2 sin decidir)
@@ -381,7 +399,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5124669075012207
+      Tiempo consultando: 1.232945203781128
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -398,7 +416,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.512845754623413
+      Tiempo consultando: 1.2223780155181885
    Donate siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
@@ -409,33 +427,33 @@ Buscando estados inalcanzables
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Donate habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
+        (Donate()-dummy_balanceGTZero()-t()) ---t--> (Claim habilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t[¿?]--> (GetFunds habilitada)
-        (Donate()-dummy_balanceGTZero()-t()) ---t[¿?]--> (Claim habilitada)
-        (3 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (4 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (GetFunds habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---t--> (Claim habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.279817819595337
+      Tiempo consultando: 2.392967939376831
   Buscando habilitaciones obligadas
       Echidna: (5 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (GetFunds deshabilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Claim deshabilitada)
-        (Donate()-dummy_balanceGTZero()-t()) ---t--> (Donate deshabilitada)
+        (Donate()-dummy_balanceGTZero()-t()) ---t[¿?]--> (Donate deshabilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t[¿?]--> (dummy_balanceGTZero deshabilitada)
         (Donate()-dummy_balanceGTZero()-t()) ---t[¿?]--> (t deshabilitada)
-        (3 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (2 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (Donate()-dummy_balanceGTZero()-t()) ---t--> (Donate deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.526632308959961
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6895499229431152
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -467,28 +485,132 @@ Buscando estados inalcanzables
         (⊤) ---[¿?]--> (dummy_balanceGTZero()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (2 confirmadas, 4 descartadas, 1 sin decidir)
-      Tiempo consultando: 182.1444079875946
+      Tiempo consultando: 5.551326036453247
  Consultando transiciones
-      Echidna: (6 consultas)
-        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
+      Echidna: (7 consultas)
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Donate()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Donate()-dummy_balanceGTZero()-t())
+        (Donate()-dummy_balanceGTZero()-t()) ---Donate--> (Donate()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---t--> (GetFunds()-dummy_balanceGTZero()-t())
+        (Donate()-dummy_balanceGTZero()-t()) ---Donate[¿?]--> (Donate()-t())
         (Donate()-dummy_balanceGTZero()-t()) ---t[¿?]--> (dummy_balanceGTZero()-t())
-        (5 confirmadas, 1 sin decidir)
+        (5 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (Donate()-dummy_balanceGTZero()-t()) ---Donate[¿?]--> (Donate()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 1 sin decidir)
+      Tiempo consultando: 181.34434604644775
+
+Explorando desde (Claim()-t())
+ Explorando mediante ---Claim-->
+  Buscando habilitaciones impedidas
+      Echidna: (5 consultas)
+        (Claim()-t()) ---Claim[¿?]--> (Donate habilitada)
+        (Claim()-t()) ---Claim[¿?]--> (GetFunds habilitada)
+        (Claim()-t()) ---Claim[¿?]--> (Claim habilitada)
+        (Claim()-t()) ---Claim[¿?]--> (dummy_balanceGTZero habilitada)
+        (Claim()-t()) ---Claim[¿?]--> (t habilitada)
+        (0 confirmadas, 5 sin decidir)
+      CHC (solc) aislado: (5 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3980927467346191
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   Claim siempre deshabilitada
+   dummy_balanceGTZero siempre deshabilitada
+   t siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> ()
+        (0 confirmadas, 1 sin decidir)
       CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.220304250717163
+      Tiempo consultando: 1.1242039203643799
+ Explorando mediante ---t-->
+  Buscando habilitaciones impedidas
+      Echidna: (5 consultas)
+        (Claim()-t()) ---t[¿?]--> (Donate habilitada)
+        (Claim()-t()) ---t[¿?]--> (GetFunds habilitada)
+        (Claim()-t()) ---t[¿?]--> (Claim habilitada)
+        (Claim()-t()) ---t[¿?]--> (dummy_balanceGTZero habilitada)
+        (Claim()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 5 sin decidir)
+      CHC (solc) aislado: (5 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Claim()-t()) ---t[¿?]--> (Claim habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Claim()-t()) ---t[¿?]--> (t habilitada)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 3 descartadas, 2 sin decidir)
+      Tiempo consultando: 181.59591603279114
+   Donate siempre deshabilitada
+   GetFunds siempre deshabilitada
+   dummy_balanceGTZero siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Echidna: (2 consultas)
+        (Claim()-t()) ---t[¿?]--> (Claim deshabilitada)
+        (Claim()-t()) ---t[¿?]--> (t deshabilitada)
+        (0 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2363317012786865
+   Claim siempre habilitada
+   t siempre habilitada
+Buscando estados inalcanzables
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Claim()-t())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (⊤) ---[¿?]--> (Claim()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 10.136961936950684
+ Consultando transiciones
+      Echidna: (1 consultas)
+        (Claim()-t()) ---t[¿?]--> (Claim()-t())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc) aislado: (1 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (Claim()-t()) ---t[¿?]--> (Claim()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 181.39245676994324
 
 Explorando desde (Claim()-dummy_balanceGTZero()-t())
  Explorando mediante ---Claim-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (dummy_balanceGTZero habilitada)
+        (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (Donate habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (GetFunds habilitada)
@@ -499,7 +621,7 @@ Explorando desde (Claim()-dummy_balanceGTZero()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6502318382263184
+      Tiempo consultando: 1.2782230377197266
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -512,7 +634,7 @@ Explorando desde (Claim()-dummy_balanceGTZero()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.559722900390625
+      Tiempo consultando: 1.1935791969299316
    t siempre habilitada
 Buscando estados inalcanzables
       Echidna: (2 consultas)
@@ -527,13 +649,13 @@ Buscando estados inalcanzables
         (⊤) ---[¿?]--> (Claim()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.79549598693848
+      Tiempo consultando: 10.345654964447021
  Explorando mediante ---dummy_balanceGTZero-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
+        (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (Donate habilitada)
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (GetFunds habilitada)
         (3 confirmadas, 2 sin decidir)
@@ -543,7 +665,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6264150142669678
+      Tiempo consultando: 1.2693591117858887
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -560,7 +682,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5895769596099854
+      Tiempo consultando: 1.253438949584961
    Claim siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
@@ -580,7 +702,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.587066888809204
+      Tiempo consultando: 1.2870910167694092
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -597,41 +719,29 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5642831325531006
+      Tiempo consultando: 1.2653679847717285
    Claim siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       Echidna: (6 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (Claim()-dummy_balanceGTZero()-t())
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (dummy_balanceGTZero()-t())
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (Claim()-t())
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (t())
-        (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (Claim()-dummy_balanceGTZero()-t())
-        (Claim()-dummy_balanceGTZero()-t()) ---t[¿?]--> (Claim()-dummy_balanceGTZero()-t())
-        (0 confirmadas, 6 sin decidir)
-      CHC (solc) aislado: (6 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (dummy_balanceGTZero()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (Claim()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
         (Claim()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (Claim()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
         (Claim()-dummy_balanceGTZero()-t()) ---t--> (Claim()-dummy_balanceGTZero()-t())
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (4 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 182.04654574394226
+        (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (Claim()-dummy_balanceGTZero()-t())
+        (Claim()-dummy_balanceGTZero()-t()) ---Claim--> (t())
+        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (dummy_balanceGTZero()-t())
+        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (Claim()-t())
+        (4 confirmadas, 2 sin decidir)
+      CHC (solc) aislado: (2 consultas, una por vez)
+      CHC (solc): (1 consultas)
+        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (dummy_balanceGTZero()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Claim()-dummy_balanceGTZero()-t()) ---Claim[¿?]--> (Claim()-t())
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 181.65664410591125
 
 Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
  Explorando mediante ---GetFunds-->
@@ -657,7 +767,7 @@ Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
         (GetFunds()-dummy_balanceGTZero()-t()) ---GetFunds--> (t habilitada)
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (2 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.985111713409424
+      Tiempo consultando: 3.4791901111602783
    Donate siempre deshabilitada
    Claim siempre deshabilitada
    dummy_balanceGTZero siempre deshabilitada
@@ -673,25 +783,28 @@ Explorando desde (GetFunds()-dummy_balanceGTZero()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.100162744522095
+      Tiempo consultando: 3.117323160171509
    t siempre habilitada
 Buscando estados inalcanzables
  Explorando mediante ---dummy_balanceGTZero-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (t habilitada)
+        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (dummy_balanceGTZero habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (Donate habilitada)
+        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (GetFunds habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (Claim habilitada)
-        (3 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (2 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
+        (GetFunds()-dummy_balanceGTZero()-t()) ---dummy_balanceGTZero--> (GetFunds habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.6116559505462646
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.666295051574707
    Donate siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -708,7 +821,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.496687889099121
+      Tiempo consultando: 1.2507438659667969
    GetFunds siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
@@ -716,13 +829,13 @@ Buscando estados inalcanzables
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
+        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
+        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---t[¿?]--> (Donate habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---t[¿?]--> (GetFunds habilitada)
         (GetFunds()-dummy_balanceGTZero()-t()) ---t[¿?]--> (Claim habilitada)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t[¿?]--> (dummy_balanceGTZero habilitada)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC (solc) aislado: (5 consultas, una por vez)
+        (2 confirmadas, 3 sin decidir)
+      CHC (solc) aislado: (3 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
@@ -730,14 +843,8 @@ Buscando estados inalcanzables
         (1 confirmadas, 0 descartadas, 0 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (dummy_balanceGTZero habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (t habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
-        (3 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 4.533354043960571
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.8574881553649902
    Donate siempre deshabilitada
    Claim siempre deshabilitada
   Buscando habilitaciones obligadas
@@ -754,7 +861,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5259299278259277
+      Tiempo consultando: 1.2586860656738281
    GetFunds siempre habilitada
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
@@ -780,7 +887,7 @@ Buscando estados inalcanzables
         (GetFunds()-dummy_balanceGTZero()-t()) ---t--> (GetFunds()-dummy_balanceGTZero()-t())
         (1 confirmadas, 0 descartadas, 0 sin decidir)
         (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.8574490547180176
+      Tiempo consultando: 3.4961469173431396
 
 Explorando desde (dummy_balanceGTZero()-t())
  Explorando mediante ---dummy_balanceGTZero-->
@@ -806,7 +913,7 @@ Explorando desde (dummy_balanceGTZero()-t())
         (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (t habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 3 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.86700320243835
+      Tiempo consultando: 181.5420880317688
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
@@ -821,7 +928,7 @@ Explorando desde (dummy_balanceGTZero()-t())
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5373072624206543
+      Tiempo consultando: 1.2267789840698242
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -833,7 +940,7 @@ Buscando estados inalcanzables
         (⊤) ---[¿?]--> (dummy_balanceGTZero()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.77922081947327
+      Tiempo consultando: 5.1864659786224365
  Explorando mediante ---t-->
   Buscando habilitaciones impedidas
       Echidna: (5 consultas)
@@ -857,7 +964,7 @@ Buscando estados inalcanzables
         (dummy_balanceGTZero()-t()) ---t[¿?]--> (t habilitada)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 3 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.96652603149414
+      Tiempo consultando: 181.61557006835938
    Donate siempre deshabilitada
    GetFunds siempre deshabilitada
    Claim siempre deshabilitada
@@ -872,7 +979,7 @@ Buscando estados inalcanzables
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5131080150604248
+      Tiempo consultando: 1.2101011276245117
    dummy_balanceGTZero siempre habilitada
    t siempre habilitada
 Buscando estados inalcanzables
@@ -884,7 +991,7 @@ Buscando estados inalcanzables
         (⊤) ---[¿?]--> (dummy_balanceGTZero()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.7544162273407
+      Tiempo consultando: 5.168637752532959
  Consultando transiciones
       Echidna: (2 consultas)
         (dummy_balanceGTZero()-t()) ---dummy_balanceGTZero[¿?]--> (dummy_balanceGTZero()-t())
@@ -898,108 +1005,8 @@ Buscando estados inalcanzables
         (dummy_balanceGTZero()-t()) ---t[¿?]--> (dummy_balanceGTZero()-t())
         (0 confirmadas, 0 descartadas, 1 sin decidir)
         (0 confirmadas, 0 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.84177899360657
-
-Explorando desde (Claim()-t())
- Explorando mediante ---Claim-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (Claim()-t()) ---Claim[¿?]--> (Donate habilitada)
-        (Claim()-t()) ---Claim[¿?]--> (GetFunds habilitada)
-        (Claim()-t()) ---Claim[¿?]--> (Claim habilitada)
-        (Claim()-t()) ---Claim[¿?]--> (dummy_balanceGTZero habilitada)
-        (Claim()-t()) ---Claim[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC (solc) aislado: (5 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7121238708496094
-   Donate siempre deshabilitada
-   GetFunds siempre deshabilitada
-   Claim siempre deshabilitada
-   dummy_balanceGTZero siempre deshabilitada
-   t siempre deshabilitada
-  Buscando habilitaciones obligadas
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> ()
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.368135929107666
- Explorando mediante ---t-->
-  Buscando habilitaciones impedidas
-      Echidna: (5 consultas)
-        (Claim()-t()) ---t[¿?]--> (Donate habilitada)
-        (Claim()-t()) ---t[¿?]--> (GetFunds habilitada)
-        (Claim()-t()) ---t[¿?]--> (Claim habilitada)
-        (Claim()-t()) ---t[¿?]--> (dummy_balanceGTZero habilitada)
-        (Claim()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 5 sin decidir)
-      CHC (solc) aislado: (5 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (Claim habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (t habilitada)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 3 descartadas, 2 sin decidir)
-      Tiempo consultando: 181.86128091812134
-   Donate siempre deshabilitada
-   GetFunds siempre deshabilitada
-   dummy_balanceGTZero siempre deshabilitada
-  Buscando habilitaciones obligadas
-      Echidna: (2 consultas)
-        (Claim()-t()) ---t[¿?]--> (Claim deshabilitada)
-        (Claim()-t()) ---t[¿?]--> (t deshabilitada)
-        (0 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.5775010585784912
-   Claim siempre habilitada
-   t siempre habilitada
-Buscando estados inalcanzables
-      Echidna: (1 consultas)
-        (⊤) ---[¿?]--> (Claim()-t())
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (⊤) ---[¿?]--> (Claim()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.62484073638916
- Consultando transiciones
-      Echidna: (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (Claim()-t())
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
-      CHC (solc): (1 consultas)
-        (Claim()-t()) ---t[¿?]--> (Claim()-t())
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-        (0 confirmadas, 0 descartadas, 1 sin decidir)
-      Tiempo consultando: 181.79141807556152
+      Tiempo consultando: 8.956598997116089
 
 
-Tiempo (segundos): 2085.545963048935
+Tiempo (segundos): 1404.663101196289
 Digrafo guardado en resultados/smartpulse/corregidos/CrowdfundingT_epa_chc_echidna/abstraccion.dot[.pdf]

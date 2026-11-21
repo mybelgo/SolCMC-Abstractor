@@ -232,18 +232,11 @@ contract RefundEscrow {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address payable payee, address recipient, address refundee) consulta public {
+	function consulta_0(address payable payee) consulta public {
 		// (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (transferPrimary deshabilitada)
-		require((((true))) && (((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)) && (!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))));
+		require(true && (((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)) && (!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))));
 		withdraw(payee);
-		assert(!(!(((true)))));  // Consulta 0
-	}
-
-	function consulta_1(address payable payee, address recipient, address refundee, address payable payee_destino) consulta public {
-		// (transferPrimary(recipient)-withdraw(payee)) ---withdraw--> (withdraw deshabilitada)
-		require((((true))) && (((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)) && (!(((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))) && (!(((_state == State.Active)) && (_state == State.Active))));
-		withdraw(payee);
-		assert(!(!(((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee_destino)) && (depositsCount > 0) && (_deposits[payee_destino] > 0))));  // Consulta 1
+		assert(!(!true));  // Consulta 0
 	}
 
 	bool consultado = false;

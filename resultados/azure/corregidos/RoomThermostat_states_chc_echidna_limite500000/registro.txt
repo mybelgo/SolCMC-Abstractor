@@ -14,8 +14,9 @@ Precondiciones externas: precondiciones/azure/RoomThermostat.json
   SetTargetTemperature: State == StateType.InUse
   SetMode: State == StateType.InUse
 
-Motores: Echidna 60s CHC (solc) 180s
-  Límite de Echidna: 500000
+Motores: [Echidna: 500000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
 Generación explorativa: sí
 Buscar estado inalcanzable: sí
 Buscar habilitación obligada: sí
@@ -24,9 +25,8 @@ Buscar precondición tautológica: sí
 Aislar consultas (CHC/BMC): sí
   Consultas aisladas en paralelo: 6
 Usar invariante: no
-Verificar invariante: no
 Utilizar estados predefinidos: sí
-  Buscar funciónes impedidas: sí
+  Buscar funciones impedidas: sí
   Verificar estados completos: sí
   Verificar estados disjuntos: sí
 
@@ -48,7 +48,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 7.970107078552246
+      Tiempo consultando: 6.968432903289795
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Echidna: (1 consultas)
@@ -58,7 +58,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.180268049240112
+      Tiempo consultando: 6.947583913803101
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -72,7 +72,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.250527143478394
+      Tiempo consultando: 7.958454132080078
 
 Explorando desde (Created)
  Buscando funciones impedidas
@@ -87,7 +87,7 @@ Explorando desde (Created)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.163376808166504
+      Tiempo consultando: 6.605231046676636
   SetTargetTemperature no puede ser invocada
   SetMode no puede ser invocada
  Explorando mediante ---StartThermostat-->
@@ -100,7 +100,7 @@ Explorando desde (Created)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.313106775283813
+      Tiempo consultando: 7.23716926574707
 
 Explorando desde (InUse)
  Buscando funciones impedidas
@@ -113,14 +113,14 @@ Explorando desde (InUse)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 8.363870859146118
+      Tiempo consultando: 6.932076930999756
   StartThermostat no puede ser invocada
  Explorando mediante ---SetTargetTemperature-->
  Explorando mediante ---SetMode-->
  Consultando transiciones
       Echidna: (4 consultas)
-        (InUse) ---SetTargetTemperature--> (InUse)
         (InUse) ---SetMode--> (InUse)
+        (InUse) ---SetTargetTemperature--> (InUse)
         (InUse) ---SetTargetTemperature[¿?]--> (Created)
         (InUse) ---SetMode[¿?]--> (Created)
         (2 confirmadas, 2 sin decidir)
@@ -130,8 +130,8 @@ Explorando desde (InUse)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 9.225542068481445
+      Tiempo consultando: 7.849138259887695
 
 
-Tiempo (segundos): 59.47159194946289
+Tiempo (segundos): 50.499545097351074
 Digrafo guardado en resultados/azure/corregidos/RoomThermostat_states_chc_echidna_limite500000/abstraccion.dot[.pdf]

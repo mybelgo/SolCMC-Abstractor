@@ -188,7 +188,7 @@ contract DigitalLocker {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0(address bankAgent, address thirdPartyRequestor, uint expirationTimestamp, uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_0(address bankAgent) consulta public {
 		// (init) ---_constructor_--> (BeginReviewProcess())
 		require(!construido);
 		_constructor_(bankAgent);

@@ -194,7 +194,7 @@ contract DigitalLocker {
 		assert(!(((State == StateType.Requested))));  // Consulta 0
 	}
 
-	function consulta_1(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+	function consulta_1() consulta public {
 		// (DocumentReview) -----> (ShareWithThirdParty habilitada)
 		require(State == StateType.DocumentReview);
 		assert(!(((State == StateType.AvailableToShare))));  // Consulta 1
