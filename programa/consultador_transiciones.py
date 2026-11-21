@@ -175,6 +175,9 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
         if busqueda:
             indice_de_consulta = int(busqueda.group(1))
             transicion = transiciones_propuestas[indice_de_consulta]
+            # Dos workers pueden resolver la misma consulta a la vez y reportarla dos veces.
+            if transicion in consultas_respondidas:
+                continue
             consultas_respondidas[transicion] = True
             imprimir_transicion(transicion, False)
             if len(consultas_respondidas) == len(transiciones_propuestas):
