@@ -18,7 +18,7 @@
 #   epa_chc_secuencial   states_chc_secuencial   idem 180 s con PARALELO=1 (control)    ..._chc_secuencial
 #   epa_chc_sin_aislar   states_chc_sin_aislar   180 s sin --aislar-consultas           ..._chc_sin_aislar
 #   epa_chc_echidna      states_chc_echidna      Echidna 50000 secuencias + CHC 180 s   ..._chc_echidna
-#   epa_chc_explorativo  (no hay)                CHC 300 s sin podas (linea de base)    ..._chc_explorativo
+#   epa_chc_explorativo  (no hay)                CHC 180 s sin podas (linea de base)    ..._chc_explorativo
 #
 # Las variables TIMEOUT / PARALELO / SUFIJO / AISLAR / INVARIANTE del entorno se respetan salvo que el
 # modo las fije (p.ej. epa_chc_300 fija TIMEOUT y SUFIJO). INVARIANTE=0|1 pasa o no --usar-invariante

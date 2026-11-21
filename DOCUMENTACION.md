@@ -220,7 +220,7 @@ todos pasan el JSON de precondiciones con `--precondiciones`.
 | `epa_chc_secuencial` | `states_chc_secuencial` | ídem con 180 s y una consulta a la vez (control del paralelismo) |
 | `epa_chc_sin_aislar` | `states_chc_sin_aislar` | CHC 180 s sin aislar consultas |
 | `epa_chc_echidna` | `states_chc_echidna` | Echidna 50.000 secuencias y después CHC 180 s, aislado y en paralelo |
-| `epa_chc_explorativo` | — | CHC 300 s, aislado y en paralelo, sin podas (línea de base) |
+| `epa_chc_explorativo` | — | CHC 180 s, aislado y en paralelo, sin podas (línea de base) |
 
 Los modos `epa` exploran desde `init` y, salvo `epa_chc_explorativo`, usan las cuatro podas de
 la sección 3.2. Los modos `states` agregan los estados predefinidos y sus tres verificaciones;
@@ -235,7 +235,7 @@ Los scripts respetan estas variables de entorno, salvo que el modo las fije (por
 |---|---|---|
 | `AISLAR=0` | Corre CHC sin `--aislar-consultas`; si no hay `SUFIJO`, la carpeta termina en `_sin_aislar`. | 1 |
 | `INVARIANTE=0\|1` | Pasa o no `--usar-invariante`. | 1 en BMC, 0 en el resto |
-| `TIMEOUT=N` | Segundos por invocación de CHC o BMC. | 180 (300 en `epa_chc_explorativo`) |
+| `TIMEOUT=N` | Segundos por invocación de CHC o BMC. | 180 |
 | `PARALELO=N` | Consultas aisladas en simultáneo. | 6 |
 | `SUFIJO=_x` | Sufijo de la carpeta de resultados. | — |
 | `ECHIDNA_LIMITE=N` | Secuencias de transacciones por campaña de Echidna; si se da, agrega `_limiteN` a la carpeta. | 50.000 |
@@ -328,8 +328,7 @@ compara solo la conectividad e `--insensible-mayusculas` no distingue mayúscula
 código 0 si los grafos son iguales, 1 si difieren y 2 ante un error.
 
 `comparador/comparar_todos.py <PASCo>/results-by-contract` compara cada carpeta de `resultados/`
-contra su contraparte de PASCo (`<nombre>_Mode.epa` o `<nombre>_Mode.states`, fuera de las
-carpetas `k_1`). La contraparte es la versión `Fixed` si existe y, si no, la de igual nombre; la
+contra su contraparte de PASCo (`<nombre>_Mode.epa` o `<nombre>_Mode.states`. La contraparte es la versión `Fixed` si existe y, si no, la de igual nombre; la
 tabla `ALIAS` del script resuelve los contratos renombrados. Cada comparación queda en
 `comparador/comparaciones/` y el resumen en `comparador/RESUMEN.md`, que tiene:
 
