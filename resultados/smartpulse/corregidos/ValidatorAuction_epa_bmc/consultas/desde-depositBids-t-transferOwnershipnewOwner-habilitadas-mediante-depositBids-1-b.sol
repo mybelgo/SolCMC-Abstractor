@@ -521,42 +521,42 @@ contract ValidatorAuction is Ownable {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete auctionDurationInDays; delete startPrice; delete minimalNumberOfParticipants; delete maximalNumberOfParticipants; delete time; delete auctionState; delete depositLocker; delete countWhitelist; delete countBidders; delete biddersTotal; delete count; delete startTime; delete closeTime; delete lowestSlotPrice; delete owner; _; }
 
-	function consulta_0(address newOwner, address[] memory addressesToWhitelist) consulta public {
+	function consulta_0() consulta public {
 		// (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (bid deshabilitada)
 		require((((auctionState == AuctionState.DepositPending))) && (true || true) && (true || true) && (!(((auctionState == AuctionState.Deployed)))) && (!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))) && (!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))) && (!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))) && (!(((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||                 auctionState == AuctionState.Failed) && (countBidders > 0))));
 		depositBids();
 		assert(!(!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))));  // Consulta 0
 	}
 
-	function consulta_1(address newOwner, address[] memory addressesToWhitelist) consulta public {
+	function consulta_1() consulta public {
 		// (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (startAuction deshabilitada)
 		require((((auctionState == AuctionState.DepositPending))) && (true || true) && (true || true) && (!(((auctionState == AuctionState.Deployed)))) && (!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))) && (!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))) && (!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))) && (!(((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||                 auctionState == AuctionState.Failed) && (countBidders > 0))));
 		depositBids();
 		assert(!(!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))));  // Consulta 1
 	}
 
-	function consulta_2(address newOwner, address[] memory addressesToWhitelist) consulta public {
+	function consulta_2() consulta public {
 		// (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (depositBids deshabilitada)
 		require((((auctionState == AuctionState.DepositPending))) && (true || true) && (true || true) && (!(((auctionState == AuctionState.Deployed)))) && (!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))) && (!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))) && (!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))) && (!(((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||                 auctionState == AuctionState.Failed) && (countBidders > 0))));
 		depositBids();
 		assert(!(!(((auctionState == AuctionState.DepositPending)))));  // Consulta 2
 	}
 
-	function consulta_3(address newOwner, address[] memory addressesToWhitelist) consulta public {
+	function consulta_3() consulta public {
 		// (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (closeAuction deshabilitada)
 		require((((auctionState == AuctionState.DepositPending))) && (true || true) && (true || true) && (!(((auctionState == AuctionState.Deployed)))) && (!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))) && (!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))) && (!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))) && (!(((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||                 auctionState == AuctionState.Failed) && (countBidders > 0))));
 		depositBids();
 		assert(!(!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))));  // Consulta 3
 	}
 
-	function consulta_4(address newOwner, address[] memory addressesToWhitelist) consulta public {
+	function consulta_4() consulta public {
 		// (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (addToWhitelist deshabilitada)
 		require((((auctionState == AuctionState.DepositPending))) && (true || true) && (true || true) && (!(((auctionState == AuctionState.Deployed)))) && (!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))) && (!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))) && (!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))) && (!(((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||                 auctionState == AuctionState.Failed) && (countBidders > 0))));
 		depositBids();
 		assert(!(!(((auctionState == AuctionState.Deployed)))));  // Consulta 4
 	}
 
-	function consulta_5(address newOwner, address[] memory addressesToWhitelist) consulta public {
+	function consulta_5() consulta public {
 		// (depositBids()-t()-transferOwnership(newOwner)) ---depositBids--> (withdraw deshabilitada)
 		require((((auctionState == AuctionState.DepositPending))) && (true || true) && (true || true) && (!(((auctionState == AuctionState.Deployed)))) && (!((((countWhitelist > 0 && depositLocker.initialized() && !depositLocker.deposited() && (biddersTotal < maximalNumberOfParticipants) && ((time - startTime) < (100 * 365) && time > startTime && time <= (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime) && (time <= startTime + auctionDurationInDays))) && (!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants))) && (!(((depositLocker.initialized() && auctionState == AuctionState.Deployed)) && (depositLocker.initialized()))) && (!(((countBidders > 0 && (auctionState == AuctionState.Ended || auctionState == AuctionState.Failed))) && (auctionState == AuctionState.Ended ||                 auctionState == AuctionState.Failed) && (countBidders > 0))));
 		depositBids();

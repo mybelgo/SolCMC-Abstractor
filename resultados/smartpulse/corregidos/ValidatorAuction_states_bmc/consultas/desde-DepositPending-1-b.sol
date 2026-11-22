@@ -521,179 +521,109 @@ contract ValidatorAuction is Ownable {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; delete auctionDurationInDays; delete startPrice; delete minimalNumberOfParticipants; delete maximalNumberOfParticipants; delete time; delete auctionState; delete depositLocker; delete countWhitelist; delete countBidders; delete biddersTotal; delete count; delete startTime; delete closeTime; delete lowestSlotPrice; delete owner; _; }
 
-	function consulta_0() consulta public payable {
-		// (DepositPending) ---bid--> (Deployed)
+	function consulta_0() consulta public {
+		// (DepositPending) ---depositBids--> (Deployed)
 		require(auctionState == AuctionState.DepositPending);
-		bid();
+		depositBids();
 		assert(!(auctionState == AuctionState.Deployed));  // Consulta 0
 	}
 
-	function consulta_1() consulta public payable {
-		// (DepositPending) ---bid--> (Started)
+	function consulta_1() consulta public {
+		// (DepositPending) ---depositBids--> (Started)
 		require(auctionState == AuctionState.DepositPending);
-		bid();
+		depositBids();
 		assert(!(auctionState == AuctionState.Started));  // Consulta 1
 	}
 
-	function consulta_2() consulta public payable {
-		// (DepositPending) ---bid--> (DepositPending)
+	function consulta_2() consulta public {
+		// (DepositPending) ---depositBids--> (DepositPending)
 		require(auctionState == AuctionState.DepositPending);
-		bid();
+		depositBids();
 		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 2
 	}
 
-	function consulta_3() consulta public payable {
-		// (DepositPending) ---bid--> (Ended)
+	function consulta_3() consulta public {
+		// (DepositPending) ---depositBids--> (Ended)
 		require(auctionState == AuctionState.DepositPending);
-		bid();
+		depositBids();
 		assert(!(auctionState == AuctionState.Ended));  // Consulta 3
 	}
 
-	function consulta_4() consulta public payable {
-		// (DepositPending) ---bid--> (Failed)
+	function consulta_4() consulta public {
+		// (DepositPending) ---depositBids--> (Failed)
 		require(auctionState == AuctionState.DepositPending);
-		bid();
+		depositBids();
 		assert(!(auctionState == AuctionState.Failed));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
-		// (DepositPending) ---startAuction--> (Deployed)
+		// (DepositPending) ---t--> (Deployed)
 		require(auctionState == AuctionState.DepositPending);
-		startAuction();
+		t();
 		assert(!(auctionState == AuctionState.Deployed));  // Consulta 5
 	}
 
 	function consulta_6() consulta public {
-		// (DepositPending) ---startAuction--> (Started)
+		// (DepositPending) ---t--> (Started)
 		require(auctionState == AuctionState.DepositPending);
-		startAuction();
+		t();
 		assert(!(auctionState == AuctionState.Started));  // Consulta 6
 	}
 
 	function consulta_7() consulta public {
-		// (DepositPending) ---startAuction--> (DepositPending)
+		// (DepositPending) ---t--> (DepositPending)
 		require(auctionState == AuctionState.DepositPending);
-		startAuction();
+		t();
 		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 7
 	}
 
 	function consulta_8() consulta public {
-		// (DepositPending) ---startAuction--> (Ended)
+		// (DepositPending) ---t--> (Ended)
 		require(auctionState == AuctionState.DepositPending);
-		startAuction();
+		t();
 		assert(!(auctionState == AuctionState.Ended));  // Consulta 8
 	}
 
 	function consulta_9() consulta public {
-		// (DepositPending) ---startAuction--> (Failed)
-		require(auctionState == AuctionState.DepositPending);
-		startAuction();
-		assert(!(auctionState == AuctionState.Failed));  // Consulta 9
-	}
-
-	function consulta_10() consulta public {
-		// (DepositPending) ---depositBids--> (Deployed)
-		require(auctionState == AuctionState.DepositPending);
-		depositBids();
-		assert(!(auctionState == AuctionState.Deployed));  // Consulta 10
-	}
-
-	function consulta_11() consulta public {
-		// (DepositPending) ---depositBids--> (Started)
-		require(auctionState == AuctionState.DepositPending);
-		depositBids();
-		assert(!(auctionState == AuctionState.Started));  // Consulta 11
-	}
-
-	function consulta_12() consulta public {
-		// (DepositPending) ---depositBids--> (DepositPending)
-		require(auctionState == AuctionState.DepositPending);
-		depositBids();
-		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 12
-	}
-
-	function consulta_13() consulta public {
-		// (DepositPending) ---depositBids--> (Ended)
-		require(auctionState == AuctionState.DepositPending);
-		depositBids();
-		assert(!(auctionState == AuctionState.Ended));  // Consulta 13
-	}
-
-	function consulta_14() consulta public {
-		// (DepositPending) ---depositBids--> (Failed)
-		require(auctionState == AuctionState.DepositPending);
-		depositBids();
-		assert(!(auctionState == AuctionState.Failed));  // Consulta 14
-	}
-
-	function consulta_15() consulta public {
-		// (DepositPending) ---t--> (Deployed)
-		require(auctionState == AuctionState.DepositPending);
-		t();
-		assert(!(auctionState == AuctionState.Deployed));  // Consulta 15
-	}
-
-	function consulta_16() consulta public {
-		// (DepositPending) ---t--> (Started)
-		require(auctionState == AuctionState.DepositPending);
-		t();
-		assert(!(auctionState == AuctionState.Started));  // Consulta 16
-	}
-
-	function consulta_17() consulta public {
-		// (DepositPending) ---t--> (DepositPending)
-		require(auctionState == AuctionState.DepositPending);
-		t();
-		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 17
-	}
-
-	function consulta_18() consulta public {
-		// (DepositPending) ---t--> (Ended)
-		require(auctionState == AuctionState.DepositPending);
-		t();
-		assert(!(auctionState == AuctionState.Ended));  // Consulta 18
-	}
-
-	function consulta_19() consulta public {
 		// (DepositPending) ---t--> (Failed)
 		require(auctionState == AuctionState.DepositPending);
 		t();
-		assert(!(auctionState == AuctionState.Failed));  // Consulta 19
+		assert(!(auctionState == AuctionState.Failed));  // Consulta 9
 	}
 
-	function consulta_20(address newOwner) consulta public {
+	function consulta_10(address newOwner) consulta public {
 		// (DepositPending) ---transferOwnership--> (Deployed)
 		require(auctionState == AuctionState.DepositPending);
 		transferOwnership(newOwner);
-		assert(!(auctionState == AuctionState.Deployed));  // Consulta 20
+		assert(!(auctionState == AuctionState.Deployed));  // Consulta 10
 	}
 
-	function consulta_21(address newOwner) consulta public {
+	function consulta_11(address newOwner) consulta public {
 		// (DepositPending) ---transferOwnership--> (Started)
 		require(auctionState == AuctionState.DepositPending);
 		transferOwnership(newOwner);
-		assert(!(auctionState == AuctionState.Started));  // Consulta 21
+		assert(!(auctionState == AuctionState.Started));  // Consulta 11
 	}
 
-	function consulta_22(address newOwner) consulta public {
+	function consulta_12(address newOwner) consulta public {
 		// (DepositPending) ---transferOwnership--> (DepositPending)
 		require(auctionState == AuctionState.DepositPending);
 		transferOwnership(newOwner);
-		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 22
+		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 12
 	}
 
-	function consulta_23(address newOwner) consulta public {
+	function consulta_13(address newOwner) consulta public {
 		// (DepositPending) ---transferOwnership--> (Ended)
 		require(auctionState == AuctionState.DepositPending);
 		transferOwnership(newOwner);
-		assert(!(auctionState == AuctionState.Ended));  // Consulta 23
+		assert(!(auctionState == AuctionState.Ended));  // Consulta 13
 	}
 
-	function consulta_24(address newOwner) consulta public {
+	function consulta_14(address newOwner) consulta public {
 		// (DepositPending) ---transferOwnership--> (Failed)
 		require(auctionState == AuctionState.DepositPending);
 		transferOwnership(newOwner);
-		assert(!(auctionState == AuctionState.Failed));  // Consulta 24
+		assert(!(auctionState == AuctionState.Failed));  // Consulta 14
 	}
 
 	bool consultado = false;

@@ -549,7 +549,7 @@ contract ValidatorAuction is Ownable {
 		assert(!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants)));  // Consulta 3
 	}
 
-	function consulta_4(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time, address[] memory addressesToWhitelist) consulta public {
+	function consulta_4(uint _startPriceInWei, uint _auctionDurationInDays, uint _minimalNumberOfParticipants, uint _maximalNumberOfParticipants, DepositLocker _depositLocker, uint _time, uint _lowestPrice, uint dloker_releaseTimestamp, address dloker_slasher, address dloker_depositorsProxy, uint dloker_time) consulta public {
 		// (init) ---_constructor_--> (addToWhitelist habilitada)
 		require(!construido);
 		_constructor_(_startPriceInWei, _auctionDurationInDays, _minimalNumberOfParticipants, _maximalNumberOfParticipants, _depositLocker, _time, _lowestPrice, dloker_releaseTimestamp, dloker_slasher, dloker_depositorsProxy, dloker_time);
