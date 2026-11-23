@@ -205,80 +205,73 @@ contract EscrowVault is Ownable {
 	}
 
 	function consulta_5(uint256 _amount) consulta public {
-		// (GoalReached) ---withdraw--> (GoalReached)
-		require(state == State.GoalReached);
-		withdraw(_amount);
-		assert(!(state == State.GoalReached));  // Consulta 5
-	}
-
-	function consulta_6(uint256 _amount) consulta public {
 		// (GoalReached) ---withdraw--> (Closed)
 		require(state == State.GoalReached);
 		withdraw(_amount);
-		assert(!(state == State.Closed));  // Consulta 6
+		assert(!(state == State.Closed));  // Consulta 5
 	}
 
-	function consulta_7() consulta public {
+	function consulta_6() consulta public {
 		// (GoalReached) ---withdrawAll--> (Active)
 		require(state == State.GoalReached);
 		withdrawAll();
-		assert(!(state == State.Active));  // Consulta 7
+		assert(!(state == State.Active));  // Consulta 6
 	}
 
-	function consulta_8() consulta public {
+	function consulta_7() consulta public {
 		// (GoalReached) ---withdrawAll--> (Refunding)
 		require(state == State.GoalReached);
 		withdrawAll();
-		assert(!(state == State.Refunding));  // Consulta 8
+		assert(!(state == State.Refunding));  // Consulta 7
 	}
 
-	function consulta_9() consulta public {
+	function consulta_8() consulta public {
 		// (GoalReached) ---withdrawAll--> (Closed)
 		require(state == State.GoalReached);
 		withdrawAll();
-		assert(!(state == State.Closed));  // Consulta 9
+		assert(!(state == State.Closed));  // Consulta 8
 	}
 
-	function consulta_10() consulta public {
+	function consulta_9() consulta public {
 		// (GoalReached) ---close--> (Active)
 		require(state == State.GoalReached);
 		close();
-		assert(!(state == State.Active));  // Consulta 10
+		assert(!(state == State.Active));  // Consulta 9
 	}
 
-	function consulta_11() consulta public {
+	function consulta_10() consulta public {
 		// (GoalReached) ---close--> (Refunding)
 		require(state == State.GoalReached);
 		close();
-		assert(!(state == State.Refunding));  // Consulta 11
+		assert(!(state == State.Refunding));  // Consulta 10
 	}
 
-	function consulta_12() consulta public {
+	function consulta_11() consulta public {
 		// (GoalReached) ---close--> (GoalReached)
 		require(state == State.GoalReached);
 		close();
-		assert(!(state == State.GoalReached));  // Consulta 12
+		assert(!(state == State.GoalReached));  // Consulta 11
 	}
 
-	function consulta_13(address newOwner) consulta public {
+	function consulta_12(address newOwner) consulta public {
 		// (GoalReached) ---transferOwnership--> (Active)
 		require(state == State.GoalReached);
 		transferOwnership(newOwner);
-		assert(!(state == State.Active));  // Consulta 13
+		assert(!(state == State.Active));  // Consulta 12
 	}
 
-	function consulta_14(address newOwner) consulta public {
+	function consulta_13(address newOwner) consulta public {
 		// (GoalReached) ---transferOwnership--> (Refunding)
 		require(state == State.GoalReached);
 		transferOwnership(newOwner);
-		assert(!(state == State.Refunding));  // Consulta 14
+		assert(!(state == State.Refunding));  // Consulta 13
 	}
 
-	function consulta_15(address newOwner) consulta public {
+	function consulta_14(address newOwner) consulta public {
 		// (GoalReached) ---transferOwnership--> (Closed)
 		require(state == State.GoalReached);
 		transferOwnership(newOwner);
-		assert(!(state == State.Closed));  // Consulta 15
+		assert(!(state == State.Closed));  // Consulta 14
 	}
 
 	bool consultado = false;

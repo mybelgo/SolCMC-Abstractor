@@ -545,7 +545,7 @@ contract ValidatorAuction is Ownable {
 		assert(!(((((biddersTotal < maximalNumberOfParticipants) && (time > (startTime + auctionDurationInDays * 1)) && auctionState == AuctionState.Started))) && (time > startTime + auctionDurationInDays) && (biddersTotal < maximalNumberOfParticipants)));  // Consulta 3
 	}
 
-	function consulta_4(address[] memory addressesToWhitelist) consulta public {
+	function consulta_4() consulta public {
 		// (complemento) -----> (addToWhitelist habilitada)
 		require(0 + ((auctionState == AuctionState.Deployed)?1:0) + ((auctionState == AuctionState.Started)?1:0) + ((auctionState == AuctionState.DepositPending)?1:0) + ((auctionState == AuctionState.Ended)?1:0) + ((auctionState == AuctionState.Failed)?1:0) == 0);
 		assert(!(((auctionState == AuctionState.Deployed))));  // Consulta 4
@@ -563,7 +563,7 @@ contract ValidatorAuction is Ownable {
 		assert(!(true || true));  // Consulta 6
 	}
 
-	function consulta_7(address newOwner) consulta public {
+	function consulta_7() consulta public {
 		// (complemento) -----> (transferOwnership habilitada)
 		require(0 + ((auctionState == AuctionState.Deployed)?1:0) + ((auctionState == AuctionState.Started)?1:0) + ((auctionState == AuctionState.DepositPending)?1:0) + ((auctionState == AuctionState.Ended)?1:0) + ((auctionState == AuctionState.Failed)?1:0) == 0);
 		assert(!(true || true));  // Consulta 7

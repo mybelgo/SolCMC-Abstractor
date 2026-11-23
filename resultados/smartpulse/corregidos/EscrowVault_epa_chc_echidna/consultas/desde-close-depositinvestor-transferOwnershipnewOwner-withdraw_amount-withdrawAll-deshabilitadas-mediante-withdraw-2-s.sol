@@ -184,24 +184,17 @@ contract EscrowVault is Ownable {
 	}
 
 	function consulta_2(uint256 _amount) consulta public {
-		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close habilitada)
-		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && true && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
-		withdraw(_amount);
-		assert(!(((state == State.GoalReached)) && (state == State.GoalReached)));  // Consulta 2
-	}
-
-	function consulta_3(uint256 _amount) consulta public {
 		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (enableRefunds habilitada)
 		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && true && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
 		withdraw(_amount);
-		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 3
+		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 2
 	}
 
-	function consulta_4(uint256 _amount) consulta public {
+	function consulta_3(uint256 _amount) consulta public {
 		// (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (refund habilitada)
 		require((((state == State.GoalReached)) && (state == State.GoalReached)) && ((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && true && (((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)) && (((state == State.GoalReached)) && (state == State.GoalReached)) && (!(((state == State.Active)) && (state == State.Active))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.Active)) && (state == State.Active))));
 		withdraw(_amount);
-		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 4
+		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 3
 	}
 
 	bool consultado = false;

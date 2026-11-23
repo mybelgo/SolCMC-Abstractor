@@ -732,87 +732,129 @@ contract ValidatorAuction is Ownable {
 	}
 
 	function consulta_30() consulta public {
-		// (Deployed) ---t--> (Deployed)
+		// (Deployed) ---withdraw--> (Deployed)
 		require(auctionState == AuctionState.Deployed);
-		t();
+		withdraw();
 		assert(!(auctionState == AuctionState.Deployed));  // Consulta 30
 	}
 
 	function consulta_31() consulta public {
-		// (Deployed) ---t--> (Started)
+		// (Deployed) ---withdraw--> (Started)
 		require(auctionState == AuctionState.Deployed);
-		t();
+		withdraw();
 		assert(!(auctionState == AuctionState.Started));  // Consulta 31
 	}
 
 	function consulta_32() consulta public {
-		// (Deployed) ---t--> (DepositPending)
+		// (Deployed) ---withdraw--> (DepositPending)
 		require(auctionState == AuctionState.Deployed);
-		t();
+		withdraw();
 		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 32
 	}
 
 	function consulta_33() consulta public {
-		// (Deployed) ---t--> (Ended)
+		// (Deployed) ---withdraw--> (Ended)
 		require(auctionState == AuctionState.Deployed);
-		t();
+		withdraw();
 		assert(!(auctionState == AuctionState.Ended));  // Consulta 33
 	}
 
 	function consulta_34() consulta public {
-		// (Deployed) ---t--> (Failed)
+		// (Deployed) ---withdraw--> (Failed)
 		require(auctionState == AuctionState.Deployed);
-		t();
+		withdraw();
 		assert(!(auctionState == AuctionState.Failed));  // Consulta 34
 	}
 
 	function consulta_35() consulta public {
-		// (Deployed) ---t--> (complemento)
+		// (Deployed) ---withdraw--> (complemento)
 		require(auctionState == AuctionState.Deployed);
-		t();
+		withdraw();
 		assert(!(0 + ((auctionState == AuctionState.Deployed)?1:0) + ((auctionState == AuctionState.Started)?1:0) + ((auctionState == AuctionState.DepositPending)?1:0) + ((auctionState == AuctionState.Ended)?1:0) + ((auctionState == AuctionState.Failed)?1:0) == 0));  // Consulta 35
 	}
 
-	function consulta_36(address newOwner) consulta public {
-		// (Deployed) ---transferOwnership--> (Deployed)
+	function consulta_36() consulta public {
+		// (Deployed) ---t--> (Deployed)
 		require(auctionState == AuctionState.Deployed);
-		transferOwnership(newOwner);
+		t();
 		assert(!(auctionState == AuctionState.Deployed));  // Consulta 36
 	}
 
-	function consulta_37(address newOwner) consulta public {
-		// (Deployed) ---transferOwnership--> (Started)
+	function consulta_37() consulta public {
+		// (Deployed) ---t--> (Started)
 		require(auctionState == AuctionState.Deployed);
-		transferOwnership(newOwner);
+		t();
 		assert(!(auctionState == AuctionState.Started));  // Consulta 37
 	}
 
-	function consulta_38(address newOwner) consulta public {
-		// (Deployed) ---transferOwnership--> (DepositPending)
+	function consulta_38() consulta public {
+		// (Deployed) ---t--> (DepositPending)
 		require(auctionState == AuctionState.Deployed);
-		transferOwnership(newOwner);
+		t();
 		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 38
 	}
 
-	function consulta_39(address newOwner) consulta public {
-		// (Deployed) ---transferOwnership--> (Ended)
+	function consulta_39() consulta public {
+		// (Deployed) ---t--> (Ended)
 		require(auctionState == AuctionState.Deployed);
-		transferOwnership(newOwner);
+		t();
 		assert(!(auctionState == AuctionState.Ended));  // Consulta 39
 	}
 
-	function consulta_40(address newOwner) consulta public {
-		// (Deployed) ---transferOwnership--> (Failed)
+	function consulta_40() consulta public {
+		// (Deployed) ---t--> (Failed)
 		require(auctionState == AuctionState.Deployed);
-		transferOwnership(newOwner);
+		t();
 		assert(!(auctionState == AuctionState.Failed));  // Consulta 40
 	}
 
-	function consulta_41(address newOwner) consulta public {
+	function consulta_41() consulta public {
+		// (Deployed) ---t--> (complemento)
+		require(auctionState == AuctionState.Deployed);
+		t();
+		assert(!(0 + ((auctionState == AuctionState.Deployed)?1:0) + ((auctionState == AuctionState.Started)?1:0) + ((auctionState == AuctionState.DepositPending)?1:0) + ((auctionState == AuctionState.Ended)?1:0) + ((auctionState == AuctionState.Failed)?1:0) == 0));  // Consulta 41
+	}
+
+	function consulta_42(address newOwner) consulta public {
+		// (Deployed) ---transferOwnership--> (Deployed)
+		require(auctionState == AuctionState.Deployed);
+		transferOwnership(newOwner);
+		assert(!(auctionState == AuctionState.Deployed));  // Consulta 42
+	}
+
+	function consulta_43(address newOwner) consulta public {
+		// (Deployed) ---transferOwnership--> (Started)
+		require(auctionState == AuctionState.Deployed);
+		transferOwnership(newOwner);
+		assert(!(auctionState == AuctionState.Started));  // Consulta 43
+	}
+
+	function consulta_44(address newOwner) consulta public {
+		// (Deployed) ---transferOwnership--> (DepositPending)
+		require(auctionState == AuctionState.Deployed);
+		transferOwnership(newOwner);
+		assert(!(auctionState == AuctionState.DepositPending));  // Consulta 44
+	}
+
+	function consulta_45(address newOwner) consulta public {
+		// (Deployed) ---transferOwnership--> (Ended)
+		require(auctionState == AuctionState.Deployed);
+		transferOwnership(newOwner);
+		assert(!(auctionState == AuctionState.Ended));  // Consulta 45
+	}
+
+	function consulta_46(address newOwner) consulta public {
+		// (Deployed) ---transferOwnership--> (Failed)
+		require(auctionState == AuctionState.Deployed);
+		transferOwnership(newOwner);
+		assert(!(auctionState == AuctionState.Failed));  // Consulta 46
+	}
+
+	function consulta_47(address newOwner) consulta public {
 		// (Deployed) ---transferOwnership--> (complemento)
 		require(auctionState == AuctionState.Deployed);
 		transferOwnership(newOwner);
-		assert(!(0 + ((auctionState == AuctionState.Deployed)?1:0) + ((auctionState == AuctionState.Started)?1:0) + ((auctionState == AuctionState.DepositPending)?1:0) + ((auctionState == AuctionState.Ended)?1:0) + ((auctionState == AuctionState.Failed)?1:0) == 0));  // Consulta 41
+		assert(!(0 + ((auctionState == AuctionState.Deployed)?1:0) + ((auctionState == AuctionState.Started)?1:0) + ((auctionState == AuctionState.DepositPending)?1:0) + ((auctionState == AuctionState.Ended)?1:0) + ((auctionState == AuctionState.Failed)?1:0) == 0));  // Consulta 47
 	}
 
 	bool consultado = false;

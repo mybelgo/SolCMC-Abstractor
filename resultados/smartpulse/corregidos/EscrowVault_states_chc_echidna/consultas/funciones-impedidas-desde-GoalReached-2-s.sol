@@ -175,16 +175,22 @@ contract EscrowVault is Ownable {
 		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 0
 	}
 
-	function consulta_1() consulta public {
-		// (GoalReached) -----> (enableRefunds habilitada)
+	function consulta_1(uint256 _amount) consulta public {
+		// (GoalReached) -----> (withdraw habilitada)
 		require(state == State.GoalReached);
-		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 1
+		assert(!(((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
+		// (GoalReached) -----> (enableRefunds habilitada)
+		require(state == State.GoalReached);
+		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 2
+	}
+
+	function consulta_3() consulta public {
 		// (GoalReached) -----> (refund habilitada)
 		require(state == State.GoalReached);
-		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 2
+		assert(!(((state == State.Refunding)) && (state == State.Refunding)));  // Consulta 3
 	}
 
 	bool consultado = false;
