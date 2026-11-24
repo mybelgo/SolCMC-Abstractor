@@ -217,6 +217,8 @@ class Digrafo:
         self.nodos = set()
         # {(origen_id, metodo, destino_id)}
         self.aristas = set()
+        # Subconjunto de aristas con la marca [¿?] (transición sin decidir).
+        self.inciertas = set()
         self.avisos = []
 
 
@@ -301,6 +303,8 @@ def parsear(ruta, insensible=False, modo="epa"):
             g.aristas.add((oid, "", did))
         for m in metodos:
             g.aristas.add((oid, m, did))
+        for m in _metodos_inciertos(label, insensible):
+            g.inciertas.add((oid, m, did))
 
     return g
 
@@ -334,6 +338,17 @@ def _metodos_de_arista(label, insensible):
             vistos.add(m)
             unicos.append(m)
     return unicos
+
+
+def _metodos_inciertos(label, insensible):
+    """Métodos del label de una arista que llevan la marca [¿?]."""
+    inciertos = set()
+    for tok in dividir_tokens(label or ""):
+        if "[¿?]" in tok:
+            base = normalizar_metodo(tok, insensible)
+            if base:
+                inciertos.add(base)
+    return inciertos
 
 
 # --------------------------------------------------------------------------- #

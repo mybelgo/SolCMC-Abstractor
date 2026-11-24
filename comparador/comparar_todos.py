@@ -6,8 +6,10 @@ saltando las carpetas k_1 y las de contrato terminadas en _<número>, y deja
 comparador/RESUMEN.md con:
   - una tabla con el tiempo de cada variante (todos los contratos, incluso los que no
     tienen contraparte en PASCo);
+  - una tabla, con las mismas filas, con la cantidad de transiciones [¿?] de cada variante;
   - una tabla por escenario (ESCENARIOS) con la diferencia de estados / transiciones
-    de cada variante respecto de PASCo (+n, 0, -n = repo menos PASCo) y su tiempo. Solo incluye
+    de cada variante respecto de PASCo (+n, 0, -n = repo menos PASCo), marcada con (=) o (≠)
+    según el veredicto de comparar_digrafos.py, y su tiempo. Solo incluye
     contratos con contraparte: quedan afuera 'Otros' y los que PASCo no tiene.
 Cada comparación individual queda en comparador/comparaciones/ como .txt.
 
@@ -188,6 +190,11 @@ def contar(ruta, modo):
     return len(g.nodos), len(g.aristas)
 
 
+def contar_inciertas(ruta, modo):
+    """Cantidad de transiciones (origen, método, destino) marcadas con [¿?] en el grafo."""
+    return len(cd.parsear(ruta, modo=modo).inciertas)
+
+
 def diferencia(n):
     """Formatea una diferencia con signo: '+n', '0' o '-n'."""
     return "0" if n == 0 else f"{n:+d}"
@@ -204,9 +211,9 @@ def correr_comparador(dot_a, dot_b, modo, destino):
         if proc.stderr.strip():
             f.write("\n--- stderr ---\n" + proc.stderr)
     if proc.returncode == 0:
-        return "MISMO ✔"
+        return "(=)"
     if proc.returncode == 1:
-        return "DISTINTOS ✘"
+        return "(≠)"
     return "ERROR (código %d)" % proc.returncode
 
 
@@ -289,19 +296,21 @@ def main():
         if stem is None:
             entrada = resultados.setdefault(
                 clave, {"tipo": "—", "stem": "sin contraparte", "pasco": None})
-            entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo)}
+            entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo),
+                              "inciertas": contar_inciertas(dot, modo)}
             continue
 
         contraparte = contrapartes[stem]
         nombre = f"{contrato}__{modo}_{motor}__vs__{stem}.txt"
-        correr_comparador(dot, contraparte, modo, os.path.join(SALIDA, nombre))
+        veredicto = correr_comparador(dot, contraparte, modo, os.path.join(SALIDA, nombre))
         total_comparaciones += 1
         if (modo, stem) not in conteo_pasco:
             conteo_pasco[(modo, stem)] = contar(contraparte, modo)
 
         entrada = resultados.setdefault(
             clave, {"tipo": tipo, "stem": stem, "pasco": conteo_pasco[(modo, stem)]})
-        entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo)}
+        entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo),
+                          "inciertas": contar_inciertas(dot, modo), "veredicto": veredicto}
 
         if contrato not in hermanas:
             h = hermanas_de(stem, contrapartes)
@@ -335,11 +344,32 @@ def main():
         md.append(f"| {categoria} | {modo} | {contrato} | " + " | ".join(celdas) + " |")
     md.append("")
 
+    # Tabla de transiciones sin decidir: todos los contratos, con o sin contraparte.
+    md.append("## Transiciones sin decidir (`[¿?]`)")
+    md.append("")
+    md.append("Cantidad de transiciones (una por método) marcadas con `[¿?]` en el grafo de cada "
+              "variante. El comparador ignora la marca, así que estas transiciones cuentan como "
+              "presentes en las diferencias con PASCo. `—` indica que la variante no se corrió.")
+    md.append("")
+    md.append("| Benchmark | Modo | Contrato | " + " | ".join(TITULOS[m] for m in motores) + " |")
+    md.append("|---" * (3 + len(motores)) + "|")
+    for clave in claves:
+        categoria, modo, contrato = clave
+        d = resultados[clave]
+        celdas = []
+        for motor in motores:
+            inciertas = d.get(motor, {}).get("inciertas")
+            celdas.append(str(inciertas) if inciertas is not None else "—")
+        md.append(f"| {categoria} | {modo} | {contrato} | " + " | ".join(celdas) + " |")
+    md.append("")
+
     # Una tabla por escenario: diferencia de estados y de transiciones respecto de PASCo.
     md.append("## Diferencias con PASCo")
     md.append("")
     md.append("Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo "
-              "tiene `n` más, `0` si coinciden y `-n` si tiene `n` menos. Estados = nodos del "
+              "tiene `n` más, `0` si coinciden y `-n` si tiene `n` menos. Al lado, `(=)` si el grafo "
+              "es el mismo que el de PASCo y `(≠)` si no lo es, según `comparar_digrafos.py` (igual "
+              "cantidad de estados y de transiciones no implica el mismo grafo). Estados = nodos del "
               "grafo; transiciones = aristas (una por método), con el criterio de "
               "`comparar_digrafos.py`. Cada variante muestra también su tiempo. `—` indica que la "
               "variante no se corrió o que PASCo no tiene grafo para ese contrato. Solo se listan los contratos con contraparte "
@@ -368,6 +398,7 @@ def main():
                 conteo = datos.get("conteo")
                 tiempo = datos.get("tiempo")
                 delta = (f"{diferencia(conteo[0] - pasco[0])} / {diferencia(conteo[1] - pasco[1])}"
+                         f" {datos.get('veredicto', '(?)')}"
                          if conteo and pasco else "—")
                 fila += f" {delta} | {formato_es(tiempo) if tiempo is not None else '—'} |"
             md.append(fila)
