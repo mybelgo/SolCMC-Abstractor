@@ -56,7 +56,8 @@ Comparación con PASCo, a partir de la carpeta `results-by-contract` de su repos
 ```
 python3 comparador/comparar_todos.py <PASCo>/results-by-contract
 ```
-Escribe un `.txt` por comparación en `comparador/comparaciones/` y la tabla resumen en
-`comparador/RESUMEN.md`.
+Escribe un `.txt` por comparación en `comparador/comparaciones/` y, en `comparador/RESUMEN.md`,
+una tabla de tiempos y una tabla por escenario con la diferencia de estados y de transiciones
+respecto de PASCo.
 
 

@@ -2,10 +2,14 @@
 """
 comparar_todos.py — Corre comparar_digrafos.py para los contratos de este repo
 (variantes epa_* contra el .epa de PASCo y states_* contra el .states de PASCo),
-saltando las carpetas k_1 y las de contrato terminadas en _<número>, y deja comparador/RESUMEN.md con una única tabla (benchmark,
-modo, contrato, veredicto y tiempo de cada variante), incluyendo los contratos
-sin contraparte en PASCo (solo con sus tiempos). Cada comparación individual
-queda en comparador/comparaciones/ como .txt.
+saltando las carpetas k_1 y las de contrato terminadas en _<número>, y deja
+comparador/RESUMEN.md con:
+  - una tabla con el tiempo de cada variante (todos los contratos, incluso los que no
+    tienen contraparte en PASCo);
+  - una tabla por escenario (ESCENARIOS) con la diferencia de estados / transiciones
+    de cada variante respecto de PASCo (+n, 0, -n = repo menos PASCo) y su tiempo. Solo incluye
+    contratos con contraparte: quedan afuera 'Otros' y los que PASCo no tiene.
+Cada comparación individual queda en comparador/comparaciones/ como .txt.
 
 Uso:
     python3 comparador/comparar_todos.py <PASCo/results-by-contract>
@@ -79,8 +83,20 @@ TITULOS = {
     "chc_300": "CHC 300",
     "chc_secuencial": "CHC 180 (secuencial)",
     "chc_sin_aislar": "CHC 180 (sin aislar)",
-    "chc_explorativo": "CHC 300 (explorativo)",
+    "chc_explorativo": "CHC 180 (explorativo)",
 }
+
+# Escenarios de RESUMEN.md: (título, motores, modos). Cada variante se compara contra PASCo.
+# El explorativo no tiene versión states, así que su escenario solo lista modo epa.
+ESCENARIOS = [
+    ("BMC, CHC y Echidna + CHC", ["bmc", "chc", "chc_echidna"], ("epa", "states")),
+    ("CHC 180 y CHC 300", ["chc", "chc_300"], ("epa", "states")),
+    ("Echidna + CHC y Echidna 500k + CHC", ["chc_echidna", "chc_echidna_limite500000"],
+     ("epa", "states")),
+    ("CHC, CHC secuencial y CHC sin aislar", ["chc", "chc_secuencial", "chc_sin_aislar"],
+     ("epa", "states")),
+    ("CHC y CHC explorativo", ["chc", "chc_explorativo"], ("epa",)),
+]
 
 
 def _pasco_por_extension(ruta_pasco, extension):
@@ -162,61 +178,19 @@ def jaccard(a, b):
     return len(a & b) / len(u) if u else 1.0
 
 
-def transiciones_literales(ruta_dot):
-    """{(origen, método, destino): incierta} tal como figuran en el .dot, sin normalizar
-    nombres; incierta = la etiqueta lleva la marca '[¿?]'."""
-    with open(ruta_dot, encoding="utf-8") as f:
-        texto = cd._quitar_comentarios(f.read())
-    transiciones = {}
-    for s in cd._partir_sentencias(texto):
-        st = s.strip().strip("{").strip("}").strip()
-        idx = cd._indice_flecha(st)
-        if idx == -1:
-            continue
-        origen = cd._quitar_comillas(st[:idx])
-        resto = st[idx + 2:]
-        corte = resto.find("[")
-        destino = cd._quitar_comillas(resto if corte == -1 else resto[:corte])
-        label = cd._extraer_label(cd._porcion_attrs(st)) or ""
-        for tok in cd.dividir_tokens(label):
-            metodo = tok.replace("[¿?]", "").strip()
-            transiciones[(origen, metodo, destino)] = "[¿?]" in tok
-    return transiciones
+def contar(ruta, modo):
+    """(estados, transiciones) del grafo normalizado (mismo criterio que comparar_digrafos.py:
+    nodos = identidades de estado, transiciones = (origen, método, destino)), o None si el
+    archivo está vacío (los .states de PASCo suelen estarlo)."""
+    g = cd.parsear(ruta, modo=modo)
+    if "archivo vacío" in g.avisos:
+        return None
+    return len(g.nodos), len(g.aristas)
 
 
-def comparar_literal(dot_a, dot_b, destino, nombre_a, nombre_b):
-    """Compara dos .dot transición por transición (incluida la marca [¿?]), escribe el
-    detalle en destino y devuelve un dict con los conteos."""
-    a = transiciones_literales(dot_a)
-    b = transiciones_literales(dot_b)
-    solo_a = sorted(t for t in a if t not in b)
-    solo_b = sorted(t for t in b if t not in a)
-    cambia = sorted(t for t in a if t in b and a[t] != b[t])
-
-    def fmt(t, incierta):
-        return f"({t[0]}) ---{t[1]}{'[¿?]' if incierta else ''}--> ({t[2]})"
-
-    lineas = [f"A = {dot_a}  ({nombre_a})", f"B = {dot_b}  ({nombre_b})", "",
-              f"Transiciones: A={len(a)}  B={len(b)}",
-              f"Inciertas [¿?]: A={sum(a.values())}  B={sum(b.values())}", ""]
-    for titulo, lista, fuente in [(f"Solo en A ({nombre_a})", solo_a, a),
-                                  (f"Solo en B ({nombre_b})", solo_b, b)]:
-        if lista:
-            lineas.append(f"{titulo}:")
-            lineas += [f"  - {fmt(t, fuente[t])}" for t in lista]
-            lineas.append("")
-    if cambia:
-        lineas.append("Cambia la certeza:")
-        lineas += [f"  - A: {fmt(t, a[t])}   B: {fmt(t, b[t])}" for t in cambia]
-        lineas.append("")
-    igual = not (solo_a or solo_b or cambia)
-    lineas.append("VEREDICTO: " + ("MISMO (literal) ✔" if igual else "DISTINTOS (literal) ✘"))
-    with open(destino, "w", encoding="utf-8") as f:
-        f.write("\n".join(lineas) + "\n")
-    return {"total_a": len(a), "inciertas_a": sum(a.values()),
-            "total_b": len(b), "inciertas_b": sum(b.values()),
-            "solo_a": len(solo_a), "solo_b": len(solo_b), "cambia": len(cambia),
-            "veredicto": "MISMO ✔" if igual else "DISTINTOS ✘"}
+def diferencia(n):
+    """Formatea una diferencia con signo: '+n', '0' o '-n'."""
+    return "0" if n == 0 else f"{n:+d}"
 
 
 def correr_comparador(dot_a, dot_b, modo, destino):
@@ -293,10 +267,13 @@ def main():
     }
     dots = dots_repo()
 
-    # resultados[(categoria, modo, contrato)] = {"tipo", "stem", <motor>: (veredicto, tiempo)}
+    # resultados[(categoria, modo, contrato)] = {"tipo", "stem", "pasco": (estados, transiciones)
+    # o None, <motor>: {"tiempo", "conteo": (estados, transiciones) o None}}
     resultados = {}
     pendientes = {}       # (modo, contrato) -> (mejor, empatados, siguientes)
     hermanas = {}         # contrato -> (stem_elegido, [hermanas])
+    conteo_pasco = {}     # (modo, stem) -> (estados, transiciones) o None
+    total_comparaciones = 0
 
     for categoria, contrato, modo, motor, dot in dots:
         contrapartes = contrapartes_por_modo[modo]
@@ -310,84 +287,90 @@ def main():
         clave = (categoria, modo, contrato)
         stem, tipo = elegir_stem(contrato, contrapartes)
         if stem is None:
-            entrada = resultados.setdefault(clave, {"tipo": "—", "stem": "sin contraparte"})
-            entrada[motor] = ("—", tiempo_de(dot))
+            entrada = resultados.setdefault(
+                clave, {"tipo": "—", "stem": "sin contraparte", "pasco": None})
+            entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo)}
             continue
 
         contraparte = contrapartes[stem]
         nombre = f"{contrato}__{modo}_{motor}__vs__{stem}.txt"
-        veredicto = correr_comparador(dot, contraparte, modo, os.path.join(SALIDA, nombre))
+        correr_comparador(dot, contraparte, modo, os.path.join(SALIDA, nombre))
+        total_comparaciones += 1
+        if (modo, stem) not in conteo_pasco:
+            conteo_pasco[(modo, stem)] = contar(contraparte, modo)
 
-        entrada = resultados.setdefault(clave, {"tipo": tipo, "stem": stem})
-        entrada[motor] = (veredicto, tiempo_de(dot))
+        entrada = resultados.setdefault(
+            clave, {"tipo": tipo, "stem": stem, "pasco": conteo_pasco[(modo, stem)]})
+        entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo)}
 
         if contrato not in hermanas:
             h = hermanas_de(stem, contrapartes)
             if h:
                 hermanas[contrato] = (stem, h)
 
-    # Comparación literal (con [¿?]) entre CHC aislando y sin aislar. `_chc_sin_aislar` usa el
-    # mismo timeout que `_chc`; si solo existe la histórica `_chc_300`, se usa esa.
-    rutas_chc = {}  # (categoria, modo, contrato) -> {motor: ruta_dot}
-    for categoria, contrato, modo, motor, dot in dots:
-        if motor in ("chc", "chc_300", "chc_sin_aislar"):
-            rutas_chc.setdefault((categoria, modo, contrato), {})[motor] = dot
-    aislar_vs_sin_aislar = {}
-    for (categoria, modo, contrato), rutas in sorted(rutas_chc.items()):
-        base = "chc" if "chc" in rutas else "chc_300"
-        if base in rutas and "chc_sin_aislar" in rutas:
-            nombre = f"{contrato}__{modo}_chc_aislando_vs_sin_aislar"
-            r = comparar_literal(
-                rutas[base], rutas["chc_sin_aislar"], os.path.join(SALIDA, nombre + ".txt"),
-                "aislando", "sin aislar")
-            r["normalizado"] = correr_comparador(
-                rutas[base], rutas["chc_sin_aislar"], modo,
-                os.path.join(SALIDA, nombre + "_normalizado.txt"))
-            r["base"] = TITULOS[base]
-            aislar_vs_sin_aislar[(categoria, modo, contrato)] = r
+    claves = sorted(resultados, key=lambda k: ({"Azure": 0, "SmartPulse": 1, "Otros": 2}[k[0]],
+                                               {"epa": 0, "states": 1}[k[1]], k[2]))
 
     # Resumen en Markdown
     md = []
     md.append("# Resumen de comparaciones")
     md.append("")
-    md.append("Variantes de este repo (BMC / CHC aislando / CHC sin aislar / CHC explorativo) "
-              "vs PASCo `.epa` / `.states`.")
+    md.append("Variantes de este repo vs PASCo `.epa` / `.states`.")
     md.append("")
 
-    total_comparaciones = 0
-    orden_categoria = {"Azure": 0, "SmartPulse": 1, "Otros": 2}
-    orden_modo = {"epa": 0, "states": 1}
-    variantes = [(motor, TITULOS[motor]) for motor in
-                 ("bmc", "chc_echidna", "chc_echidna_limite500000", "chc", "chc_300",
-                  "chc_secuencial", "chc_sin_aislar", "chc_explorativo")]
-    encabezado = "| Benchmark | Modo | Contrato | Tipo | Contraparte |"
-    for _, titulo in variantes:
-        encabezado += f" {titulo} | Tiempo (s) |"
-    md.append(encabezado)
-    md.append("|---" * (5 + 2 * len(variantes)) + "|")
-    for clave in sorted(resultados,
-                        key=lambda k: (orden_categoria[k[0]], orden_modo[k[1]], k[2])):
+    # Tabla de tiempos: todos los contratos, con o sin contraparte.
+    motores = ("bmc", "chc_echidna", "chc_echidna_limite500000", "chc", "chc_300",
+               "chc_secuencial", "chc_sin_aislar", "chc_explorativo")
+    md.append("## Tiempos (s)")
+    md.append("")
+    md.append("| Benchmark | Modo | Contrato | " + " | ".join(TITULOS[m] for m in motores) + " |")
+    md.append("|---" * (3 + len(motores)) + "|")
+    for clave in claves:
         categoria, modo, contrato = clave
         d = resultados[clave]
-        fila = f"| {categoria} | {modo} | {contrato} | {d['tipo']} | {d['stem']} |"
-        for motor, _ in variantes:
-            veredicto, tiempo = d.get(motor, ("—", None))
-            tiempo_s = formato_es(tiempo) if tiempo is not None else "—"
-            fila += f" {veredicto} | {tiempo_s} |"
-            if motor in d and d["stem"] != "sin contraparte":
-                total_comparaciones += 1
-        md.append(fila)
+        celdas = []
+        for motor in motores:
+            tiempo = d.get(motor, {}).get("tiempo")
+            celdas.append(formato_es(tiempo) if tiempo is not None else "—")
+        md.append(f"| {categoria} | {modo} | {contrato} | " + " | ".join(celdas) + " |")
     md.append("")
 
-    if aislar_vs_sin_aislar:
-        md.append("## CHC aislando vs sin aislar")
+    # Una tabla por escenario: diferencia de estados y de transiciones respecto de PASCo.
+    md.append("## Diferencias con PASCo")
+    md.append("")
+    md.append("Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo "
+              "tiene `n` más, `0` si coinciden y `-n` si tiene `n` menos. Estados = nodos del "
+              "grafo; transiciones = aristas (una por método), con el criterio de "
+              "`comparar_digrafos.py`. Cada variante muestra también su tiempo. `—` indica que la "
+              "variante no se corrió o que PASCo no tiene grafo para ese contrato. Solo se listan los contratos con contraparte "
+              "en PASCo (sin `Otros`).")
+    md.append("")
+    for titulo, motores_esc, modos_esc in ESCENARIOS:
+        md.append(f"### {titulo}")
         md.append("")
-        md.append("| Benchmark | Modo | Contrato | Base aislando | Inciertas (aislando) "
-                  "| Inciertas (sin aislar) | Literal | Normalizado |")
-        md.append("|---|---|---|---|---|---|---|---|")
-        for (categoria, modo, contrato), r in aislar_vs_sin_aislar.items():
-            md.append(f"| {categoria} | {modo} | {contrato} | {r['base']} | {r['inciertas_a']} "
-                      f"| {r['inciertas_b']} | {r['veredicto']} | {r['normalizado']} |")
+        encabezado = "| Benchmark | Modo | Contrato | Contraparte | PASCo (estados / transiciones) |"
+        for motor in motores_esc:
+            encabezado += f" {TITULOS[motor]}: Δ (estados / transiciones) | {TITULOS[motor]}: Tiempo (s) |"
+        md.append(encabezado)
+        md.append("|---" * (5 + 2 * len(motores_esc)) + "|")
+        for clave in claves:
+            categoria, modo, contrato = clave
+            d = resultados[clave]
+            if categoria == "Otros" or d["stem"] == "sin contraparte" or modo not in modos_esc:
+                continue
+            if not any(m in d for m in motores_esc):
+                continue
+            pasco = d["pasco"]
+            fila = (f"| {categoria} | {modo} | {contrato} | {d['stem']} | "
+                    f"{f'{pasco[0]} / {pasco[1]}' if pasco else '—'} |")
+            for motor in motores_esc:
+                datos = d.get(motor, {})
+                conteo = datos.get("conteo")
+                tiempo = datos.get("tiempo")
+                delta = (f"{diferencia(conteo[0] - pasco[0])} / {diferencia(conteo[1] - pasco[1])}"
+                         if conteo and pasco else "—")
+                fila += f" {delta} | {formato_es(tiempo) if tiempo is not None else '—'} |"
+            md.append(fila)
         md.append("")
 
     if pendientes:
