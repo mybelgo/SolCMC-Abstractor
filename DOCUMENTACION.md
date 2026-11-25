@@ -348,7 +348,7 @@ contratos renombrados. Cada comparación queda en `comparador/comparaciones/` y 
 - una tabla por escenario (`ESCENARIOS` en el script) con la diferencia de estados y de
   transiciones de cada variante respecto de PASCo, calculada como repo − PASCo y escrita como
   `+n / +m`, con `0` si coinciden, junto con el tiempo de la variante. Los escenarios son: BMC, CHC y Echidna + CHC; CHC 180 y CHC 300; Echidna + CHC
-  y Echidna 500k + CHC; CHC, CHC secuencial y CHC sin aislar; y CHC y CHC explorativo (solo modo
+  y Echidna 50k + CHC; CHC, CHC secuencial y CHC sin aislar; y CHC y CHC explorativo (solo modo
   `epa`). Las tablas listan solo los contratos con contraparte en PASCo, así que no incluyen
   `Otros`. Un `—` indica que la variante no se corrió o que PASCo no tiene grafo (los `.states`
   de PASCo suelen estar vacíos);
@@ -361,7 +361,7 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 |---|---|
 | BMC | `..._bmc` |
 | Echidna + CHC 180 | `..._chc_echidna` |
-| Echidna 500k + CHC 180 | `..._chc_echidna_limite500000` |
+| Echidna 50k + CHC 180 | `..._chc_echidna_limite50000` |
 | CHC 180 | `..._chc` |
 | CHC 300 | `..._chc_300` |
 | CHC 180 (secuencial) | `..._chc_secuencial` |

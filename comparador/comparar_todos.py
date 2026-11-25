@@ -61,14 +61,14 @@ _SUFIJOS = {
     "_epa_chc_secuencial": ("epa", "chc_secuencial"),
     "_epa_chc_sin_aislar": ("epa", "chc_sin_aislar"),
     "_epa_chc_explorativo": ("epa", "chc_explorativo"),
-    "_epa_chc_echidna_limite500000": ("epa", "chc_echidna_limite500000"),
+    "_epa_chc_echidna_limite50000": ("epa", "chc_echidna_limite50000"),
     "_epa_chc_echidna": ("epa", "chc_echidna"),
     "_epa_chc_300": ("epa", "chc_300"),
     "_epa_chc": ("epa", "chc"),
     "_states_bmc": ("states", "bmc"),
     "_states_chc_secuencial": ("states", "chc_secuencial"),
     "_states_chc_sin_aislar": ("states", "chc_sin_aislar"),
-    "_states_chc_echidna_limite500000": ("states", "chc_echidna_limite500000"),
+    "_states_chc_echidna_limite50000": ("states", "chc_echidna_limite50000"),
     "_states_chc_echidna": ("states", "chc_echidna"),
     "_states_chc_300": ("states", "chc_300"),
     "_states_chc": ("states", "chc"),
@@ -80,7 +80,7 @@ _SUFIJOS = {
 TITULOS = {
     "bmc": "BMC",
     "chc_echidna": "Echidna + CHC 180",
-    "chc_echidna_limite500000": "Echidna 500k + CHC 180",
+    "chc_echidna_limite50000": "Echidna 50k + CHC 180",
     "chc": "CHC 180",
     "chc_300": "CHC 300",
     "chc_secuencial": "CHC 180 (secuencial)",
@@ -93,7 +93,7 @@ TITULOS = {
 ESCENARIOS = [
     ("BMC, CHC y Echidna + CHC", ["bmc", "chc", "chc_echidna"], ("epa", "states")),
     ("CHC 180 y CHC 300", ["chc", "chc_300"], ("epa", "states")),
-    ("Echidna + CHC y Echidna 500k + CHC", ["chc_echidna", "chc_echidna_limite500000"],
+    ("Echidna + CHC y Echidna 50k + CHC", ["chc_echidna", "chc_echidna_limite50000"],
      ("epa", "states")),
     ("CHC, CHC secuencial y CHC sin aislar", ["chc", "chc_secuencial", "chc_sin_aislar"],
      ("epa", "states")),
@@ -328,7 +328,7 @@ def main():
     md.append("")
 
     # Tabla de tiempos: todos los contratos, con o sin contraparte.
-    motores = ("bmc", "chc_echidna", "chc_echidna_limite500000", "chc", "chc_300",
+    motores = ("bmc", "chc_echidna", "chc_echidna_limite50000", "chc", "chc_300",
                "chc_secuencial", "chc_sin_aislar", "chc_explorativo")
     md.append("## Tiempos (s)")
     md.append("")
