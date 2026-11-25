@@ -1,0 +1,298 @@
+
+Ruta archivo contrato: contratos/Purchase.sol
+Ruta archivos salidas: resultados/Purchase_states_chc_echidna_limite50000
+Ruta estados predefinidos: estados-predefinidos/Purchase.json
+
+ Estado: Created
+   Condición: state == State.Created
+
+ Estado: Locked
+   Condición: state == State.Locked
+
+ Estado: Release
+   Condición: state == State.Release
+
+ Estado: Inactive
+   Condición: state == State.Inactive
+
+Precondiciones externas: precondiciones/Purchase.json
+  abort: state == State.Created
+  confirmPurchase: state == State.Created
+  confirmReceived: state == State.Locked
+  refundSeller: state == State.Release
+
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: abort()
+ Precondición: ((state == State.Created))
+
+ Función: confirmPurchase()
+ Precondición: ((state == State.Created))
+ (es pagable)
+
+ Función: confirmReceived()
+ Precondición: ((state == State.Locked))
+
+ Función: refundSeller()
+ Precondición: ((state == State.Release))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1234841346740723
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1260359287261963
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (Created)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Locked)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Release)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Inactive)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7512719631195068
+
+Explorando desde (Created)
+ Buscando funciones impedidas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (Created) -----> (abort habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) -----> (confirmPurchase habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---[¿?]--> (confirmReceived habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---[¿?]--> (refundSeller habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.666351079940796
+  confirmReceived no puede ser invocada
+  refundSeller no puede ser invocada
+ Explorando mediante ---abort-->
+ Explorando mediante ---confirmPurchase-->
+ Consultando transiciones
+      Consultas aisladas: (8 consultas)
+      Echidna: (1 consultas)
+        (Created) ---abort[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---abort[¿?]--> (Locked)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---abort[¿?]--> (Release)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---abort--> (Inactive)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---confirmPurchase[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---confirmPurchase--> (Locked)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---confirmPurchase[¿?]--> (Release)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---confirmPurchase[¿?]--> (Inactive)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.3410797119140625
+
+Explorando desde (Inactive)
+ Buscando funciones impedidas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (Inactive) ---[¿?]--> (abort habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Inactive) ---[¿?]--> (confirmPurchase habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Inactive) ---[¿?]--> (confirmReceived habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Inactive) ---[¿?]--> (refundSeller habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6749451160430908
+  abort no puede ser invocada
+  confirmPurchase no puede ser invocada
+  confirmReceived no puede ser invocada
+  refundSeller no puede ser invocada
+ Consultando transiciones
+
+Explorando desde (Locked)
+ Buscando funciones impedidas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (Locked) ---[¿?]--> (abort habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Locked) ---[¿?]--> (confirmPurchase habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Locked) -----> (confirmReceived habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Locked) ---[¿?]--> (refundSeller habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.704758644104004
+  abort no puede ser invocada
+  confirmPurchase no puede ser invocada
+  refundSeller no puede ser invocada
+ Explorando mediante ---confirmReceived-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (Locked) ---confirmReceived[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Locked) ---confirmReceived[¿?]--> (Locked)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Locked) ---confirmReceived--> (Release)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Locked) ---confirmReceived[¿?]--> (Inactive)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.697371006011963
+
+Explorando desde (Release)
+ Buscando funciones impedidas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (Release) ---[¿?]--> (abort habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Release) ---[¿?]--> (confirmPurchase habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Release) ---[¿?]--> (confirmReceived habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Release) -----> (refundSeller habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.709826946258545
+  abort no puede ser invocada
+  confirmPurchase no puede ser invocada
+  confirmReceived no puede ser invocada
+ Explorando mediante ---refundSeller-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (Release) ---refundSeller[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Release) ---refundSeller[¿?]--> (Locked)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Release) ---refundSeller[¿?]--> (Release)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Release) ---refundSeller--> (Inactive)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.6424689292907715
+
+
+Tiempo (segundos): 17.440040349960327
+Digrafo guardado en resultados/Purchase_states_chc_echidna_limite50000/abstraccion.dot[.pdf]

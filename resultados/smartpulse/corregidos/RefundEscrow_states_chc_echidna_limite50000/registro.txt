@@ -1,0 +1,328 @@
+
+Ruta archivo contrato: contratos/smartpulse/corregidos/RefundEscrow.sol
+Ruta archivos salidas: resultados/smartpulse/corregidos/RefundEscrow_states_chc_echidna_limite50000
+Ruta estados predefinidos: estados-predefinidos/smartpulse/RefundEscrow.json
+
+ Estado: Active
+   Condición: _state == State.Active
+
+ Estado: Refunding
+   Condición: _state == State.Refunding
+
+ Estado: Closed
+   Condición: _state == State.Closed
+
+Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
+  deposit: _state == State.Active
+  close: _state == State.Active
+  enableRefunds: _state == State.Active
+  beneficiaryWithdraw: _state == State.Closed && address(this).balance > 0
+  withdraw: depositsCount > 0 && _state == State.Refunding
+  transferPrimary: true
+  invariante: _beneficiary != address(this)
+
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: transferPrimary(address recipient)
+ Precondición: ((true))
+
+ Función: deposit(address refundee)
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+ (es pagable)
+
+ Función: close()
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+
+ Función: enableRefunds()
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+
+ Función: beneficiaryWithdraw()
+ Precondición: ((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)
+
+ Función: withdraw(address payable payee)
+ Precondición: ((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3449227809906006
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.3500638008117676
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (Active)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Refunding)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Closed)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.7880418300628662
+
+Explorando desde (Active)
+ Buscando funciones impedidas
+      Consultas aisladas: (6 consultas)
+      Echidna: (1 consultas)
+        (Active) -----> (transferPrimary habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) -----> (deposit habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) -----> (close habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) -----> (enableRefunds habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---[¿?]--> (beneficiaryWithdraw habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.549351215362549
+  beneficiaryWithdraw no puede ser invocada
+  withdraw no puede ser invocada
+ Explorando mediante ---transferPrimary-->
+ Explorando mediante ---deposit-->
+ Explorando mediante ---close-->
+ Explorando mediante ---enableRefunds-->
+ Consultando transiciones
+      Consultas aisladas: (12 consultas)
+      Echidna: (1 consultas)
+        (Active) ---transferPrimary--> (Active)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---transferPrimary[¿?]--> (Refunding)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---transferPrimary[¿?]--> (Closed)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---deposit--> (Active)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---deposit[¿?]--> (Refunding)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---deposit[¿?]--> (Closed)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---close[¿?]--> (Active)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---close[¿?]--> (Refunding)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---close--> (Closed)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---enableRefunds[¿?]--> (Active)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---enableRefunds--> (Refunding)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Active) ---enableRefunds[¿?]--> (Closed)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.096610069274902
+
+Explorando desde (Closed)
+ Buscando funciones impedidas
+      Consultas aisladas: (6 consultas)
+      Echidna: (1 consultas)
+        (Closed) -----> (transferPrimary habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---[¿?]--> (deposit habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---[¿?]--> (close habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---[¿?]--> (enableRefunds habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) -----> (beneficiaryWithdraw habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---[¿?]--> (withdraw habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.607333183288574
+  deposit no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+  withdraw no puede ser invocada
+ Explorando mediante ---transferPrimary-->
+ Explorando mediante ---beneficiaryWithdraw-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      Echidna: (1 consultas)
+        (Closed) ---transferPrimary[¿?]--> (Active)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---transferPrimary[¿?]--> (Refunding)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---transferPrimary--> (Closed)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---beneficiaryWithdraw[¿?]--> (Active)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---beneficiaryWithdraw[¿?]--> (Refunding)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Closed) ---beneficiaryWithdraw--> (Closed)
+        (1 confirmadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.4432027339935303
+
+Explorando desde (Refunding)
+ Buscando funciones impedidas
+      Consultas aisladas: (6 consultas)
+      Echidna: (1 consultas)
+        (Refunding) -----> (transferPrimary habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---[¿?]--> (deposit habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---[¿?]--> (close habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---[¿?]--> (enableRefunds habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---[¿?]--> (beneficiaryWithdraw habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) -----> (withdraw habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.563404083251953
+  deposit no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+  beneficiaryWithdraw no puede ser invocada
+ Explorando mediante ---transferPrimary-->
+ Explorando mediante ---withdraw-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      Echidna: (1 consultas)
+        (Refunding) ---transferPrimary[¿?]--> (Active)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---transferPrimary--> (Refunding)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---transferPrimary[¿?]--> (Closed)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---withdraw[¿?]--> (Active)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---withdraw--> (Refunding)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Refunding) ---withdraw[¿?]--> (Closed)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.630930185317993
+
+
+Tiempo (segundos): 22.376116037368774
+Digrafo guardado en resultados/smartpulse/corregidos/RefundEscrow_states_chc_echidna_limite50000/abstraccion.dot[.pdf]

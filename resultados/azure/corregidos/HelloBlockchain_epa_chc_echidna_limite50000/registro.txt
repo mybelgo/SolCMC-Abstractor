@@ -1,0 +1,145 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/HelloBlockchain.sol
+Ruta archivos salidas: resultados/azure/corregidos/HelloBlockchain_epa_chc_echidna_limite50000
+
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: no
+
+Funciones encontradas:
+ Función: SendRequest(uint requestMessageCode)
+ Precondición: ((State == StateType.Respond))
+
+ Función: SendResponse(uint responseMessageCode)
+ Precondición: ((State == StateType.Request))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (SendRequest habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (SendResponse habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1156809329986572
+   SendResponse siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (SendRequest deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.029968023300171
+   SendRequest siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) -----> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8722748756408691
+ Consultando transiciones
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9383633136749268
+
+Explorando desde (SendRequest(requestMessageCode))
+ Explorando mediante ---SendRequest-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest[¿?]--> (SendRequest habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest--> (SendResponse habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1191198825836182
+   SendRequest siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest[¿?]--> (SendResponse deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0450870990753174
+   SendResponse siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) -----> (SendResponse(responseMessageCode))
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8731908798217773
+ Consultando transiciones
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest--> (SendResponse(responseMessageCode))
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.973613977432251
+
+Explorando desde (SendResponse(responseMessageCode))
+ Explorando mediante ---SendResponse-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse--> (SendRequest habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse[¿?]--> (SendResponse habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1146290302276611
+   SendResponse siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse[¿?]--> (SendRequest deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0414719581604004
+   SendRequest siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse--> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.961798906326294
+
+
+Tiempo (segundos): 11.087122201919556
+Digrafo guardado en resultados/azure/corregidos/HelloBlockchain_epa_chc_echidna_limite50000/abstraccion.dot[.pdf]

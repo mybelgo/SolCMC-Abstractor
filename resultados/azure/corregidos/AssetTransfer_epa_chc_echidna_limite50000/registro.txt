@@ -1,0 +1,2713 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/AssetTransfer.sol
+Ruta archivos salidas: resultados/azure/corregidos/AssetTransfer_epa_chc_echidna_limite50000
+
+Precondiciones externas: precondiciones/azure/AssetTransfer.json
+  Terminate: State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted
+  Modify: State == StateType.Active
+  MakeOffer: State == StateType.Active
+  AcceptOffer: State == StateType.OfferPlaced
+  Reject: State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted
+  Accept: State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted
+  ModifyOffer: State == StateType.OfferPlaced
+  RescindOffer: State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted
+  MarkAppraised: State == StateType.PendingInspection || State == StateType.Inspected
+  MarkInspected: State == StateType.PendingInspection || State == StateType.Appraised
+
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: no
+
+Funciones encontradas:
+ Función: Terminate()
+ Precondición: ((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))
+
+ Función: Modify(uint256 price)
+ Precondición: ((State == StateType.Active))
+
+ Función: MakeOffer(address inspector, address appraiser, uint256 offerPrice)
+ Precondición: ((State == StateType.Active))
+
+ Función: AcceptOffer()
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: Reject()
+ Precondición: ((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted))
+
+ Función: Accept()
+ Precondición: ((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))
+
+ Función: ModifyOffer(uint256 offerPrice)
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: RescindOffer()
+ Precondición: ((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))
+
+ Función: MarkAppraised()
+ Precondición: ((State == StateType.PendingInspection || State == StateType.Inspected))
+
+ Función: MarkInspected()
+ Precondición: ((State == StateType.PendingInspection || State == StateType.Appraised))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.620607852935791
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.8554692268371582
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) -----> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1698098182678223
+ Consultando transiciones
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.15712308883667
+
+Explorando desde (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.030955791473389
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1303637027740479
+ Explorando mediante ---Modify-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.971174240112305
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.956977128982544
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MakeOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (AcceptOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Reject habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (ModifyOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (RescindOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (5 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.999311208724976
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (5 consultas)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (AcceptOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (Reject deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (ModifyOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer[¿?]--> (RescindOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6250758171081543
+   Terminate siempre habilitada
+   AcceptOffer siempre habilitada
+   Reject siempre habilitada
+   ModifyOffer siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) -----> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.144723892211914
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4614200592041016
+
+Explorando desde ()
+ Consultando transiciones
+
+Explorando desde (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.999804973602295
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---AcceptOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (Reject habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (RescindOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkAppraised habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkInspected habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (5 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.626935005187988
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (5 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (Reject deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (RescindOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (MarkAppraised deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer[¿?]--> (MarkInspected deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5236687660217285
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   RescindOffer siempre habilitada
+   MarkAppraised siempre habilitada
+   MarkInspected siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) -----> (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1322691440582275
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.8330769538879395
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9354188442230225
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---ModifyOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (AcceptOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (Reject habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (ModifyOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (RescindOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (5 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.64572286605835
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (5 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (AcceptOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (Reject deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (ModifyOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer[¿?]--> (RescindOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5517148971557617
+   Terminate siempre habilitada
+   AcceptOffer siempre habilitada
+   Reject siempre habilitada
+   ModifyOffer siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.388906955718994
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9372971057891846
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (5 consultas)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.969290018081665
+
+Explorando desde (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.073078155517578
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.216572999954224
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.936048984527588
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.415188789367676
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9493751525878906
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MarkAppraised-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Reject habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (RescindOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (MarkInspected habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.7599217891693115
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Reject deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (RescindOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (MarkInspected deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.7827768325805664
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   RescindOffer siempre habilitada
+   MarkInspected siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.825441598892212
+ Explorando mediante ---MarkInspected-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Reject habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (RescindOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (MarkAppraised habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.234486103057861
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Reject deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (RescindOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (MarkAppraised deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.7753028869628906
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   RescindOffer siempre habilitada
+   MarkAppraised siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (MarkAppraised()-Reject()-RescindOffer()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (MarkAppraised()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6537587642669678
+ Consultando transiciones
+      Consultas aisladas: (5 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (MarkAppraised()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6951019763946533
+
+Explorando desde (MarkInspected()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.038074254989624
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.267081022262573
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.945120096206665
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.418765068054199
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9373300075531006
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MarkInspected-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Reject habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Accept habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (RescindOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.190861701965332
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Reject deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (Accept deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected[¿?]--> (RescindOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.8332040309906006
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   Accept siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept()-Reject()-RescindOffer()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (Accept()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.3392579555511475
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Accept()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.4035241603851318
+
+Explorando desde (MarkAppraised()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.056142091751099
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.835249900817871
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9223148822784424
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.421777963638306
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9411261081695557
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MarkAppraised-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Accept habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (RescindOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.4900782108306885
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Reject deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (Accept deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised[¿?]--> (RescindOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.784609079360962
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   Accept siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Accept()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.567368745803833
+
+Explorando desde (Accept()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.016363859176636
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.356467008590698
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9377620220184326
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Accept-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Reject habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 11.282957077026367
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Terminate deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Reject deshabilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (Accept deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (RescindOffer deshabilitada)
+        (1 confirmadas, 0 sin decidir)
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.283182859420776
+   Accept siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (7 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept()-Reject()-RescindOffer())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept()-RescindOffer()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept()-Reject()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (Accept()-Reject()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept()-RescindOffer())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (Accept()-RescindOffer())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept()-Reject())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (Accept())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.501103162765503
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.292309999465942
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9320189952850342
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept[¿?]--> (Accept()-Reject()-RescindOffer()-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept()-Reject()-Terminate())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept()-RescindOffer())
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 sin decidir)
+        (5 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5548489093780518
+
+Explorando desde (Accept()-Reject()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.019305944442749
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.685884952545166
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9210739135742188
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Accept-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.144447088241577
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject[¿?]--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept[¿?]--> ()
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 12.487112045288086
+
+Explorando desde (Accept()-RescindOffer())
+ Explorando mediante ---Accept-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (Modify habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 6.563158988952637
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (Terminate habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (MakeOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (AcceptOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (Reject habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (Accept habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (ModifyOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (RescindOffer habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (MarkAppraised habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (MarkInspected habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.850083827972412
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (Terminate deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (Modify deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (MakeOffer deshabilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9469797611236572
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---Accept--> ()
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer[¿?]--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.116229057312012
+
+
+Tiempo (segundos): 288.2930591106415
+Digrafo guardado en resultados/azure/corregidos/AssetTransfer_epa_chc_echidna_limite50000/abstraccion.dot[.pdf]

@@ -1,0 +1,116 @@
+
+Ruta archivo contrato: contratos/azure/corregidos/FrequentFlyerRewardsCalculator.sol
+Ruta archivos salidas: resultados/azure/corregidos/FrequentFlyerRewardsCalculator_states_chc_echidna_limite50000
+Ruta estados predefinidos: estados-predefinidos/azure/FrequentFlyerRewardsCalculator.json
+
+ Estado: SetFlyerAndReward
+   Condición: State == StateType.SetFlyerAndReward
+
+ Estado: MilesAdded
+   Condición: State == StateType.MilesAdded
+
+Precondiciones externas: precondiciones/azure/FrequentFlyerRewardsCalculator.json
+  AddMiles: true
+
+Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+  Semilla de Echidna: 1
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: AddMiles(int[] memory miles)
+ Precondición: ((true))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.374849796295166
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.382120132446289
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (SetFlyerAndReward)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (MilesAdded)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.5297417640686035
+
+Explorando desde (SetFlyerAndReward)
+ Buscando funciones impedidas
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (SetFlyerAndReward) -----> (AddMiles habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.3888020515441895
+ Explorando mediante ---AddMiles-->
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (SetFlyerAndReward) ---AddMiles[¿?]--> (SetFlyerAndReward)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (SetFlyerAndReward) ---AddMiles--> (MilesAdded)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.879741907119751
+
+Explorando desde (MilesAdded)
+ Buscando funciones impedidas
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (MilesAdded) -----> (AddMiles habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.8157501220703125
+ Explorando mediante ---AddMiles-->
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (MilesAdded) ---AddMiles[¿?]--> (SetFlyerAndReward)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (MilesAdded) ---AddMiles--> (MilesAdded)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.011004209518433
+
+
+Tiempo (segundos): 18.38322401046753
+Digrafo guardado en resultados/azure/corregidos/FrequentFlyerRewardsCalculator_states_chc_echidna_limite50000/abstraccion.dot[.pdf]

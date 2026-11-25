@@ -14,7 +14,7 @@ Precondiciones externas: precondiciones/azure/RoomThermostat.json
   SetTargetTemperature: State == StateType.InUse
   SetMode: State == StateType.InUse
 
-Motores: [Echidna: 50000 seq] → [CHC (solc): 180 s]
+Motores: [Echidna: 5000 seq] → [CHC (solc): 180 s]
   Semilla de Echidna: 1
 Debug: sí
 Generación explorativa: sí
@@ -41,96 +41,114 @@ Funciones encontradas:
  Precondición: ((State == StateType.InUse))
 
 Verificando estados completos:
+      Consultas aisladas: (1 consultas)
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (complemento)
         (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1597349643707275
+      Tiempo consultando: 0.5957188606262207
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
       Echidna: (1 consultas)
         (⊤) ---[¿?]--> (superposición)
         (0 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1582489013671875
+      Tiempo consultando: 0.598168134689331
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
  Consultando transiciones
-      Echidna: (2 consultas)
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
         (init) ---_constructor_--> (Created)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
         (init) ---_constructor_[¿?]--> (InUse)
-        (1 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
+        (0 confirmadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2471606731414795
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.639272928237915
 
 Explorando desde (Created)
  Buscando funciones impedidas
-      Echidna: (3 consultas)
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
         (Created) -----> (StartThermostat habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
         (Created) ---[¿?]--> (SetTargetTemperature habilitada)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
         (Created) ---[¿?]--> (SetMode habilitada)
-        (1 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (0 confirmadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.129936933517456
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6824188232421875
   SetTargetTemperature no puede ser invocada
   SetMode no puede ser invocada
  Explorando mediante ---StartThermostat-->
  Consultando transiciones
-      Echidna: (2 consultas)
-        (Created) ---StartThermostat--> (InUse)
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
         (Created) ---StartThermostat[¿?]--> (Created)
-        (1 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
+        (0 confirmadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.173586130142212
+      Echidna: (1 consultas)
+        (Created) ---StartThermostat--> (InUse)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6293990612030029
 
 Explorando desde (InUse)
  Buscando funciones impedidas
-      Echidna: (3 consultas)
-        (InUse) -----> (SetMode habilitada)
-        (InUse) -----> (SetTargetTemperature habilitada)
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
         (InUse) ---[¿?]--> (StartThermostat habilitada)
-        (2 confirmadas, 1 sin decidir)
-      CHC (solc) aislado: (1 consultas, una por vez)
+        (0 confirmadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1432788372039795
+      Echidna: (1 consultas)
+        (InUse) -----> (SetTargetTemperature habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (InUse) -----> (SetMode habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6796159744262695
   StartThermostat no puede ser invocada
  Explorando mediante ---SetTargetTemperature-->
  Explorando mediante ---SetMode-->
  Consultando transiciones
-      Echidna: (4 consultas)
-        (InUse) ---SetMode--> (InUse)
-        (InUse) ---SetTargetTemperature--> (InUse)
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
         (InUse) ---SetTargetTemperature[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (InUse) ---SetTargetTemperature--> (InUse)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
         (InUse) ---SetMode[¿?]--> (Created)
-        (2 confirmadas, 2 sin decidir)
-      CHC (solc) aislado: (2 consultas, una por vez)
+        (0 confirmadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      CHC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-        (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.2393620014190674
+      Echidna: (1 consultas)
+        (InUse) ---SetMode--> (InUse)
+        (1 confirmadas, 0 sin decidir)
+        (2 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7266438007354736
 
 
-Tiempo (segundos): 8.252651929855347
+Tiempo (segundos): 4.552678108215332
 Digrafo guardado en resultados/azure/corregidos/RoomThermostat_states_chc_echidna/abstraccion.dot[.pdf]
