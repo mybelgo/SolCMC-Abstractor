@@ -19,7 +19,7 @@ MOTORES = {
     'e': 'Echidna',
 }
 
-# Invocaciones a solc en simultáneo en consultar_transiciones_aisladas (--paralelo N).
+# Consultas en simultáneo en consultar_transiciones_aisladas (--paralelo N).
 PARALELO = 1
 
 # Con semilla fija y solo --test-limit (sin --timeout), Echidna confirma lo mismo en cada corrida.
@@ -53,16 +53,22 @@ def consultar_transiciones(ruta_archivo_base, transiciones_propuestas, nombre_ar
     transiciones_inciertas = transiciones_propuestas
     tiempo_inicial = time.time()
 
+    if aislar_consultas:
+        with open(ruta_archivo_consulta, 'w') as archivo_consulta:
+            archivo_consulta.write(
+                extender_contrato_con_consultas(ruta_archivo_base, transiciones_propuestas))
+        respuestas = consultar_transiciones_aisladas(
+            motores, transiciones_propuestas, ruta_archivo_consulta)
+        registro(f"      Tiempo consultando: {time.time() - tiempo_inicial}")
+        return respuestas
+
     for (índice, (motor, presupuesto)) in enumerate(motores):
         ruta = f"{ruta_archivo_consulta[:-4]}-{índice+1}-{motor}.sol"
         with open(ruta, 'w') as archivo_consulta:
             archivo_consulta.write(
                 extender_contrato_con_consultas(ruta_archivo_base, transiciones_inciertas))
 
-        if motor in ("s", "b") and aislar_consultas:
-            respuestas.update(
-                consultar_transiciones_aisladas(motor, transiciones_inciertas, ruta, presupuesto))
-        elif motor == "s":
+        if motor == "s":
             respuestas.update(
                 consultar_transiciones_chc_smt(transiciones_inciertas, ruta, presupuesto))
         elif motor == "b":
@@ -101,33 +107,40 @@ def _aislar_consulta_unica(contenido, índice):
     return re.sub(rf'// Consulta {índice}\b', '// Consulta 0', aislado)
 
 
-def consultar_transiciones_aisladas(motor, transiciones_propuestas, ruta_archivo_consulta,
-                                    temporizador):
-    """Como consultar_transiciones_chc_smt/bmc, pero invoca el solver una vez por consulta.
+def consultar_transiciones_aisladas(motores, transiciones_propuestas, ruta_archivo_consulta):
+    """Como consultar_transiciones_chc_smt/bmc/echidna, pero invoca el motor una vez por consulta.
 
     CHC infiere un único invariante para todas las funciones públicas del archivo, por lo
-    que agrupar consultas puede degradar la precisión o provocar timeouts."""
-    if len(transiciones_propuestas) == 0:
-        return {}
-    registro(f"      {MOTORES[motor]} aislado: ({len(transiciones_propuestas)} consultas, "
-             "una por vez)")
-    consultar_una = consultar_transiciones_chc_smt if motor == "s" else consultar_transiciones_bmc
+    que agrupar consultas puede degradar la precisión o provocar timeouts. Con Echidna el
+    presupuesto de cada consulta deja de repartirse con las demás del lote."""
+    registro(f"      Consultas aisladas: ({len(transiciones_propuestas)} consultas)")
+    consultar_con = {
+        's': consultar_transiciones_chc_smt,
+        'b': consultar_transiciones_bmc,
+        'e': consultar_transiciones_echidna,
+    }
     with open(ruta_archivo_consulta) as archivo_agrupado:
         contenido_agrupado = archivo_agrupado.read()
 
     def consultar_aislada(índice_y_transición):
         índice, transición = índice_y_transición
-        ruta_aislada = f"{ruta_archivo_consulta[:-4]}-q{índice}.sol"
-        with open(ruta_aislada, 'w') as archivo:
-            archivo.write(_aislar_consulta_unica(contenido_agrupado, índice))
+        respuesta = {transición: None}
         # El registro se acumula por hilo y lo escribe el principal, para no mezclar consultas.
         _registro_local.líneas = []
         try:
-            respuesta = consultar_una([transición], ruta_aislada, temporizador)
+            for motor, presupuesto in motores:
+                ruta_aislada = f"{ruta_archivo_consulta[:-4]}-q{índice}-{motor}.sol"
+                with open(ruta_aislada, 'w') as archivo:
+                    archivo.write(_aislar_consulta_unica(contenido_agrupado, índice))
+                try:
+                    respuesta = consultar_con[motor]([transición], ruta_aislada, presupuesto)
+                finally:
+                    os.remove(ruta_aislada)
+                if respuesta[transición] is not None:
+                    break
         finally:
             líneas = _registro_local.líneas
             _registro_local.líneas = None
-        os.remove(ruta_aislada)
         return respuesta, líneas
 
     consultas_respondidas = {}
@@ -152,7 +165,10 @@ def consultar_transiciones_aisladas(motor, transiciones_propuestas, ruta_archivo
 
 def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consulta, secuencias):
     """Corre Echidna en modo assertion: una consulta falsificada es una transición
-    alcanzable; el resto queda sin decidir (Echidna no puede descartar)."""
+    alcanzable; el resto queda sin decidir (Echidna no puede descartar).
+
+    `secuencias` es el límite de la campaña (--test-limit). Con --aislar-consultas cada
+    invocación recibe una sola consulta, así que es el presupuesto por consulta."""
     if len(transiciones_propuestas) == 0:
         return {}
     registro(f"      {MOTORES['e']}: ({len(transiciones_propuestas)} consultas)")
@@ -163,9 +179,42 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
                   "--shrink-limit", "0",
                   "--seed", f"{ECHIDNA_SEMILLA}",
                   "--test-limit", f"{secuencias}"]
-    subproceso = subprocess.Popen(invocación, stdout=subprocess.PIPE, text=True)
-
     consultas_respondidas = {}
+    # Echidna (crytic-compile) escribe `crytic-export/` en el directorio de trabajo: uno
+    # propio por invocación, dentro de consultas/, evita que las simultáneas se pisen.
+    directorio_trabajo = f"{ruta_archivo_consulta[:-4]}-echidna"
+    os.makedirs(directorio_trabajo, exist_ok=True)
+    invocación[1] = os.path.abspath(ruta_archivo_consulta)
+    try:
+        _correr_echidna(invocación, directorio_trabajo, transiciones_propuestas,
+                        consultas_respondidas)
+    finally:
+        _borrar_directorio(directorio_trabajo)
+
+    for transicion in transiciones_propuestas:
+        if transicion not in consultas_respondidas:
+            consultas_respondidas[transicion] = None
+            imprimir_transicion(transicion, True)
+
+    imprimir_resumen_respuestas(consultas_respondidas, ignorar_descarte=True)
+    return consultas_respondidas
+
+
+def _borrar_directorio(carpeta):
+    """Borra `carpeta` y todo su contenido."""
+    for raiz, subcarpetas, archivos in os.walk(carpeta, topdown=False):
+        for archivo in archivos:
+            os.remove(os.path.join(raiz, archivo))
+        for subcarpeta in subcarpetas:
+            os.rmdir(os.path.join(raiz, subcarpeta))
+    os.rmdir(carpeta)
+
+
+def _correr_echidna(invocación, directorio_trabajo, transiciones_propuestas,
+                    consultas_respondidas):
+    """Ejecuta Echidna y completa `consultas_respondidas` con las consultas falsificadas."""
+    subproceso = subprocess.Popen(invocación, stdout=subprocess.PIPE, text=True,
+                                  cwd=directorio_trabajo)
 
     while True:
         nueva_linea = subproceso.stdout.readline()
@@ -183,14 +232,6 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
             if len(consultas_respondidas) == len(transiciones_propuestas):
                 subproceso.terminate()
     subproceso.wait()
-
-    for transicion in transiciones_propuestas:
-        if transicion not in consultas_respondidas:
-            consultas_respondidas[transicion] = None
-            imprimir_transicion(transicion, True)
-
-    imprimir_resumen_respuestas(consultas_respondidas, ignorar_descarte=True)
-    return consultas_respondidas
 
 
 def consultar_transiciones_bmc(transiciones_propuestas, ruta_archivo_consulta, temporizador):

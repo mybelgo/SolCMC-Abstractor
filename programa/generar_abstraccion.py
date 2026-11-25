@@ -48,7 +48,7 @@ def generar_abstraccion():
     guardar_ast = "--guardar-ast" in sys.argv
     debug = "--debug" in sys.argv
     aislar_consultas = "--aislar-consultas" in sys.argv
-    motores = [('e', 50000), ('s', 180)]
+    motores = [('e', 5000), ('s', 180)]
     if "--motores" in sys.argv:
         motores = []
         i = sys.argv.index("--motores") + 1
@@ -112,7 +112,7 @@ def generar_abstraccion():
     registro(f"Buscar habilitación impedida: {'sí' if buscar_habilitación_impedida else 'no'}")
     registro(f"Buscar precondición tautológica: "
              f"{'sí' if buscar_precondición_tautológica else 'no'}")
-    registro(f"Aislar consultas (CHC/BMC): {'sí' if aislar_consultas else 'no'}")
+    registro(f"Aislar consultas: {'sí' if aislar_consultas else 'no'}")
     if aislar_consultas:
         registro(f"  Consultas aisladas en paralelo: {consultador_transiciones.PARALELO}")
     registro(f"Usar invariante: {'sí' if usar_invariante else 'no'}")

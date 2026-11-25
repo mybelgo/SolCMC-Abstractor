@@ -454,14 +454,14 @@ def comparar(ga, gb, ignorar_etiquetas=False):
     lineas.append("")
     iguales = nodos_iguales and aristas_iguales
     if iguales:
-        lineas.append("VEREDICTO: MISMO digrafo ✔")
+        lineas.append("RESULTADO: (=) ")
     else:
         motivos = []
         if not nodos_iguales:
             motivos.append("difieren los nodos")
         if not aristas_iguales:
             motivos.append("difieren las aristas")
-        lineas.append("VEREDICTO: DISTINTOS ✘  (" + "; ".join(motivos) + ")")
+        lineas.append("RESULTADO: (≠)  (" + "; ".join(motivos) + ")")
         # Misma conectividad, distintas etiquetas
         if not ignorar_etiquetas and nodos_iguales:
             ua = {(o, d) for (o, _m, d) in ga.aristas}

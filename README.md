@@ -37,7 +37,7 @@ Un contrato, en uno o más modos:
 
 ./correr.sh -m epa_chc states_chc azure/corregidos/HelloBlockchain
 ./correr.sh -m epa_bmc Stack
-ECHIDNA_LIMITE=100000 ./correr.sh -m epa_chc_echidna Lottery
+ECHIDNA_LIMITE=1000 ./correr.sh -m epa_chc_echidna Lottery
 ```
 Las rutas son relativas a `contratos/`, `precondiciones/` y `estados-predefinidos/`, sin
 extensión. Si se omiten, las precondiciones se derivan del contrato quitando `corregidos/` u

@@ -8,15 +8,16 @@
 #   TIMEOUT=N     segundos de timeout para CHC/BMC (default 180).
 #   PARALELO=N    consultas aisladas en simultáneo (default 6; solo con AISLAR=1).
 #   SUFIJO=_x     sufijo extra de la carpeta resultados/<contrato>_<modo><SUFIJO>.
-#   ECHIDNA_LIMITE=N   secuencias de transacciones por campaña de Echidna (--test-limit; default
-#                      50000). Solo modos *_echidna; si se da, agrega "_limiteN" a la carpeta.
+#   ECHIDNA_LIMITE=N   secuencias de transacciones por consulta de Echidna (default 5000): el
+#                      --test-limit de cada invocación (una por consulta con AISLAR=1).
+#                      Solo modos *_echidna; si se da, agrega "_limiteN" a la carpeta.
 #
 # Ejemplos (desde cualquier directorio; el script se ubica solo en la raíz del repo):
 #   scripts/correr-epa-chc.sh Casino Casino                     -> resultados/Casino_epa_chc
 #   AISLAR=0 scripts/correr-epa-chc.sh Casino Casino            -> resultados/Casino_epa_chc_sin_aislar
 #   TIMEOUT=300 SUFIJO=_300 scripts/correr-epa-chc.sh Casino Casino -> resultados/Casino_epa_chc_300
 #   INVARIANTE=0 SUFIJO=_sin_invariante scripts/correr-epa-bmc.sh Stack Stack -> resultados/Stack_epa_bmc_sin_invariante
-#   ECHIDNA_LIMITE=100000 scripts/correr-epa-chc-echidna.sh Casino Casino -> resultados/Casino_epa_chc_echidna_limite100000
+#   ECHIDNA_LIMITE=1000 scripts/correr-epa-chc-echidna.sh Casino Casino -> resultados/Casino_epa_chc_echidna_limite1000
 
 # Todas las rutas (contratos/, precondiciones/, resultados/, ambiente/) son relativas a la raíz del repo.
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
@@ -45,7 +46,7 @@ args_debug=""
 
 sufijo_echidna=""
 [ -n "${ECHIDNA_LIMITE:-}" ] && sufijo_echidna="_limite$ECHIDNA_LIMITE"
-ECHIDNA_LIMITE=${ECHIDNA_LIMITE:-50000}
+ECHIDNA_LIMITE=${ECHIDNA_LIMITE:-5000}
 
 args_precondiciones() {
 	if [ -n "$1" ]; then echo "--precondiciones precondiciones/$1.json"; fi
