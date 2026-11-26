@@ -94,6 +94,8 @@ def generar_abstraccion():
             precondiciones_externas = json.load(archivo_precondiciones)
         registro(f"Precondiciones externas: {ruta_precondiciones}")
         for nombre, condicion in precondiciones_externas.items():
+            if not usar_invariante and nombre == "invariante":
+                continue
             registro(f"  {nombre}: {condicion}")
     registro("")
 
