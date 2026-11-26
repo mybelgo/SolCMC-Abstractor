@@ -22,10 +22,12 @@ MOTORES = {
 # Consultas en simultáneo en consultar_transiciones_aisladas (--paralelo N).
 PARALELO = 1
 
-# Con semilla fija y solo --test-limit (sin --timeout), Echidna confirma lo mismo en cada corrida.
+# Con semilla fija y solo --test-limit (sin --timeout), Echidna confirma lo mismo en cada corrida
+# (--e-semilla N).
 ECHIDNA_SEMILLA = 1
 
-# BMC desenrolla los ciclos 1 vez por defecto y descarta lo que requiere más iteraciones.
+# BMC desenrolla los ciclos 1 vez por defecto y descarta lo que requiere más iteraciones
+# (--b-iteraciones-ciclos N).
 BMC_ITERACIONES_CICLOS = 20
 
 

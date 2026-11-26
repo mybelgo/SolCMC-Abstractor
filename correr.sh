@@ -23,8 +23,9 @@
 # Las variables TIMEOUT / PARALELO / SUFIJO / AISLAR / INVARIANTE del entorno se respetan salvo que el
 # modo las fije (p.ej. epa_chc_300 fija TIMEOUT y SUFIJO). INVARIANTE=0|1 pasa o no --usar-invariante
 # (default: 1 en BMC, 0 en CHC). En los modos *_echidna, ECHIDNA_LIMITE=N fija las secuencias de
-# transacciones por consulta (default 5000; si se da, la carpeta es ..._chc_echidna_limiteN).
-# DEBUG=1 conserva la carpeta consultas/ al terminar.
+# transacciones por consulta (default 5000; si se da, la carpeta es ..._chc_echidna_limiteN) y
+# ECHIDNA_SEMILLA=N la semilla de Echidna (default 1). BMC_ITERACIONES_CICLOS=N fija las iteraciones
+# con que BMC desenrolla cada ciclo (default 20). DEBUG=1 conserva la carpeta consultas/ al terminar.
 #
 # Ejemplos:
 #   ./correr.sh -m epa_bmc epa_chc epa_chc_echidna Stack Stack
@@ -32,6 +33,8 @@
 #   ./correr.sh -m epa_chc_300 azure/corregidos/AssetTransfer
 #   INVARIANTE=0 SUFIJO=_sin_invariante ./correr.sh -m epa_bmc Stack
 #   ECHIDNA_LIMITE=1000 ./correr.sh -m epa_chc_echidna Lottery
+#   ECHIDNA_SEMILLA=7 ./correr.sh -m epa_chc_echidna Lottery
+#   BMC_ITERACIONES_CICLOS=5 ./correr.sh -m epa_bmc Stack
 #   DEBUG=1 ./correr.sh -m epa_chc azure/corregidos/HelloBlockchain
 #   ./correr.sh Casino                      # modo por defecto
 
@@ -39,7 +42,7 @@ set -u
 cd "$(dirname "$0")" || exit 1
 SCRIPTS=scripts
 
-uso() { sed -n '2,36p' "$0"; exit 1; }
+uso() { sed -n '2,39p' "$0"; exit 1; }
 
 # modo -> "script|VAR=valor VAR=valor"
 configuracion_de_modo() {

@@ -10,7 +10,7 @@
 #   ./experimentos.sh otros:epa_chc otros:states_chc otros:epa_chc_sin_aislar otros:states_chc_sin_aislar
 #   ./experimentos.sh todos:epa_chc todos:states_chc
 #
-# Las variables TIMEOUT / PARALELO / SUFIJO / ECHIDNA_LIMITE / DEBUG del entorno se respetan
+# Las variables TIMEOUT / PARALELO / SUFIJO / ECHIDNA_LIMITE / ECHIDNA_SEMILLA / BMC_ITERACIONES_CICLOS / DEBUG del entorno se respetan
 # (p.ej. PARALELO=4 ./experimentos.sh ...).
 # Cada contrato deja una línea de inicio y fin (con duración y exit) en resultados/experimentos.log.
 

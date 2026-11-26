@@ -68,6 +68,13 @@ def generar_abstraccion():
     # de solc es en segundos reales y con CPU saturada aparecen "sin decidir" espurios.
     if "--paralelo" in sys.argv:
         consultador_transiciones.PARALELO = max(1, int(sys.argv[sys.argv.index("--paralelo") + 1]))
+    # Semilla de Echidna (motor e): con la misma semilla confirma las mismas consultas.
+    if "--e-semilla" in sys.argv:
+        consultador_transiciones.ECHIDNA_SEMILLA = int(sys.argv[sys.argv.index("--e-semilla") + 1])
+    # Iteraciones con que BMC (motor b) desenrolla cada ciclo.
+    if "--b-iteraciones-ciclos" in sys.argv:
+        consultador_transiciones.BMC_ITERACIONES_CICLOS = max(
+            1, int(sys.argv[sys.argv.index("--b-iteraciones-ciclos") + 1]))
 
     if utilizar_estados_predefinidos:
         registro(f"Ruta estados predefinidos: {sys.argv[3]}")

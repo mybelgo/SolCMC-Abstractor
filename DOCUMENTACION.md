@@ -174,21 +174,21 @@ estados inalcanzables, que el invariante permite descartar.
 SolCMC se invoca como
 `solc <archivo> --model-checker-targets assert --model-checker-engine {chc|bmc} --model-checker-show-unproved --model-checker-timeout <ms>`.
 Con BMC se agrega `--model-checker-bmc-loop-iterations 20` (constante `BMC_ITERACIONES_CICLOS` de
-`consultador_transiciones.py`): por defecto BMC recorre cada ciclo una sola vez y descarta sin
+`consultador_transiciones.py`, configurable con `--b-iteraciones-ciclos`): por defecto BMC recorre cada ciclo una sola vez y descarta sin
 aviso las transiciones que requieren más iteraciones.
 Un aviso "Assertion violation happens here" confirma la consulta, "might happen" la deja sin
 decidir y la ausencia de aviso la descarta. Si `solc` falla, todas las consultas del archivo
 quedan sin decidir y la invocación se registra.
 
 Echidna se invoca como
-`echidna <archivo> --test-mode assertion --format text --shrink-limit 0 --seed 1 --test-limit <T>`,
+`echidna <archivo> --test-mode assertion --format text --shrink-limit 0 --seed <semilla> --test-limit <T>`,
 desde un directorio propio dentro de `consultas/`, borrado al terminar (Echidna escribe
 `crytic-export/` en el directorio de trabajo).
 Cada `consulta_N` falsificada se confirma y el resto queda sin decidir. El presupuesto
 `--motores e <N>` es el `--test-limit` (`T = N`) de cada invocación. La campaña termina al
 confirmar todas las consultas o al llegar a `T` secuencias; no tiene límite de tiempo, porque
 Echidna no acepta `--seed` junto con `--timeout`. Con la semilla fija (la constante
-`ECHIDNA_SEMILLA` de `consultador_transiciones.py`) Echidna confirma las mismas consultas en cada
+`ECHIDNA_SEMILLA` de `consultador_transiciones.py`, configurable con `--e-semilla`) Echidna confirma las mismas consultas en cada
 corrida. Las que no confirma pasan al motor siguiente.
 
 Sin `--aislar-consultas`, Echidna recibe el lote completo y reparte las `N` secuencias entre las
@@ -249,6 +249,8 @@ Los scripts respetan estas variables de entorno, salvo que el modo las fije (por
 | `PARALELO=N` | Consultas aisladas en simultáneo. | 6 |
 | `SUFIJO=_x` | Sufijo de la carpeta de resultados. | — |
 | `ECHIDNA_LIMITE=N` | Secuencias de transacciones por consulta de Echidna; si se da, agrega `_limiteN` a la carpeta. | 5000 |
+| `ECHIDNA_SEMILLA=N` | Semilla de Echidna (`--e-semilla N`); solo con el motor `e`. | 1 |
+| `BMC_ITERACIONES_CICLOS=N` | Iteraciones con que BMC desenrolla cada ciclo (`--b-iteraciones-ciclos N`); solo con el motor `b`. | 20 |
 | `DEBUG=1` | Pasa `--debug`: conserva `consultas/` al terminar. | 0 |
 
 ## 5. Referencia de `generar_abstraccion.py`
@@ -284,6 +286,8 @@ python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockcha
 | `--verificar-invariante` | Comprueba que el invariante del JSON de precondiciones sea inductivo y termina, sin construir la abstracción. |
 | `--aislar-consultas` | Una invocación del motor por consulta (CHC, BMC y Echidna). |
 | `--paralelo N` | Consultas aisladas en simultáneo; por defecto 1. |
+| `--e-semilla N` | Semilla de Echidna (`--seed`); por defecto 1. Solo afecta al motor `e`. |
+| `--b-iteraciones-ciclos N` | Iteraciones con que BMC desenrolla cada ciclo (`--model-checker-bmc-loop-iterations`); por defecto 20, mínimo 1. Solo afecta al motor `b`. |
 | `--guardar-ast` | Guarda el AST del contrato preparado en `contrato-preparado.sol.ast.json` y termina, sin construir la abstracción. |
 | `--debug` | Conserva `consultas/` al terminar; sin él se borra. |
 

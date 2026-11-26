@@ -11,6 +11,9 @@
 #   ECHIDNA_LIMITE=N   secuencias de transacciones por consulta de Echidna (default 5000): el
 #                      --test-limit de cada invocación (una por consulta con AISLAR=1).
 #                      Solo modos *_echidna; si se da, agrega "_limiteN" a la carpeta.
+#   ECHIDNA_SEMILLA=N  semilla de Echidna, --seed (default 1). Solo con el motor e.
+#   BMC_ITERACIONES_CICLOS=N  iteraciones con que BMC desenrolla cada ciclo (default 20).
+#                      Solo con el motor b.
 #
 # Ejemplos (desde cualquier directorio; el script se ubica solo en la raíz del repo):
 #   scripts/correr-epa-chc.sh Casino Casino                     -> resultados/Casino_epa_chc
@@ -43,6 +46,11 @@ args_invariante=""
 [ "$INVARIANTE" = "1" ] && args_invariante="--usar-invariante"
 args_debug=""
 [ "${DEBUG:-0}" = "1" ] && args_debug="--debug"
+
+# Sin estas variables rigen los valores por defecto de programa/consultador_transiciones.py.
+args_motores=""
+[ -n "${ECHIDNA_SEMILLA:-}" ] && args_motores="$args_motores --e-semilla $ECHIDNA_SEMILLA"
+[ -n "${BMC_ITERACIONES_CICLOS:-}" ] && args_motores="$args_motores --b-iteraciones-ciclos $BMC_ITERACIONES_CICLOS"
 
 sufijo_echidna=""
 [ -n "${ECHIDNA_LIMITE:-}" ] && sufijo_echidna="_limite$ECHIDNA_LIMITE"
