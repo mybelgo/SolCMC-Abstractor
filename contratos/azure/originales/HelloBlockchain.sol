@@ -1,6 +1,7 @@
-pragma solidity >=0.4.25 <0.9.0;
+pragma solidity >=0.4.25 <0.6.0;
 
-contract HelloBlockchain {
+contract HelloBlockchain
+{
      //Set of States
     enum StateType { Request, Respond}
 

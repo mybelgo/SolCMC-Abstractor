@@ -1,6 +1,6 @@
 // Part of https://etherscan.io/address/0x30b149e87fc634faaca4e46a807a04357b0816d7#code
 
-pragma solidity ^0.5.0;
+pragma solidity >=0.5.11;
 
 
 /**
@@ -110,8 +110,8 @@ contract EscrowVault is Ownable {
   event Close();
 
   constructor(address _superOwner, address payable _beneficiary) public {
-    require(_beneficiary != address(0x0));
-    require(_superOwner != address(0x0));
+    require(_beneficiary != address(0));
+    require(_superOwner != address(0));
     beneficiary = _beneficiary;
     superOwner = _superOwner;
     state = State.Active;

@@ -1,8 +1,7 @@
-pragma solidity >=0.4.25 <0.9.0;
-pragma experimental ABIEncoderV2;
+pragma solidity >=0.4.25 <0.6.0;
 
-contract SimpleMarketplace {
-
+contract SimpleMarketplace
+{
     enum StateType { 
       ItemAvailable,
       OfferPlaced,
@@ -12,18 +11,17 @@ contract SimpleMarketplace {
     address public InstanceOwner;
     string public Description;
     int public AskingPrice;
-    StateType public StateEnum;
-    int256[][] result;
+    StateType public State;
 
     address public InstanceBuyer;
     int public OfferPrice;
 
-    constructor(string memory description, int price, address sender) public
+    constructor(string memory description, int price) public
     {
-        InstanceOwner = sender;
+        InstanceOwner = msg.sender;
         AskingPrice = price;
         Description = description;
-        StateEnum = StateType.ItemAvailable;
+        State = StateType.ItemAvailable;
     }
 
     function MakeOffer(int offerPrice) public
@@ -33,7 +31,7 @@ contract SimpleMarketplace {
             revert();
         }
 
-        if (StateEnum != StateType.ItemAvailable)
+        if (State != StateType.ItemAvailable)
         {
             revert();
         }
@@ -45,12 +43,12 @@ contract SimpleMarketplace {
 
         InstanceBuyer = msg.sender;
         OfferPrice = offerPrice;
-        StateEnum = StateType.OfferPlaced;
+        State = StateType.OfferPlaced;
     }
 
     function Reject() public
     {
-        if ( StateEnum != StateType.OfferPlaced )
+        if ( State != StateType.OfferPlaced )
         {
             revert();
         }
@@ -60,8 +58,8 @@ contract SimpleMarketplace {
             revert();
         }
 
-       //InstanceBuyer = 0x0;
-        StateEnum = StateType.ItemAvailable;
+        InstanceBuyer = 0x0000000000000000000000000000000000000000;
+        State = StateType.ItemAvailable;
     }
 
     function AcceptOffer() public
@@ -71,6 +69,6 @@ contract SimpleMarketplace {
             revert();
         }
 
-        StateEnum = StateType.Accepted;
+        State = StateType.Accepted;
     }
 }

@@ -1,6 +1,7 @@
 pragma solidity >=0.4.25 <0.6.0;
 
-contract BasicProvenance {
+contract BasicProvenance
+{
 
     //Set of States
     enum StateType { Created, InTransit, Completed}
@@ -47,6 +48,6 @@ contract BasicProvenance {
 
         State = StateType.Completed;
         PreviousCounterparty = Counterparty;
-        Counterparty = address(0x0000000000000000000000000000000000000000);
+        Counterparty = 0x0000000000000000000000000000000000000000;
     }
 }

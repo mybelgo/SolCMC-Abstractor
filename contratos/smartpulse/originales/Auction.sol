@@ -10,25 +10,19 @@ contract Auction {
     address payable beneficiary;
 
     bool ended = false;
-    address payable highestBidder = address(0x0);
-    address payable A = address(0x0);
+    address payable highestBidder = address(0);
     uint highestBid = 0;
     mapping(address => uint) pendingReturns;
-    address[] pendingReturnsArray = new address[](0);
-    address[] auxArray;
-    uint pendingReturnsCount = 0;
-    uint blockNumber;
 
-    constructor(uint _auctionStart, uint _biddingTime, address payable _beneficiary, address payable payable_a,  uint _blockNumber) public {
+    constructor(uint _auctionStart, uint _biddingTime, address payable _beneficiary) public {
         auctionStart = _auctionStart;
         biddingTime = _biddingTime;
         beneficiary = _beneficiary;
-        blockNumber = _blockNumber;
     }
 
     function Bid() public payable {
         uint end = auctionStart + biddingTime;
-        if(end < blockNumber || ended) {
+        if(end < block.number || ended) {
             revert();
         }
         else {
@@ -36,59 +30,34 @@ contract Auction {
                 revert();
             }
             else {
-                pendingReturns[highestBidder] += highestBid;
-                pendingReturnsCount = 2;
-                if (highestBidder != address(0x0)) {
-                    pendingReturnsArray.push(highestBidder);
-                }
+                pendingReturns[highestBidder] += highestBid; 
                 highestBidder = msg.sender;
                 highestBid = msg.value;
             }
         }
-        // t();
     }
 
     function Withdraw() public {
-        if(pendingReturns[msg.sender] != 0 && pendingReturnsArray.length != 0) {
+        if(pendingReturns[msg.sender] != 0) {
             uint pr = pendingReturns[msg.sender];
             pendingReturns[msg.sender] = 0;
-            pendingReturnsCount = pendingReturnsCount - 1;
-            pendingReturnsArray = remove(msg.sender, pendingReturnsArray);
-            //msg.sender.transfer(pr);  
+            msg.sender.transfer(pr);
         }
         else {
             revert();
         }
-        // t();
-    }
-
-    function remove(address _valueToFindAndRemove, address[] memory _array) public  returns(address[] memory) {
-
-        auxArray = new address[](0); 
-
-        for (uint i = 0; i < _array.length; i++){
-             if(_array[i] != _valueToFindAndRemove) 
-                auxArray.push(_array[i]);
-        }
-
-        return auxArray;
     }
 
     function AuctionEnd() public {
         uint end = auctionStart + biddingTime;
 
         //!ended is a bug
-        if(blockNumber <= end || !ended) {
+        if(block.number <= end || !ended) {
             revert();
         }
         else {
             ended = true;
-            //beneficiary.transfer(highestBid);
+            beneficiary.transfer(highestBid);
         }
-        // t();
-    }
-
-    function t() public {
-        blockNumber = blockNumber + 1;
     }
 }

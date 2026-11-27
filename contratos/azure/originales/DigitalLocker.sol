@@ -1,6 +1,7 @@
 pragma solidity >=0.4.25 <0.6.0;
 
-contract DigitalLocker {
+contract DigitalLocker
+{
     enum StateType { Requested, DocumentReview, AvailableToShare, SharingRequestPending, SharingWithThirdParty, Terminated }
     address public Owner;
     address public BankAgent;
@@ -98,7 +99,7 @@ contract DigitalLocker {
             revert();
         }
         LockerStatus = "Available";
-        CurrentAuthorizedUser = address(0x0000000000000000000000000000000000000000);
+        CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
         State = StateType.AvailableToShare;
     }
 
@@ -122,8 +123,8 @@ contract DigitalLocker {
             revert();
         }
         LockerStatus = "Available";
-        ThirdPartyRequestor = address(0x0000000000000000000000000000000000000000);
-        CurrentAuthorizedUser = address(0x0000000000000000000000000000000000000000);
+        ThirdPartyRequestor = 0x0000000000000000000000000000000000000000;
+        CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
         IntendedPurpose = "";
         State = StateType.AvailableToShare;
     }
@@ -135,7 +136,7 @@ contract DigitalLocker {
             revert();
         }
         LockerStatus = "Available";
-        CurrentAuthorizedUser = address(0x0000000000000000000000000000000000000000);
+        CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
         State = StateType.AvailableToShare;
     }
 
@@ -145,7 +146,7 @@ contract DigitalLocker {
         {
             revert();
         }
-        CurrentAuthorizedUser = address(0x0000000000000000000000000000000000000000);
+        CurrentAuthorizedUser = 0x0000000000000000000000000000000000000000;
         State = StateType.Terminated;
     }
 }

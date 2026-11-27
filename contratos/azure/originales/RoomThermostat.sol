@@ -1,6 +1,7 @@
-pragma solidity >=0.4.25 <0.9.0;
+pragma solidity >=0.4.25 <0.6.0;
 
-contract RoomThermostat {
+contract RoomThermostat
+{
     //Set of States
     enum StateType { Created, InUse}
     
@@ -17,7 +18,6 @@ contract RoomThermostat {
         Installer = thermostatInstaller;
         User = thermostatUser;
         TargetTemperature = 70;
-        State = StateType.Created;
     }
 
     function StartThermostat() public

@@ -1,7 +1,7 @@
-pragma solidity ^0.5.0;
+pragma solidity >=0.4.25 <0.6.0;
 
-contract RefrigeratedTransportation {
-
+contract RefrigeratedTransportation
+{
     //Set of States
     enum StateType { Created, InTransit, Completed, OutOfCompliance}
     enum SensorType { None, Humidity, Temperature }
@@ -40,8 +40,7 @@ contract RefrigeratedTransportation {
         MinTemperature = minTemperature;
         MaxTemperature = maxTemperature;
         State = StateType.Created;
-        ComplianceDetail = 'N/A';
-        // ContractCreated();
+        ComplianceDetail = "N/A";
     }
 
     function IngestTelemetry(int humidity, int temperature, int timestamp) public
@@ -70,14 +69,14 @@ contract RefrigeratedTransportation {
         {
             ComplianceSensorType = SensorType.Humidity;
             ComplianceSensorReading = humidity;
-            ComplianceDetail = 'Humidity value out of range.';
+            ComplianceDetail = "Humidity value out of range.";
             ComplianceStatus = false;
         }
         else if (temperature > MaxTemperature || temperature < MinTemperature)
         {
             ComplianceSensorType = SensorType.Temperature;
             ComplianceSensorReading = temperature;
-            ComplianceDetail = 'Temperature value out of range.';
+            ComplianceDetail = "Temperature value out of range.";
             ComplianceStatus = false;
         }
 
@@ -85,8 +84,6 @@ contract RefrigeratedTransportation {
         {
             State = StateType.OutOfCompliance;
         }
-
-        // ContractUpdated('IngestTelemetry');
     }
 
     function TransferResponsibility(address newCounterparty) public
@@ -120,7 +117,6 @@ contract RefrigeratedTransportation {
 
         PreviousCounterparty = Counterparty;
         Counterparty = newCounterparty;
-        // ContractUpdated('TransferResponsibility');
     }
 
     function Complete() public
@@ -144,7 +140,6 @@ contract RefrigeratedTransportation {
 
         State = StateType.Completed;
         PreviousCounterparty = Counterparty;
-        Counterparty = address(0x0);
-        // ContractUpdated('Complete');
+        Counterparty = 0x0000000000000000000000000000000000000000;
     }
 }

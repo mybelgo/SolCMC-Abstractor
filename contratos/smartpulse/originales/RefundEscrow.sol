@@ -7,7 +7,7 @@
 
 // File: installed_contracts/openzeppelin-solidity/contracts/math/SafeMath.sol
 
-pragma solidity ^0.5.0;
+pragma solidity ^0.5.2;
 
 /**
  * @title SafeMath
@@ -75,7 +75,7 @@ library SafeMath {
 
 // File: installed_contracts/openzeppelin-solidity/contracts/ownership/Secondary.sol
 
-pragma solidity ^0.5.0;
+pragma solidity ^0.5.2;
 
 /**
  * @title Secondary
@@ -124,7 +124,7 @@ contract Secondary {
 
 // File: installed_contracts/openzeppelin-solidity/contracts/payment/escrow/Escrow.sol
 
-pragma solidity ^0.5.0;
+pragma solidity ^0.5.2;
 
 
 
@@ -180,7 +180,7 @@ contract Escrow is Secondary {
 
 // File: installed_contracts/openzeppelin-solidity/contracts/payment/escrow/ConditionalEscrow.sol
 
-pragma solidity ^0.5.0;
+pragma solidity ^0.5.2;
 
 
 /**
@@ -198,13 +198,13 @@ contract ConditionalEscrow is Escrow {
 
     function withdraw(address payable payee) public {
         require(withdrawalAllowed(payee));
-        //super.withdraw(payee);
+        super.withdraw(payee);
     }
 }
 
 // File: installed_contracts/openzeppelin-solidity/contracts/payment/escrow/RefundEscrow.sol
 
-pragma solidity ^0.5.0;
+pragma solidity ^0.5.2;
 
 
 /**
@@ -257,7 +257,7 @@ contract RefundEscrow is ConditionalEscrow {
      */
     function deposit(address refundee) public payable {
         require(_state == State.Active);
-        //super.deposit(refundee);
+        super.deposit(refundee);
     }
 
     /**

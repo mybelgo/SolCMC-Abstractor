@@ -2,7 +2,7 @@
  *Submitted for verification at Etherscan.io on 2017-08-04
 */
 
-pragma solidity ^0.5.0;
+pragma solidity >=0.5.11;
 
 contract SimpleAuction {
     // 
@@ -23,16 +23,11 @@ contract SimpleAuction {
     uint public biddingTime;
 
     // Current state of the auction.
-    address public highestBidder = address(0x0);
-    address public highestBidderA;
+    address public highestBidder;
     uint public highestBid;
-    uint time;
 
     // Allowed withdrawals of previous bids
     mapping(address => uint) pendingReturns;
-    uint pendingReturnsCount = 0;
-    address[] pendingReturnsArray = new address[](0);
-    address[] auxArray;
 
     // Set to true at the end, disallows any change
     bool ended;
@@ -55,13 +50,11 @@ contract SimpleAuction {
     // unicefstories.org/2017/08/04/unicef-ventures-exploring-smart-contracts/
     address payable beneficiary;
     
-    constructor(uint _time, uint _biddingTime, uint _auctionStart, address _highestBidderA) public
+    constructor() public
     {
-        time = _time;
         beneficiary = _beneficiary;
-        auctionStart = _auctionStart;
-        biddingTime = _biddingTime;
-        highestBidderA = _highestBidderA;
+        auctionStart = now;
+        biddingTime = 2587587;
     }
 
     /// Bid on the auction with the value sent
@@ -77,7 +70,7 @@ contract SimpleAuction {
 
         // Revert the call if the bidding
         // period is over.
-        require(time <= (auctionStart + biddingTime));
+        require(now <= (auctionStart + biddingTime));
 
         // If the bid is not higher, send the
         // money back.
@@ -90,36 +83,27 @@ contract SimpleAuction {
             // raising the call stack to 1023. It is always safer
             // to let the recipients withdraw their money themselves.
             pendingReturns[highestBidder] += highestBid;
-            pendingReturnsCount = pendingReturnsCount + 1;
-            pendingReturnsArray.push(msg.sender);
         }
         highestBidder = msg.sender;
         highestBid = msg.value;
-        // emit HighestBidIncreased(msg.sender, msg.value);
-        //t();
+        emit HighestBidIncreased(msg.sender, msg.value);
     }
 
     /// Withdraw a bid that was overbid.
     function withdraw() public returns (bool) {
-        //time = time + 1;
-        require(pendingReturnsArray.length != 0);
         uint amount = pendingReturns[msg.sender];
         if (amount > 0) {
             // It is important to set this to zero because the recipient
             // can call this function again as part of the receiving call
             // before `send` returns.
             pendingReturns[msg.sender] = 0;
-            pendingReturnsCount = pendingReturnsCount - 1;
-            pendingReturnsArray = remove(msg.sender, pendingReturnsArray);
 
-            // if (!msg.sender.send(amount)) {
-            //     // No need to call throw here, just reset the amount owing
-            //     pendingReturns[msg.sender] = amount;
-            //     time = now;
-            //     return false;
-            // }
+            if (!msg.sender.send(amount)) {
+                // No need to call throw here, just reset the amount owing
+                pendingReturns[msg.sender] = amount;
+                return false;
+            }
         }
-        //t();
         return true;
     }
     // Users want to know when the auction ends, seconds from 1970-01-01
@@ -142,31 +126,16 @@ contract SimpleAuction {
         // If functions called internally include interaction with external
         // contracts, they also have to be considered interaction with
         // external contracts.
+
         // 1. Conditions
-        require(time >= (auctionStart + biddingTime)); // auction did not yet end
+        require(now >= (auctionStart + biddingTime)); // auction did not yet end
         require(!ended); // this function has already been called
+
         // 2. Effects
         ended = true;
-        // emit AuctionEnded(highestBidder, highestBid);
+        emit AuctionEnded(highestBidder, highestBid);
 
         // 3. Interaction
-        // beneficiary.transfer(highestBid);
-        //t();
-    }
-
-    function remove(address _valueToFindAndRemove, address[] memory _array) public  returns(address[] memory) {
-
-        auxArray = new address[](0); 
-
-        for (uint i = 0; i < _array.length; i++){
-            if(_array[i] != _valueToFindAndRemove)
-                auxArray.push(_array[i]);
-        }
-
-        return auxArray;
-    }
-
-    function t() public {
-        time = time + 1;
+        beneficiary.transfer(highestBid);
     }
 }

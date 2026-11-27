@@ -1,7 +1,7 @@
-pragma solidity >=0.4.25 <0.9.0;
+pragma solidity >=0.4.25 <0.6.0;
 
-contract AssetTransfer {
-
+contract AssetTransfer
+{
     enum StateType { Active, OfferPlaced, PendingInspection, Inspected, Appraised, NotionalAcceptance, BuyerAccepted, SellerAccepted, Accepted, Terminated }
     address public InstanceOwner;
     string public Description;
@@ -19,7 +19,6 @@ contract AssetTransfer {
         AskingPrice = price;
         Description = description;
         State = StateType.Active;
-        // ContractCreated();
     }
 
     function Terminate() public
@@ -30,10 +29,9 @@ contract AssetTransfer {
         }
 
         State = StateType.Terminated;
-        // ContractUpdated('Terminate');
     }
 
-    function Modify(uint256 price) public
+    function Modify(string memory description, uint256 price) public
     {
         if (State != StateType.Active)
         {
@@ -44,14 +42,13 @@ contract AssetTransfer {
             revert();
         }
 
-        // Description = description;
+        Description = description;
         AskingPrice = price;
-        // ContractUpdated('Modify');
     }
 
     function MakeOffer(address inspector, address appraiser, uint256 offerPrice) public
     {
-        if (inspector == address(0x0) || appraiser == address(0x0) || offerPrice == 0)
+        if (inspector == 0x0000000000000000000000000000000000000000 || appraiser == 0x0000000000000000000000000000000000000000 || offerPrice == 0)
         {
             revert();
         }
@@ -70,7 +67,6 @@ contract AssetTransfer {
         InstanceAppraiser = appraiser;
         OfferPrice = offerPrice;
         State = StateType.OfferPlaced;
-        // ContractUpdated('MakeOffer');
     }
 
     function AcceptOffer() public
@@ -85,7 +81,6 @@ contract AssetTransfer {
         }
 
         State = StateType.PendingInspection;
-        // ContractUpdated('AcceptOffer');
     }
 
     function Reject() public
@@ -99,9 +94,8 @@ contract AssetTransfer {
             revert();
         }
 
-        InstanceBuyer = address(0x0);
+        InstanceBuyer = 0x0000000000000000000000000000000000000000;
         State = StateType.Active;
-        // ContractUpdated('Reject');
     }
 
     function Accept() public
@@ -147,7 +141,6 @@ contract AssetTransfer {
                 State = StateType.Accepted;
             }
         }
-        // ContractUpdated('Accept');
     }
 
     function ModifyOffer(uint256 offerPrice) public
@@ -162,7 +155,6 @@ contract AssetTransfer {
         }
 
         OfferPrice = offerPrice;
-        // ContractUpdated('ModifyOffer');
     }
 
     function RescindOffer() public
@@ -176,10 +168,9 @@ contract AssetTransfer {
             revert();
         }
 
-        InstanceBuyer = address(0x0);
+        InstanceBuyer = 0x0000000000000000000000000000000000000000;
         OfferPrice = 0;
         State = StateType.Active;
-        // ContractUpdated('RescindOffer');
     }
 
     function MarkAppraised() public
@@ -201,7 +192,6 @@ contract AssetTransfer {
         {
             revert();
         }
-        // ContractUpdated('MarkAppraised');
     }
 
     function MarkInspected() public
@@ -223,6 +213,5 @@ contract AssetTransfer {
         {
             revert();
         }
-        // ContractUpdated('MarkInspected');
     }
 }

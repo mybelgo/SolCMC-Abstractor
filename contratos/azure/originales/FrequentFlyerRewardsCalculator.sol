@@ -1,6 +1,7 @@
 pragma solidity >=0.4.25 <0.6.0;
 
-contract FrequentFlyerRewardsCalculator {
+contract FrequentFlyerRewardsCalculator
+{
      //Set of States
     enum StateType {SetFlyerAndReward, MilesAdded}
 
