@@ -9,7 +9,7 @@ Variantes de este repo vs PASCo `.epa` / `.states`.
 | Azure | epa | AssetTransfer | 12,12 | 209,17 | 288,29 | 140,81 | 140,34 | 424,91 | 864,16 | 3.355,03 |
 | Azure | epa | BasicProvenance | 0,49 | 7,78 | 13,24 | 5,36 | 5,35 | 7,71 | 7,74 | 1,78 |
 | Azure | epa | DefectiveComponentCounter | 1,66 | 7,29 | 15,02 | 5,27 | 5,22 | 5,14 | 5,15 | 2,52 |
-| Azure | epa | DigitalLocker | 2,73 | 46,86 | 76,88 | 45,84 | 45,42 | 108,14 | 6.842,41 | 326,13 |
+| Azure | epa | DigitalLocker | 2,73 | 46,86 | 76,88 | 45,84 | 45,42 | 108,14 | 6.694,33 | 326,13 |
 | Azure | epa | FrequentFlyerRewardsCalculator | 21,27 | 7,61 | 15,35 | 2,52 | 2,71 | 2,69 | 2,67 | 1,13 |
 | Azure | epa | HelloBlockchain | 0,35 | 5,66 | 11,09 | 3,27 | 3,28 | 3,51 | 3,57 | 1,21 |
 | Azure | epa | RefrigeratedTransportation | 1,57 | 22,81 | 35,48 | 18,60 | 18,52 | 41,86 | 51,89 | 6,56 |
@@ -26,13 +26,13 @@ Variantes de este repo vs PASCo `.epa` / `.states`.
 | Azure | states | SimpleMarketplace | 0,30 | 5,20 | 10,33 | 2,62 | 2,59 | 5,10 | 26,49 | — |
 | SmartPulse | epa | AuctionT | 2,63 | 126,90 | 146,02 | 109,87 | 103,62 | 256,06 | 1.171,69 | — |
 | SmartPulse | epa | CrowdfundingT | 3,62 | 1.419,64 | 1.448,70 | 1.367,06 | 1.828,31 | 1.839,01 | 2.275,60 | — |
-| SmartPulse | epa | EPXCrowdsale | 179,79 | 2.433,00 | 2.477,61 | 2.639,39 | 3.603,79 | 4.178,69 | 10.022,19 | — |
-| SmartPulse | epa | EscrowVault | 5,82 | 79,87 | 137,65 | 75,80 | 77,07 | 216,77 | 4.980,33 | — |
+| SmartPulse | epa | EPXCrowdsale | 179,79 | 2.433,00 | 2.477,61 | 2.639,39 | 3.603,79 | 4.178,69 | — | — |
+| SmartPulse | epa | EscrowVault | 5,82 | 79,87 | 137,65 | 75,80 | 77,07 | 216,77 | 51.926,97 | — |
 | SmartPulse | epa | RefundEscrow | 6,39 | 72,99 | 73,87 | 95,89 | 88,59 | 166,16 | 421,82 | — |
 | SmartPulse | epa | RockPaperScissors | 4,10 | 32,64 | 36,50 | 20,50 | 20,35 | 23,31 | 25,78 | — |
 | SmartPulse | epa | SimpleAuctionT | 3,93 | 158,77 | 211,71 | 104,41 | 103,30 | 218,86 | 309,90 | — |
 | SmartPulse | epa | ValidatorAuction | 254,40 | — | — | — | — | — | — | — |
-| SmartPulse | states | EscrowVault | 0,90 | 24,18 | 47,88 | 22,61 | 21,88 | 66,22 | 1.905,74 | — |
+| SmartPulse | states | EscrowVault | 0,90 | 24,18 | 47,88 | 22,61 | 21,88 | 66,22 | 9.542,15 | — |
 | SmartPulse | states | RefundEscrow | 1,18 | 10,96 | 22,38 | 17,64 | 17,41 | 33,02 | 49,80 | — |
 | SmartPulse | states | RockPaperScissors | 3,72 | 227,86 | 246,93 | 214,66 | 334,49 | 239,42 | 520,09 | — |
 | SmartPulse | states | ValidatorAuction | 56,45 | — | — | — | — | — | — | — |
@@ -71,13 +71,13 @@ Cantidad de transiciones (una por método) marcadas con `[¿?]` en el grafo de c
 | Azure | states | SimpleMarketplace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | SmartPulse | epa | AuctionT | 0 | 0 | 0 | 0 | 0 | 0 | 2 | — |
 | SmartPulse | epa | CrowdfundingT | 0 | 7 | 7 | 7 | 6 | 7 | 7 | — |
-| SmartPulse | epa | EPXCrowdsale | 0 | 3 | 3 | 4 | 3 | 3 | 28 | — |
-| SmartPulse | epa | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 2 | — |
+| SmartPulse | epa | EPXCrowdsale | 0 | 3 | 3 | 4 | 3 | 3 | — | — |
+| SmartPulse | epa | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | SmartPulse | epa | RefundEscrow | 0 | 1 | 0 | 1 | 2 | 2 | 2 | — |
 | SmartPulse | epa | RockPaperScissors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | SmartPulse | epa | SimpleAuctionT | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | SmartPulse | epa | ValidatorAuction | 0 | — | — | — | — | — | — | — |
-| SmartPulse | states | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 9 | — |
+| SmartPulse | states | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | SmartPulse | states | RefundEscrow | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | SmartPulse | states | RockPaperScissors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | SmartPulse | states | ValidatorAuction | 0 | — | — | — | — | — | — | — |
@@ -202,7 +202,7 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 140,81 | 0 / 0 (=) | 424,91 | 0 / 0 (=) | 864,16 |
 | Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 5,36 | 0 / 0 (=) | 7,71 | 0 / 0 (=) | 7,74 |
 | Azure | epa | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 5,27 | 0 / 0 (=) | 5,14 | 0 / 0 (=) | 5,15 |
-| Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 45,84 | 0 / 0 (=) | 108,14 | 0 / 0 (=) | 6.842,41 |
+| Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 45,84 | 0 / 0 (=) | 108,14 | 0 / 0 (=) | 6.694,33 |
 | Azure | epa | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 2 / 2 | 0 / 0 (=) | 2,52 | 0 / 0 (=) | 2,69 | 0 / 0 (=) | 2,67 |
 | Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 3,27 | 0 / 0 (=) | 3,51 | 0 / 0 (=) | 3,57 |
 | Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 18,60 | 0 / 0 (=) | 41,86 | 0 / 0 (=) | 51,89 |
@@ -219,12 +219,12 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 2,62 | 0 / 0 (=) | 5,10 | 0 / 0 (=) | 26,49 |
 | SmartPulse | epa | AuctionT | AuctionTime_Fix | 5 / 20 | 0 / 0 (=) | 109,87 | 0 / 0 (=) | 256,06 | 0 / 0 (=) | 1.171,69 |
 | SmartPulse | epa | CrowdfundingT | CrowdfundingTime_BaseBalanceFix | 7 / 21 | +2 / +10 (≠) | 1.367,06 | +2 / +10 (≠) | 1.839,01 | +2 / +10 (≠) | 2.275,60 |
-| SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | 0 / +2 (≠) | 2.639,39 | 0 / +2 (≠) | 4.178,69 | +3 / +12 (≠) | 10.022,19 |
-| SmartPulse | epa | EscrowVault | EscrowVault | 5 / 13 | +1 / +7 (≠) | 75,80 | +1 / +7 (≠) | 216,77 | +1 / +7 (≠) | 4.980,33 |
+| SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | 0 / +2 (≠) | 2.639,39 | 0 / +2 (≠) | 4.178,69 | — | — |
+| SmartPulse | epa | EscrowVault | EscrowVault | 5 / 13 | +1 / +7 (≠) | 75,80 | +1 / +7 (≠) | 216,77 | +1 / +7 (≠) | 51.926,97 |
 | SmartPulse | epa | RefundEscrow | RefundEscrow | 5 / 13 | 0 / +1 (≠) | 95,89 | 0 / +1 (≠) | 166,16 | 0 / +1 (≠) | 421,82 |
 | SmartPulse | epa | RockPaperScissors | RockPaperScissors | 5 / 6 | 0 / 0 (=) | 20,50 | 0 / 0 (=) | 23,31 | 0 / 0 (=) | 25,78 |
 | SmartPulse | epa | SimpleAuctionT | SimpleAuctionTime | 9 / 33 | 0 / 0 (=) | 104,41 | 0 / 0 (=) | 218,86 | 0 / 0 (=) | 309,90 |
-| SmartPulse | states | EscrowVault | EscrowVault | 5 / 13 | 0 / 0 (=) | 22,61 | 0 / 0 (=) | 66,22 | 0 / 0 (=) | 1.905,74 |
+| SmartPulse | states | EscrowVault | EscrowVault | 5 / 13 | 0 / 0 (=) | 22,61 | 0 / 0 (=) | 66,22 | 0 / 0 (=) | 9.542,15 |
 | SmartPulse | states | RefundEscrow | RefundEscrow | 4 / 9 | 0 / 0 (=) | 17,64 | 0 / 0 (=) | 33,02 | 0 / 0 (=) | 49,80 |
 | SmartPulse | states | RockPaperScissors | RockPaperScissors | 7 / 12 | 0 / 0 (=) | 214,66 | 0 / 0 (=) | 239,42 | 0 / 0 (=) | 520,09 |
 
