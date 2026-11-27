@@ -1,0 +1,528 @@
+
+Ruta archivo contrato: contratos/azure/adaptados/DigitalLocker.sol
+Ruta archivos salidas: resultados/azure/adaptados/DigitalLocker_states_chc
+Ruta estados predefinidos: estados-predefinidos/azure/DigitalLocker.json
+
+ Estado: Requested
+   Condición: State == StateType.Requested
+
+ Estado: DocumentReview
+   Condición: State == StateType.DocumentReview
+
+ Estado: AvailableToShare
+   Condición: State == StateType.AvailableToShare
+
+ Estado: SharingRequestPending
+   Condición: State == StateType.SharingRequestPending
+
+ Estado: SharingWithThirdParty
+   Condición: State == StateType.SharingWithThirdParty
+
+ Estado: Terminated
+   Condición: State == StateType.Terminated
+
+Precondiciones externas: precondiciones/azure/DigitalLocker.json
+  BeginReviewProcess: State == StateType.Requested
+  RejectApplication: true
+  UploadDocuments: State == StateType.DocumentReview
+  ShareWithThirdParty: State == StateType.AvailableToShare
+  AcceptSharingRequest: State == StateType.SharingRequestPending
+  RejectSharingRequest: State == StateType.SharingRequestPending
+  RequestLockerAccess: State == StateType.AvailableToShare
+  ReleaseLockerAccess: State == StateType.SharingWithThirdParty
+  RevokeAccessFromThirdParty: State == StateType.SharingWithThirdParty
+  Terminate: State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: BeginReviewProcess()
+ Precondición: ((State == StateType.Requested))
+
+ Función: RejectApplication(string memory rejectionReason)
+ Precondición: ((true))
+
+ Función: UploadDocuments(string memory lockerIdentifier, string memory image)
+ Precondición: ((State == StateType.DocumentReview))
+
+ Función: ShareWithThirdParty(address thirdPartyRequestor, string memory expirationDate, string memory intendedPurpose)
+ Precondición: ((State == StateType.AvailableToShare))
+
+ Función: AcceptSharingRequest()
+ Precondición: ((State == StateType.SharingRequestPending))
+
+ Función: RejectSharingRequest()
+ Precondición: ((State == StateType.SharingRequestPending))
+
+ Función: RequestLockerAccess(string memory intendedPurpose)
+ Precondición: ((State == StateType.AvailableToShare))
+
+ Función: ReleaseLockerAccess()
+ Precondición: ((State == StateType.SharingWithThirdParty))
+
+ Función: RevokeAccessFromThirdParty()
+ Precondición: ((State == StateType.SharingWithThirdParty))
+
+ Función: Terminate()
+ Precondición: ((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.363969087600708
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3644719123840332
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (DocumentReview)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.332967758178711
+
+Explorando desde (DocumentReview)
+ Buscando funciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (DocumentReview) -----> (RejectApplication habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (DocumentReview) -----> (UploadDocuments habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.062748908996582
+  BeginReviewProcess no puede ser invocada
+  ShareWithThirdParty no puede ser invocada
+  AcceptSharingRequest no puede ser invocada
+  RejectSharingRequest no puede ser invocada
+  RequestLockerAccess no puede ser invocada
+  ReleaseLockerAccess no puede ser invocada
+  RevokeAccessFromThirdParty no puede ser invocada
+  Terminate no puede ser invocada
+ Explorando mediante ---RejectApplication-->
+ Explorando mediante ---UploadDocuments-->
+ Consultando transiciones
+      Consultas aisladas: (12 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (DocumentReview) ---RejectApplication--> (DocumentReview)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (DocumentReview) ---UploadDocuments--> (AvailableToShare)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.1851320266723633
+
+Explorando desde (AvailableToShare)
+ Buscando funciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) -----> (RejectApplication habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) -----> (ShareWithThirdParty habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) -----> (RequestLockerAccess habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) -----> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.480096101760864
+  BeginReviewProcess no puede ser invocada
+  UploadDocuments no puede ser invocada
+  AcceptSharingRequest no puede ser invocada
+  RejectSharingRequest no puede ser invocada
+  ReleaseLockerAccess no puede ser invocada
+  RevokeAccessFromThirdParty no puede ser invocada
+ Explorando mediante ---RejectApplication-->
+ Explorando mediante ---ShareWithThirdParty-->
+ Explorando mediante ---RequestLockerAccess-->
+ Explorando mediante ---Terminate-->
+ Consultando transiciones
+      Consultas aisladas: (24 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) ---RejectApplication--> (DocumentReview)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) ---ShareWithThirdParty--> (SharingWithThirdParty)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) ---RequestLockerAccess--> (SharingRequestPending)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AvailableToShare) ---Terminate--> (Terminated)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 20 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.851700067520142
+
+Explorando desde (SharingWithThirdParty)
+ Buscando funciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) -----> (RejectApplication habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) -----> (ReleaseLockerAccess habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) -----> (RevokeAccessFromThirdParty habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) -----> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.664551019668579
+  BeginReviewProcess no puede ser invocada
+  UploadDocuments no puede ser invocada
+  ShareWithThirdParty no puede ser invocada
+  AcceptSharingRequest no puede ser invocada
+  RejectSharingRequest no puede ser invocada
+  RequestLockerAccess no puede ser invocada
+ Explorando mediante ---RejectApplication-->
+ Explorando mediante ---ReleaseLockerAccess-->
+ Explorando mediante ---RevokeAccessFromThirdParty-->
+ Explorando mediante ---Terminate-->
+ Consultando transiciones
+      Consultas aisladas: (24 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) ---RejectApplication--> (DocumentReview)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) ---ReleaseLockerAccess--> (AvailableToShare)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) ---RevokeAccessFromThirdParty--> (AvailableToShare)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingWithThirdParty) ---Terminate--> (Terminated)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 20 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.9342169761657715
+
+Explorando desde (SharingRequestPending)
+ Buscando funciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) -----> (RejectApplication habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) -----> (AcceptSharingRequest habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) -----> (RejectSharingRequest habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) -----> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.35975980758667
+  BeginReviewProcess no puede ser invocada
+  UploadDocuments no puede ser invocada
+  ShareWithThirdParty no puede ser invocada
+  RequestLockerAccess no puede ser invocada
+  ReleaseLockerAccess no puede ser invocada
+  RevokeAccessFromThirdParty no puede ser invocada
+ Explorando mediante ---RejectApplication-->
+ Explorando mediante ---AcceptSharingRequest-->
+ Explorando mediante ---RejectSharingRequest-->
+ Explorando mediante ---Terminate-->
+ Consultando transiciones
+      Consultas aisladas: (24 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) ---RejectApplication--> (DocumentReview)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) ---AcceptSharingRequest--> (SharingWithThirdParty)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) ---RejectSharingRequest--> (AvailableToShare)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (SharingRequestPending) ---Terminate--> (Terminated)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 20 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.786571025848389
+
+Explorando desde (Terminated)
+ Buscando funciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Terminated) -----> (RejectApplication habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 9 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.051715850830078
+  BeginReviewProcess no puede ser invocada
+  UploadDocuments no puede ser invocada
+  ShareWithThirdParty no puede ser invocada
+  AcceptSharingRequest no puede ser invocada
+  RejectSharingRequest no puede ser invocada
+  RequestLockerAccess no puede ser invocada
+  ReleaseLockerAccess no puede ser invocada
+  RevokeAccessFromThirdParty no puede ser invocada
+  Terminate no puede ser invocada
+ Explorando mediante ---RejectApplication-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Terminated) ---RejectApplication--> (DocumentReview)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6027252674102783
+
+
+Tiempo (segundos): 40.045249700546265
+Digrafo guardado en resultados/azure/adaptados/DigitalLocker_states_chc/abstraccion.dot[.pdf]

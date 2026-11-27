@@ -1,0 +1,98 @@
+
+Ruta archivo contrato: contratos/azure/adaptados/HelloBlockchain.sol
+Ruta archivos salidas: resultados/azure/adaptados/HelloBlockchain_epa_bmc
+
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
+Motores: [BMC (solc): 180 s]
+  Iteraciones de ciclos (BMC): 1
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: no
+Usar invariante: sí
+Utilizar estados predefinidos: no
+
+Funciones encontradas:
+ Función: SendRequest(string memory requestMessage)
+ Precondición: ((State == StateType.Respond))
+
+ Función: SendResponse(string memory responseMessage)
+ Precondición: ((State == StateType.Request))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (2 consultas)
+        (init) ---_constructor_--> (SendResponse habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.034005165100097656
+   SendRequest siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.027248859405517578
+   SendResponse siempre habilitada
+Buscando estados inalcanzables
+      BMC (solc): (1 consultas)
+        (⊤) -----> (SendResponse(responseMessage))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.027636051177978516
+ Consultando transiciones
+      BMC (solc): (1 consultas)
+        (init) ---_constructor_--> (SendResponse(responseMessage))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.029862165451049805
+
+Explorando desde (SendResponse(responseMessage))
+ Explorando mediante ---SendResponse-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (2 consultas)
+        (SendResponse(responseMessage)) ---SendResponse--> (SendRequest habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.03302407264709473
+   SendResponse siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.02671504020690918
+   SendRequest siempre habilitada
+Buscando estados inalcanzables
+      BMC (solc): (1 consultas)
+        (⊤) -----> (SendRequest(requestMessage))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.028046131134033203
+ Consultando transiciones
+      BMC (solc): (1 consultas)
+        (SendResponse(responseMessage)) ---SendResponse--> (SendRequest(requestMessage))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.030568838119506836
+
+Explorando desde (SendRequest(requestMessage))
+ Explorando mediante ---SendRequest-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (2 consultas)
+        (SendRequest(requestMessage)) ---SendRequest--> (SendResponse habilitada)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.03395509719848633
+   SendRequest siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.02760910987854004
+   SendResponse siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC (solc): (1 consultas)
+        (SendRequest(requestMessage)) ---SendRequest--> (SendResponse(responseMessage))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.030748844146728516
+
+
+Tiempo (segundos): 0.3313112258911133
+Digrafo guardado en resultados/azure/adaptados/HelloBlockchain_epa_bmc/abstraccion.dot[.pdf]

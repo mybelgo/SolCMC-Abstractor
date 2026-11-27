@@ -1,0 +1,497 @@
+
+Ruta archivo contrato: contratos/azure/adaptados/DigitalLocker.sol
+Ruta archivos salidas: resultados/azure/adaptados/DigitalLocker_epa_bmc
+
+Precondiciones externas: precondiciones/azure/DigitalLocker.json
+  BeginReviewProcess: State == StateType.Requested
+  RejectApplication: true
+  UploadDocuments: State == StateType.DocumentReview
+  ShareWithThirdParty: State == StateType.AvailableToShare
+  AcceptSharingRequest: State == StateType.SharingRequestPending
+  RejectSharingRequest: State == StateType.SharingRequestPending
+  RequestLockerAccess: State == StateType.AvailableToShare
+  ReleaseLockerAccess: State == StateType.SharingWithThirdParty
+  RevokeAccessFromThirdParty: State == StateType.SharingWithThirdParty
+  Terminate: State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated
+
+Motores: [BMC (solc): 180 s]
+  Iteraciones de ciclos (BMC): 1
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: no
+Usar invariante: sí
+Utilizar estados predefinidos: no
+
+Funciones encontradas:
+ Función: BeginReviewProcess()
+ Precondición: ((State == StateType.Requested))
+
+ Función: RejectApplication(string memory rejectionReason)
+ Precondición: ((true))
+
+ Función: UploadDocuments(string memory lockerIdentifier, string memory image)
+ Precondición: ((State == StateType.DocumentReview))
+
+ Función: ShareWithThirdParty(address thirdPartyRequestor, string memory expirationDate, string memory intendedPurpose)
+ Precondición: ((State == StateType.AvailableToShare))
+
+ Función: AcceptSharingRequest()
+ Precondición: ((State == StateType.SharingRequestPending))
+
+ Función: RejectSharingRequest()
+ Precondición: ((State == StateType.SharingRequestPending))
+
+ Función: RequestLockerAccess(string memory intendedPurpose)
+ Precondición: ((State == StateType.AvailableToShare))
+
+ Función: ReleaseLockerAccess()
+ Precondición: ((State == StateType.SharingWithThirdParty))
+
+ Función: RevokeAccessFromThirdParty()
+ Precondición: ((State == StateType.SharingWithThirdParty))
+
+ Función: Terminate()
+ Precondición: ((State != StateType.Requested && State != StateType.DocumentReview && State != StateType.Terminated))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (init) ---_constructor_--> (RejectApplication habilitada)
+        (init) ---_constructor_--> (UploadDocuments habilitada)
+        (2 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10126805305480957
+   BeginReviewProcess siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.05079793930053711
+   RejectApplication siempre habilitada
+   UploadDocuments siempre habilitada
+Buscando estados inalcanzables
+      BMC (solc): (1 consultas)
+        (⊤) -----> (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.04951214790344238
+ Consultando transiciones
+      BMC (solc): (1 consultas)
+        (init) ---_constructor_--> (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.05821633338928223
+
+Explorando desde (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+ Explorando mediante ---RejectApplication-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---RejectApplication--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---RejectApplication--> (UploadDocuments habilitada)
+        (2 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1545717716217041
+   BeginReviewProcess siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06036710739135742
+   RejectApplication siempre habilitada
+   UploadDocuments siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---UploadDocuments-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---UploadDocuments--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---UploadDocuments--> (ShareWithThirdParty habilitada)
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---UploadDocuments--> (RequestLockerAccess habilitada)
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---UploadDocuments--> (Terminate habilitada)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.17177486419677734
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0873560905456543
+   RejectApplication siempre habilitada
+   ShareWithThirdParty siempre habilitada
+   RequestLockerAccess siempre habilitada
+   Terminate siempre habilitada
+Buscando estados inalcanzables
+      BMC (solc): (1 consultas)
+        (⊤) -----> (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.049623966217041016
+ Consultando transiciones
+      BMC (solc): (2 consultas)
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---RejectApplication--> (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+        (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image)) ---UploadDocuments--> (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate())
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08701586723327637
+
+Explorando desde (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate())
+ Explorando mediante ---RejectApplication-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RejectApplication--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RejectApplication--> (UploadDocuments habilitada)
+        (2 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15343904495239258
+   BeginReviewProcess siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06045985221862793
+   RejectApplication siempre habilitada
+   UploadDocuments siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---ShareWithThirdParty-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---ShareWithThirdParty--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---ShareWithThirdParty--> (ReleaseLockerAccess habilitada)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---ShareWithThirdParty--> (RevokeAccessFromThirdParty habilitada)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---ShareWithThirdParty--> (Terminate habilitada)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.19865894317626953
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09654927253723145
+   RejectApplication siempre habilitada
+   ReleaseLockerAccess siempre habilitada
+   RevokeAccessFromThirdParty siempre habilitada
+   Terminate siempre habilitada
+Buscando estados inalcanzables
+      BMC (solc): (1 consultas)
+        (⊤) -----> (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.04926609992980957
+ Explorando mediante ---RequestLockerAccess-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RequestLockerAccess--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest habilitada)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RequestLockerAccess--> (RejectSharingRequest habilitada)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RequestLockerAccess--> (Terminate habilitada)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15766596794128418
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08265495300292969
+   RejectApplication siempre habilitada
+   AcceptSharingRequest siempre habilitada
+   RejectSharingRequest siempre habilitada
+   Terminate siempre habilitada
+Buscando estados inalcanzables
+      BMC (solc): (1 consultas)
+        (⊤) -----> (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.04923295974731445
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---Terminate--> (RejectApplication habilitada)
+        (1 confirmadas, 9 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13772916793823242
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.04883098602294922
+   RejectApplication siempre habilitada
+Buscando estados inalcanzables
+      BMC (solc): (1 consultas)
+        (⊤) -----> (RejectApplication(rejectionReason))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.04979681968688965
+ Consultando transiciones
+      BMC (solc): (4 consultas)
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RejectApplication--> (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---ShareWithThirdParty--> (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---RequestLockerAccess--> (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate())
+        (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate()) ---Terminate--> (RejectApplication(rejectionReason))
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13629913330078125
+
+Explorando desde (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
+ Explorando mediante ---RejectApplication-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RejectApplication--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RejectApplication--> (UploadDocuments habilitada)
+        (2 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15332579612731934
+   BeginReviewProcess siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06042289733886719
+   RejectApplication siempre habilitada
+   UploadDocuments siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---ReleaseLockerAccess-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (ShareWithThirdParty habilitada)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (RequestLockerAccess habilitada)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (Terminate habilitada)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.16811394691467285
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.0885319709777832
+   RejectApplication siempre habilitada
+   ShareWithThirdParty siempre habilitada
+   RequestLockerAccess siempre habilitada
+   Terminate siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RevokeAccessFromThirdParty-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (ShareWithThirdParty habilitada)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (RequestLockerAccess habilitada)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (Terminate habilitada)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15229487419128418
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08244609832763672
+   RejectApplication siempre habilitada
+   ShareWithThirdParty siempre habilitada
+   RequestLockerAccess siempre habilitada
+   Terminate siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---Terminate--> (RejectApplication habilitada)
+        (1 confirmadas, 9 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13705229759216309
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.04884195327758789
+   RejectApplication siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC (solc): (4 consultas)
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RejectApplication--> (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---ReleaseLockerAccess--> (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate())
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---RevokeAccessFromThirdParty--> (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate())
+        (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()) ---Terminate--> (RejectApplication(rejectionReason))
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13176274299621582
+
+Explorando desde (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate())
+ Explorando mediante ---RejectApplication-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectApplication--> (RejectApplication habilitada)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectApplication--> (UploadDocuments habilitada)
+        (2 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15282392501831055
+   BeginReviewProcess siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.05980515480041504
+   RejectApplication siempre habilitada
+   UploadDocuments siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---AcceptSharingRequest-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (RejectApplication habilitada)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (ReleaseLockerAccess habilitada)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (RevokeAccessFromThirdParty habilitada)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (Terminate habilitada)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1416780948638916
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.07858705520629883
+   RejectApplication siempre habilitada
+   ReleaseLockerAccess siempre habilitada
+   RevokeAccessFromThirdParty siempre habilitada
+   Terminate siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RejectSharingRequest-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RejectApplication habilitada)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (ShareWithThirdParty habilitada)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RequestLockerAccess habilitada)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (Terminate habilitada)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15158295631408691
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (4 consultas)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08194613456726074
+   RejectApplication siempre habilitada
+   ShareWithThirdParty siempre habilitada
+   RequestLockerAccess siempre habilitada
+   Terminate siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---Terminate--> (RejectApplication habilitada)
+        (1 confirmadas, 9 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.13784217834472656
+   BeginReviewProcess siempre deshabilitada
+   UploadDocuments siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.04865694046020508
+   RejectApplication siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC (solc): (4 consultas)
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectApplication--> (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---AcceptSharingRequest--> (RejectApplication(rejectionReason)-ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate())
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---RejectSharingRequest--> (RejectApplication(rejectionReason)-RequestLockerAccess(intendedPurpose)-ShareWithThirdParty(thirdPartyRequestor, expirationDate, intendedPurpose)-Terminate())
+        (AcceptSharingRequest()-RejectApplication(rejectionReason)-RejectSharingRequest()-Terminate()) ---Terminate--> (RejectApplication(rejectionReason))
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12681174278259277
+
+Explorando desde (RejectApplication(rejectionReason))
+ Explorando mediante ---RejectApplication-->
+  Buscando habilitaciones impedidas
+      BMC (solc): (10 consultas)
+        (RejectApplication(rejectionReason)) ---RejectApplication--> (RejectApplication habilitada)
+        (RejectApplication(rejectionReason)) ---RejectApplication--> (UploadDocuments habilitada)
+        (2 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.15631818771362305
+   BeginReviewProcess siempre deshabilitada
+   ShareWithThirdParty siempre deshabilitada
+   AcceptSharingRequest siempre deshabilitada
+   RejectSharingRequest siempre deshabilitada
+   RequestLockerAccess siempre deshabilitada
+   ReleaseLockerAccess siempre deshabilitada
+   RevokeAccessFromThirdParty siempre deshabilitada
+   Terminate siempre deshabilitada
+  Buscando habilitaciones obligadas
+      BMC (solc): (2 consultas)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06074380874633789
+   RejectApplication siempre habilitada
+   UploadDocuments siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      BMC (solc): (1 consultas)
+        (RejectApplication(rejectionReason)) ---RejectApplication--> (RejectApplication(rejectionReason)-UploadDocuments(lockerIdentifier, image))
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.06347393989562988
+
+
+Tiempo (segundos): 4.389482021331787
+Digrafo guardado en resultados/azure/adaptados/DigitalLocker_epa_bmc/abstraccion.dot[.pdf]

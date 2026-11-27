@@ -1,0 +1,110 @@
+
+Ruta archivo contrato: contratos/azure/adaptados/HelloBlockchain.sol
+Ruta archivos salidas: resultados/azure/adaptados/HelloBlockchain_states_chc
+Ruta estados predefinidos: estados-predefinidos/azure/HelloBlockchain.json
+
+ Estado: Request
+   Condición: State == StateType.Request
+
+ Estado: Respond
+   Condición: State == StateType.Respond
+
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: SendRequest(string memory requestMessage)
+ Precondición: ((State == StateType.Respond))
+
+ Función: SendResponse(string memory responseMessage)
+ Precondición: ((State == StateType.Request))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10335803031921387
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.10276389122009277
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (Request)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.492250919342041
+
+Explorando desde (Request)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Request) -----> (SendResponse habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3122527599334717
+  SendRequest no puede ser invocada
+ Explorando mediante ---SendResponse-->
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Request) ---SendResponse--> (Respond)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9538459777832031
+
+Explorando desde (Respond)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (Respond) -----> (SendRequest habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7487337589263916
+  SendResponse no puede ser invocada
+ Explorando mediante ---SendRequest-->
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (Respond) ---SendRequest--> (Request)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9714469909667969
+
+
+Tiempo (segundos): 3.6861050128936768
+Digrafo guardado en resultados/azure/adaptados/HelloBlockchain_states_chc/abstraccion.dot[.pdf]
