@@ -19,6 +19,10 @@ from utilidades import (
 
 # Las funciones con prefijo `f_` implementan los flags homónimos (p.ej. --verificar-invariante).
 
+# Con un grafo muy grande, el layout de Graphviz puede tardar demasiado o colgarse: por encima de
+# esta cantidad de líneas de fuente .dot no se genera el .pdf.
+MAX_LINEAS_DOT_PARA_RENDERIZAR = 1000
+
 
 def generar_abstraccion():
     """Procesa los argumentos, explora los estados abstractos y guarda el digrafo resultante."""
@@ -394,8 +398,13 @@ def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas):
             label="\\n".join(etiquetas_arista),
             fontsize="10")
 
-    dot.render(f"{ruta_archivos_salidas}/abstraccion.dot")
-    registro(f"Digrafo guardado en {ruta_archivos_salidas}/abstraccion.dot[.pdf]")
+    if len(dot.source.splitlines()) > MAX_LINEAS_DOT_PARA_RENDERIZAR:
+        dot.save(f"{ruta_archivos_salidas}/abstraccion.dot")
+        registro(f"Digrafo guardado en {ruta_archivos_salidas}/abstraccion.dot "
+                 f"(supera las {MAX_LINEAS_DOT_PARA_RENDERIZAR} líneas; no se generó el .pdf)")
+    else:
+        dot.render(f"{ruta_archivos_salidas}/abstraccion.dot")
+        registro(f"Digrafo guardado en {ruta_archivos_salidas}/abstraccion.dot[.pdf]")
 
 
 def f_buscar_habilitacion_impedida(estado_partida, función_transición, funciones_objetivo,
