@@ -173,7 +173,7 @@ contract EscrowVault is Ownable {
 		// (init) ---_constructor_--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
 		require(!construido);
 		_constructor_(_superOwner, _beneficiary);
-		assert(!(((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((state == State.Active)) && (state == State.Active)) && (((state == State.Active)) && (state == State.Active)) && (((true))) && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached)))));  // Consulta 0
+		assert(!(((((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)) && (((state == State.Active)) && (state == State.Active)) && (((state == State.Active)) && (state == State.Active)) && true && (!(((state == State.GoalReached)) && (state == State.GoalReached))) && (!(((state == State.Refunding)) && (state == State.Refunding))) && (!(((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0))) && (!(((state == State.GoalReached)) && (state == State.GoalReached)))));  // Consulta 0
 	}
 
 	bool consultado = false;

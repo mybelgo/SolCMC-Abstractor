@@ -63,9 +63,9 @@ contract FrequentFlyerRewardsCalculator {
 
 	function consulta_0(int[] memory miles) consulta public {
 		// (AddMiles(miles)) ---AddMiles--> (AddMiles deshabilitada)
-		require((((true))));
+		require(true);
 		AddMiles(miles);
-		assert(!(!(((true)))));  // Consulta 0
+		assert(!(!true));  // Consulta 0
 	}
 
 	bool consultado = false;

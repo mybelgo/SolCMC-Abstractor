@@ -86,30 +86,30 @@ contract Auction {
 
 	function consulta_0() consulta public {
 		// (Bid()-Withdraw()-t()) ---Withdraw--> (Bid habilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
 		Withdraw();
 		assert(!((((!ended && (auctionStart + biddingTime) >= blockNumber)))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
 		// (Bid()-Withdraw()-t()) ---Withdraw--> (Withdraw habilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
 		Withdraw();
 		assert(!(((pendingReturnsCount > 0))));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
 		// (Bid()-Withdraw()-t()) ---Withdraw--> (AuctionEnd habilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
 		Withdraw();
 		assert(!((((!ended && blockNumber > (auctionStart + biddingTime))))));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
 		// (Bid()-Withdraw()-t()) ---Withdraw--> (t habilitada)
-		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (((true))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
+		require(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))));
 		Withdraw();
-		assert(!(((true))));  // Consulta 3
+		assert(!(true));  // Consulta 3
 	}
 
 	bool consultado = false;

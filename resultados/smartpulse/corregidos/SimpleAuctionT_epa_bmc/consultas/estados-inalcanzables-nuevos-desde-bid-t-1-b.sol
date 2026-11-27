@@ -163,7 +163,7 @@ contract SimpleAuction {
 	function consulta_0() consulta public {
 		// (⊤) -----> (bid()-t()-withdraw())
 		require(true);
-		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((true))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)))));  // Consulta 0
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)))));  // Consulta 0
 	}
 
 	bool consultado = false;

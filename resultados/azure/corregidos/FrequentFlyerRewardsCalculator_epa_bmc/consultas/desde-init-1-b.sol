@@ -65,7 +65,7 @@ contract FrequentFlyerRewardsCalculator {
 		// (init) ---_constructor_--> (AddMiles(miles))
 		require(!construido);
 		_constructor_(flyer, rewardsPerMile);
-		assert(!((((true)))));  // Consulta 0
+		assert(!(true));  // Consulta 0
 	}
 
 	bool consultado = false;

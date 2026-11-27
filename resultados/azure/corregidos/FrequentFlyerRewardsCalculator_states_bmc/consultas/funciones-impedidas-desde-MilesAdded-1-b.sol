@@ -64,7 +64,7 @@ contract FrequentFlyerRewardsCalculator {
 	function consulta_0() consulta public {
 		// (MilesAdded) -----> (AddMiles habilitada)
 		require(State == StateType.MilesAdded);
-		assert(!(((true))));  // Consulta 0
+		assert(!(true));  // Consulta 0
 	}
 
 	bool consultado = false;

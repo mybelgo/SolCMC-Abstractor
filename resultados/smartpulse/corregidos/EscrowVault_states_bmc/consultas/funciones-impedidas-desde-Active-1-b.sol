@@ -214,7 +214,7 @@ contract EscrowVault is Ownable {
 	function consulta_7() consulta public {
 		// (Active) -----> (transferOwnership habilitada)
 		require(state == State.Active);
-		assert(!(((true))));  // Consulta 7
+		assert(!(true));  // Consulta 7
 	}
 
 	bool consultado = false;

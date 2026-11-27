@@ -235,7 +235,7 @@ contract RefundEscrow {
 	function consulta_0() consulta public {
 		// (Closed) -----> (transferPrimary habilitada)
 		require((_state == State.Closed) && (_beneficiary != address(this)));
-		assert(!(((true) && (_beneficiary != address(this)))));  // Consulta 0
+		assert(!((true && (_beneficiary != address(this)))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {

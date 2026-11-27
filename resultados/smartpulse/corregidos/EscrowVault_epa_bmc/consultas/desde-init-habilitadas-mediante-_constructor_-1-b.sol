@@ -194,7 +194,7 @@ contract EscrowVault is Ownable {
 		// (init) ---_constructor_--> (transferOwnership deshabilitada)
 		require(!construido);
 		_constructor_(_superOwner, _beneficiary);
-		assert(!(!(((true)))));  // Consulta 3
+		assert(!(!true));  // Consulta 3
 	}
 
 	bool consultado = false;

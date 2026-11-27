@@ -236,7 +236,7 @@ contract RefundEscrow {
 		// (init) ---_constructor_--> (transferPrimary habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((true) && (_beneficiary != address(this)))));  // Consulta 0
+		assert(!((true && (_beneficiary != address(this)))));  // Consulta 0
 	}
 
 	function consulta_1(address payable beneficiary) consulta public {
