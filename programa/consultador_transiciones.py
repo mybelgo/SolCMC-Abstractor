@@ -28,7 +28,7 @@ ECHIDNA_SEMILLA = 1
 
 # BMC desenrolla los ciclos 1 vez por defecto y descarta lo que requiere más iteraciones
 # (--b-iteraciones-ciclos N).
-BMC_ITERACIONES_CICLOS = 20
+BMC_ITERACIONES_CICLOS = 1
 
 
 def _truncar_nombre(nombre):

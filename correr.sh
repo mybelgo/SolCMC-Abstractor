@@ -25,7 +25,7 @@
 # (default: 1 en BMC, 0 en CHC). En los modos *_echidna, ECHIDNA_LIMITE=N fija las secuencias de
 # transacciones por consulta (default 5000; si se da, la carpeta es ..._chc_echidna_limiteN) y
 # ECHIDNA_SEMILLA=N la semilla de Echidna (default 1). BMC_ITERACIONES_CICLOS=N fija las iteraciones
-# con que BMC desenrolla cada ciclo (default 20). DEBUG=1 conserva la carpeta consultas/ al terminar.
+# con que BMC desenrolla cada ciclo (default 1). DEBUG=1 conserva la carpeta consultas/ al terminar.
 #
 # Ejemplos:
 #   ./correr.sh -m epa_bmc epa_chc epa_chc_echidna Stack Stack

@@ -173,7 +173,7 @@ estados inalcanzables, que el invariante permite descartar.
 
 SolCMC se invoca como
 `solc <archivo> --model-checker-targets assert --model-checker-engine {chc|bmc} --model-checker-show-unproved --model-checker-timeout <ms>`.
-Con BMC se agrega `--model-checker-bmc-loop-iterations 20` (constante `BMC_ITERACIONES_CICLOS` de
+Con BMC se agrega `--model-checker-bmc-loop-iterations 1` (constante `BMC_ITERACIONES_CICLOS` de
 `consultador_transiciones.py`, configurable con `--b-iteraciones-ciclos`): por defecto BMC recorre cada ciclo una sola vez y descarta sin
 aviso las transiciones que requieren más iteraciones.
 Un aviso "Assertion violation happens here" confirma la consulta, "might happen" la deja sin
@@ -250,7 +250,7 @@ Los scripts respetan estas variables de entorno, salvo que el modo las fije (por
 | `SUFIJO=_x` | Sufijo de la carpeta de resultados. | — |
 | `ECHIDNA_LIMITE=N` | Secuencias de transacciones por consulta de Echidna; si se da, agrega `_limiteN` a la carpeta. | 5000 |
 | `ECHIDNA_SEMILLA=N` | Semilla de Echidna (`--e-semilla N`); solo con el motor `e`. | 1 |
-| `BMC_ITERACIONES_CICLOS=N` | Iteraciones con que BMC desenrolla cada ciclo (`--b-iteraciones-ciclos N`); solo con el motor `b`. | 20 |
+| `BMC_ITERACIONES_CICLOS=N` | Iteraciones con que BMC desenrolla cada ciclo (`--b-iteraciones-ciclos N`); solo con el motor `b`. | 1 |
 | `DEBUG=1` | Pasa `--debug`: conserva `consultas/` al terminar. | 0 |
 
 ## 5. Referencia de `generar_abstraccion.py`
@@ -287,7 +287,7 @@ python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockcha
 | `--aislar-consultas` | Una invocación del motor por consulta (CHC, BMC y Echidna). |
 | `--paralelo N` | Consultas aisladas en simultáneo; por defecto 1. |
 | `--e-semilla N` | Semilla de Echidna (`--seed`); por defecto 1. Solo afecta al motor `e`. |
-| `--b-iteraciones-ciclos N` | Iteraciones con que BMC desenrolla cada ciclo (`--model-checker-bmc-loop-iterations`); por defecto 20, mínimo 1. Solo afecta al motor `b`. |
+| `--b-iteraciones-ciclos N` | Iteraciones con que BMC desenrolla cada ciclo (`--model-checker-bmc-loop-iterations`); por defecto 1, mínimo 1. Solo afecta al motor `b`. |
 | `--guardar-ast` | Guarda el AST del contrato preparado en `contrato-preparado.sol.ast.json` y termina, sin construir la abstracción. |
 | `--debug` | Conserva `consultas/` al terminar; sin él se borra. |
 
