@@ -6,8 +6,9 @@
 #   contrato        ruta sin extensión dentro de contratos/ (p.ej. Stack, azure/pasco/AssetTransfer)
 #   precondiciones  ruta sin extensión dentro de precondiciones/
 #   estados         ruta sin extensión dentro de estados-predefinidos/ (solo lo usan los modos states_*)
-#   Si se omiten, precondiciones se deriva del contrato quitando "pasco/" u "originales/"
-#   (azure/pasco/AssetTransfer -> azure/AssetTransfer) y estados toma el valor de precondiciones.
+#   Si se omiten, precondiciones se deriva del contrato quitando "pasco/", "adaptados/" u
+#   "originales/" (azure/pasco/AssetTransfer -> azure/AssetTransfer) y estados toma el valor de
+#   precondiciones.
 #
 # Modos (default sin -m: epa_chc_echidna):
 #   modo epa             modo states             qué corre                              carpeta de salida
@@ -78,7 +79,7 @@ fi
 [ $# -ge 1 ] || { echo "falta el contrato"; uso; }
 [ $# -le 3 ] || { echo "demasiados argumentos: $*"; uso; }
 contrato=$1
-derivado=$(echo "$contrato" | sed -E 's#(^|/)(pasco|originales)/#\1#')
+derivado=$(echo "$contrato" | sed -E 's#(^|/)(pasco|adaptados|originales)/#\1#')
 precondiciones=${2:-$derivado}
 estados=${3:-$precondiciones}
 

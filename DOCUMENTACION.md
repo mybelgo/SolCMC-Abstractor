@@ -56,8 +56,8 @@ en el grafo, marcadas con `[¿?]`, para que la abstracción siga siendo una sobr
 
 | Carpeta | Contenido |
 |---|---|
-| `contratos/` | Contratos de entrada: `azure/` y `smartpulse/`, cada uno con `pasco/` (la versión adaptada para compilar con este programa, la que usan los experimentos; nombres y contenido según el repositorio de [PASCo](https://github.com/j-godoy/PASCo)) y `originales/` (copia exacta de la fuente oficial del benchmark, solo de referencia), y los contratos adicionales `Casino`, `Lottery`, `Purchase` y `Stack` en la raíz. |
-| `precondiciones/` | Un JSON de precondiciones externas por contrato, con la misma organización que `contratos/` pero sin `pasco/` ni `originales/`. |
+| `contratos/` | Contratos de entrada: `azure/` y `smartpulse/`, cada uno con `pasco/` (la versión adaptada para compilar con este programa, la que usan los experimentos por defecto; nombres y contenido según el repositorio de [PASCo](https://github.com/j-godoy/PASCo)), `adaptados/` (el contrato de `originales/` con los cambios mínimos para compilar con la versión de `solc` de este programa, sin otras correcciones) y `originales/` (copia exacta de la fuente oficial del benchmark, solo de referencia), y los contratos adicionales `Casino`, `Lottery`, `Purchase` y `Stack` en la raíz. |
+| `precondiciones/` | Un JSON de precondiciones externas por contrato, con la misma organización que `contratos/` pero sin `pasco/`, `adaptados/` ni `originales/`. |
 | `estados-predefinidos/` | Un JSON de estados por contrato para los modos `states`, organizado igual que `precondiciones/`. |
 | `resultados/` | Una carpeta por contrato y modo (sección 6). |
 
@@ -320,7 +320,7 @@ Al empezar, cada corrida borra las salidas de una corrida anterior en la misma c
 
 | Archivo | Contenido |
 |---|---|
-| `abstraccion.dot`, `abstraccion.dot.pdf` | El grafo (sección 3.5). |
+| `abstraccion.dot`, `abstraccion.dot.pdf` | El grafo (sección 3.5). El `.pdf` no se genera si la fuente `.dot` supera las 1000 líneas (el layout de Graphviz puede tardar demasiado o colgarse). |
 | `contrato-preparado.sol` | El contrato instrumentado (sección 3.1). |
 | `consultas/` | Los archivos de consultas de cada lote y motor. Solo con `--debug` (`DEBUG=1` en los scripts). |
 | `registro.txt` | La configuración, las funciones y precondiciones extraídas y, para cada lote y motor, las transiciones confirmadas, descartadas y sin decidir, con el tiempo de cada lote. |
@@ -376,7 +376,8 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 
 `experimentos.sh` corre un modo sobre un benchmark: recorre los JSON de `precondiciones/` (modos
 `epa`) o de `estados-predefinidos/` (modos `states`) y corre el contrato correspondiente, de
-`pasco/` en Azure y SmartPulse. Las variantes de `resultados/` se regeneran con:
+`pasco/` en Azure y SmartPulse por defecto; `FOLDER=<carpeta>` corre otra variante (p.ej.
+`FOLDER=adaptados ./experimentos.sh todos:epa_chc`). Las variantes de `resultados/` se regeneran con:
 
 ```
 ./experimentos.sh todos:epa_bmc todos:states_bmc todos:epa_chc todos:states_chc \
