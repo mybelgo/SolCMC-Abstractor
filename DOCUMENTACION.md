@@ -395,7 +395,7 @@ BMC son en tiempo real, así que las consultas sin decidir dependen de la máqui
 - **Llamadas externas.** SolCMC asume reentrada y pierde lo que sabe del estado, lo que produce
   estados y aristas espurios (EPXCrowdsale, ValidatorAuction).
 - **Sumas sobre mappings.** No se pueden expresar, así que quedan estados imposibles
-  (CrowdfundingT).
+  (Crowdfunding).
 - **Ciclos, `keccak256` y aritmética no lineal.** CHC suele responder "might happen" (`[¿?]`), a
   veces en segundos y sin agotar el timeout.
 - **Guardas que combinan parámetros y estado.** Se conservan en la precondición, y al negarlas la

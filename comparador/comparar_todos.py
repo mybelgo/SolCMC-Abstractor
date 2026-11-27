@@ -45,9 +45,9 @@ METODOS_ARNES = {"remove", "t"}
 
 # Contraparte elegida manualmente para contratos renombrados ('T' -> 'Time') o ambiguos.
 ALIAS = {
-    "CrowdfundingT": "CrowdfundingTime_BaseBalanceFix",  # CrowdfundingFix+EPA+balance
-    "AuctionT": "AuctionTime_Fix",                        # AuctionFix+EPA
-    "SimpleAuctionT": "SimpleAuctionTime",                # SimpleAuction+EPA
+    "Crowdfunding": "CrowdfundingTime_BaseBalanceFix",  # CrowdfundingFix+EPA+balance
+    "Auction": "AuctionTime_Fix",                        # AuctionFix+EPA
+    "SimpleAuction": "SimpleAuctionTime",                # SimpleAuction+EPA
     # Solo difiere de FrequentFlyerRewardsCalculator.sol en un comentario de cabecera.
     "FrequentFlyerRewardsCalculatorFixed": "FrequentFlyerRewardsCalculator",
 }

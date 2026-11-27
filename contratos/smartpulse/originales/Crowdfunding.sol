@@ -13,11 +13,16 @@ contract Crowdfunding {
     bool funded = false;
     uint balance = 0;
 
-    constructor(address payable _owner, uint _max_block, uint _goal, uint _blockNumber, uint _balance) public {
+    // function a() public {
+    //     assert(!(!(max_block > blockNumber) && !(max_block < blockNumber && goal <= balance) && !(blockNumber > max_block && !funded && goal > balance && backersArray.length != 0) && balance > 0));
+    //     assert(!(!(max_block > blockNumber) && !(max_block < blockNumber && goal <= balance) && !(blockNumber > max_block && !funded && goal > balance && backersArray.length != 0) && balance > 0 )) ;
+    // }
+
+    constructor(address payable _owner, uint _max_block, uint _goal, uint _blockNumber) public {
         owner = _owner;
         max_block = _max_block;
         goal = _goal;
-        balance = 10000000000/500;
+        balance = 0;
         blockNumber = _blockNumber;
     }
 
@@ -30,7 +35,7 @@ contract Crowdfunding {
                 backers[msg.sender] = msg.value;
                 backersArray.push(msg.sender);
                 balance = balance + msg.value;
-                t();
+                //t();
             }
             else {
                 revert();
@@ -42,9 +47,9 @@ contract Crowdfunding {
         if(max_block < blockNumber && msg.sender == owner) {
             if(goal <= balance) {
                 funded = true;
-                owner.transfer(balance);
+                //owner.transfer(balance);
                 balance = 0;
-                t();
+                //t();
             }
             else {
                 revert();
@@ -67,9 +72,9 @@ contract Crowdfunding {
                 uint val = backers[msg.sender];
                 backers[msg.sender] = 0;
                 backersArray = remove(msg.sender, backersArray);
-                msg.sender.transfer(val);
+                //msg.sender.transfer(val);
                 balance = balance - val;
-                t();
+                //t();
             }
         }
     }
@@ -87,6 +92,6 @@ contract Crowdfunding {
     }
 
     function t() public {
-        blockNumber = blockNumber + 2;
+        blockNumber = blockNumber + 1;
     }
 }
