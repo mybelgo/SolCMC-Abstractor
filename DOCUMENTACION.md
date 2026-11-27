@@ -56,8 +56,8 @@ en el grafo, marcadas con `[¿?]`, para que la abstracción siga siendo una sobr
 
 | Carpeta | Contenido |
 |---|---|
-| `contratos/` | Contratos de entrada: `azure/` y `smartpulse/`, cada uno con `corregidos/` (los que usan los experimentos) y `originales/`, y los contratos adicionales `Casino`, `Lottery`, `Purchase` y `Stack` en la raíz. |
-| `precondiciones/` | Un JSON de precondiciones externas por contrato, con la misma organización que `contratos/` pero sin `corregidos/` ni `originales/`. |
+| `contratos/` | Contratos de entrada: `azure/` y `smartpulse/`, cada uno con `pasco/` (la versión adaptada para compilar con este programa, la que usan los experimentos; nombres y contenido según el repositorio de [PASCo](https://github.com/j-godoy/PASCo)) y `originales/` (copia exacta de la fuente oficial del benchmark, solo de referencia), y los contratos adicionales `Casino`, `Lottery`, `Purchase` y `Stack` en la raíz. |
+| `precondiciones/` | Un JSON de precondiciones externas por contrato, con la misma organización que `contratos/` pero sin `pasco/` ni `originales/`. |
 | `estados-predefinidos/` | Un JSON de estados por contrato para los modos `states`, organizado igual que `precondiciones/`. |
 | `resultados/` | Una carpeta por contrato y modo (sección 6). |
 
@@ -266,8 +266,8 @@ El tercer argumento posicional solo se usa con `--utilizar-estados-predefinidos`
 `epa_chc` sobre HelloBlockchain equivale a:
 
 ```
-python3 programa/generar_abstraccion.py contratos/azure/corregidos/HelloBlockchain.sol \
-    resultados/azure/corregidos/HelloBlockchain_epa_chc \
+python3 programa/generar_abstraccion.py contratos/azure/pasco/HelloBlockchain.sol \
+    resultados/azure/pasco/HelloBlockchain_epa_chc \
     --generación-explorativa --buscar-estado-inalcanzable --buscar-habilitación-obligada \
     --buscar-habilitación-impedida --buscar-precondición-tautológica \
     --aislar-consultas --paralelo 6 --motores s 180 \
@@ -326,8 +326,8 @@ Al empezar, cada corrida borra las salidas de una corrida anterior en la misma c
 | `registro.txt` | La configuración, las funciones y precondiciones extraídas y, para cada lote y motor, las transiciones confirmadas, descartadas y sin decidir, con el tiempo de cada lote. |
 | `tiempo.txt` | Segundos de análisis: desde que terminó la extracción de funciones hasta la última consulta. No incluye la preparación del contrato ni el dibujo del grafo. |
 
-Por ejemplo, `./correr.sh -m states_chc azure/corregidos/HelloBlockchain` produce en
-`resultados/azure/corregidos/HelloBlockchain_states_chc/` un grafo con las transiciones
+Por ejemplo, `./correr.sh -m states_chc azure/pasco/HelloBlockchain` produce en
+`resultados/azure/pasco/HelloBlockchain_states_chc/` un grafo con las transiciones
 `init --constructor--> Respond`, `Respond --SendRequest--> Request` y
 `Request --SendResponse--> Respond`.
 
@@ -376,7 +376,7 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 
 `experimentos.sh` corre un modo sobre un benchmark: recorre los JSON de `precondiciones/` (modos
 `epa`) o de `estados-predefinidos/` (modos `states`) y corre el contrato correspondiente, de
-`corregidos/` en Azure y SmartPulse. Las variantes de `resultados/` se regeneran con:
+`pasco/` en Azure y SmartPulse. Las variantes de `resultados/` se regeneran con:
 
 ```
 ./experimentos.sh todos:epa_bmc todos:states_bmc todos:epa_chc todos:states_chc \

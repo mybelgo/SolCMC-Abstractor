@@ -27,7 +27,7 @@ bitacora() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
 correr_bloque() {
 	local benchmark=$1 modo=$2 carpeta prefijo_contrato
 	case $benchmark in
-		azure|smartpulse) carpeta="$benchmark/"; prefijo_contrato="$benchmark/corregidos/" ;;
+		azure|smartpulse) carpeta="$benchmark/"; prefijo_contrato="$benchmark/pasco/" ;;
 		otros)            carpeta="";            prefijo_contrato="" ;;
 		*) echo "benchmark desconocido: $benchmark"; return 1 ;;
 	esac

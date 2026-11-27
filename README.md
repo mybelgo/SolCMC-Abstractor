@@ -35,14 +35,14 @@ Un contrato, en uno o más modos:
 ```
 ./correr.sh -m <modo> [<modo> ...] <contrato> [<precondiciones>] [<estados>]
 
-./correr.sh -m epa_chc states_chc azure/corregidos/HelloBlockchain
+./correr.sh -m epa_chc states_chc azure/pasco/HelloBlockchain
 ./correr.sh -m epa_bmc Stack
 ECHIDNA_LIMITE=1000 ./correr.sh -m epa_chc_echidna Lottery
 ECHIDNA_SEMILLA=7 ./correr.sh -m epa_chc_echidna Lottery
 BMC_ITERACIONES_CICLOS=5 ./correr.sh -m epa_bmc Stack
 ```
 Las rutas son relativas a `contratos/`, `precondiciones/` y `estados-predefinidos/`, sin
-extensión. Si se omiten, las precondiciones se derivan del contrato quitando `corregidos/` u
+extensión. Si se omiten, las precondiciones se derivan del contrato quitando `pasco/` u
 `originales/`, y los estados toman el mismo valor. Sin `-m` se usa `epa_chc_echidna`. Cada modo
 escribe en `resultados/<contrato>_<modo>/`. `./correr.sh` sin argumentos lista los modos y las
 variables de entorno.

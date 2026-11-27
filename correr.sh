@@ -3,11 +3,11 @@
 #
 # Uso: ./correr.sh [-m <modo> [<modo> ...]] <contrato> [<precondiciones>] [<estados>]
 #
-#   contrato        ruta sin extensión dentro de contratos/ (p.ej. Stack, azure/corregidos/AssetTransfer)
+#   contrato        ruta sin extensión dentro de contratos/ (p.ej. Stack, azure/pasco/AssetTransfer)
 #   precondiciones  ruta sin extensión dentro de precondiciones/
 #   estados         ruta sin extensión dentro de estados-predefinidos/ (solo lo usan los modos states_*)
-#   Si se omiten, precondiciones se deriva del contrato quitando "corregidos/" u "originales/"
-#   (azure/corregidos/AssetTransfer -> azure/AssetTransfer) y estados toma el valor de precondiciones.
+#   Si se omiten, precondiciones se deriva del contrato quitando "pasco/" u "originales/"
+#   (azure/pasco/AssetTransfer -> azure/AssetTransfer) y estados toma el valor de precondiciones.
 #
 # Modos (default sin -m: epa_chc_echidna):
 #   modo epa             modo states             qué corre                              carpeta de salida
@@ -30,12 +30,12 @@
 # Ejemplos:
 #   ./correr.sh -m epa_bmc epa_chc epa_chc_echidna Stack Stack
 #   ./correr.sh -m states_chc states_bmc Stack Stack Stack
-#   ./correr.sh -m epa_chc_300 azure/corregidos/AssetTransfer
+#   ./correr.sh -m epa_chc_300 azure/pasco/AssetTransfer
 #   INVARIANTE=0 SUFIJO=_sin_invariante ./correr.sh -m epa_bmc Stack
 #   ECHIDNA_LIMITE=1000 ./correr.sh -m epa_chc_echidna Lottery
 #   ECHIDNA_SEMILLA=7 ./correr.sh -m epa_chc_echidna Lottery
 #   BMC_ITERACIONES_CICLOS=5 ./correr.sh -m epa_bmc Stack
-#   DEBUG=1 ./correr.sh -m epa_chc azure/corregidos/HelloBlockchain
+#   DEBUG=1 ./correr.sh -m epa_chc azure/pasco/HelloBlockchain
 #   ./correr.sh Casino                      # modo por defecto
 
 set -u
@@ -78,7 +78,7 @@ fi
 [ $# -ge 1 ] || { echo "falta el contrato"; uso; }
 [ $# -le 3 ] || { echo "demasiados argumentos: $*"; uso; }
 contrato=$1
-derivado=$(echo "$contrato" | sed -E 's#(^|/)(corregidos|originales)/#\1#')
+derivado=$(echo "$contrato" | sed -E 's#(^|/)(pasco|originales)/#\1#')
 precondiciones=${2:-$derivado}
 estados=${3:-$precondiciones}
 
