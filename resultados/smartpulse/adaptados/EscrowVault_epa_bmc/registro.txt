@@ -33,7 +33,7 @@ Funciones encontradas:
  Precondición: ((state == State.Active)) && (state == State.Active)
 
  Función: withdraw(uint256 _amount)
- Precondición: ((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
 
  Función: withdrawAll()
  Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
@@ -59,7 +59,7 @@ Explorando desde (init)
         (init) ---_constructor_--> (enableRefunds habilitada)
         (init) ---_constructor_--> (transferOwnership habilitada)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08894634246826172
+      Tiempo consultando: 0.08977389335632324
    withdraw siempre deshabilitada
    withdrawAll siempre deshabilitada
    close siempre deshabilitada
@@ -67,7 +67,7 @@ Explorando desde (init)
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05965399742126465
+      Tiempo consultando: 0.05829596519470215
    deposit siempre habilitada
    setGoalReached siempre habilitada
    enableRefunds siempre habilitada
@@ -76,12 +76,12 @@ Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04798173904418945
+      Tiempo consultando: 0.04626893997192383
  Consultando transiciones
       BMC (solc): (1 consultas)
         (init) ---_constructor_--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.056381940841674805
+      Tiempo consultando: 0.054541826248168945
 
 Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
  Explorando mediante ---deposit-->
@@ -92,7 +92,7 @@ Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwn
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (enableRefunds habilitada)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (transferOwnership habilitada)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22543621063232422
+      Tiempo consultando: 0.21104788780212402
    withdraw siempre deshabilitada
    withdrawAll siempre deshabilitada
    close siempre deshabilitada
@@ -100,7 +100,7 @@ Explorando desde (deposit(investor)-enableRefunds()-setGoalReached()-transferOwn
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1269059181213379
+      Tiempo consultando: 0.1187739372253418
    deposit siempre habilitada
    setGoalReached siempre habilitada
    enableRefunds siempre habilitada
@@ -115,32 +115,31 @@ Buscando estados inalcanzables
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close habilitada)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13135313987731934
+      Tiempo consultando: 0.11812996864318848
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (withdraw deshabilitada)
-        (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09421896934509277
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08188486099243164
    deposit siempre habilitada
+   withdraw siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
-      BMC (solc): (2 consultas)
+      BMC (solc): (1 consultas)
         (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (⊤) -----> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05714297294616699
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.046443939208984375
  Explorando mediante ---enableRefunds-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (refund habilitada)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (transferOwnership habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1273059844970703
+      Tiempo consultando: 0.11426711082458496
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -150,14 +149,14 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.055974721908569336
+      Tiempo consultando: 0.05378293991088867
    refund siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> (refund(investor)-transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04775118827819824
+      Tiempo consultando: 0.04633593559265137
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
@@ -166,7 +165,7 @@ Buscando estados inalcanzables
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (enableRefunds habilitada)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13510990142822266
+      Tiempo consultando: 0.12251996994018555
    withdraw siempre deshabilitada
    withdrawAll siempre deshabilitada
    close siempre deshabilitada
@@ -174,21 +173,20 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (4 consultas)
         (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08025598526000977
+      Tiempo consultando: 0.07523488998413086
    deposit siempre habilitada
    setGoalReached siempre habilitada
    enableRefunds siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC (solc): (5 consultas)
+      BMC (solc): (4 consultas)
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---deposit--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---setGoalReached--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---enableRefunds--> (refund(investor)-transferOwnership(newOwner))
         (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner)) ---transferOwnership--> (deposit(investor)-enableRefunds()-setGoalReached()-transferOwnership(newOwner))
-        (5 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.19171595573425293
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.14751601219177246
 
 Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
  Explorando mediante ---deposit-->
@@ -200,14 +198,14 @@ Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdraw
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (close habilitada)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22796106338500977
+      Tiempo consultando: 0.21053791046142578
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1521589756011963
+      Tiempo consultando: 0.14156317710876465
    deposit siempre habilitada
    withdraw siempre habilitada
    withdrawAll siempre habilitada
@@ -223,16 +221,16 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close habilitada)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.15196681022644043
+      Tiempo consultando: 0.13750982284545898
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (withdraw deshabilitada)
-        (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10473394393920898
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09126520156860352
    deposit siempre habilitada
+   withdraw siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
    transferOwnership siempre habilitada
@@ -246,16 +244,16 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close habilitada)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1491241455078125
+      Tiempo consultando: 0.13314414024353027
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (withdraw deshabilitada)
-        (1 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.10371899604797363
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.08895611763000488
    deposit siempre habilitada
+   withdraw siempre habilitada
    withdrawAll siempre habilitada
    close siempre habilitada
    transferOwnership siempre habilitada
@@ -265,7 +263,7 @@ Buscando estados inalcanzables
       BMC (solc): (8 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---close--> (transferOwnership habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.40024590492248535
+      Tiempo consultando: 0.37984704971313477
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -276,13 +274,13 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07351088523864746
+      Tiempo consultando: 0.07284402847290039
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
       BMC (solc): (1 consultas)
         (⊤) -----> (transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04771709442138672
+      Tiempo consultando: 0.04707503318786621
  Explorando mediante ---transferOwnership-->
   Buscando habilitaciones impedidas
       BMC (solc): (8 consultas)
@@ -292,14 +290,14 @@ Buscando estados inalcanzables
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (close habilitada)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14726901054382324
+      Tiempo consultando: 0.12224197387695312
    setGoalReached siempre deshabilitada
    enableRefunds siempre deshabilitada
    refund siempre deshabilitada
   Buscando habilitaciones obligadas
       BMC (solc): (5 consultas)
         (0 confirmadas, 5 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09296011924743652
+      Tiempo consultando: 0.08553910255432129
    deposit siempre habilitada
    withdraw siempre habilitada
    withdrawAll siempre habilitada
@@ -307,111 +305,14 @@ Buscando estados inalcanzables
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
-      BMC (solc): (7 consultas)
+      BMC (solc): (5 consultas)
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdraw--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---close--> (transferOwnership(newOwner))
         (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdraw(_amount)-withdrawAll())
-        (7 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.3546757698059082
-
-Explorando desde (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
- Explorando mediante ---deposit-->
-  Buscando habilitaciones impedidas
-      BMC (solc): (8 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (deposit habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (withdrawAll habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (close habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (transferOwnership habilitada)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.22708630561828613
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC (solc): (4 consultas)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1262810230255127
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---withdrawAll-->
-  Buscando habilitaciones impedidas
-      BMC (solc): (8 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (deposit habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (withdrawAll habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (close habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (transferOwnership habilitada)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.14846515655517578
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC (solc): (4 consultas)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08405518531799316
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---close-->
-  Buscando habilitaciones impedidas
-      BMC (solc): (8 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---close--> (transferOwnership habilitada)
-        (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.40219640731811523
-   deposit siempre deshabilitada
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   withdrawAll siempre deshabilitada
-   close siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC (solc): (1 consultas)
-        (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07285189628601074
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Explorando mediante ---transferOwnership-->
-  Buscando habilitaciones impedidas
-      BMC (solc): (8 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (deposit habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (withdrawAll habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (close habilitada)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (transferOwnership habilitada)
-        (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13540291786193848
-   setGoalReached siempre deshabilitada
-   withdraw siempre deshabilitada
-   enableRefunds siempre deshabilitada
-   refund siempre deshabilitada
-  Buscando habilitaciones obligadas
-      BMC (solc): (4 consultas)
-        (0 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.08047723770141602
-   deposit siempre habilitada
-   withdrawAll siempre habilitada
-   close siempre habilitada
-   transferOwnership siempre habilitada
-Buscando estados inalcanzables
- Consultando transiciones
-      BMC (solc): (4 consultas)
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---deposit--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---withdrawAll--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---close--> (transferOwnership(newOwner))
-        (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll()) ---transferOwnership--> (close()-deposit(investor)-transferOwnership(newOwner)-withdrawAll())
-        (4 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.26995110511779785
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.26604199409484863
 
 Explorando desde (refund(investor)-transferOwnership(newOwner))
  Explorando mediante ---refund-->
@@ -420,7 +321,7 @@ Explorando desde (refund(investor)-transferOwnership(newOwner))
         (refund(investor)-transferOwnership(newOwner)) ---refund--> (refund habilitada)
         (refund(investor)-transferOwnership(newOwner)) ---refund--> (transferOwnership habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1512289047241211
+      Tiempo consultando: 0.13732504844665527
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -430,7 +331,7 @@ Explorando desde (refund(investor)-transferOwnership(newOwner))
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06073904037475586
+      Tiempo consultando: 0.05847024917602539
    refund siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
@@ -440,7 +341,7 @@ Buscando estados inalcanzables
         (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund habilitada)
         (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.1352832317352295
+      Tiempo consultando: 0.11995816230773926
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -450,7 +351,7 @@ Buscando estados inalcanzables
   Buscando habilitaciones obligadas
       BMC (solc): (2 consultas)
         (0 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0581660270690918
+      Tiempo consultando: 0.05494093894958496
    refund siempre habilitada
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
@@ -459,7 +360,7 @@ Buscando estados inalcanzables
         (refund(investor)-transferOwnership(newOwner)) ---refund--> (refund(investor)-transferOwnership(newOwner))
         (refund(investor)-transferOwnership(newOwner)) ---transferOwnership--> (refund(investor)-transferOwnership(newOwner))
         (2 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.09348583221435547
+      Tiempo consultando: 0.08639717102050781
 
 Explorando desde (transferOwnership(newOwner))
  Explorando mediante ---transferOwnership-->
@@ -467,7 +368,7 @@ Explorando desde (transferOwnership(newOwner))
       BMC (solc): (8 consultas)
         (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership habilitada)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.13341784477233887
+      Tiempo consultando: 0.1213829517364502
    deposit siempre deshabilitada
    setGoalReached siempre deshabilitada
    withdraw siempre deshabilitada
@@ -478,15 +379,15 @@ Explorando desde (transferOwnership(newOwner))
   Buscando habilitaciones obligadas
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.04625296592712402
+      Tiempo consultando: 0.04475808143615723
    transferOwnership siempre habilitada
 Buscando estados inalcanzables
  Consultando transiciones
       BMC (solc): (1 consultas)
         (transferOwnership(newOwner)) ---transferOwnership--> (transferOwnership(newOwner))
         (1 confirmadas, 0 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06389999389648438
+      Tiempo consultando: 0.0605776309967041
 
 
-Tiempo (segundos): 5.837023019790649
+Tiempo (segundos): 3.858030080795288
 Digrafo guardado en resultados/smartpulse/adaptados/EscrowVault_epa_bmc/abstraccion.dot[.pdf]

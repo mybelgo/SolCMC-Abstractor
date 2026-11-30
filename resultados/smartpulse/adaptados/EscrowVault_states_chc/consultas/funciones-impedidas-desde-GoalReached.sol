@@ -180,10 +180,10 @@ contract EscrowVault is Ownable {
 		assert(!(((state == State.Active)) && (state == State.Active)));  // Consulta 1
 	}
 
-	function consulta_2(uint256 _amount) consulta public {
+	function consulta_2() consulta public {
 		// (GoalReached) -----> (withdraw habilitada)
 		require(state == State.GoalReached);
-		assert(!(((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)));  // Consulta 2
+		assert(!(((state == State.GoalReached)) && (state == State.GoalReached)));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
