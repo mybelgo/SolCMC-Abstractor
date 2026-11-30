@@ -85,7 +85,8 @@ Del AST (`solc --ast-compact-json`) se toman las funciones `public` o `external`
 `view` ni `pure`, incluidas las heredadas (ante un override gana el más derivado) y excluidas
 `receive` y `fallback`. La precondición de cada una es la conjunción de sus `require` iniciales,
 con dos excepciones: se descartan las guardas que solo referencian parámetros de la función, y
-en las que mencionan `msg.value` o `msg.sender` se descartan esos términos de la conjunción. En
+en las que mencionan `msg.value`, `msg.sender` o `address(this).balance` se descartan esos
+términos de la conjunción. En
 ambos casos la habilitación cuantifica existencialmente esos valores, y negar la guarda
 produciría estados "deshabilitados" espurios. Si no queda ninguna guarda, la precondición es
 `true || true`, porque `true` sola hace fallar el análisis de Slither que usa Echidna. Las

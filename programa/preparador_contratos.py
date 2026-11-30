@@ -167,11 +167,26 @@ def _condicion_depende_solo_de_parametros(json_condicion, ids_parametros):
     return referencia_parametro
 
 
+def _es_saldo_propio(nodo):
+    """True si `nodo` es `address(this).balance`."""
+    if nodo.get("nodeType") != "MemberAccess" or nodo.get("memberName") != "balance":
+        return False
+    conversion = nodo.get("expression", {})
+    argumentos = conversion.get("arguments") or []
+    return (conversion.get("nodeType") == "FunctionCall"
+            and conversion.get("kind") == "typeConversion"
+            and len(argumentos) == 1 and argumentos[0].get("name") == "this")
+
+
 def _referencia_msg_value_o_sender(nodo):
-    """True si la expresión (AST compact-json) referencia `msg.value` o `msg.sender`."""
+    """True si la expresión (AST compact-json) referencia un término que fija el entorno y no
+    el estado del contrato: `msg.value`, `msg.sender` o `address(this).balance` (el saldo
+    cambia con los envíos de la transacción y con envíos forzados, p.ej. `selfdestruct`)."""
     if isinstance(nodo, dict):
         if (nodo.get("nodeType") == "MemberAccess" and nodo.get("memberName") in ("value", "sender")
                 and nodo.get("expression", {}).get("name") == "msg"):
+            return True
+        if _es_saldo_propio(nodo):
             return True
         return any(_referencia_msg_value_o_sender(valor) for valor in nodo.values())
     if isinstance(nodo, list):
@@ -221,7 +236,8 @@ def obtener_precondicion_funcion(json_funcion, texto_de_archivo):
         conjuntos = _conjuntos_de_una_conjuncion(json_condicion)
         if any(_referencia_msg_value_o_sender(c) for c in conjuntos):
             for c in conjuntos:
-                if not _referencia_msg_value_o_sender(c):
+                if (not _referencia_msg_value_o_sender(c)
+                        and not _condicion_depende_solo_de_parametros(c, ids_parametros)):
                     requerimientos.append(f"({fragmento_fuente(c['src'], texto_de_archivo)})")
             continue
 
