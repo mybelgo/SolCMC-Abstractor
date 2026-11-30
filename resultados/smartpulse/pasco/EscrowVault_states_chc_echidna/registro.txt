@@ -50,7 +50,7 @@ Funciones encontradas:
  Precondición: ((state == State.Active)) && (state == State.Active)
 
  Función: withdraw(uint256 _amount)
- Precondición: ((state == State.GoalReached)) && (state == State.GoalReached) && (_amount <= address(this).balance &&  _amount > 0)
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
 
  Función: withdrawAll()
  Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
@@ -75,7 +75,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0020899772644043
+      Tiempo consultando: 1.0262219905853271
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Consultas aisladas: (1 consultas)
@@ -85,7 +85,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0025880336761475
+      Tiempo consultando: 1.0338740348815918
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -110,7 +110,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1340200901031494
+      Tiempo consultando: 1.1750590801239014
 
 Explorando desde (Active)
  Buscando funciones impedidas
@@ -148,7 +148,7 @@ Explorando desde (Active)
         (Active) -----> (transferOwnership habilitada)
         (1 confirmadas, 0 sin decidir)
         (4 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8082618713378906
+      Tiempo consultando: 1.863706111907959
   withdraw no puede ser invocada
   withdrawAll no puede ser invocada
   close no puede ser invocada
@@ -232,7 +232,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (4 confirmadas, 12 descartadas, 0 sin decidir)
-      Tiempo consultando: 3.3168530464172363
+      Tiempo consultando: 3.4172720909118652
 
 Explorando desde (GoalReached)
  Buscando funciones impedidas
@@ -246,11 +246,8 @@ Explorando desde (GoalReached)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
-        (GoalReached) ---[¿?]--> (withdraw habilitada)
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
         (GoalReached) -----> (withdraw habilitada)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 sin decidir)
       Echidna: (1 consultas)
         (GoalReached) -----> (withdrawAll habilitada)
         (1 confirmadas, 0 sin decidir)
@@ -271,7 +268,7 @@ Explorando desde (GoalReached)
         (GoalReached) -----> (transferOwnership habilitada)
         (1 confirmadas, 0 sin decidir)
         (5 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.9197168350219727
+      Tiempo consultando: 1.8610718250274658
   setGoalReached no puede ser invocada
   enableRefunds no puede ser invocada
   refund no puede ser invocada
@@ -311,8 +308,11 @@ Explorando desde (GoalReached)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
+        (GoalReached) ---withdraw[¿?]--> (GoalReached)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
         (GoalReached) ---withdraw--> (GoalReached)
-        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
         (GoalReached) ---withdraw[¿?]--> (Closed)
         (0 confirmadas, 1 sin decidir)
@@ -365,18 +365,15 @@ Explorando desde (GoalReached)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
-        (GoalReached) ---transferOwnership[¿?]--> (GoalReached)
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
         (GoalReached) ---transferOwnership--> (GoalReached)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 sin decidir)
       Echidna: (1 consultas)
         (GoalReached) ---transferOwnership[¿?]--> (Closed)
         (0 confirmadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (5 confirmadas, 15 descartadas, 0 sin decidir)
-      Tiempo consultando: 6.09071683883667
+      Tiempo consultando: 4.79860520362854
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
@@ -418,7 +415,7 @@ Explorando desde (Refunding)
         (Refunding) -----> (transferOwnership habilitada)
         (1 confirmadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.7385549545288086
+      Tiempo consultando: 1.8061540126800537
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -466,7 +463,7 @@ Explorando desde (Refunding)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 6 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.8233699798583984
+      Tiempo consultando: 1.8812122344970703
 
 Explorando desde (Closed)
  Buscando funciones impedidas
@@ -510,7 +507,7 @@ Explorando desde (Closed)
         (Closed) -----> (transferOwnership habilitada)
         (1 confirmadas, 0 sin decidir)
         (1 confirmadas, 7 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.228533983230591
+      Tiempo consultando: 2.2820441722869873
   deposit no puede ser invocada
   setGoalReached no puede ser invocada
   withdraw no puede ser invocada
@@ -537,11 +534,14 @@ Explorando desde (Closed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
+        (Closed) ---transferOwnership[¿?]--> (Closed)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
         (Closed) ---transferOwnership--> (Closed)
-        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
         (1 confirmadas, 3 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.1119921207427979
+      Tiempo consultando: 5.509657144546509
 
 
-Tiempo (segundos): 24.18002200126648
+Tiempo (segundos): 26.658267974853516
 Digrafo guardado en resultados/smartpulse/pasco/EscrowVault_states_chc_echidna/abstraccion.dot[.pdf]

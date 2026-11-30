@@ -264,7 +264,7 @@ contract RefundEscrow {
 		// (init) ---_constructor_--> (beneficiaryWithdraw habilitada)
 		require(!construido);
 		_constructor_(beneficiary);
-		assert(!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0)));  // Consulta 4
+		assert(!(((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed)));  // Consulta 4
 	}
 
 	function consulta_5(address payable beneficiary, address payable payee) consulta public {

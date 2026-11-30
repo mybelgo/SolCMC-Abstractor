@@ -51,7 +51,7 @@ Funciones encontradas:
  Precondición: ((_state == State.Active) && (_beneficiary != address(this))) && (_state == State.Active)
 
  Función: beneficiaryWithdraw()
- Precondición: ((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed) && (address(this).balance > 0)
+ Precondición: ((_state == State.Closed && address(this).balance > 0) && (_beneficiary != address(this))) && (_state == State.Closed)
 
  Función: withdraw(address payable payee)
  Precondición: ((depositsCount > 0 && _state == State.Refunding) && (_beneficiary != address(this))) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)
@@ -59,12 +59,12 @@ Funciones encontradas:
 Verificando estados completos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05176496505737305
+      Tiempo consultando: 0.05553102493286133
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       BMC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.05141615867614746
+      Tiempo consultando: 0.0560760498046875
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -72,7 +72,7 @@ Explorando desde (init)
       BMC (solc): (3 consultas)
         (init) ---_constructor_--> (Active)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06420302391052246
+      Tiempo consultando: 0.07034182548522949
 
 Explorando desde (Active)
  Buscando funciones impedidas
@@ -82,7 +82,7 @@ Explorando desde (Active)
         (Active) -----> (close habilitada)
         (Active) -----> (enableRefunds habilitada)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07314777374267578
+      Tiempo consultando: 0.0766751766204834
   beneficiaryWithdraw no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---transferPrimary-->
@@ -96,7 +96,7 @@ Explorando desde (Active)
         (Active) ---close--> (Closed)
         (Active) ---enableRefunds--> (Refunding)
         (4 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.5463769435882568
+      Tiempo consultando: 0.5491068363189697
 
 Explorando desde (Closed)
  Buscando funciones impedidas
@@ -104,7 +104,7 @@ Explorando desde (Closed)
         (Closed) -----> (transferPrimary habilitada)
         (Closed) -----> (beneficiaryWithdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.06889486312866211
+      Tiempo consultando: 0.07278323173522949
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -116,7 +116,7 @@ Explorando desde (Closed)
         (Closed) ---transferPrimary--> (Closed)
         (Closed) ---beneficiaryWithdraw--> (Closed)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.07645487785339355
+      Tiempo consultando: 0.08373713493347168
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
@@ -124,7 +124,7 @@ Explorando desde (Refunding)
         (Refunding) -----> (transferPrimary habilitada)
         (Refunding) -----> (withdraw habilitada)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.0695497989654541
+      Tiempo consultando: 0.07329225540161133
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -136,8 +136,8 @@ Explorando desde (Refunding)
         (Refunding) ---transferPrimary--> (Refunding)
         (Refunding) ---withdraw--> (Refunding)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.16983389854431152
+      Tiempo consultando: 0.17447304725646973
 
 
-Tiempo (segundos): 1.1742000579833984
+Tiempo (segundos): 1.214562177658081
 Digrafo guardado en resultados/smartpulse/pasco/RefundEscrow_states_bmc/abstraccion.dot[.pdf]

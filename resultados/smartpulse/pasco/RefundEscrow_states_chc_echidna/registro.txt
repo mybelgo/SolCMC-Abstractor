@@ -51,7 +51,7 @@ Funciones encontradas:
  Precondición: ((_state == State.Active)) && (_state == State.Active)
 
  Función: beneficiaryWithdraw()
- Precondición: ((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed) && (address(this).balance > 0)
+ Precondición: ((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed)
 
  Función: withdraw(address payable payee)
  Precondición: ((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)
@@ -64,7 +64,7 @@ Verificando estados completos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7695229053497314
+      Tiempo consultando: 0.804872989654541
  Todo estado concreto alcanzable está contemplado
 Verificando estados disjuntos:
       Consultas aisladas: (1 consultas)
@@ -74,7 +74,7 @@ Verificando estados disjuntos:
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.7782998085021973
+      Tiempo consultando: 0.8187839984893799
  Los estados abstractos predefinidos son disjuntos
 Explorando desde (init)
  Explorando mediante ---_constructor_-->
@@ -94,7 +94,7 @@ Explorando desde (init)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (1 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 0.8760621547698975
+      Tiempo consultando: 0.896104097366333
 
 Explorando desde (Active)
  Buscando funciones impedidas
@@ -122,7 +122,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (4 confirmadas, 2 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0012538433074951
+      Tiempo consultando: 1.0351970195770264
   beneficiaryWithdraw no puede ser invocada
   withdraw no puede ser invocada
  Explorando mediante ---transferPrimary-->
@@ -184,7 +184,7 @@ Explorando desde (Active)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (4 confirmadas, 8 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.96868896484375
+      Tiempo consultando: 2.033885955810547
 
 Explorando desde (Closed)
  Buscando funciones impedidas
@@ -216,7 +216,7 @@ Explorando desde (Closed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.016240119934082
+      Tiempo consultando: 1.0468151569366455
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -249,13 +249,10 @@ Explorando desde (Closed)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
-        (Closed) ---beneficiaryWithdraw[¿?]--> (Closed)
-        (0 confirmadas, 1 sin decidir)
-      CHC (solc): (1 consultas)
         (Closed) ---beneficiaryWithdraw--> (Closed)
-        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 sin decidir)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 2.50927996635437
+      Tiempo consultando: 1.0668489933013916
 
 Explorando desde (Refunding)
  Buscando funciones impedidas
@@ -287,7 +284,7 @@ Explorando desde (Refunding)
         (Refunding) -----> (withdraw habilitada)
         (1 confirmadas, 0 sin decidir)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0188007354736328
+      Tiempo consultando: 1.0403468608856201
   deposit no puede ser invocada
   close no puede ser invocada
   enableRefunds no puede ser invocada
@@ -315,16 +312,19 @@ Explorando desde (Refunding)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
+        (Refunding) ---withdraw[¿?]--> (Refunding)
+        (0 confirmadas, 1 sin decidir)
+      CHC (solc): (1 consultas)
         (Refunding) ---withdraw--> (Refunding)
-        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
       Echidna: (1 consultas)
         (Refunding) ---withdraw[¿?]--> (Closed)
         (0 confirmadas, 1 sin decidir)
       CHC (solc): (1 consultas)
         (0 confirmadas, 1 descartadas, 0 sin decidir)
         (2 confirmadas, 4 descartadas, 0 sin decidir)
-      Tiempo consultando: 1.0216939449310303
+      Tiempo consultando: 8.442228078842163
 
 
-Tiempo (segundos): 10.962071895599365
+Tiempo (segundos): 17.1873140335083
 Digrafo guardado en resultados/smartpulse/pasco/RefundEscrow_states_chc_echidna/abstraccion.dot[.pdf]
