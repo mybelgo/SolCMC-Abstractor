@@ -342,9 +342,11 @@ identifica por origen, función y destino, y se ignora la marca `[¿?]`. `--igno
 compara solo la conectividad e `--insensible-mayusculas` no distingue mayúsculas. Termina con
 código 0 si los grafos son iguales, 1 si difieren y 2 ante un error.
 
-`comparador/comparar_todos.py <PASCo>/results-by-contract` compara cada carpeta de `resultados/`
-contra su contraparte de PASCo (`<nombre>_Mode.epa` o `<nombre>_Mode.states`). La tabla `ALIAS` del
-script fija la contraparte elegida para cada contrato con referencia. Cada comparación queda en
+`comparador/comparar_todos.py <PASCo>/results-by-contract` compara los resultados de `resultados/`
+contra su contraparte de PASCo (`<nombre>_Mode.epa` o `<nombre>_Mode.states`). En Azure y
+SmartPulse incluye solo las corridas de `pasco/`; en `Otros`, las corridas que están directamente
+en `resultados/`. Ignora las demás subcarpetas, como `adaptados/` y `originales/`. La tabla
+`ALIAS` del script fija la contraparte elegida para cada contrato con referencia. Cada comparación queda en
 `comparador/comparaciones/` y el resumen en
 `comparador/RESUMEN.md`, que tiene:
 
@@ -384,15 +386,14 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 
 ```
 ./experimentos.sh todos:epa_bmc todos:states_bmc todos:epa_chc todos:states_chc \
+    todos:epa_chc_echidna todos:states_chc_echidna todos:epa_chc_explorativo \
     todos:epa_chc_300 todos:states_chc_300 todos:epa_chc_secuencial todos:states_chc_secuencial \
-    todos:epa_chc_sin_aislar todos:states_chc_sin_aislar todos:epa_chc_echidna todos:states_chc_echidna
-./experimentos.sh azure:epa_chc_explorativo
-ECHIDNA_LIMITE=5000 ./experimentos.sh todos:epa_chc_echidna todos:states_chc_echidna
+    todos:epa_chc_sin_aislar todos:states_chc_sin_aislar
+ECHIDNA_LIMITE=50000 ./experimentos.sh todos:epa_chc_echidna todos:states_chc_echidna
 python3 comparador/comparar_todos.py <PASCo>/results-by-contract
 ```
 
-En `resultados/`, la variante `epa_chc_explorativo` solo existe para Azure. Los timeouts de CHC y
-BMC son en tiempo real, así que las consultas sin decidir dependen de la máquina y de `PARALELO`.
+Los timeouts de CHC y BMC son en tiempo real, así que las consultas sin decidir dependen de la máquina y de `PARALELO`.
 
 ## 9. Limitaciones conocidas
 

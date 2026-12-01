@@ -14,14 +14,16 @@ configuración, los formatos de entrada y salida y cómo reproducir los experime
 
 ## Instalación
 
-Hace falta Python 3 (y Homebrew en macOS):
+Hace falta Python 3 y, en macOS, Homebrew si hay que instalar Graphviz:
 ```
 ./preparar-ambiente.sh
 ```
-Si faltan Graphviz (el comando `dot`), `curl` o el módulo `venv` de Python, el script los instala
-con `apt-get` (pide `sudo`) o con Homebrew. Después crea el ambiente virtual `ambiente/` con
-Slither y los binarios oficiales de `solc` 0.8.23 y Echidna 2.4.0 para el sistema (Linux x86_64
-o macOS). Las versiones están fijadas al principio del script.
+En Linux, si faltan Graphviz (el comando `dot`), `curl` o el módulo `venv` de Python, el script
+los instala con `apt-get` (pide `sudo`; si no está disponible, hay que instalarlos manualmente).
+En macOS instala Graphviz con Homebrew; `curl` y Python con `venv` deben estar disponibles.
+Después crea el ambiente virtual `ambiente/` con Slither y los binarios oficiales de `solc`
+0.8.23 y Echidna 2.4.0 para el sistema (Linux x86_64 o macOS). Las versiones están fijadas al
+principio del script.
 
 En macOS, `solc` 0.8.23 trae z3 4.12.1 integrado (el binario es x86_64 y en Apple Silicon corre
 con Rosetta 2). En Linux, `solc` carga z3 como biblioteca (`libz3.so.4.12`): el script instala el
@@ -58,8 +60,9 @@ Comparación con PASCo, a partir de la carpeta `results-by-contract` de su repos
 ```
 python3 comparador/comparar_todos.py <PASCo>/results-by-contract
 ```
-Escribe un `.txt` por comparación en `comparador/comparaciones/` y, en `comparador/RESUMEN.md`,
-una tabla de tiempos y una tabla por escenario con la diferencia de estados y de transiciones
-respecto de PASCo.
+Solo toma las corridas de `pasco/` en Azure y SmartPulse, y las corridas en la raíz (Otros);
+ignora las demás subcarpetas, como `adaptados/` y `originales/`. Escribe un `.txt` por comparación
+en `comparador/comparaciones/` y genera `comparador/RESUMEN.md` con tablas de tiempos, transiciones
+sin decidir, diferencias de estados y transiciones respecto de PASCo, y rondas y consultas.
 
 

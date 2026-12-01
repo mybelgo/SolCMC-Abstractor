@@ -135,12 +135,22 @@ def _pasco_por_extension(ruta_pasco, extension):
 
 def dots_repo():
     """(categoria, contrato, modo, motor, ruta_dot) para cada variante de _SUFIJOS.
-    categoria ∈ {Azure, SmartPulse, Otros} según la carpeta. Ignora respaldos
-    históricos ('corrida_previa*')."""
+    categoria ∈ {Azure, SmartPulse, Otros} según la carpeta. Incluye solo 'pasco' en Azure y
+    SmartPulse, y los resultados en la raíz para Otros. Ignora respaldos históricos."""
     salida = []
     base = RESULTADOS
     for raiz, dirs, files in os.walk(base):
         dirs[:] = [d for d in dirs if not d.startswith("corrida_previa")]
+        relativo = os.path.relpath(raiz, base)
+        partes = relativo.split(os.sep)
+        if partes[0] in ("azure", "smartpulse"):
+            if len(partes) == 1:
+                dirs[:] = [d for d in dirs if d == "pasco"]
+            elif partes[1] != "pasco":
+                continue
+        elif len(partes) > 1:
+            dirs[:] = []
+            continue
         if "abstraccion.dot" not in files:
             continue
         carpeta = os.path.basename(raiz)
@@ -148,7 +158,6 @@ def dots_repo():
             if not carpeta.endswith(sufijo):
                 continue
             contrato = carpeta[: -len(sufijo)]
-            relativo = os.path.relpath(raiz, base)
             if relativo.startswith("azure" + os.sep):
                 categoria = "Azure"
             elif relativo.startswith("smartpulse" + os.sep):
