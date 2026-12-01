@@ -194,13 +194,13 @@ contract DigitalLocker {
 		assert(!(((State == StateType.Requested))));  // Consulta 0
 	}
 
-	function consulta_1(uint lockerIdentifier, uint imageCode) consulta public {
+	function consulta_1() consulta public {
 		// (AvailableToShare) -----> (UploadDocuments habilitada)
 		require(State == StateType.AvailableToShare);
 		assert(!(((State == StateType.DocumentReview))));  // Consulta 1
 	}
 
-	function consulta_2(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+	function consulta_2() consulta public {
 		// (AvailableToShare) -----> (ShareWithThirdParty habilitada)
 		require(State == StateType.AvailableToShare);
 		assert(!(((State == StateType.AvailableToShare))));  // Consulta 2
