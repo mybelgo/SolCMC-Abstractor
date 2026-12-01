@@ -52,7 +52,7 @@ def generar_abstraccion():
     guardar_ast = "--guardar-ast" in sys.argv
     debug = "--debug" in sys.argv
     aislar_consultas = "--aislar-consultas" in sys.argv
-    motores = [('e', 5000), ('s', 180)]
+    motores = [('s', 180)]
     if "--motores" in sys.argv:
         motores = []
         i = sys.argv.index("--motores") + 1

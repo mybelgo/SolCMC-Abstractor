@@ -155,10 +155,9 @@ terminar, salvo con `--debug`.
 ### 3.4 Motores
 
 Los motores de `--motores` se aplican en cascada: cada uno recibe solo las consultas que los
-anteriores dejaron sin decidir. Por defecto se usa `e 5000 s 180`, es decir, Echidna con 5000
-secuencias de transacciones por consulta y después CHC 180 s. El número de cada motor es su
-presupuesto: segundos por consulta para CHC y BMC, secuencias de transacciones por consulta para
-Echidna.
+anteriores dejaron sin decidir. Por defecto se usa `s 180`. Se puede generar una cadena de motores, 
+por ejemplo anteponiendo Echidna (`e 5000 s 180`). El número de cada motor es su presupuesto: 
+segundos por consulta para CHC y BMC, secuencias de transacciones por consulta para Echidna.
 
 | Código | Motor | Puede |
 |---|---|---|
@@ -277,7 +276,7 @@ python3 programa/generar_abstraccion.py contratos/azure/pasco/HelloBlockchain.so
 
 | Flag | Efecto |
 |---|---|
-| `--motores <m> <n> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su presupuesto: segundos para `s` y `b`, secuencias de transacciones por consulta para `e`. Por defecto, `e 5000 s 180`. |
+| `--motores <m1> <n1> <m2> <n2> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su presupuesto: segundos para `s` y `b`, secuencias de transacciones por consulta para `e`. Por defecto, `s 180`. |
 | `--generación-explorativa` | Explora desde `init` en lugar de tomar todos los candidatos como estados de partida. |
 | `--buscar-estado-inalcanzable`, `--buscar-habilitación-impedida`, `--buscar-habilitación-obligada`, `--buscar-precondición-tautológica` | Podas (sección 3.2). |
 | `--utilizar-estados-predefinidos` | Usa los estados del JSON pasado como tercer argumento. |
