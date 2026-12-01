@@ -359,7 +359,6 @@ en `resultados/`. Ignora las demás subcarpetas, como `adaptados/` y `originales
   `epa`). Las tablas listan solo los contratos con contraparte en PASCo, así que no incluyen
   `Otros`. Un `—` indica que la variante no se corrió o que PASCo no tiene grafo (los `.states`
   de PASCo suelen estar vacíos);
-- la lista de "hermanas": otras contrapartes de PASCo con el mismo alfabeto que la elegida.
 - al final, la sección "Rondas y consultas": una tabla por variante con las rondas y consultas
   del `registro.txt`, agrupadas por benchmark y modo.
 

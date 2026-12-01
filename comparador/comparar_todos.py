@@ -24,8 +24,6 @@ Política de emparejamiento (una sola contraparte por contrato y modo):
   - Ambiguo (DIFICILES): varias contrapartes de alfabeto idéntico; no se compara y
     se listan los candidatos.
   - Sin contraparte: no hay archivo en PASCo; la fila solo informa tiempos.
-De cada contrato comparado se listan también las 'hermanas' (otras contrapartes con
-el mismo alfabeto).
 """
 
 import argparse
@@ -369,18 +367,6 @@ def candidatos(dot, contrapartes):
     return mejor, empatados, siguientes
 
 
-def hermanas_de(stem_elegido, contrapartes):
-    """Otras contrapartes con el mismo alfabeto que la elegida (candidatas a confusión)."""
-    objetivo = alfabeto(contrapartes[stem_elegido])
-    fuera = []
-    for stem, r in contrapartes.items():
-        if stem == stem_elegido:
-            continue
-        if alfabeto(r) == objetivo:
-            fuera.append(stem)
-    return sorted(fuera)
-
-
 def main():
     """Corre todas las comparaciones y escribe comparador/RESUMEN.md."""
     parser = argparse.ArgumentParser(
@@ -406,7 +392,6 @@ def main():
     # o None, <motor>: {"tiempo", "conteo": (estados, transiciones) o None}}
     resultados = {}
     pendientes = {}       # (modo, contrato) -> (mejor, empatados, siguientes)
-    hermanas = {}         # contrato -> (stem_elegido, [hermanas])
     conteo_pasco = {}     # (modo, stem) -> (estados, transiciones) o None
     total_comparaciones = 0
 
@@ -441,11 +426,6 @@ def main():
         entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo),
                           "inciertas": contar_inciertas(dot, modo), "veredicto": veredicto,
                           "rondas": rondas_de(dot)}
-
-        if contrato not in hermanas:
-            h = hermanas_de(stem, contrapartes)
-            if h:
-                hermanas[contrato] = (stem, h)
 
     claves = sorted(resultados, key=lambda k: ({"Azure": 0, "SmartPulse": 1, "Otros": 2}[k[0]],
                                                {"epa": 0, "states": 1}[k[1]], k[2]))
@@ -546,16 +526,6 @@ def main():
             if siguientes:
                 sig = ", ".join(f"{s} ({j:.2f})" for j, s in siguientes)
                 md.append(f"  siguientes: {sig}")
-        md.append("")
-
-    if hermanas:
-        md.append("## Hermanas a revisar")
-        md.append("")
-        md.append("Se comparó por nombre exacto, pero hay otra contraparte de igual alfabeto.")
-        md.append("")
-        for contrato in sorted(hermanas):
-            stem, h = hermanas[contrato]
-            md.append(f"- **{contrato}**: elegí '{stem}'; mismo alfabeto que: {', '.join(h)}")
         md.append("")
 
     # Rondas y consultas de cada corrida, contadas en su registro.txt: una tabla por variante.

@@ -252,20 +252,6 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | SmartPulse | epa | RockPaperScissors | RockPaperScissors | 5 / 6 | 0 / 0 (=) | 20,50 | 0 / 0 (=) | 10,31 |
 | SmartPulse | epa | SimpleAuction | SimpleAuctionTime | 9 / 33 | 0 / 0 (=) | 104,41 | 0 / 0 (=) | 44,48 |
 
-## Hermanas a revisar
-
-Se comparó por nombre exacto, pero hay otra contraparte de igual alfabeto.
-
-- **AssetTransfer**: elegí 'AssetTransferFixed'; mismo alfabeto que: AssetTransfer
-- **Auction**: elegí 'AuctionTime_Fix'; mismo alfabeto que: Auction_imdea_bepa, SimpleAuction, SimpleAuctionTime
-- **BasicProvenance**: elegí 'BasicProvenanceFixed'; mismo alfabeto que: BasicProvenance
-- **Crowdfunding**: elegí 'CrowdfundingTime_BaseBalanceFix'; mismo alfabeto que: CrowdfundingTime_BaseBalance, CrowdfundingTime_BaseBalanceFixStates
-- **DefectiveComponentCounter**: elegí 'DefectiveComponentCounterFixed'; mismo alfabeto que: DefectiveComponentCounter
-- **HelloBlockchain**: elegí 'HelloBlockchainFixed'; mismo alfabeto que: HelloBlockchain
-- **RefrigeratedTransportation**: elegí 'RefrigeratedTransportationFixed'; mismo alfabeto que: RefrigeratedTransportation
-- **SimpleAuction**: elegí 'SimpleAuctionTime'; mismo alfabeto que: AuctionTime_Fix, Auction_imdea_bepa, SimpleAuction
-- **SimpleMarketplace**: elegí 'SimpleMarketplaceFixed'; mismo alfabeto que: SimpleMarketplace
-
 ## Rondas y consultas
 
 ### BMC
