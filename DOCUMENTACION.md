@@ -343,9 +343,9 @@ compara solo la conectividad e `--insensible-mayusculas` no distingue mayúscula
 código 0 si los grafos son iguales, 1 si difieren y 2 ante un error.
 
 `comparador/comparar_todos.py <PASCo>/results-by-contract` compara cada carpeta de `resultados/`
-contra su contraparte de PASCo (`<nombre>_Mode.epa` o `<nombre>_Mode.states`). La contraparte es la
-versión `Fixed` si existe y, si no, la de igual nombre; la tabla `ALIAS` del script resuelve los
-contratos renombrados. Cada comparación queda en `comparador/comparaciones/` y el resumen en
+contra su contraparte de PASCo (`<nombre>_Mode.epa` o `<nombre>_Mode.states`). La tabla `ALIAS` del
+script fija la contraparte elegida para cada contrato con referencia. Cada comparación queda en
+`comparador/comparaciones/` y el resumen en
 `comparador/RESUMEN.md`, que tiene:
 
 - una tabla con el tiempo de `tiempo.txt` de cada variante, para todos los contratos, incluidos
@@ -358,6 +358,8 @@ contratos renombrados. Cada comparación queda en `comparador/comparaciones/` y 
   `Otros`. Un `—` indica que la variante no se corrió o que PASCo no tiene grafo (los `.states`
   de PASCo suelen estar vacíos);
 - la lista de "hermanas": otras contrapartes de PASCo con el mismo alfabeto que la elegida.
+- al final, la sección "Rondas y consultas": una tabla por variante con las rondas y consultas
+  del `registro.txt`, agrupadas por benchmark y modo.
 
 Estados y transiciones se cuentan con el criterio de `comparar_digrafos.py`: un estado es una
 identidad de nodo y una transición es una terna (origen, función, destino).
@@ -377,8 +379,8 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 
 `experimentos.sh` corre un modo sobre un benchmark: recorre los JSON de `precondiciones/` (modos
 `epa`) o de `estados-predefinidos/` (modos `states`) y corre el contrato correspondiente, de
-`pasco/` en Azure y SmartPulse por defecto; `FOLDER=<carpeta>` corre otra variante (p.ej.
-`FOLDER=adaptados ./experimentos.sh todos:epa_chc`). Las variantes de `resultados/` se regeneran con:
+`pasco/` en Azure y SmartPulse por defecto; `CARPETA=<carpeta>` corre otra variante (p.ej.
+`CARPETA=adaptados ./experimentos.sh todos:epa_chc`). Las variantes de `resultados/` se regeneran con:
 
 ```
 ./experimentos.sh todos:epa_bmc todos:states_bmc todos:epa_chc todos:states_chc \

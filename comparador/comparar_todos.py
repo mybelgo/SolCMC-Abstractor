@@ -11,6 +11,8 @@ comparador/RESUMEN.md con:
     de cada variante respecto de PASCo (+n, 0, -n = repo menos PASCo), marcada con (=) o (≠)
     según el veredicto de comparar_digrafos.py, y su tiempo. Solo incluye
     contratos con contraparte: quedan afuera 'Otros' y los que PASCo no tiene.
+- al final, una tabla por variante con las rondas y consultas de cada corrida, contadas en
+  su registro.txt (ver parsear_registro).
 Cada comparación individual queda en comparador/comparaciones/ como .txt.
 
 Uso:
@@ -43,13 +45,25 @@ COMPARADOR = os.path.join(REPO, "comparar_digrafos.py")
 # Métodos de arnés (Echidna) que este repo agrega al alfabeto y PASCo no tiene.
 METODOS_ARNES = {"remove", "t"}
 
-# Contraparte elegida manualmente para contratos renombrados ('T' -> 'Time') o ambiguos.
+# Contrapartes fijadas para que cada benchmark conserve la misma referencia entre ejecuciones.
 ALIAS = {
-    "Crowdfunding": "CrowdfundingTime_BaseBalanceFix",  # CrowdfundingFix+EPA+balance
-    "Auction": "AuctionTime_Fix",                        # AuctionFix+EPA
-    "SimpleAuction": "SimpleAuctionTime",                # SimpleAuction+EPA
-    # Solo difiere de FrequentFlyerRewardsCalculator.sol en un comentario de cabecera.
-    "FrequentFlyerRewardsCalculatorFixed": "FrequentFlyerRewardsCalculator",
+    "AssetTransfer": "AssetTransferFixed",
+    "Auction": "AuctionTime_Fix",
+    "BasicProvenance": "BasicProvenanceFixed",
+    "Crowdfunding": "CrowdfundingTime_BaseBalanceFix",
+    "DefectiveComponentCounter": "DefectiveComponentCounterFixed",
+    "DigitalLocker": "DigitalLockerFixed",
+    "EPXCrowdsale": "EPXCrowdsale",
+    "EscrowVault": "EscrowVault",
+    "FrequentFlyerRewardsCalculator": "FrequentFlyerRewardsCalculator",
+    "HelloBlockchain": "HelloBlockchainFixed",
+    "RefundEscrow": "RefundEscrow",
+    "RefrigeratedTransportation": "RefrigeratedTransportationFixed",
+    "RockPaperScissors": "RockPaperScissors",
+    "RoomThermostat": "RoomThermostat",
+    "SimpleAuction": "SimpleAuctionTime",
+    "SimpleMarketplace": "SimpleMarketplaceFixed",
+    "ValidatorAuction": "ValidatorAuction",
 }
 
 # Contratos ambiguos aún sin contraparte elegida.
@@ -107,11 +121,12 @@ def _pasco_por_extension(ruta_pasco, extension):
     son corridas con otra cota k que repiten el stem."""
     mapa = {}
     sufijo = f"_Mode.{extension}"
-    for raiz, _dirs, files in os.walk(ruta_pasco):
+    for raiz, dirs, files in os.walk(ruta_pasco):
+        dirs.sort()
         carpeta_contrato = os.path.relpath(raiz, ruta_pasco).split(os.sep)[0]
         if re.search(r"_\d+$", carpeta_contrato):
             continue
-        for fn in files:
+        for fn in sorted(files):
             if fn.endswith(sufijo):
                 stem = fn[: -len(sufijo)]
                 mapa[stem] = os.path.join(raiz, fn)
@@ -143,6 +158,110 @@ def dots_repo():
             salida.append((categoria, contrato, modo, motor, os.path.join(raiz, "abstraccion.dot")))
             break
     return sorted(salida)
+
+
+# Encabezado del paso de registro.txt -> tipo de sus consultas. Las podas (Sección de podas de la
+# tesis) son las habilitaciones impedidas y obligadas, el descarte de estados inalcanzables y, en
+# modo States, las funciones impedidas; las verificaciones de estados predefinidos van aparte.
+_TIPO_DE_PASO = {
+    "Buscando habilitaciones impedidas": "poda",
+    "Buscando habilitaciones obligadas": "poda",
+    "Buscando estados inalcanzables": "poda",
+    "Buscando funciones impedidas": "poda",
+    "Verificando estados completos": "verificacion",
+    "Verificando estados disjuntos": "verificacion",
+    "Consultando transiciones": "transicion",
+}
+_RE_TOTALES = re.compile(r"^\s*\((\d+) confirmadas, (\d+) descartadas, (\d+) sin decidir\)\s*$")
+_RE_TIEMPO_RONDA = re.compile(r"^\s*Tiempo consultando: (\S+)\s*$")
+_RE_DECLARADAS = re.compile(r"^\s*(?:Consultas aisladas|CHC \(solc\)|BMC \(solc\)|Echidna): "
+                            r"\((\d+) consultas\)\s*$")
+_RE_LIMITE = re.compile(r"^Motores: .*?(\d+) s\]\s*$")
+
+# Una ronda agota el tiempo límite si dura más que el límite del último motor menos este margen
+# (170 s con CHC 180, 290 s con CHC 300).
+MARGEN_LIMITE = 10
+
+
+def parsear_registro(ruta_registro):
+    """(límite en s o None, [ronda]) de un registro.txt, o None si no existe.
+
+    Cada ronda es una llamada a consultar_transiciones (un lote de consultas, aisladas o no) y
+    termina en una línea "Tiempo consultando: <s>". La línea anterior es siempre la de totales
+    "(c confirmadas, d descartadas, s sin decidir)" de la ronda (con consultas aisladas, la suma
+    de las de cada consulta; sin aislar, la del único motor). El tipo de la ronda sale del último
+    encabezado de paso visto (_TIPO_DE_PASO). Cada ronda es un dict con tipo, tiempo,
+    confirmadas, descartadas y sin_decidir."""
+    try:
+        lineas = open(ruta_registro, encoding="utf-8").read().splitlines()
+    except OSError:
+        return None
+    limite = None
+    tipo = None
+    declaradas = None
+    previa = ""
+    rondas = []
+    for linea in lineas:
+        texto = linea.strip()
+        m = _RE_LIMITE.match(linea)
+        if m:
+            limite = int(m.group(1))
+        if texto.rstrip(":") in _TIPO_DE_PASO:
+            tipo = _TIPO_DE_PASO[texto.rstrip(":")]
+        m = _RE_DECLARADAS.match(linea)
+        if m and declaradas is None:
+            declaradas = int(m.group(1))
+        m = _RE_TIEMPO_RONDA.match(linea)
+        if m:
+            totales = _RE_TOTALES.match(previa)
+            if totales is None or tipo is None:
+                print(f"AVISO: ronda sin totales o sin paso en {ruta_registro}: {previa!r}",
+                      file=sys.stderr)
+            else:
+                c, d, s = (int(x) for x in totales.groups())
+                if declaradas is not None and c + d + s != declaradas:
+                    print(f"AVISO: {ruta_registro}: totales {c + d + s} != {declaradas} "
+                          f"consultas declaradas", file=sys.stderr)
+                rondas.append({"tipo": tipo, "tiempo": float(m.group(1)), "confirmadas": c,
+                               "descartadas": d, "sin_decidir": s})
+            declaradas = None
+        if texto:
+            previa = linea
+    return limite, rondas
+
+
+def resumir_rondas(registros):
+    """Totales de rondas y consultas sobre una lista de resultados de parsear_registro."""
+    r = {"rondas": 0, "decididas": 0, "con_sin_decidir": 0, "al_limite": 0,
+         "confirmadas": 0, "descartadas": 0, "sin_decidir": 0,
+         "poda": 0, "transicion": 0, "verificacion": 0}
+    for limite, rondas in registros:
+        for ronda in rondas:
+            consultas = ronda["confirmadas"] + ronda["descartadas"] + ronda["sin_decidir"]
+            r["rondas"] += 1
+            r["con_sin_decidir" if ronda["sin_decidir"] else "decididas"] += 1
+            if limite is not None and ronda["tiempo"] > limite - MARGEN_LIMITE:
+                r["al_limite"] += 1
+            for k in ("confirmadas", "descartadas", "sin_decidir"):
+                r[k] += ronda[k]
+            r[ronda["tipo"]] += consultas
+    r["consultas"] = r["confirmadas"] + r["descartadas"] + r["sin_decidir"]
+    return r
+
+
+def fila_rondas(r):
+    """Celdas de la tabla de rondas y consultas para un resumen de resumir_rondas."""
+    def n(x):
+        return formato_es(x, 0)
+    return (f"{n(r['rondas'])} | {n(r['decididas'])} | {n(r['con_sin_decidir'])} | "
+            f"{n(r['al_limite'])} | {n(r['consultas'])} | "
+            f"{n(r['confirmadas'])} / {n(r['descartadas'])} / {n(r['sin_decidir'])} | "
+            f"{n(r['poda'])} / {n(r['transicion'])} / {n(r['verificacion'])}")
+
+
+def rondas_de(ruta_dot):
+    """parsear_registro del registro.txt junto al abstraccion.dot."""
+    return parsear_registro(os.path.join(os.path.dirname(ruta_dot), "registro.txt"))
 
 
 def tiempo_de(ruta_dot):
@@ -297,7 +416,8 @@ def main():
             entrada = resultados.setdefault(
                 clave, {"tipo": "—", "stem": "sin contraparte", "pasco": None})
             entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo),
-                              "inciertas": contar_inciertas(dot, modo)}
+                              "inciertas": contar_inciertas(dot, modo),
+                              "rondas": rondas_de(dot)}
             continue
 
         contraparte = contrapartes[stem]
@@ -310,7 +430,8 @@ def main():
         entrada = resultados.setdefault(
             clave, {"tipo": tipo, "stem": stem, "pasco": conteo_pasco[(modo, stem)]})
         entrada[motor] = {"tiempo": tiempo_de(dot), "conteo": contar(dot, modo),
-                          "inciertas": contar_inciertas(dot, modo), "veredicto": veredicto}
+                          "inciertas": contar_inciertas(dot, modo), "veredicto": veredicto,
+                          "rondas": rondas_de(dot)}
 
         if contrato not in hermanas:
             h = hermanas_de(stem, contrapartes)
@@ -426,6 +547,37 @@ def main():
         for contrato in sorted(hermanas):
             stem, h = hermanas[contrato]
             md.append(f"- **{contrato}**: elegí '{stem}'; mismo alfabeto que: {', '.join(h)}")
+        md.append("")
+
+    # Rondas y consultas de cada corrida, contadas en su registro.txt: una tabla por variante.
+    md.append("## Rondas y consultas")
+    md.append("")
+    for motor in motores:
+        if not any(resultados[c].get(motor, {}).get("rondas") for c in claves):
+            continue
+        md.append(f"### {TITULOS[motor]}")
+        md.append("")
+        md.append("| Benchmark | Modo | Contrato | Rondas | Todo decidido | Alguna sin decidir | "
+                  "Al límite | Consultas | Confirmadas / descartadas / sin decidir | "
+                  "Poda / transición / verificación |")
+        md.append("|---" * 10 + "|")
+        grupo, registros_grupo = None, []
+        for clave in claves + [None]:
+            if clave is not None:
+                registro = resultados[clave].get(motor, {}).get("rondas")
+                if registro is None:
+                    continue
+            if grupo is not None and (clave is None or clave[:2] != grupo):
+                md.append(f"| {grupo[0]} | {grupo[1]} | **Total** | "
+                          f"{fila_rondas(resumir_rondas(registros_grupo))} |")
+                registros_grupo = []
+            if clave is None:
+                break
+            categoria, modo, contrato = clave
+            grupo = (categoria, modo)
+            registros_grupo.append(registro)
+            md.append(f"| {categoria} | {modo} | {contrato} | "
+                      f"{fila_rondas(resumir_rondas([registro]))} |")
         md.append("")
 
     with open(RESUMEN, "w", encoding="utf-8") as f:
