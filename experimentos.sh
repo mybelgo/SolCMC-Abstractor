@@ -11,8 +11,8 @@
 #   ./experimentos.sh todos:epa_chc todos:states_chc
 #
 # Las variables TIMEOUT / PARALELO / SUFIJO / ECHIDNA_LIMITE / ECHIDNA_SEMILLA / BMC_ITERACIONES_CICLOS / DEBUG del entorno se respetan
-# (p.ej. PARALELO=4 ./experimentos.sh ...). FOLDER=<carpeta> elige la variante de contratos/<benchmark>/
-# a correr en azure y smartpulse (default pasco; p.ej. FOLDER=adaptados ./experimentos.sh ...).
+# (p.ej. PARALELO=4 ./experimentos.sh ...). CARPETA=<carpeta> elige la variante de contratos/<benchmark>/
+# a correr en azure y smartpulse (default pasco; p.ej. CARPETA=adaptados ./experimentos.sh ...).
 # Cada contrato deja una línea de inicio y fin (con duración y exit) en resultados/experimentos.log.
 
 set -u
@@ -28,7 +28,7 @@ bitacora() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
 correr_bloque() {
 	local benchmark=$1 modo=$2 carpeta prefijo_contrato
 	case $benchmark in
-		azure|smartpulse) carpeta="$benchmark/"; prefijo_contrato="$benchmark/${FOLDER:-pasco}/" ;;
+		azure|smartpulse) carpeta="$benchmark/"; prefijo_contrato="$benchmark/${CARPETA:-pasco}/" ;;
 		otros)            carpeta="";            prefijo_contrato="" ;;
 		*) echo "benchmark desconocido: $benchmark"; return 1 ;;
 	esac
