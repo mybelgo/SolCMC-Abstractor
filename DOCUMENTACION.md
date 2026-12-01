@@ -104,8 +104,8 @@ están impedidas en él, más `_tiempo_`, y se encolan los destinos confirmados 
 ese flag, todos los candidatos se toman como estados de partida y las consultas se resuelven en
 un único lote.
 
-Sin estados predefinidos, las siguientes podas reducen la cantidad de consultas (en contratos de
-dos o tres funciones cuestan más de lo que ahorran):
+Sin estados predefinidos, las siguientes podas reducen la cantidad de consultas (en contratos con
+pocas funciones cuestan más de lo que ahorran):
 
 - `--buscar-estado-inalcanzable` descarta los candidatos que el motor prueba que ningún estado
   alcanzable satisface.
@@ -155,8 +155,8 @@ terminar, salvo con `--debug`.
 ### 3.4 Motores
 
 Los motores de `--motores` se aplican en cascada: cada uno recibe solo las consultas que los
-anteriores dejaron sin decidir. Por defecto se usa `s 180`. Se puede generar una cadena de motores, 
-por ejemplo anteponiendo Echidna (`e 5000 s 180`). El número de cada motor es su presupuesto: 
+anteriores dejaron sin decidir. Por defecto se usa `s 180`. Se puede generar una cadena de motores,
+por ejemplo anteponiendo Echidna (`e 5000 s 180`). El número de cada motor es su presupuesto:
 segundos por consulta para CHC y BMC, secuencias de transacciones por consulta para Echidna.
 
 | Código | Motor | Puede |
@@ -233,10 +233,9 @@ todos pasan el JSON de precondiciones con `--precondiciones`.
 | `epa_chc_explorativo` | — | CHC 180 s, aislado y en paralelo, sin podas (línea de base) |
 
 Los modos `epa` exploran desde `init` y, salvo `epa_chc_explorativo`, usan las cuatro podas de
-la sección 3.2. Los modos `states` agregan los estados predefinidos y sus tres verificaciones;
-los scripts también les pasan los flags de las podas, que con estados predefinidos no tienen
-efecto. El invariante de los modos BMC solo se aplica si el JSON de precondiciones tiene la clave
-`invariante`.
+la sección 3.2. Los modos `states` agregan los estados predefinidos y sus tres verificaciones, sin
+pasar los flags de las podas, que no se aplican a esos modos. El invariante de los modos BMC solo
+se aplica si el JSON de precondiciones tiene la clave `invariante`.
 
 Los scripts respetan estas variables de entorno, salvo que el modo las fije (por ejemplo,
 `epa_chc_300` fija `TIMEOUT` y `SUFIJO`):
@@ -272,6 +271,17 @@ python3 programa/generar_abstraccion.py contratos/azure/pasco/HelloBlockchain.so
     --buscar-habilitación-impedida --buscar-precondición-tautológica \
     --aislar-consultas --paralelo 6 --motores s 180 \
     --precondiciones precondiciones/azure/HelloBlockchain.json
+```
+
+Y `states_bmc` sobre Stack, que usa el invariante de su JSON de precondiciones y verifica que
+los estados predefinidos sean disjuntos y completos, equivale a:
+
+```
+python3 programa/generar_abstraccion.py contratos/Stack.sol resultados/Stack_states_bmc \
+    estados-predefinidos/Stack.json \
+    --generación-explorativa --utilizar-estados-predefinidos --buscar-funciones-impedidas \
+    --verificar-estados-disjuntos --verificar-estados-completos \
+    --usar-invariante --motores b 180 --precondiciones precondiciones/Stack.json
 ```
 
 | Flag | Efecto |
@@ -333,15 +343,35 @@ Por ejemplo, `./correr.sh -m states_chc azure/pasco/HelloBlockchain` produce en
 
 ## 7. Comparación con PASCo
 
-`comparador/comparar_digrafos.py A B` decide si dos grafos (`.dot` de este repositorio, `.epa` o
-`.states` de PASCo) son el mismo y lista los nodos y aristas exclusivos de cada uno. Con
+`comparar_digrafos.py` compara dos grafos:
+
+```
+python3 comparador/comparar_digrafos.py [--modo epa|states] [--ignorar-etiquetas] \
+    [--insensible-mayusculas] <A> <B>
+```
+
+Decide si los dos grafos (`.dot` de este repositorio, `.epa` o `.states` de PASCo) son el mismo y
+lista los nodos y aristas exclusivos de cada uno. Con
 `--modo epa` (por defecto) un nodo se identifica por el conjunto de nombres de funciones
 habilitadas, sin argumentos; con `--modo states`, por su nombre completo. Una arista se
 identifica por origen, función y destino, y se ignora la marca `[¿?]`. `--ignorar-etiquetas`
 compara solo la conectividad e `--insensible-mayusculas` no distingue mayúsculas. Termina con
-código 0 si los grafos son iguales, 1 si difieren y 2 ante un error.
+código 0 si los grafos son iguales, 1 si difieren y 2 ante un error. Por ejemplo, la EPA de
+HelloBlockchain generada con `epa_chc` contra la de PASCo:
 
-`comparador/comparar_todos.py <PASCo>/results-by-contract` compara los resultados de `resultados/`
+```
+python3 comparador/comparar_digrafos.py \
+    resultados/azure/pasco/HelloBlockchain_epa_chc/abstraccion.dot \
+    <PASCo>/results-by-contract/HelloBlockchainFixedConfig/k_8/to_600/HelloBlockchainFixed_Mode.epa
+```
+
+`comparar_todos.py` aplica esa comparación a todos los resultados:
+
+```
+python3 comparador/comparar_todos.py <PASCo>/results-by-contract
+```
+
+Compara los resultados de `resultados/`
 contra su contraparte de PASCo (`<nombre>_Mode.epa` o `<nombre>_Mode.states`). En Azure y
 SmartPulse incluye solo las corridas de `pasco/`; en `Otros`, las corridas que están directamente
 en `resultados/`. Ignora las demás subcarpetas, como `adaptados/` y `originales/`. La tabla
@@ -351,9 +381,12 @@ en `resultados/`. Ignora las demás subcarpetas, como `adaptados/` y `originales
 
 - una tabla con el tiempo de `tiempo.txt` de cada variante, para todos los contratos, incluidos
   los que no tienen contraparte en PASCo;
+- una tabla con las mismas filas y la cantidad de transiciones `[¿?]` de cada variante;
 - una tabla por escenario (`ESCENARIOS` en el script) con la diferencia de estados y de
   transiciones de cada variante respecto de PASCo, calculada como repo − PASCo y escrita como
-  `+n / +m`, con `0` si coinciden, junto con el tiempo de la variante. Los escenarios son: BMC, CHC y Echidna + CHC; CHC 180 y CHC 300; Echidna + CHC
+  `+n / -m` (`0` si coinciden), seguida de `(=)` si el grafo es el mismo que el de PASCo y `(≠)` si
+  no lo es (igual cantidad no implica el mismo grafo), junto con el tiempo de la variante. Los
+  escenarios son: BMC, CHC y Echidna + CHC; CHC 180 y CHC 300; Echidna + CHC
   y Echidna 50k + CHC; CHC, CHC secuencial y CHC sin aislar; y CHC y CHC explorativo (solo modo
   `epa`). Las tablas listan solo los contratos con contraparte en PASCo, así que no incluyen
   `Otros`. Un `—` indica que la variante no se corrió o que PASCo no tiene grafo (los `.states`
@@ -377,13 +410,13 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 
 ## 8. Reproducción de los experimentos
 
-`experimentos.sh` corre un modo sobre un benchmark: recorre los JSON de `precondiciones/` (modos
-`epa`) o de `estados-predefinidos/` (modos `states`) y corre el contrato correspondiente, de
-`pasco/` en Azure y SmartPulse por defecto; `CARPETA=<carpeta>` corre otra variante (p.ej.
-`CARPETA=adaptados ./experimentos.sh todos:epa_chc`). Las variantes de `resultados/` se regeneran con:
-
+`experimentos.sh` corre un modo sobre un benchmark (`azure`, `smartpulse`, `otros` o `todos`):
+recorre los JSON de `precondiciones/` (modos `epa`) o de `estados-predefinidos/` (modos `states`)
+y corre el contrato correspondiente, de `pasco/` en Azure y SmartPulse por defecto;
+`CARPETA=<carpeta>` corre otra variante (p.ej. `CARPETA=adaptados ./experimentos.sh todos:epa_chc`).
 `EXCLUIR_CONTRATOS=ValidatorAuction,EPXCrowdsale` omite esos nombres de contrato en todos los
 bloques del lote; solo afecta a `experimentos.sh`, no a ejecuciones directas con `correr.sh`.
+Las variantes de `resultados/` se regeneran con:
 
 ```
 ./experimentos.sh todos:epa_bmc todos:states_bmc todos:epa_chc todos:states_chc \
