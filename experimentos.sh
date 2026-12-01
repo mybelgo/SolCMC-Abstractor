@@ -11,8 +11,9 @@
 #   ./experimentos.sh todos:epa_chc todos:states_chc
 #
 # Las variables TIMEOUT / PARALELO / SUFIJO / ECHIDNA_LIMITE / ECHIDNA_SEMILLA / BMC_ITERACIONES_CICLOS / DEBUG del entorno se respetan
-# (p.ej. PARALELO=4 ./experimentos.sh ...). CARPETA=<carpeta> elige la variante de contratos/<benchmark>/
-# a correr en azure y smartpulse (default pasco; p.ej. CARPETA=adaptados ./experimentos.sh ...).
+# (p.ej. PARALELO=4 ./experimentos.sh ...). EXCLUIR_CONTRATOS=Foo,Bar omite esos contratos del
+# lote por nombre. CARPETA=<carpeta> elige la variante de contratos/<benchmark>/ a correr en azure
+# y smartpulse (default pasco; p.ej. CARPETA=adaptados ./experimentos.sh ...).
 # Cada contrato deja una línea de inicio y fin (con duración y exit) en resultados/experimentos.log.
 
 set -u
@@ -23,6 +24,18 @@ mkdir -p resultados
 [ $# -gt 0 ] || { sed -n '2,15p' "$0"; exit 1; }
 
 bitacora() { echo "$(date '+%F %T') $*" | tee -a "$LOG"; }
+
+esta_excluido() {
+	local candidato=$1 lista="${EXCLUIR_CONTRATOS:-}" excluido
+	[ -n "$lista" ] || return 1
+	local contratos_excluidos
+	IFS=',' read -r -a contratos_excluidos <<< "$lista"
+	for excluido in "${contratos_excluidos[@]}"; do
+		excluido="${excluido//[[:space:]]/}"
+		[ "$excluido" = "$candidato" ] && return 0
+	done
+	return 1
+}
 
 # correr_bloque <benchmark> <modo>
 correr_bloque() {
@@ -42,6 +55,10 @@ correr_bloque() {
 		[ -e "$archivo" ] || continue
 		local nombre inicio estado
 		nombre=$(basename "$archivo" .json)
+		if esta_excluido "$nombre"; then
+			bitacora "omitido $modo ${prefijo_contrato}$nombre (EXCLUIR_CONTRATOS)"
+			continue
+		fi
 		inicio=$(date +%s)
 		bitacora "inicio  $modo ${prefijo_contrato}$nombre"
 		./correr.sh -m "$modo" "${prefijo_contrato}$nombre" "${carpeta}$nombre" "${carpeta}$nombre"

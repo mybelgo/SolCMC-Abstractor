@@ -383,6 +383,9 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 `pasco/` en Azure y SmartPulse por defecto; `CARPETA=<carpeta>` corre otra variante (p.ej.
 `CARPETA=adaptados ./experimentos.sh todos:epa_chc`). Las variantes de `resultados/` se regeneran con:
 
+`EXCLUIR_CONTRATOS=ValidatorAuction,EPXCrowdsale` omite esos nombres de contrato en todos los
+bloques del lote; solo afecta a `experimentos.sh`, no a ejecuciones directas con `correr.sh`.
+
 ```
 ./experimentos.sh todos:epa_bmc todos:states_bmc todos:epa_chc todos:states_chc \
     todos:epa_chc_echidna todos:states_chc_echidna todos:epa_chc_explorativo \
