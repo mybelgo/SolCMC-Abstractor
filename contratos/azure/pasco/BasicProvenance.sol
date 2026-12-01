@@ -22,7 +22,8 @@ contract BasicProvenance {
 
     function TransferResponsibility(address newCounterparty) public
     {
-        if (Counterparty != msg.sender)
+
+        if (Counterparty != msg.sender || State == StateType.Completed)
         {
             revert();
         }
@@ -38,7 +39,13 @@ contract BasicProvenance {
 
     function Complete() public
     {
-        if (SupplyChainOwner != msg.sender)
+        if (SupplyChainOwner != msg.sender || State == StateType.Completed)
+        {
+            revert();
+        }
+
+        //FIX: Add precondition
+        if (State == StateType.Created)
         {
             revert();
         }
