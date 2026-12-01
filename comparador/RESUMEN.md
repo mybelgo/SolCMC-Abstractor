@@ -18,7 +18,7 @@ Variantes de este repo vs PASCo `.epa` / `.states`.
 | Azure | states | AssetTransfer | 3,51 | 124,95 | 192,78 | 71,94 | 71,97 | 249,56 | 4.893,81 | — |
 | Azure | states | BasicProvenance | 0,28 | 4,79 | 9,56 | 2,82 | 2,81 | 4,85 | 5,64 | — |
 | Azure | states | DefectiveComponentCounter | 0,16 | 3,86 | 11,88 | 2,78 | 2,78 | 2,91 | 3,09 | — |
-| Azure | states | DigitalLocker | 1,03 | 23,51 | 55,07 | 23,02 | 22,82 | 69,92 | 1.179,00 | — |
+| Azure | states | DigitalLocker | 1,03 | 23,51 | 55,07 | 23,02 | 22,82 | 69,92 | 48.090,86 | — |
 | Azure | states | FrequentFlyerRewardsCalculator | 0,44 | 8,66 | 18,38 | 3,08 | 3,13 | 3,48 | 3,60 | — |
 | Azure | states | HelloBlockchain | 0,20 | 4,05 | 7,46 | 2,08 | 2,08 | 2,45 | 2,60 | — |
 | Azure | states | RefrigeratedTransportation | 0,73 | 10,46 | 21,23 | 5,88 | 5,86 | 17,30 | 27,18 | — |
@@ -63,7 +63,7 @@ Cantidad de transiciones (una por método) marcadas con `[¿?]` en el grafo de c
 | Azure | states | AssetTransfer | 0 | 0 | 0 | 0 | 0 | 0 | 6 | — |
 | Azure | states | BasicProvenance | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Azure | states | DefectiveComponentCounter | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Azure | states | DigitalLocker | 0 | 0 | 0 | 0 | 0 | 0 | 1 | — |
+| Azure | states | DigitalLocker | 0 | 0 | 0 | 0 | 0 | 0 | 54 | — |
 | Azure | states | FrequentFlyerRewardsCalculator | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Azure | states | HelloBlockchain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Azure | states | RefrigeratedTransportation | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
@@ -213,7 +213,7 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 71,94 | 0 / 0 (=) | 249,56 | 0 / 0 (=) | 4.893,81 |
 | Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 2,82 | 0 / 0 (=) | 4,85 | 0 / 0 (=) | 5,64 |
 | Azure | states | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 2,78 | 0 / 0 (=) | 2,91 | 0 / 0 (=) | 3,09 |
-| Azure | states | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 23,02 | 0 / 0 (=) | 69,92 | 0 / 0 (=) | 1.179,00 |
+| Azure | states | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 23,02 | 0 / 0 (=) | 69,92 | 0 / +45 (≠) | 48.090,86 |
 | Azure | states | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 3 / 3 | 0 / 0 (=) | 3,08 | 0 / 0 (=) | 3,48 | 0 / 0 (=) | 3,60 |
 | Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 2,08 | 0 / 0 (=) | 2,45 | 0 / 0 (=) | 2,60 |
 | Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 5,88 | 0 / 0 (=) | 17,30 | 0 / 0 (=) | 27,18 |
@@ -557,13 +557,13 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Azure | states | AssetTransfer | 21 | 17 | 4 | 6 | 412 | 56 / 350 / 6 | 100 / 310 / 2 |
 | Azure | states | BasicProvenance | 8 | 8 | 0 | 0 | 20 | 7 / 13 / 0 | 6 / 12 / 2 |
 | Azure | states | DefectiveComponentCounter | 6 | 6 | 0 | 0 | 8 | 3 / 5 / 0 | 2 / 4 / 2 |
-| Azure | states | DigitalLocker | 14 | 13 | 1 | 3 | 128 | 22 / 105 / 1 | 54 / 72 / 2 |
+| Azure | states | DigitalLocker | 14 | 11 | 3 | 9 | 128 | 14 / 60 / 54 | 54 / 72 / 2 |
 | Azure | states | FrequentFlyerRewardsCalculator | 7 | 7 | 0 | 0 | 10 | 5 / 5 / 0 | 2 / 6 / 2 |
 | Azure | states | HelloBlockchain | 7 | 7 | 0 | 0 | 12 | 5 / 7 / 0 | 4 / 6 / 2 |
 | Azure | states | RefrigeratedTransportation | 9 | 9 | 0 | 0 | 38 | 13 / 25 / 0 | 12 / 24 / 2 |
 | Azure | states | RoomThermostat | 7 | 7 | 0 | 0 | 16 | 7 / 9 / 0 | 6 / 8 / 2 |
 | Azure | states | SimpleMarketplace | 8 | 8 | 0 | 0 | 23 | 7 / 16 / 0 | 9 / 12 / 2 |
-| Azure | states | **Total** | 87 | 82 | 5 | 9 | 667 | 125 / 535 / 7 | 195 / 454 / 18 |
+| Azure | states | **Total** | 87 | 80 | 7 | 15 | 667 | 117 / 490 / 60 | 195 / 454 / 18 |
 | SmartPulse | epa | Auction | 28 | 25 | 3 | 3 | 103 | 66 / 34 / 3 | 83 / 20 / 0 |
 | SmartPulse | epa | Crowdfunding | 55 | 39 | 16 | 9 | 198 | 84 / 92 / 22 | 166 / 32 / 0 |
 | SmartPulse | epa | EscrowVault | 35 | 35 | 0 | 12 | 166 | 62 / 104 / 0 | 153 / 13 / 0 |
