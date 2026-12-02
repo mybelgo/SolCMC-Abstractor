@@ -10,7 +10,7 @@
 #   "originales/" (azure/pasco/AssetTransfer -> azure/AssetTransfer) y estados toma el valor de
 #   precondiciones.
 #
-# Modos (default sin -m: epa_chc_echidna):
+# Modos (default sin -m: epa_chc):
 #   modo epa             modo states             qué corre                              carpeta de salida
 #   -------------------  ----------------------  -------------------------------------  ----------------------
 #   epa_bmc              states_bmc              BMC 180 s + invariante                 ..._bmc
@@ -73,7 +73,7 @@ if [ "${1:-}" = "-m" ]; then
 	done
 	[ ${#modos[@]} -gt 0 ] || { echo "falta al menos un modo después de -m"; uso; }
 else
-	modos=(epa_chc_echidna)
+	modos=(epa_chc)
 fi
 
 [ $# -ge 1 ] || { echo "falta el contrato"; uso; }

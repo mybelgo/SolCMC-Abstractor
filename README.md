@@ -45,9 +45,9 @@ BMC_ITERACIONES_CICLOS=5 ./correr.sh -m epa_bmc Stack
 ```
 Las rutas son relativas a `contratos/`, `precondiciones/` y `estados-predefinidos/`, sin
 extensión. Si se omiten, las precondiciones se derivan del contrato quitando `pasco/`,
-`adaptados/` u `originales/`, y los estados toman el mismo valor. Sin `-m` se usa `epa_chc_echidna`. Cada modo
-escribe en `resultados/<contrato>_<modo>/`. `./correr.sh` sin argumentos lista los modos y las
-variables de entorno.
+`adaptados/` u `originales/`, y los estados toman el mismo valor. Sin `-m` se usa `epa_chc`. 
+Cada modo escribe en `resultados/<contrato>_<modo>/`. `./correr.sh` sin argumentos lista los 
+modos y las variables de entorno.
 
 Un benchmark completo (`azure`, `smartpulse`, `otros` o `todos`):
 ```
