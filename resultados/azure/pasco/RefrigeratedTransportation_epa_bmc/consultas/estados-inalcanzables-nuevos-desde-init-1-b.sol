@@ -43,6 +43,19 @@ contract RefrigeratedTransportation {
 
     function IngestTelemetry(int humidity, int temperature, int timestamp) fue_construido  public
     {
+        // Separately check for states and sender 
+        // to avoid not checking for state when the sender is the device
+        // because of the logical OR
+        if ( State == StateType.Completed )
+        {
+            revert();
+        }
+
+        if ( State == StateType.OutOfCompliance )
+        {
+            revert();
+        }
+
         if (Device != msg.sender)
         {
             revert();
@@ -73,6 +86,18 @@ contract RefrigeratedTransportation {
 
     function TransferResponsibility(address newCounterparty) fue_construido  public
     {
+        // keep the state checking, message sender, and device checks separate
+        // to not get cloberred by the order of evaluation for logical OR
+        if ( State == StateType.Completed )
+        {
+            revert();
+        }
+
+        if ( State == StateType.OutOfCompliance )
+        {
+            revert();
+        }
+
         if ( InitiatingCounterparty != msg.sender && Counterparty != msg.sender )
         {
             revert();
@@ -95,7 +120,25 @@ contract RefrigeratedTransportation {
 
     function Complete() fue_construido  public
     {
+        // keep the state checking, message sender, and device checks separate
+        // to not get cloberred by the order of evaluation for logical OR
+        if ( State == StateType.Completed )
+        {
+            revert();
+        }
+
+        if ( State == StateType.OutOfCompliance )
+        {
+            revert();
+        }
+
         if (Owner != msg.sender && SupplyChainOwner != msg.sender)
+        {
+            revert();
+        }
+
+        //Fix: Add precondition
+        if ( State == StateType.Created )
         {
             revert();
         }

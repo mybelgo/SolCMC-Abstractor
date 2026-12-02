@@ -25,6 +25,11 @@ contract SimpleMarketplace {
         {
             revert();
         }
+
+        if (State != StateType.ItemAvailable)
+        {
+            revert();
+        }
         
         if (InstanceOwner == msg.sender)
         {
@@ -38,6 +43,11 @@ contract SimpleMarketplace {
 
     function Reject() fue_construido  public
     {
+        if ( State != StateType.OfferPlaced )
+        {
+            revert();
+        }
+
         if (InstanceOwner != msg.sender)
         {
             revert();
@@ -50,6 +60,12 @@ contract SimpleMarketplace {
     function AcceptOffer() fue_construido  public
     {
         if ( msg.sender != InstanceOwner )
+        {
+            revert();
+        }
+
+        //FIX: Add precondition
+        if ( State != StateType.OfferPlaced )
         {
             revert();
         }

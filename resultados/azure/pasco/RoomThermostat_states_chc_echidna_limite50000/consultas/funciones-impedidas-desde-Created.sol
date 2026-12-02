@@ -20,7 +20,7 @@ contract RoomThermostat {
 
     function StartThermostat() fue_construido  public
     {
-        if (Installer != msg.sender)
+        if (Installer != msg.sender || State != StateType.Created)
         {
             revert();
         }
@@ -30,7 +30,7 @@ contract RoomThermostat {
 
     function SetTargetTemperature(int targetTemperature) fue_construido  public
     {
-        if (User != msg.sender)
+        if (User != msg.sender || State != StateType.InUse)
         {
             revert();
         }
@@ -39,7 +39,7 @@ contract RoomThermostat {
 
     function SetMode(ModeEnum mode) fue_construido  public
     {
-        if (User != msg.sender)
+        if (User != msg.sender || State != StateType.InUse)
         {
             revert();
         }
