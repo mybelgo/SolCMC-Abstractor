@@ -6,24 +6,24 @@ Variantes de este repo vs PASCo `.epa` / `.states`.
 
 | Benchmark | Modo | Contrato | BMC | Echidna + CHC 180 | Echidna 50k + CHC 180 | CHC 180 | CHC 300 | CHC 180 (secuencial) | CHC 180 (sin aislar) | CHC 180 (explorativo) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | 11,96 | 209,17 | 288,29 | 140,81 | 140,34 | 424,91 | 864,16 | 3.355,03 |
-| Azure | epa | BasicProvenance | 0,44 | 7,78 | 13,24 | 5,36 | 5,35 | 7,71 | 7,74 | 1,78 |
+| Azure | epa | AssetTransfer | 16,24 | 262,41 | 353,66 | 228,38 | 228,06 | 661,84 | 1.172,04 | 3.460,02 |
+| Azure | epa | BasicProvenance | 0,49 | 8,38 | 14,46 | 8,05 | 8,11 | 11,05 | 11,27 | 2,38 |
 | Azure | epa | DefectiveComponentCounter | 0,21 | 7,29 | 15,02 | 5,27 | 5,22 | 5,14 | 5,15 | 2,52 |
 | Azure | epa | DigitalLocker | 2,65 | 46,86 | 76,88 | 45,84 | 45,42 | 108,14 | 6.694,33 | 326,13 |
 | Azure | epa | FrequentFlyerRewardsCalculator | 0,38 | 7,61 | 15,35 | 2,52 | 2,71 | 2,69 | 2,67 | 1,13 |
-| Azure | epa | HelloBlockchain | 0,31 | 5,66 | 11,09 | 3,27 | 3,28 | 3,51 | 3,57 | 1,21 |
-| Azure | epa | RefrigeratedTransportation | 1,53 | 22,81 | 35,48 | 18,60 | 18,52 | 41,86 | 51,89 | 6,56 |
-| Azure | epa | RoomThermostat | 0,41 | 8,47 | 16,59 | 4,84 | 4,81 | 7,93 | 9,95 | 1,56 |
-| Azure | epa | SimpleMarketplace | 0,44 | 7,19 | 13,79 | 4,91 | 4,87 | 6,93 | 8,42 | 1,93 |
-| Azure | states | AssetTransfer | 3,51 | 124,95 | 192,78 | 71,94 | 71,97 | 249,56 | 4.893,81 | — |
-| Azure | states | BasicProvenance | 0,28 | 4,79 | 9,56 | 2,82 | 2,81 | 4,85 | 5,64 | — |
+| Azure | epa | HelloBlockchain | 0,36 | 5,71 | 10,88 | 4,23 | 4,18 | 4,42 | 5,25 | 1,68 |
+| Azure | epa | RefrigeratedTransportation | 3,29 | 25,49 | 37,51 | 34,00 | 33,70 | 75,75 | 85,19 | 8,28 |
+| Azure | epa | RoomThermostat | 0,46 | 8,59 | 16,62 | 6,23 | 6,15 | 9,55 | 12,29 | 2,10 |
+| Azure | epa | SimpleMarketplace | 0,51 | 8,41 | 13,64 | 8,36 | 8,31 | 10,89 | 11,72 | 2,86 |
+| Azure | states | AssetTransfer | 4,89 | 146,67 | 240,14 | 111,74 | 112,48 | 390,58 | 6.264,67 | — |
+| Azure | states | BasicProvenance | 0,32 | 4,82 | 9,58 | 3,77 | 3,73 | 6,26 | 7,65 | — |
 | Azure | states | DefectiveComponentCounter | 0,16 | 3,86 | 11,88 | 2,78 | 2,78 | 2,91 | 3,09 | — |
 | Azure | states | DigitalLocker | 1,03 | 23,51 | 55,07 | 23,02 | 22,82 | 69,92 | 48.090,86 | — |
 | Azure | states | FrequentFlyerRewardsCalculator | 0,44 | 8,66 | 18,38 | 3,08 | 3,13 | 3,48 | 3,60 | — |
-| Azure | states | HelloBlockchain | 0,20 | 4,05 | 7,46 | 2,08 | 2,08 | 2,45 | 2,60 | — |
-| Azure | states | RefrigeratedTransportation | 0,73 | 10,46 | 21,23 | 5,88 | 5,86 | 17,30 | 27,18 | — |
-| Azure | states | RoomThermostat | 0,22 | 4,55 | 9,60 | 2,75 | 2,75 | 4,70 | 6,78 | — |
-| Azure | states | SimpleMarketplace | 0,28 | 5,20 | 10,33 | 2,62 | 2,59 | 5,10 | 26,49 | — |
+| Azure | states | HelloBlockchain | 0,21 | 4,07 | 7,42 | 3,05 | 3,04 | 3,42 | 3,61 | — |
+| Azure | states | RefrigeratedTransportation | 1,45 | 13,05 | 20,49 | 10,72 | 10,69 | 30,86 | 44,81 | — |
+| Azure | states | RoomThermostat | 0,23 | 4,52 | 9,67 | 3,23 | 3,20 | 5,25 | 8,68 | — |
+| Azure | states | SimpleMarketplace | 0,31 | 5,25 | 10,27 | 4,10 | 4,20 | 7,44 | 28,92 | — |
 | SmartPulse | epa | Auction | 2,54 | 126,90 | 146,02 | 109,87 | 103,62 | 256,06 | 1.171,69 | 48,03 |
 | SmartPulse | epa | Crowdfunding | 3,47 | 1.419,64 | 1.448,70 | 1.367,06 | 1.828,31 | 1.839,01 | 2.275,60 | 744,97 |
 | SmartPulse | epa | EPXCrowdsale | 182,17 | 2.433,00 | 2.477,61 | 2.639,39 | 3.603,79 | 4.178,69 | — | 1.316,83 |
@@ -60,7 +60,7 @@ Cantidad de transiciones (una por método) marcadas con `[¿?]` en el grafo de c
 | Azure | epa | RefrigeratedTransportation | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Azure | epa | RoomThermostat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Azure | epa | SimpleMarketplace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | states | AssetTransfer | 0 | 0 | 0 | 0 | 0 | 0 | 6 | — |
+| Azure | states | AssetTransfer | 0 | 0 | 0 | 0 | 0 | 0 | 8 | — |
 | Azure | states | BasicProvenance | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Azure | states | DefectiveComponentCounter | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
 | Azure | states | DigitalLocker | 0 | 0 | 0 | 0 | 0 | 0 | 54 | — |
@@ -98,24 +98,24 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 
 | Benchmark | Modo | Contrato | Contraparte | PASCo (estados / transiciones) | BMC: Δ (estados / transiciones) | BMC: Tiempo (s) | CHC 180: Δ (estados / transiciones) | CHC 180: Tiempo (s) | Echidna + CHC 180: Δ (estados / transiciones) | Echidna + CHC 180: Tiempo (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 11,96 | 0 / 0 (=) | 140,81 | 0 / 0 (=) | 209,17 |
-| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 0,44 | 0 / 0 (=) | 5,36 | 0 / 0 (=) | 7,78 |
+| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 16,24 | 0 / 0 (=) | 228,38 | 0 / 0 (=) | 262,41 |
+| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 0,49 | 0 / 0 (=) | 8,05 | 0 / 0 (=) | 8,38 |
 | Azure | epa | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | -1 / -1 (≠) | 0,21 | 0 / 0 (=) | 5,27 | 0 / 0 (=) | 7,29 |
 | Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 2,65 | 0 / 0 (=) | 45,84 | 0 / 0 (=) | 46,86 |
 | Azure | epa | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 2 / 2 | 0 / 0 (=) | 0,38 | 0 / 0 (=) | 2,52 | 0 / 0 (=) | 7,61 |
-| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 0,31 | 0 / 0 (=) | 3,27 | 0 / 0 (=) | 5,66 |
-| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 1,53 | 0 / 0 (=) | 18,60 | 0 / 0 (=) | 22,81 |
-| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 0,41 | 0 / 0 (=) | 4,84 | 0 / 0 (=) | 8,47 |
-| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 0,44 | 0 / 0 (=) | 4,91 | 0 / 0 (=) | 7,19 |
-| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 3,51 | 0 / 0 (=) | 71,94 | 0 / 0 (=) | 124,95 |
-| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 0,28 | 0 / 0 (=) | 2,82 | 0 / 0 (=) | 4,79 |
+| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 0,36 | 0 / 0 (=) | 4,23 | 0 / 0 (=) | 5,71 |
+| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 3,29 | 0 / 0 (=) | 34,00 | 0 / 0 (=) | 25,49 |
+| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 0,46 | 0 / 0 (=) | 6,23 | 0 / 0 (=) | 8,59 |
+| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 0,51 | 0 / 0 (=) | 8,36 | 0 / 0 (=) | 8,41 |
+| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 4,89 | 0 / 0 (=) | 111,74 | 0 / 0 (=) | 146,67 |
+| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 0,32 | 0 / 0 (=) | 3,77 | 0 / 0 (=) | 4,82 |
 | Azure | states | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | -1 / -1 (≠) | 0,16 | 0 / 0 (=) | 2,78 | 0 / 0 (=) | 3,86 |
 | Azure | states | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 1,03 | 0 / 0 (=) | 23,02 | 0 / 0 (=) | 23,51 |
 | Azure | states | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 3 / 3 | 0 / 0 (=) | 0,44 | 0 / 0 (=) | 3,08 | 0 / 0 (=) | 8,66 |
-| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 0,20 | 0 / 0 (=) | 2,08 | 0 / 0 (=) | 4,05 |
-| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 0,73 | 0 / 0 (=) | 5,88 | 0 / 0 (=) | 10,46 |
-| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 0,22 | 0 / 0 (=) | 2,75 | 0 / 0 (=) | 4,55 |
-| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 0,28 | 0 / 0 (=) | 2,62 | 0 / 0 (=) | 5,20 |
+| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 0,21 | 0 / 0 (=) | 3,05 | 0 / 0 (=) | 4,07 |
+| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 1,45 | 0 / 0 (=) | 10,72 | 0 / 0 (=) | 13,05 |
+| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 0,23 | 0 / 0 (=) | 3,23 | 0 / 0 (=) | 4,52 |
+| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 0,31 | 0 / 0 (=) | 4,10 | 0 / 0 (=) | 5,25 |
 | SmartPulse | epa | Auction | AuctionTime_Fix | 5 / 20 | 0 / 0 (=) | 2,54 | 0 / 0 (=) | 109,87 | 0 / 0 (=) | 126,90 |
 | SmartPulse | epa | Crowdfunding | CrowdfundingTime_BaseBalanceFix | 7 / 21 | +2 / +10 (≠) | 3,47 | +2 / +10 (≠) | 1.367,06 | +2 / +10 (≠) | 1.419,64 |
 | SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | +1 / +4 (≠) | 182,17 | 0 / +2 (≠) | 2.639,39 | 0 / +2 (≠) | 2.433,00 |
@@ -133,24 +133,24 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 
 | Benchmark | Modo | Contrato | Contraparte | PASCo (estados / transiciones) | CHC 180: Δ (estados / transiciones) | CHC 180: Tiempo (s) | CHC 300: Δ (estados / transiciones) | CHC 300: Tiempo (s) |
 |---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 140,81 | 0 / 0 (=) | 140,34 |
-| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 5,36 | 0 / 0 (=) | 5,35 |
+| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 228,38 | 0 / 0 (=) | 228,06 |
+| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 8,05 | 0 / 0 (=) | 8,11 |
 | Azure | epa | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 5,27 | 0 / 0 (=) | 5,22 |
 | Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 45,84 | 0 / 0 (=) | 45,42 |
 | Azure | epa | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 2 / 2 | 0 / 0 (=) | 2,52 | 0 / 0 (=) | 2,71 |
-| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 3,27 | 0 / 0 (=) | 3,28 |
-| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 18,60 | 0 / 0 (=) | 18,52 |
-| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 4,84 | 0 / 0 (=) | 4,81 |
-| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 4,91 | 0 / 0 (=) | 4,87 |
-| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 71,94 | 0 / 0 (=) | 71,97 |
-| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 2,82 | 0 / 0 (=) | 2,81 |
+| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 4,23 | 0 / 0 (=) | 4,18 |
+| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 34,00 | 0 / 0 (=) | 33,70 |
+| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 6,23 | 0 / 0 (=) | 6,15 |
+| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 8,36 | 0 / 0 (=) | 8,31 |
+| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 111,74 | 0 / 0 (=) | 112,48 |
+| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 3,77 | 0 / 0 (=) | 3,73 |
 | Azure | states | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 2,78 | 0 / 0 (=) | 2,78 |
 | Azure | states | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 23,02 | 0 / 0 (=) | 22,82 |
 | Azure | states | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 3 / 3 | 0 / 0 (=) | 3,08 | 0 / 0 (=) | 3,13 |
-| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 2,08 | 0 / 0 (=) | 2,08 |
-| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 5,88 | 0 / 0 (=) | 5,86 |
-| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 2,75 | 0 / 0 (=) | 2,75 |
-| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 2,62 | 0 / 0 (=) | 2,59 |
+| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 3,05 | 0 / 0 (=) | 3,04 |
+| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 10,72 | 0 / 0 (=) | 10,69 |
+| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 3,23 | 0 / 0 (=) | 3,20 |
+| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 4,10 | 0 / 0 (=) | 4,20 |
 | SmartPulse | epa | Auction | AuctionTime_Fix | 5 / 20 | 0 / 0 (=) | 109,87 | 0 / 0 (=) | 103,62 |
 | SmartPulse | epa | Crowdfunding | CrowdfundingTime_BaseBalanceFix | 7 / 21 | +2 / +10 (≠) | 1.367,06 | +2 / +9 (≠) | 1.828,31 |
 | SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | 0 / +2 (≠) | 2.639,39 | 0 / +2 (≠) | 3.603,79 |
@@ -167,24 +167,24 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 
 | Benchmark | Modo | Contrato | Contraparte | PASCo (estados / transiciones) | Echidna + CHC 180: Δ (estados / transiciones) | Echidna + CHC 180: Tiempo (s) | Echidna 50k + CHC 180: Δ (estados / transiciones) | Echidna 50k + CHC 180: Tiempo (s) |
 |---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 209,17 | 0 / 0 (=) | 288,29 |
-| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 7,78 | 0 / 0 (=) | 13,24 |
+| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 262,41 | 0 / 0 (=) | 353,66 |
+| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 8,38 | 0 / 0 (=) | 14,46 |
 | Azure | epa | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 7,29 | 0 / 0 (=) | 15,02 |
 | Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 46,86 | 0 / 0 (=) | 76,88 |
 | Azure | epa | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 2 / 2 | 0 / 0 (=) | 7,61 | 0 / 0 (=) | 15,35 |
-| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 5,66 | 0 / 0 (=) | 11,09 |
-| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 22,81 | 0 / 0 (=) | 35,48 |
-| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 8,47 | 0 / 0 (=) | 16,59 |
-| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 7,19 | 0 / 0 (=) | 13,79 |
-| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 124,95 | 0 / 0 (=) | 192,78 |
-| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 4,79 | 0 / 0 (=) | 9,56 |
+| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 5,71 | 0 / 0 (=) | 10,88 |
+| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 25,49 | 0 / 0 (=) | 37,51 |
+| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 8,59 | 0 / 0 (=) | 16,62 |
+| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 8,41 | 0 / 0 (=) | 13,64 |
+| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 146,67 | 0 / 0 (=) | 240,14 |
+| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 4,82 | 0 / 0 (=) | 9,58 |
 | Azure | states | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 3,86 | 0 / 0 (=) | 11,88 |
 | Azure | states | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 23,51 | 0 / 0 (=) | 55,07 |
 | Azure | states | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 3 / 3 | 0 / 0 (=) | 8,66 | 0 / 0 (=) | 18,38 |
-| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 4,05 | 0 / 0 (=) | 7,46 |
-| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 10,46 | 0 / 0 (=) | 21,23 |
-| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 4,55 | 0 / 0 (=) | 9,60 |
-| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 5,20 | 0 / 0 (=) | 10,33 |
+| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 4,07 | 0 / 0 (=) | 7,42 |
+| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 13,05 | 0 / 0 (=) | 20,49 |
+| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 4,52 | 0 / 0 (=) | 9,67 |
+| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 5,25 | 0 / 0 (=) | 10,27 |
 | SmartPulse | epa | Auction | AuctionTime_Fix | 5 / 20 | 0 / 0 (=) | 126,90 | 0 / 0 (=) | 146,02 |
 | SmartPulse | epa | Crowdfunding | CrowdfundingTime_BaseBalanceFix | 7 / 21 | +2 / +10 (≠) | 1.419,64 | +2 / +10 (≠) | 1.448,70 |
 | SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | 0 / +2 (≠) | 2.433,00 | 0 / +2 (≠) | 2.477,61 |
@@ -201,24 +201,24 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 
 | Benchmark | Modo | Contrato | Contraparte | PASCo (estados / transiciones) | CHC 180: Δ (estados / transiciones) | CHC 180: Tiempo (s) | CHC 180 (secuencial): Δ (estados / transiciones) | CHC 180 (secuencial): Tiempo (s) | CHC 180 (sin aislar): Δ (estados / transiciones) | CHC 180 (sin aislar): Tiempo (s) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 140,81 | 0 / 0 (=) | 424,91 | 0 / 0 (=) | 864,16 |
-| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 5,36 | 0 / 0 (=) | 7,71 | 0 / 0 (=) | 7,74 |
+| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 228,38 | 0 / 0 (=) | 661,84 | 0 / 0 (=) | 1.172,04 |
+| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 8,05 | 0 / 0 (=) | 11,05 | 0 / 0 (=) | 11,27 |
 | Azure | epa | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 5,27 | 0 / 0 (=) | 5,14 | 0 / 0 (=) | 5,15 |
 | Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 45,84 | 0 / 0 (=) | 108,14 | 0 / 0 (=) | 6.694,33 |
 | Azure | epa | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 2 / 2 | 0 / 0 (=) | 2,52 | 0 / 0 (=) | 2,69 | 0 / 0 (=) | 2,67 |
-| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 3,27 | 0 / 0 (=) | 3,51 | 0 / 0 (=) | 3,57 |
-| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 18,60 | 0 / 0 (=) | 41,86 | 0 / 0 (=) | 51,89 |
-| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 4,84 | 0 / 0 (=) | 7,93 | 0 / 0 (=) | 9,95 |
-| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 4,91 | 0 / 0 (=) | 6,93 | 0 / 0 (=) | 8,42 |
-| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 71,94 | 0 / 0 (=) | 249,56 | 0 / 0 (=) | 4.893,81 |
-| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 2,82 | 0 / 0 (=) | 4,85 | 0 / 0 (=) | 5,64 |
+| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 4,23 | 0 / 0 (=) | 4,42 | 0 / 0 (=) | 5,25 |
+| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 34,00 | 0 / 0 (=) | 75,75 | 0 / 0 (=) | 85,19 |
+| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 6,23 | 0 / 0 (=) | 9,55 | 0 / 0 (=) | 12,29 |
+| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 8,36 | 0 / 0 (=) | 10,89 | 0 / 0 (=) | 11,72 |
+| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 111,74 | 0 / 0 (=) | 390,58 | 0 / +1 (≠) | 6.264,67 |
+| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 3,77 | 0 / 0 (=) | 6,26 | 0 / 0 (=) | 7,65 |
 | Azure | states | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 2,78 | 0 / 0 (=) | 2,91 | 0 / 0 (=) | 3,09 |
 | Azure | states | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 23,02 | 0 / 0 (=) | 69,92 | 0 / +45 (≠) | 48.090,86 |
 | Azure | states | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 3 / 3 | 0 / 0 (=) | 3,08 | 0 / 0 (=) | 3,48 | 0 / 0 (=) | 3,60 |
-| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 2,08 | 0 / 0 (=) | 2,45 | 0 / 0 (=) | 2,60 |
-| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 5,88 | 0 / 0 (=) | 17,30 | 0 / 0 (=) | 27,18 |
-| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 2,75 | 0 / 0 (=) | 4,70 | 0 / 0 (=) | 6,78 |
-| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 2,62 | 0 / 0 (=) | 5,10 | 0 / 0 (=) | 26,49 |
+| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 3,05 | 0 / 0 (=) | 3,42 | 0 / 0 (=) | 3,61 |
+| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 10,72 | 0 / 0 (=) | 30,86 | 0 / 0 (=) | 44,81 |
+| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 3,23 | 0 / 0 (=) | 5,25 | 0 / 0 (=) | 8,68 |
+| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 4,10 | 0 / 0 (=) | 7,44 | 0 / 0 (=) | 28,92 |
 | SmartPulse | epa | Auction | AuctionTime_Fix | 5 / 20 | 0 / 0 (=) | 109,87 | 0 / 0 (=) | 256,06 | 0 / 0 (=) | 1.171,69 |
 | SmartPulse | epa | Crowdfunding | CrowdfundingTime_BaseBalanceFix | 7 / 21 | +2 / +10 (≠) | 1.367,06 | +2 / +10 (≠) | 1.839,01 | +2 / +10 (≠) | 2.275,60 |
 | SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | 0 / +2 (≠) | 2.639,39 | 0 / +2 (≠) | 4.178,69 | — | — |
@@ -235,15 +235,15 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 
 | Benchmark | Modo | Contrato | Contraparte | PASCo (estados / transiciones) | CHC 180: Δ (estados / transiciones) | CHC 180: Tiempo (s) | CHC 180 (explorativo): Δ (estados / transiciones) | CHC 180 (explorativo): Tiempo (s) |
 |---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 140,81 | 0 / 0 (=) | 3.355,03 |
-| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 5,36 | 0 / 0 (=) | 1,78 |
+| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 228,38 | 0 / 0 (=) | 3.460,02 |
+| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 8,05 | 0 / 0 (=) | 2,38 |
 | Azure | epa | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 5,27 | 0 / 0 (=) | 2,52 |
 | Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 45,84 | 0 / 0 (=) | 326,13 |
 | Azure | epa | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 2 / 2 | 0 / 0 (=) | 2,52 | 0 / 0 (=) | 1,13 |
-| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 3,27 | 0 / 0 (=) | 1,21 |
-| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 18,60 | 0 / 0 (=) | 6,56 |
-| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 4,84 | 0 / 0 (=) | 1,56 |
-| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 4,91 | 0 / 0 (=) | 1,93 |
+| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 4,23 | 0 / 0 (=) | 1,68 |
+| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 34,00 | 0 / 0 (=) | 8,28 |
+| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 6,23 | 0 / 0 (=) | 2,10 |
+| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 8,36 | 0 / 0 (=) | 2,86 |
 | SmartPulse | epa | Auction | AuctionTime_Fix | 5 / 20 | 0 / 0 (=) | 109,87 | 0 / 0 (=) | 48,03 |
 | SmartPulse | epa | Crowdfunding | CrowdfundingTime_BaseBalanceFix | 7 / 21 | +2 / +10 (≠) | 1.367,06 | +2 / +13 (≠) | 744,97 |
 | SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | 0 / +2 (≠) | 2.639,39 | +6 / +14 (≠) | 1.316,83 |
@@ -554,7 +554,7 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Azure | epa | RoomThermostat | 13 | 13 | 0 | 0 | 25 | 13 / 12 / 0 | 21 / 4 / 0 |
 | Azure | epa | SimpleMarketplace | 13 | 13 | 0 | 0 | 23 | 11 / 12 / 0 | 19 / 4 / 0 |
 | Azure | epa | **Total** | 185 | 185 | 0 | 12 | 727 | 245 / 482 / 0 | 654 / 73 / 0 |
-| Azure | states | AssetTransfer | 21 | 17 | 4 | 6 | 412 | 56 / 350 / 6 | 100 / 310 / 2 |
+| Azure | states | AssetTransfer | 21 | 18 | 3 | 6 | 412 | 55 / 349 / 8 | 100 / 310 / 2 |
 | Azure | states | BasicProvenance | 8 | 8 | 0 | 0 | 20 | 7 / 13 / 0 | 6 / 12 / 2 |
 | Azure | states | DefectiveComponentCounter | 6 | 6 | 0 | 0 | 8 | 3 / 5 / 0 | 2 / 4 / 2 |
 | Azure | states | DigitalLocker | 14 | 11 | 3 | 9 | 128 | 14 / 60 / 54 | 54 / 72 / 2 |
@@ -563,7 +563,7 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Azure | states | RefrigeratedTransportation | 9 | 9 | 0 | 0 | 38 | 13 / 25 / 0 | 12 / 24 / 2 |
 | Azure | states | RoomThermostat | 7 | 7 | 0 | 0 | 16 | 7 / 9 / 0 | 6 / 8 / 2 |
 | Azure | states | SimpleMarketplace | 8 | 8 | 0 | 0 | 23 | 7 / 16 / 0 | 9 / 12 / 2 |
-| Azure | states | **Total** | 87 | 80 | 7 | 15 | 667 | 117 / 490 / 60 | 195 / 454 / 18 |
+| Azure | states | **Total** | 87 | 81 | 6 | 15 | 667 | 116 / 489 / 62 | 195 / 454 / 18 |
 | SmartPulse | epa | Auction | 28 | 25 | 3 | 3 | 103 | 66 / 34 / 3 | 83 / 20 / 0 |
 | SmartPulse | epa | Crowdfunding | 55 | 39 | 16 | 9 | 198 | 84 / 92 / 22 | 166 / 32 / 0 |
 | SmartPulse | epa | EscrowVault | 35 | 35 | 0 | 12 | 166 | 62 / 104 / 0 | 153 / 13 / 0 |
@@ -590,7 +590,7 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 
 | Benchmark | Modo | Contrato | Rondas | Todo decidido | Alguna sin decidir | Al límite | Consultas | Confirmadas / descartadas / sin decidir | Poda / transición / verificación |
 |---|---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | 9 | 9 | 0 | 7 | 31.744 | 32 / 31.712 / 0 | 0 / 31.744 / 0 |
+| Azure | epa | AssetTransfer | 9 | 9 | 0 | 8 | 31.744 | 32 / 31.712 / 0 | 0 / 31.744 / 0 |
 | Azure | epa | BasicProvenance | 3 | 3 | 0 | 0 | 16 | 4 / 12 / 0 | 0 / 16 / 0 |
 | Azure | epa | DefectiveComponentCounter | 2 | 2 | 0 | 0 | 4 | 2 / 2 / 0 | 0 / 4 / 0 |
 | Azure | epa | DigitalLocker | 6 | 6 | 0 | 0 | 6.144 | 12 / 6.132 / 0 | 0 / 6.144 / 0 |
@@ -599,7 +599,7 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Azure | epa | RefrigeratedTransportation | 3 | 3 | 0 | 0 | 48 | 8 / 40 / 0 | 0 / 48 / 0 |
 | Azure | epa | RoomThermostat | 3 | 3 | 0 | 0 | 32 | 4 / 28 / 0 | 0 / 32 / 0 |
 | Azure | epa | SimpleMarketplace | 3 | 3 | 0 | 0 | 32 | 4 / 28 / 0 | 0 / 32 / 0 |
-| Azure | epa | **Total** | 34 | 34 | 0 | 7 | 38.036 | 71 / 37.965 / 0 | 0 / 38.036 / 0 |
+| Azure | epa | **Total** | 34 | 34 | 0 | 8 | 38.036 | 71 / 37.965 / 0 | 0 / 38.036 / 0 |
 | SmartPulse | epa | Auction | 5 | 5 | 0 | 0 | 176 | 20 / 156 / 0 | 0 / 176 / 0 |
 | SmartPulse | epa | Crowdfunding | 9 | 4 | 5 | 4 | 608 | 24 / 574 / 10 | 0 / 608 / 0 |
 | SmartPulse | epa | EPXCrowdsale | 11 | 7 | 4 | 4 | 832 | 16 / 801 / 15 | 0 / 832 / 0 |
