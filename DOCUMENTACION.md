@@ -100,8 +100,10 @@ parámetros de las funciones involucradas, que en las consultas quedan como argu
 
 Con `--generación-explorativa`, la exploración parte de `init`, cuya única transición es el
 constructor. Desde cada estado alcanzado se consultan las transiciones por las funciones que no
-están impedidas en él, más `_tiempo_`, y se encolan los destinos confirmados o sin decidir. Sin
-ese flag, todos los candidatos se toman como estados de partida y las consultas se resuelven en
+están impedidas en él, más `_tiempo_`, y se encolan los destinos confirmados o sin decidir. Con
+`--descartar-inciertas` solo se encolan los confirmados y las transiciones sin decidir no aparecen
+en el grafo, como con un oráculo que solo puede confirmar (por ejemplo, Echidna solo). Sin
+`--generación-explorativa`, todos los candidatos se toman como estados de partida y las consultas se resuelven en
 un único lote.
 
 Sin estados predefinidos, las siguientes podas reducen la cantidad de consultas (en contratos con
@@ -288,6 +290,7 @@ python3 programa/generar_abstraccion.py contratos/Stack.sol resultados/Stack_sta
 |---|---|
 | `--motores <m1> <n1> <m2> <n2> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su presupuesto: segundos para `s` y `b`, secuencias de transacciones por consulta para `e`. Por defecto, `s 180`. |
 | `--generación-explorativa` | Explora desde `init` en lugar de tomar todos los candidatos como estados de partida. |
+| `--descartar-inciertas` | Descarta las transiciones sin decidir: no se exploran sus destinos ni aparecen en el grafo. |
 | `--buscar-estado-inalcanzable`, `--buscar-habilitación-impedida`, `--buscar-habilitación-obligada`, `--buscar-precondición-tautológica` | Podas (sección 3.2). |
 | `--utilizar-estados-predefinidos` | Usa los estados del JSON pasado como tercer argumento. |
 | `--verificar-estados-completos`, `--verificar-estados-disjuntos`, `--buscar-funciones-impedidas` | Verificaciones de estados predefinidos (sección 3.2); requieren el flag anterior. |

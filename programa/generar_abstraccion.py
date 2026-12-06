@@ -36,6 +36,7 @@ def generar_abstraccion():
     registro(f"Ruta archivos salidas: {ruta_archivos_salidas}")
 
     generación_explorativa = "--generación-explorativa" in sys.argv
+    descartar_inciertas = "--descartar-inciertas" in sys.argv
     buscar_estado_inalcanzable = "--buscar-estado-inalcanzable" in sys.argv
     buscar_habilitación_obligada = "--buscar-habilitación-obligada" in sys.argv
     buscar_habilitación_impedida = "--buscar-habilitación-impedida" in sys.argv
@@ -120,6 +121,7 @@ def generar_abstraccion():
                  f"{consultador_transiciones.BMC_ITERACIONES_CICLOS}")
     registro(f"Debug: {'sí' if debug else 'no'}")
     registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
+    registro(f"Descartar inciertas: {'sí' if descartar_inciertas else 'no'}")
     registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
     registro(f"Buscar habilitación impedida: {'sí' if buscar_habilitación_impedida else 'no'}")
@@ -308,7 +310,7 @@ def generar_abstraccion():
 
             for transición in transiciones_propuestas_desde_estado:
                 respuesta = transiciones_respondidas_nuevas[transición]
-                if respuesta in {True, None}:
+                if respuesta is True or (respuesta is None and not descartar_inciertas):
                     if transición.estado_llegada not in estados_ya_revisados:
                         if transición.estado_llegada not in estados_para_revisar:
                             estados_para_revisar.append(transición.estado_llegada)
@@ -324,7 +326,7 @@ def generar_abstraccion():
         archivo_tiempo.write(str(tiempo_final) + "\n")
     registro(f"\nTiempo (segundos): {tiempo_final}")
 
-    generar_digrafo(ruta_archivos_salidas, transiciones_respondidas)
+    generar_digrafo(ruta_archivos_salidas, transiciones_respondidas, descartar_inciertas)
 
 
 def estado_habilitacion_funcional(habilitadas, deshabilitadas, funciones_impedidas):
@@ -348,15 +350,18 @@ def estado_habilitacion_funcional(habilitadas, deshabilitadas, funciones_impedid
     return estado
 
 
-def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas):
-    """Dibuja con Graphviz las transiciones no descartadas y guarda `abstraccion.dot[.pdf]`."""
+def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas, descartar_inciertas=False):
+    """Dibuja con Graphviz las transiciones no descartadas y guarda `abstraccion.dot[.pdf]`.
+
+    Con `descartar_inciertas`, las transiciones sin decidir también se omiten.
+    """
     # Agrupar transiciones entre estados iguales
     etiquetas = {}
     estados_usados = set()
 
     for transición in transiciones_respondidas:
         respuesta = transiciones_respondidas[transición]
-        if respuesta is False:
+        if respuesta is False or (respuesta is None and descartar_inciertas):
             continue
 
         estados_usados.add(transición.estado_partida)
