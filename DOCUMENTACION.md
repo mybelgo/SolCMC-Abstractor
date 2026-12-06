@@ -232,10 +232,12 @@ todos pasan el JSON de precondiciones con `--precondiciones`.
 | `epa_chc_sin_aislar` | `states_chc_sin_aislar` | CHC 180 s sin aislar consultas |
 | `epa_chc_echidna` | `states_chc_echidna` | Echidna 5000 secuencias por consulta y después CHC 180 s, ambos aislados y en paralelo |
 | `epa_chc_explorativo` | — | CHC 180 s, aislado y en paralelo, sin podas (línea de base) |
+| `epa_echidna` | `states_echidna` | Echidna 5000 secuencias por consulta como único motor, aislado y en paralelo |
 
-Los modos `epa` exploran desde `init` y, salvo `epa_chc_explorativo`, usan las cuatro podas de
-la sección 3.2. Los modos `states` agregan los estados predefinidos y sus tres verificaciones, sin
-pasar los flags de las podas, que no se aplican a esos modos. El invariante de los modos BMC solo
+Los modos `epa` exploran desde `init` y, salvo `epa_chc_explorativo` y `epa_echidna`,
+usan las cuatro podas de la sección 3.2 (Echidna no puede descartar candidatos). Los modos `states` agregan los estados predefinidos y sus tres verificaciones, sin
+pasar los flags de las podas, que no se aplican a esos modos; `states_echidna` omite
+esas verificaciones. El invariante de los modos BMC solo
 se aplica si el JSON de precondiciones tiene la clave `invariante`.
 
 Los scripts respetan estas variables de entorno, salvo que el modo las fije (por ejemplo,
@@ -410,6 +412,8 @@ identidad de nodo y una transición es una terna (origen, función, destino).
 | CHC 180 (secuencial) | `..._chc_secuencial` |
 | CHC 180 (sin aislar) | `..._chc_sin_aislar` |
 | CHC 180 (explorativo) | `..._epa_chc_explorativo` |
+| CHC 180 (confirmadas) | `..._chc_confirmadas` |
+| Echidna (confirmadas) | `..._echidna_confirmadas` |
 
 ## 8. Reproducción de los experimentos
 
@@ -427,6 +431,9 @@ Las variantes de `resultados/` se regeneran con:
     todos:epa_chc_300 todos:states_chc_300 todos:epa_chc_secuencial todos:states_chc_secuencial \
     todos:epa_chc_sin_aislar todos:states_chc_sin_aislar
 ECHIDNA_LIMITE=50000 ./experimentos.sh todos:epa_chc_echidna todos:states_chc_echidna
+DESCARTAR_INCIERTAS=1 SUFIJO=_confirmadas ./experimentos.sh \
+    azure:epa_chc smartpulse:epa_chc azure:states_chc smartpulse:states_chc \
+    azure:epa_echidna smartpulse:epa_echidna azure:states_echidna smartpulse:states_echidna
 python3 comparador/comparar_todos.py <PASCo>/results-by-contract
 ```
 

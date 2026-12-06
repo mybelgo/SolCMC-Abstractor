@@ -4,7 +4,8 @@
 # Uso: ./experimentos.sh <benchmark>:<modo> [<benchmark>:<modo> ...]
 #   benchmark: azure | smartpulse | otros | todos
 #   modo:      cualquiera de los de ./correr.sh (epa_chc, states_chc, epa_chc_300, epa_chc_secuencial,
-#              epa_chc_sin_aislar, epa_chc_echidna, epa_chc_explorativo, epa_bmc y sus variantes states_*)
+#              epa_chc_sin_aislar, epa_chc_echidna, epa_chc_explorativo, epa_echidna,
+#              epa_bmc y sus variantes states_*)
 #
 # Ejemplos:
 #   ./experimentos.sh otros:epa_chc otros:states_chc otros:epa_chc_sin_aislar otros:states_chc_sin_aislar

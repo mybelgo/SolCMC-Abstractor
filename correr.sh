@@ -19,6 +19,7 @@
 #   epa_chc_secuencial   states_chc_secuencial   idem 180 s con PARALELO=1 (control)    ..._chc_secuencial
 #   epa_chc_sin_aislar   states_chc_sin_aislar   180 s sin --aislar-consultas           ..._chc_sin_aislar
 #   epa_chc_echidna      states_chc_echidna      Echidna 5000 seq + CHC 180 s           ..._chc_echidna
+#   epa_echidna          states_echidna          Echidna 5000 seq como único motor      ..._echidna
 #   epa_chc_explorativo  (no hay)                CHC 180 s sin podas (linea de base)    ..._chc_explorativo
 #
 # Las variables TIMEOUT / PARALELO / SUFIJO / AISLAR / INVARIANTE del entorno se respetan salvo que el
@@ -45,7 +46,7 @@ set -u
 cd "$(dirname "$0")" || exit 1
 SCRIPTS=scripts
 
-uso() { sed -n '2,41p' "$0"; exit 1; }
+uso() { sed -n '2,43p' "$0"; exit 1; }
 
 # modo -> "script|VAR=valor VAR=valor"
 configuracion_de_modo() {
@@ -62,6 +63,8 @@ configuracion_de_modo() {
 		states_chc_sin_aislar) echo "correr-states-chc.sh|AISLAR=0" ;;
 		epa_chc_echidna)       echo "correr-epa-chc-echidna.sh|" ;;
 		states_chc_echidna)    echo "correr-states-chc-echidna.sh|" ;;
+		epa_echidna)           echo "correr-epa-echidna.sh|" ;;
+		states_echidna)        echo "correr-states-echidna.sh|" ;;
 		epa_chc_explorativo)   echo "correr-epa-chc-explorativo.sh|" ;;
 		*) return 1 ;;
 	esac
