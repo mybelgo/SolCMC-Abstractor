@@ -14,6 +14,9 @@
 #   ECHIDNA_SEMILLA=N  semilla de Echidna, --seed (default 1). Solo con el motor e.
 #   BMC_ITERACIONES_CICLOS=N  iteraciones con que BMC desenrolla cada ciclo (default 1).
 #                      Solo con el motor b.
+#   DEBUG=1       pasa --debug: conserva la carpeta consultas/ al terminar.
+#   DESCARTAR_INCIERTAS=1  pasa --descartar-inciertas: el grafo final omite las transiciones
+#                      sin decidir ([¿?]). La exploración igual sigue sus estados de llegada.
 #
 # Ejemplos (desde cualquier directorio; el script se ubica solo en la raíz del repo):
 #   scripts/correr-epa-chc.sh Casino Casino                     -> resultados/Casino_epa_chc
@@ -46,6 +49,8 @@ args_invariante=""
 [ "$INVARIANTE" = "1" ] && args_invariante="--usar-invariante"
 args_debug=""
 [ "${DEBUG:-0}" = "1" ] && args_debug="--debug"
+args_inciertas=""
+[ "${DESCARTAR_INCIERTAS:-0}" = "1" ] && args_inciertas=" --descartar-inciertas"
 
 # Sin estas variables rigen los valores por defecto de programa/consultador_transiciones.py.
 args_motores=""

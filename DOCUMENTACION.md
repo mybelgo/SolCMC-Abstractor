@@ -100,10 +100,8 @@ parámetros de las funciones involucradas, que en las consultas quedan como argu
 
 Con `--generación-explorativa`, la exploración parte de `init`, cuya única transición es el
 constructor. Desde cada estado alcanzado se consultan las transiciones por las funciones que no
-están impedidas en él, más `_tiempo_`, y se encolan los destinos confirmados o sin decidir. Con
-`--descartar-inciertas` solo se encolan los confirmados y las transiciones sin decidir no aparecen
-en el grafo, como con un oráculo que solo puede confirmar (por ejemplo, Echidna solo). Sin
-`--generación-explorativa`, todos los candidatos se toman como estados de partida y las consultas se resuelven en
+están impedidas en él, más `_tiempo_`, y se encolan los destinos confirmados o sin decidir. Sin
+ese flag, todos los candidatos se toman como estados de partida y las consultas se resuelven en
 un único lote.
 
 Sin estados predefinidos, las siguientes podas reducen la cantidad de consultas (en contratos con
@@ -211,8 +209,9 @@ espurias.
 
 Los nodos son los estados que participan de alguna transición confirmada o sin decidir, con
 `init` primero. Cada arista agrupa las funciones que llevan de un estado a otro; las transiciones
-sin decidir llevan la marca `[¿?]`. `_constructor_` se muestra como `constructor` y `_tiempo_`
-como `tiempo`. El grafo se guarda en formato DOT y se renderiza a PDF.
+sin decidir llevan la marca `[¿?]` (con `--descartar-inciertas` se omiten). `_constructor_` se
+muestra como `constructor` y `_tiempo_` como `tiempo`. El grafo se guarda en formato DOT y se
+renderiza a PDF.
 
 ## 4. Modos de ejecución
 
@@ -253,6 +252,7 @@ Los scripts respetan estas variables de entorno, salvo que el modo las fije (por
 | `ECHIDNA_SEMILLA=N` | Semilla de Echidna (`--e-semilla N`); solo con el motor `e`. | 1 |
 | `BMC_ITERACIONES_CICLOS=N` | Iteraciones con que BMC desenrolla cada ciclo (`--b-iteraciones-ciclos N`); solo con el motor `b`. | 1 |
 | `DEBUG=1` | Pasa `--debug`: conserva `consultas/` al terminar. | 0 |
+| `DESCARTAR_INCIERTAS=1` | Pasa `--descartar-inciertas`: el grafo final omite las transiciones sin decidir. | 0 |
 
 ## 5. Referencia de `generar_abstraccion.py`
 
@@ -290,7 +290,6 @@ python3 programa/generar_abstraccion.py contratos/Stack.sol resultados/Stack_sta
 |---|---|
 | `--motores <m1> <n1> <m2> <n2> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su presupuesto: segundos para `s` y `b`, secuencias de transacciones por consulta para `e`. Por defecto, `s 180`. |
 | `--generación-explorativa` | Explora desde `init` en lugar de tomar todos los candidatos como estados de partida. |
-| `--descartar-inciertas` | Descarta las transiciones sin decidir: no se exploran sus destinos ni aparecen en el grafo. |
 | `--buscar-estado-inalcanzable`, `--buscar-habilitación-impedida`, `--buscar-habilitación-obligada`, `--buscar-precondición-tautológica` | Podas (sección 3.2). |
 | `--utilizar-estados-predefinidos` | Usa los estados del JSON pasado como tercer argumento. |
 | `--verificar-estados-completos`, `--verificar-estados-disjuntos`, `--buscar-funciones-impedidas` | Verificaciones de estados predefinidos (sección 3.2); requieren el flag anterior. |
@@ -303,6 +302,7 @@ python3 programa/generar_abstraccion.py contratos/Stack.sol resultados/Stack_sta
 | `--b-iteraciones-ciclos N` | Iteraciones con que BMC desenrolla cada ciclo (`--model-checker-bmc-loop-iterations`); por defecto 1, mínimo 1. Solo afecta al motor `b`. |
 | `--guardar-ast` | Guarda el AST del contrato preparado en `contrato-preparado.sol.ast.json` y termina, sin construir la abstracción. |
 | `--debug` | Conserva `consultas/` al terminar; sin él se borra. |
+| `--descartar-inciertas` | Omite del grafo final las transiciones sin decidir (`[¿?]`), con lo que la abstracción deja de ser una sobreaproximación. La exploración no cambia: sus estados de llegada se siguen explorando. Los estados que solo participan de transiciones sin decidir no aparecen en el grafo. |
 
 Ejemplos de `--motores`: `s 180` (solo CHC), `b 180` (solo BMC), `s 180 b 180` (BMC decide lo que
 CHC dejó sin decidir).

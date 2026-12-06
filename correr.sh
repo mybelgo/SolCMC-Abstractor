@@ -27,6 +27,7 @@
 # transacciones por consulta (default 5000; si se da, la carpeta es ..._chc_echidna_limiteN) y
 # ECHIDNA_SEMILLA=N la semilla de Echidna (default 1). BMC_ITERACIONES_CICLOS=N fija las iteraciones
 # con que BMC desenrolla cada ciclo (default 1). DEBUG=1 conserva la carpeta consultas/ al terminar.
+# DESCARTAR_INCIERTAS=1 omite del grafo final las transiciones sin decidir ([¿?]).
 #
 # Ejemplos:
 #   ./correr.sh -m epa_bmc epa_chc epa_chc_echidna Stack Stack
@@ -37,13 +38,14 @@
 #   ECHIDNA_SEMILLA=7 ./correr.sh -m epa_chc_echidna Lottery
 #   BMC_ITERACIONES_CICLOS=5 ./correr.sh -m epa_bmc Stack
 #   DEBUG=1 ./correr.sh -m epa_chc azure/pasco/HelloBlockchain
+#   DESCARTAR_INCIERTAS=1 SUFIJO=_sin_inciertas ./correr.sh -m epa_chc Stack
 #   ./correr.sh Casino                      # modo por defecto
 
 set -u
 cd "$(dirname "$0")" || exit 1
 SCRIPTS=scripts
 
-uso() { sed -n '2,39p' "$0"; exit 1; }
+uso() { sed -n '2,41p' "$0"; exit 1; }
 
 # modo -> "script|VAR=valor VAR=valor"
 configuracion_de_modo() {

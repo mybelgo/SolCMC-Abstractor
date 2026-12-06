@@ -36,7 +36,6 @@ def generar_abstraccion():
     registro(f"Ruta archivos salidas: {ruta_archivos_salidas}")
 
     generación_explorativa = "--generación-explorativa" in sys.argv
-    descartar_inciertas = "--descartar-inciertas" in sys.argv
     buscar_estado_inalcanzable = "--buscar-estado-inalcanzable" in sys.argv
     buscar_habilitación_obligada = "--buscar-habilitación-obligada" in sys.argv
     buscar_habilitación_impedida = "--buscar-habilitación-impedida" in sys.argv
@@ -52,6 +51,7 @@ def generar_abstraccion():
     verificar_invariante = "--verificar-invariante" in sys.argv
     guardar_ast = "--guardar-ast" in sys.argv
     debug = "--debug" in sys.argv
+    descartar_inciertas = "--descartar-inciertas" in sys.argv
     aislar_consultas = "--aislar-consultas" in sys.argv
     motores = [('s', 180)]
     if "--motores" in sys.argv:
@@ -120,8 +120,8 @@ def generar_abstraccion():
         registro(f"  Iteraciones de ciclos (BMC): "
                  f"{consultador_transiciones.BMC_ITERACIONES_CICLOS}")
     registro(f"Debug: {'sí' if debug else 'no'}")
-    registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
     registro(f"Descartar inciertas: {'sí' if descartar_inciertas else 'no'}")
+    registro(f"Generación explorativa: {'sí' if generación_explorativa else 'no'}")
     registro(f"Buscar estado inalcanzable: {'sí' if buscar_estado_inalcanzable else 'no'}")
     registro(f"Buscar habilitación obligada: {'sí' if buscar_habilitación_obligada else 'no'}")
     registro(f"Buscar habilitación impedida: {'sí' if buscar_habilitación_impedida else 'no'}")
@@ -310,7 +310,7 @@ def generar_abstraccion():
 
             for transición in transiciones_propuestas_desde_estado:
                 respuesta = transiciones_respondidas_nuevas[transición]
-                if respuesta is True or (respuesta is None and not descartar_inciertas):
+                if respuesta in {True, None}:
                     if transición.estado_llegada not in estados_ya_revisados:
                         if transición.estado_llegada not in estados_para_revisar:
                             estados_para_revisar.append(transición.estado_llegada)
@@ -326,7 +326,14 @@ def generar_abstraccion():
         archivo_tiempo.write(str(tiempo_final) + "\n")
     registro(f"\nTiempo (segundos): {tiempo_final}")
 
-    generar_digrafo(ruta_archivos_salidas, transiciones_respondidas, descartar_inciertas)
+    # Se descartan recién al dibujar: durante la exploración sí se siguen sus estados de llegada.
+    if descartar_inciertas:
+        cantidad_inciertas = sum(r is None for r in transiciones_respondidas.values())
+        transiciones_respondidas = {
+            t: r for t, r in transiciones_respondidas.items() if r is not None}
+        registro(f"Transiciones sin decidir descartadas: {cantidad_inciertas}")
+
+    generar_digrafo(ruta_archivos_salidas, transiciones_respondidas)
 
 
 def estado_habilitacion_funcional(habilitadas, deshabilitadas, funciones_impedidas):
@@ -350,18 +357,15 @@ def estado_habilitacion_funcional(habilitadas, deshabilitadas, funciones_impedid
     return estado
 
 
-def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas, descartar_inciertas=False):
-    """Dibuja con Graphviz las transiciones no descartadas y guarda `abstraccion.dot[.pdf]`.
-
-    Con `descartar_inciertas`, las transiciones sin decidir también se omiten.
-    """
+def generar_digrafo(ruta_archivos_salidas, transiciones_respondidas):
+    """Dibuja con Graphviz las transiciones no descartadas y guarda `abstraccion.dot[.pdf]`."""
     # Agrupar transiciones entre estados iguales
     etiquetas = {}
     estados_usados = set()
 
     for transición in transiciones_respondidas:
         respuesta = transiciones_respondidas[transición]
-        if respuesta is False or (respuesta is None and descartar_inciertas):
+        if respuesta is False:
             continue
 
         estados_usados.add(transición.estado_partida)
@@ -522,14 +526,14 @@ def f_verificar_invariante(funciones_originales, función_constructora, invarian
         ruta_contrato_preparado, consultas, "invariante", motores, aislar_consultas)
 
     rotas = [c for c in consultas if respuestas[c] is True]
-    indecisas = [c for c in consultas if respuestas[c] is None]
+    inciertas = [c for c in consultas if respuestas[c] is None]
     for consulta in rotas:
         registro(f" La invariante NO se preserva: {consulta.función_tomada.nombre}")
-    for consulta in indecisas:
+    for consulta in inciertas:
         registro(f" No se logró decidir: {consulta.función_tomada.nombre}")
-    if not rotas and not indecisas:
+    if not rotas and not inciertas:
         registro(" La invariante es inductiva")
-    return rotas, indecisas
+    return rotas, inciertas
 
 
 def f_verificar_estados_completos(estados_predefinidos, invariante="true"):

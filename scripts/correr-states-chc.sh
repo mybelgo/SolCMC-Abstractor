@@ -6,6 +6,6 @@ contrato=$1
 estados=$2
 precondiciones=$3
 
-args="--generación-explorativa --utilizar-estados-predefinidos --buscar-funciones-impedidas --verificar-estados-disjuntos --verificar-estados-completos $args_aislar $args_invariante $args_debug$args_motores --motores s $TIMEOUT $(args_precondiciones "$precondiciones")"
+args="--generación-explorativa --utilizar-estados-predefinidos --buscar-funciones-impedidas --verificar-estados-disjuntos --verificar-estados-completos $args_aislar $args_invariante $args_debug$args_inciertas$args_motores --motores s $TIMEOUT $(args_precondiciones "$precondiciones")"
 
 python3 programa/generar_abstraccion.py contratos/$contrato.sol resultados/${contrato}_states_chc$SUFIJO estados-predefinidos/$estados.json $args "${@:4}"
