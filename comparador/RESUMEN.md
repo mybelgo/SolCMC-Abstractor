@@ -4,91 +4,91 @@ Variantes de este repo vs PASCo `.epa` / `.states`.
 
 ## Tiempos (s)
 
-| Benchmark | Modo | Contrato | BMC | Echidna + CHC 180 | Echidna 50k + CHC 180 | CHC 180 | CHC 300 | CHC 180 (secuencial) | CHC 180 (sin aislar) | CHC 180 (explorativo) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | 16,24 | 262,41 | 353,66 | 228,38 | 228,06 | 661,84 | 1.172,04 | 3.460,02 |
-| Azure | epa | BasicProvenance | 0,49 | 8,38 | 14,46 | 8,05 | 8,11 | 11,05 | 11,27 | 2,38 |
-| Azure | epa | DefectiveComponentCounter | 0,21 | 7,29 | 15,02 | 5,27 | 5,22 | 5,14 | 5,15 | 2,52 |
-| Azure | epa | DigitalLocker | 2,65 | 46,86 | 76,88 | 45,84 | 45,42 | 108,14 | 6.694,33 | 326,13 |
-| Azure | epa | FrequentFlyerRewardsCalculator | 0,38 | 7,61 | 15,35 | 2,52 | 2,71 | 2,69 | 2,67 | 1,13 |
-| Azure | epa | HelloBlockchain | 0,36 | 5,71 | 10,88 | 4,23 | 4,18 | 4,42 | 5,25 | 1,68 |
-| Azure | epa | RefrigeratedTransportation | 3,29 | 25,49 | 37,51 | 34,00 | 33,70 | 75,75 | 85,19 | 8,28 |
-| Azure | epa | RoomThermostat | 0,46 | 8,59 | 16,62 | 6,23 | 6,15 | 9,55 | 12,29 | 2,10 |
-| Azure | epa | SimpleMarketplace | 0,51 | 8,41 | 13,64 | 8,36 | 8,31 | 10,89 | 11,72 | 2,86 |
-| Azure | states | AssetTransfer | 4,89 | 146,67 | 240,14 | 111,74 | 112,48 | 390,58 | 6.264,67 | — |
-| Azure | states | BasicProvenance | 0,32 | 4,82 | 9,58 | 3,77 | 3,73 | 6,26 | 7,65 | — |
-| Azure | states | DefectiveComponentCounter | 0,16 | 3,86 | 11,88 | 2,78 | 2,78 | 2,91 | 3,09 | — |
-| Azure | states | DigitalLocker | 1,03 | 23,51 | 55,07 | 23,02 | 22,82 | 69,92 | 48.090,86 | — |
-| Azure | states | FrequentFlyerRewardsCalculator | 0,44 | 8,66 | 18,38 | 3,08 | 3,13 | 3,48 | 3,60 | — |
-| Azure | states | HelloBlockchain | 0,21 | 4,07 | 7,42 | 3,05 | 3,04 | 3,42 | 3,61 | — |
-| Azure | states | RefrigeratedTransportation | 1,45 | 13,05 | 20,49 | 10,72 | 10,69 | 30,86 | 44,81 | — |
-| Azure | states | RoomThermostat | 0,23 | 4,52 | 9,67 | 3,23 | 3,20 | 5,25 | 8,68 | — |
-| Azure | states | SimpleMarketplace | 0,31 | 5,25 | 10,27 | 4,10 | 4,20 | 7,44 | 28,92 | — |
-| SmartPulse | epa | Auction | 2,54 | 126,90 | 146,02 | 109,87 | 103,62 | 256,06 | 1.171,69 | 48,03 |
-| SmartPulse | epa | Crowdfunding | 3,47 | 1.419,64 | 1.448,70 | 1.367,06 | 1.828,31 | 1.839,01 | 2.275,60 | 744,97 |
-| SmartPulse | epa | EPXCrowdsale | 182,17 | 2.433,00 | 2.477,61 | 2.639,39 | 3.603,79 | 4.178,69 | — | 1.316,83 |
-| SmartPulse | epa | EscrowVault | 3,73 | 62,05 | 100,88 | 68,84 | 69,32 | 181,60 | 31.712,07 | 310,95 |
-| SmartPulse | epa | RefundEscrow | 6,30 | 79,16 | 106,05 | 135,95 | 138,01 | 256,13 | 293,25 | 68,56 |
-| SmartPulse | epa | RockPaperScissors | 4,06 | 32,64 | 36,50 | 20,50 | 20,35 | 23,31 | 25,78 | 10,31 |
-| SmartPulse | epa | SimpleAuction | 3,76 | 158,77 | 211,71 | 104,41 | 103,30 | 218,86 | 309,90 | 44,48 |
-| SmartPulse | epa | ValidatorAuction | 196,26 | — | — | — | — | — | — | — |
-| SmartPulse | states | EscrowVault | 0,95 | 26,66 | 47,88 | 26,00 | 26,15 | 78,12 | 9.542,15 | — |
-| SmartPulse | states | RefundEscrow | 1,21 | 17,19 | 22,38 | 25,04 | 24,98 | 45,48 | 49,80 | — |
-| SmartPulse | states | RockPaperScissors | 3,71 | 227,86 | 246,93 | 214,66 | 334,49 | 239,42 | 520,09 | — |
-| SmartPulse | states | ValidatorAuction | 44,36 | 9.783,96 | — | 9.653,98 | — | — | — | — |
-| Otros | epa | Casino | 1,27 | 20,73 | 37,13 | 13,21 | 13,08 | 23,69 | 28,68 | 8,63 |
-| Otros | epa | Lottery | 8,76 | 236,22 | 298,96 | 170,14 | 169,70 | 296,76 | 468,32 | 313,04 |
-| Otros | epa | Purchase | 0,82 | 19,87 | 22,74 | 9,07 | 8,94 | 12,06 | 27,55 | 4,39 |
-| Otros | epa | Stack | 0,92 | 731,30 | 739,18 | 731,65 | 1.211,92 | 740,07 | 746,93 | 361,36 |
-| Otros | states | Casino | 0,43 | 8,15 | 20,14 | 5,62 | 5,60 | 14,93 | 23,62 | — |
-| Otros | states | Lottery | 1,55 | 67,64 | 123,73 | 47,39 | 47,43 | 106,96 | 1.094,08 | — |
-| Otros | states | Purchase | 0,53 | 12,83 | 17,44 | 5,64 | 5,59 | 10,08 | 213,00 | — |
-| Otros | states | Stack | 0,47 | 6,48 | 11,53 | 4,28 | 4,26 | 7,91 | 11,75 | — |
+| Benchmark | Modo | Contrato | BMC | Echidna + CHC 180 | Echidna 50k + CHC 180 | CHC 180 | CHC 300 | CHC 180 (secuencial) | CHC 180 (sin aislar) | CHC 180 (explorativo) | CHC 180 (confirmadas) | Echidna (confirmadas) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Azure | epa | AssetTransfer | 16,24 | 262,41 | 353,66 | 228,38 | 228,06 | 661,84 | 1.172,04 | 3.460,02 | 229,50 | 9.815,09 |
+| Azure | epa | BasicProvenance | 0,49 | 8,38 | 14,46 | 8,05 | 8,11 | 11,05 | 11,27 | 2,38 | 8,02 | 8,81 |
+| Azure | epa | DefectiveComponentCounter | 0,21 | 7,29 | 15,02 | 5,27 | 5,22 | 5,14 | 5,15 | 2,52 | 7,85 | 4,72 |
+| Azure | epa | DigitalLocker | 2,65 | 46,86 | 76,88 | 45,84 | 45,42 | 108,14 | 6.694,33 | 326,13 | 57,14 | 1.946,92 |
+| Azure | epa | FrequentFlyerRewardsCalculator | 0,38 | 7,61 | 15,35 | 2,52 | 2,71 | 2,69 | 2,67 | 1,13 | 4,23 | 5,54 |
+| Azure | epa | HelloBlockchain | 0,36 | 5,71 | 10,88 | 4,23 | 4,18 | 4,42 | 5,25 | 1,68 | 4,22 | 6,46 |
+| Azure | epa | RefrigeratedTransportation | 3,29 | 25,49 | 37,51 | 34,00 | 33,70 | 75,75 | 85,19 | 8,28 | 33,97 | 19,67 |
+| Azure | epa | RoomThermostat | 0,46 | 8,59 | 16,62 | 6,23 | 6,15 | 9,55 | 12,29 | 2,10 | 6,27 | 13,22 |
+| Azure | epa | SimpleMarketplace | 0,51 | 8,41 | 13,64 | 8,36 | 8,31 | 10,89 | 11,72 | 2,86 | 8,34 | 11,81 |
+| Azure | states | AssetTransfer | 4,89 | 146,67 | 240,14 | 111,74 | 112,48 | 390,58 | 6.264,67 | — | 109,91 | 64,45 |
+| Azure | states | BasicProvenance | 0,32 | 4,82 | 9,58 | 3,77 | 3,73 | 6,26 | 7,65 | — | 3,78 | 6,62 |
+| Azure | states | DefectiveComponentCounter | 0,16 | 3,86 | 11,88 | 2,78 | 2,78 | 2,91 | 3,09 | — | 4,18 | 4,23 |
+| Azure | states | DigitalLocker | 1,03 | 23,51 | 55,07 | 23,02 | 22,82 | 69,92 | 48.090,86 | — | 28,37 | 57,33 |
+| Azure | states | FrequentFlyerRewardsCalculator | 0,44 | 8,66 | 18,38 | 3,08 | 3,13 | 3,48 | 3,60 | — | 4,63 | 3,44 |
+| Azure | states | HelloBlockchain | 0,21 | 4,07 | 7,42 | 3,05 | 3,04 | 3,42 | 3,61 | — | 3,03 | 3,88 |
+| Azure | states | RefrigeratedTransportation | 1,45 | 13,05 | 20,49 | 10,72 | 10,69 | 30,86 | 44,81 | — | 10,64 | 12,78 |
+| Azure | states | RoomThermostat | 0,23 | 4,52 | 9,67 | 3,23 | 3,20 | 5,25 | 8,68 | — | 3,28 | 5,34 |
+| Azure | states | SimpleMarketplace | 0,31 | 5,25 | 10,27 | 4,10 | 4,20 | 7,44 | 28,92 | — | 4,07 | 7,24 |
+| SmartPulse | epa | Auction | 2,54 | 126,90 | 146,02 | 109,87 | 103,62 | 256,06 | 1.171,69 | 48,03 | 141,10 | 41,56 |
+| SmartPulse | epa | Crowdfunding | 3,47 | 1.419,64 | 1.448,70 | 1.367,06 | 1.828,31 | 1.839,01 | 2.275,60 | 744,97 | 655,25 | 62,31 |
+| SmartPulse | epa | EPXCrowdsale | 182,17 | 2.433,00 | 2.477,61 | 2.639,39 | 3.603,79 | 4.178,69 | — | 1.316,83 | 2.441,49 | 93,85 |
+| SmartPulse | epa | EscrowVault | 3,73 | 62,05 | 100,88 | 68,84 | 69,32 | 181,60 | 31.712,07 | 310,95 | 69,17 | 1.063,96 |
+| SmartPulse | epa | RefundEscrow | 6,30 | 79,16 | 106,05 | 135,95 | 138,01 | 256,13 | 293,25 | 68,56 | 82,00 | 182,38 |
+| SmartPulse | epa | RockPaperScissors | 4,06 | 32,64 | 36,50 | 20,50 | 20,35 | 23,31 | 25,78 | 10,31 | 27,81 | 16,27 |
+| SmartPulse | epa | SimpleAuction | 3,76 | 158,77 | 211,71 | 104,41 | 103,30 | 218,86 | 309,90 | 44,48 | 154,34 | 30,75 |
+| SmartPulse | epa | ValidatorAuction | 196,26 | — | — | — | — | — | — | — | — | — |
+| SmartPulse | states | EscrowVault | 0,95 | 26,66 | 47,88 | 26,00 | 26,15 | 78,12 | 9.542,15 | — | 25,85 | 28,48 |
+| SmartPulse | states | RefundEscrow | 1,21 | 17,19 | 22,38 | 25,04 | 24,98 | 45,48 | 49,80 | — | 25,18 | 13,06 |
+| SmartPulse | states | RockPaperScissors | 3,71 | 227,86 | 246,93 | 214,66 | 334,49 | 239,42 | 520,09 | — | 222,45 | 12,35 |
+| SmartPulse | states | ValidatorAuction | 44,36 | 9.783,96 | — | 9.653,98 | — | — | — | — | — | — |
+| Otros | epa | Casino | 1,27 | 20,73 | 37,13 | 13,21 | 13,08 | 23,69 | 28,68 | 8,63 | — | — |
+| Otros | epa | Lottery | 8,76 | 236,22 | 298,96 | 170,14 | 169,70 | 296,76 | 468,32 | 313,04 | — | — |
+| Otros | epa | Purchase | 0,82 | 19,87 | 22,74 | 9,07 | 8,94 | 12,06 | 27,55 | 4,39 | — | — |
+| Otros | epa | Stack | 0,92 | 731,30 | 739,18 | 731,65 | 1.211,92 | 740,07 | 746,93 | 361,36 | — | — |
+| Otros | states | Casino | 0,43 | 8,15 | 20,14 | 5,62 | 5,60 | 14,93 | 23,62 | — | — | — |
+| Otros | states | Lottery | 1,55 | 67,64 | 123,73 | 47,39 | 47,43 | 106,96 | 1.094,08 | — | — | — |
+| Otros | states | Purchase | 0,53 | 12,83 | 17,44 | 5,64 | 5,59 | 10,08 | 213,00 | — | — | — |
+| Otros | states | Stack | 0,47 | 6,48 | 11,53 | 4,28 | 4,26 | 7,91 | 11,75 | — | — | — |
 
 ## Transiciones sin decidir (`[¿?]`)
 
 Cantidad de transiciones (una por método) marcadas con `[¿?]` en el grafo de cada variante. El comparador ignora la marca, así que estas transiciones cuentan como presentes en las diferencias con PASCo. `—` indica que la variante no se corrió.
 
-| Benchmark | Modo | Contrato | BMC | Echidna + CHC 180 | Echidna 50k + CHC 180 | CHC 180 | CHC 300 | CHC 180 (secuencial) | CHC 180 (sin aislar) | CHC 180 (explorativo) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Azure | epa | AssetTransfer | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | BasicProvenance | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | DefectiveComponentCounter | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | DigitalLocker | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | FrequentFlyerRewardsCalculator | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | HelloBlockchain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | RefrigeratedTransportation | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | RoomThermostat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | epa | SimpleMarketplace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Azure | states | AssetTransfer | 0 | 0 | 0 | 0 | 0 | 0 | 8 | — |
-| Azure | states | BasicProvenance | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Azure | states | DefectiveComponentCounter | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Azure | states | DigitalLocker | 0 | 0 | 0 | 0 | 0 | 0 | 54 | — |
-| Azure | states | FrequentFlyerRewardsCalculator | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Azure | states | HelloBlockchain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Azure | states | RefrigeratedTransportation | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Azure | states | RoomThermostat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Azure | states | SimpleMarketplace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| SmartPulse | epa | Auction | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 |
-| SmartPulse | epa | Crowdfunding | 0 | 7 | 7 | 7 | 6 | 7 | 7 | 10 |
-| SmartPulse | epa | EPXCrowdsale | 0 | 3 | 3 | 4 | 3 | 3 | — | 15 |
-| SmartPulse | epa | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SmartPulse | epa | RefundEscrow | 0 | 0 | 0 | 2 | 2 | 2 | 2 | 2 |
-| SmartPulse | epa | RockPaperScissors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SmartPulse | epa | SimpleAuction | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| SmartPulse | epa | ValidatorAuction | 0 | — | — | — | — | — | — | — |
-| SmartPulse | states | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| SmartPulse | states | RefundEscrow | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| SmartPulse | states | RockPaperScissors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| SmartPulse | states | ValidatorAuction | 0 | 230 | — | 230 | — | — | — | — |
-| Otros | epa | Casino | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Otros | epa | Lottery | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Otros | epa | Purchase | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Otros | epa | Stack | 0 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
-| Otros | states | Casino | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Otros | states | Lottery | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Otros | states | Purchase | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
-| Otros | states | Stack | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — |
+| Benchmark | Modo | Contrato | BMC | Echidna + CHC 180 | Echidna 50k + CHC 180 | CHC 180 | CHC 300 | CHC 180 (secuencial) | CHC 180 (sin aislar) | CHC 180 (explorativo) | CHC 180 (confirmadas) | Echidna (confirmadas) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Azure | epa | AssetTransfer | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | BasicProvenance | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | DefectiveComponentCounter | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | DigitalLocker | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | FrequentFlyerRewardsCalculator | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | HelloBlockchain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | RefrigeratedTransportation | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | RoomThermostat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | epa | SimpleMarketplace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Azure | states | AssetTransfer | 0 | 0 | 0 | 0 | 0 | 0 | 8 | — | 0 | 0 |
+| Azure | states | BasicProvenance | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| Azure | states | DefectiveComponentCounter | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| Azure | states | DigitalLocker | 0 | 0 | 0 | 0 | 0 | 0 | 54 | — | 0 | 0 |
+| Azure | states | FrequentFlyerRewardsCalculator | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| Azure | states | HelloBlockchain | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| Azure | states | RefrigeratedTransportation | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| Azure | states | RoomThermostat | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| Azure | states | SimpleMarketplace | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| SmartPulse | epa | Auction | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 0 | 0 |
+| SmartPulse | epa | Crowdfunding | 0 | 7 | 7 | 7 | 6 | 7 | 7 | 10 | 0 | 0 |
+| SmartPulse | epa | EPXCrowdsale | 0 | 3 | 3 | 4 | 3 | 3 | — | 15 | 0 | 0 |
+| SmartPulse | epa | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SmartPulse | epa | RefundEscrow | 0 | 0 | 0 | 2 | 2 | 2 | 2 | 2 | 0 | 0 |
+| SmartPulse | epa | RockPaperScissors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SmartPulse | epa | SimpleAuction | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| SmartPulse | epa | ValidatorAuction | 0 | — | — | — | — | — | — | — | — | — |
+| SmartPulse | states | EscrowVault | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| SmartPulse | states | RefundEscrow | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| SmartPulse | states | RockPaperScissors | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | 0 | 0 |
+| SmartPulse | states | ValidatorAuction | 0 | 230 | — | 230 | — | — | — | — | — | — |
+| Otros | epa | Casino | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| Otros | epa | Lottery | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| Otros | epa | Purchase | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — |
+| Otros | epa | Stack | 0 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | — | — |
+| Otros | states | Casino | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — |
+| Otros | states | Lottery | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — |
+| Otros | states | Purchase | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — |
+| Otros | states | Stack | 0 | 0 | 0 | 0 | 0 | 0 | 0 | — | — | — |
 
 ## Diferencias con PASCo
 
@@ -251,6 +251,39 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | SmartPulse | epa | RefundEscrow | RefundEscrow | 5 / 13 | 0 / +1 (≠) | 135,95 | 0 / +1 (≠) | 68,56 |
 | SmartPulse | epa | RockPaperScissors | RockPaperScissors | 5 / 6 | 0 / 0 (=) | 20,50 | 0 / 0 (=) | 10,31 |
 | SmartPulse | epa | SimpleAuction | SimpleAuctionTime | 9 / 33 | 0 / 0 (=) | 104,41 | 0 / 0 (=) | 44,48 |
+
+### CHC confirmadas y Echidna confirmadas
+
+| Benchmark | Modo | Contrato | Contraparte | PASCo (estados / transiciones) | CHC 180 (confirmadas): Δ (estados / transiciones) | CHC 180 (confirmadas): Tiempo (s) | Echidna (confirmadas): Δ (estados / transiciones) | Echidna (confirmadas): Tiempo (s) |
+|---|---|---|---|---|---|---|---|---|
+| Azure | epa | AssetTransfer | AssetTransferFixed | 10 / 32 | 0 / 0 (=) | 229,50 | -5 / -22 (≠) | 9.815,09 |
+| Azure | epa | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 8,02 | 0 / 0 (=) | 8,81 |
+| Azure | epa | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 7,85 | 0 / 0 (=) | 4,72 |
+| Azure | epa | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 57,14 | 0 / 0 (=) | 1.946,92 |
+| Azure | epa | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 2 / 2 | 0 / 0 (=) | 4,23 | 0 / -1 (≠) | 5,54 |
+| Azure | epa | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 4,22 | 0 / 0 (=) | 6,46 |
+| Azure | epa | RefrigeratedTransportation | RefrigeratedTransportationFixed | 4 / 8 | 0 / 0 (=) | 33,97 | 0 / -3 (≠) | 19,67 |
+| Azure | epa | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 6,27 | 0 / 0 (=) | 13,22 |
+| Azure | epa | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 8,34 | 0 / 0 (=) | 11,81 |
+| Azure | states | AssetTransfer | AssetTransferFixed | 11 / 32 | 0 / 0 (=) | 109,91 | -6 / -22 (≠) | 64,45 |
+| Azure | states | BasicProvenance | BasicProvenanceFixed | 4 / 4 | 0 / 0 (=) | 3,78 | 0 / 0 (=) | 6,62 |
+| Azure | states | DefectiveComponentCounter | DefectiveComponentCounterFixed | 3 / 2 | 0 / 0 (=) | 4,18 | 0 / 0 (=) | 4,23 |
+| Azure | states | DigitalLocker | DigitalLockerFixed | 7 / 12 | 0 / 0 (=) | 28,37 | 0 / 0 (=) | 57,33 |
+| Azure | states | FrequentFlyerRewardsCalculator | FrequentFlyerRewardsCalculator | 3 / 3 | 0 / 0 (=) | 4,63 | -1 / -2 (≠) | 3,44 |
+| Azure | states | HelloBlockchain | HelloBlockchainFixed | 3 / 3 | 0 / 0 (=) | 3,03 | 0 / 0 (=) | 3,88 |
+| Azure | states | RefrigeratedTransportation | RefrigeratedTransportationFixed | 5 / 8 | 0 / 0 (=) | 10,64 | 0 / -2 (≠) | 12,78 |
+| Azure | states | RoomThermostat | RoomThermostat | 3 / 4 | 0 / 0 (=) | 3,28 | 0 / 0 (=) | 5,34 |
+| Azure | states | SimpleMarketplace | SimpleMarketplaceFixed | 4 / 4 | 0 / 0 (=) | 4,07 | 0 / 0 (=) | 7,24 |
+| SmartPulse | epa | Auction | AuctionTime_Fix | 5 / 20 | 0 / 0 (=) | 141,10 | -1 / -11 (≠) | 41,56 |
+| SmartPulse | epa | Crowdfunding | CrowdfundingTime_BaseBalanceFix | 7 / 21 | 0 / +3 (≠) | 655,25 | -3 / -13 (≠) | 62,31 |
+| SmartPulse | epa | EPXCrowdsale | EPXCrowdsale | 5 / 17 | 0 / -1 (≠) | 2.441,49 | -1 / -9 (≠) | 93,85 |
+| SmartPulse | epa | EscrowVault | EscrowVault | 5 / 13 | 0 / 0 (=) | 69,17 | 0 / -1 (≠) | 1.063,96 |
+| SmartPulse | epa | RefundEscrow | RefundEscrow | 5 / 13 | -1 / -3 (≠) | 82,00 | 0 / -1 (≠) | 182,38 |
+| SmartPulse | epa | RockPaperScissors | RockPaperScissors | 5 / 6 | 0 / 0 (=) | 27,81 | -1 / -3 (≠) | 16,27 |
+| SmartPulse | epa | SimpleAuction | SimpleAuctionTime | 9 / 33 | 0 / 0 (=) | 154,34 | -5 / -26 (≠) | 30,75 |
+| SmartPulse | states | EscrowVault | EscrowVault | 5 / 13 | 0 / 0 (=) | 25,85 | 0 / -1 (≠) | 28,48 |
+| SmartPulse | states | RefundEscrow | RefundEscrow | 4 / 9 | 0 / 0 (=) | 25,18 | 0 / 0 (=) | 13,06 |
+| SmartPulse | states | RockPaperScissors | RockPaperScissors | 7 / 12 | 0 / 0 (=) | 222,45 | -3 / -9 (≠) | 12,35 |
 
 ## Rondas y consultas
 
@@ -613,3 +646,77 @@ Para cada variante, Δ = valor de este repo − valor de PASCo: `+n` si el repo 
 | Otros | epa | Purchase | 4 | 4 | 0 | 0 | 80 | 5 / 75 / 0 | 0 / 80 / 0 |
 | Otros | epa | Stack | 4 | 2 | 2 | 2 | 20 | 7 / 11 / 2 | 0 / 20 / 0 |
 | Otros | epa | **Total** | 22 | 20 | 2 | 2 | 5.764 | 47 / 5.715 / 2 | 0 / 5.764 / 0 |
+
+### CHC 180 (confirmadas)
+
+| Benchmark | Modo | Contrato | Rondas | Todo decidido | Alguna sin decidir | Al límite | Consultas | Confirmadas / descartadas / sin decidir | Poda / transición / verificación |
+|---|---|---|---|---|---|---|---|---|---|
+| Azure | epa | AssetTransfer | 70 | 70 | 0 | 0 | 434 | 121 / 313 / 0 | 401 / 33 / 0 |
+| Azure | epa | BasicProvenance | 13 | 13 | 0 | 0 | 20 | 12 / 8 / 0 | 16 / 4 / 0 |
+| Azure | epa | DefectiveComponentCounter | 7 | 7 | 0 | 0 | 7 | 5 / 2 / 0 | 5 / 2 / 0 |
+| Azure | epa | DigitalLocker | 33 | 33 | 0 | 0 | 149 | 41 / 108 / 0 | 137 / 12 / 0 |
+| Azure | epa | FrequentFlyerRewardsCalculator | 7 | 7 | 0 | 0 | 7 | 5 / 2 / 0 | 5 / 2 / 0 |
+| Azure | epa | HelloBlockchain | 11 | 11 | 0 | 0 | 14 | 8 / 6 / 0 | 11 / 3 / 0 |
+| Azure | epa | RefrigeratedTransportation | 18 | 18 | 0 | 0 | 48 | 29 / 19 / 0 | 39 / 9 / 0 |
+| Azure | epa | RoomThermostat | 13 | 13 | 0 | 0 | 25 | 13 / 12 / 0 | 21 / 4 / 0 |
+| Azure | epa | SimpleMarketplace | 13 | 13 | 0 | 0 | 23 | 11 / 12 / 0 | 19 / 4 / 0 |
+| Azure | epa | **Total** | 185 | 185 | 0 | 0 | 727 | 245 / 482 / 0 | 654 / 73 / 0 |
+| Azure | states | AssetTransfer | 21 | 21 | 0 | 0 | 412 | 62 / 350 / 0 | 100 / 310 / 2 |
+| Azure | states | BasicProvenance | 8 | 8 | 0 | 0 | 20 | 7 / 13 / 0 | 6 / 12 / 2 |
+| Azure | states | DefectiveComponentCounter | 6 | 6 | 0 | 0 | 8 | 3 / 5 / 0 | 2 / 4 / 2 |
+| Azure | states | DigitalLocker | 14 | 14 | 0 | 0 | 128 | 23 / 105 / 0 | 54 / 72 / 2 |
+| Azure | states | FrequentFlyerRewardsCalculator | 7 | 7 | 0 | 0 | 10 | 5 / 5 / 0 | 2 / 6 / 2 |
+| Azure | states | HelloBlockchain | 7 | 7 | 0 | 0 | 12 | 5 / 7 / 0 | 4 / 6 / 2 |
+| Azure | states | RefrigeratedTransportation | 9 | 9 | 0 | 0 | 38 | 13 / 25 / 0 | 12 / 24 / 2 |
+| Azure | states | RoomThermostat | 7 | 7 | 0 | 0 | 16 | 7 / 9 / 0 | 6 / 8 / 2 |
+| Azure | states | SimpleMarketplace | 8 | 8 | 0 | 0 | 23 | 7 / 16 / 0 | 9 / 12 / 2 |
+| Azure | states | **Total** | 87 | 87 | 0 | 0 | 667 | 132 / 535 / 0 | 195 / 454 / 18 |
+| SmartPulse | epa | Auction | 28 | 27 | 1 | 0 | 103 | 68 / 34 / 1 | 83 / 20 / 0 |
+| SmartPulse | epa | Crowdfunding | 42 | 34 | 8 | 3 | 165 | 84 / 71 / 10 | 136 / 29 / 0 |
+| SmartPulse | epa | EPXCrowdsale | 31 | 25 | 6 | 10 | 114 | 58 / 48 / 8 | 95 / 19 / 0 |
+| SmartPulse | epa | EscrowVault | 35 | 35 | 0 | 0 | 166 | 62 / 104 / 0 | 153 / 13 / 0 |
+| SmartPulse | epa | RefundEscrow | 23 | 21 | 2 | 0 | 84 | 37 / 45 / 2 | 73 / 11 / 0 |
+| SmartPulse | epa | RockPaperScissors | 21 | 21 | 0 | 0 | 35 | 17 / 18 / 0 | 29 / 6 / 0 |
+| SmartPulse | epa | SimpleAuction | 56 | 56 | 0 | 0 | 185 | 110 / 75 / 0 | 149 / 36 / 0 |
+| SmartPulse | epa | **Total** | 236 | 219 | 17 | 13 | 852 | 436 / 395 / 21 | 718 / 134 / 0 |
+| SmartPulse | states | EscrowVault | 11 | 11 | 0 | 0 | 86 | 25 / 61 / 0 | 32 / 52 / 2 |
+| SmartPulse | states | RefundEscrow | 9 | 9 | 0 | 0 | 47 | 17 / 30 / 0 | 18 / 27 / 2 |
+| SmartPulse | states | RockPaperScissors | 15 | 14 | 1 | 1 | 76 | 19 / 56 / 1 | 18 / 56 / 2 |
+| SmartPulse | states | **Total** | 35 | 34 | 1 | 1 | 209 | 61 / 147 / 1 | 68 / 135 / 6 |
+
+### Echidna (confirmadas)
+
+| Benchmark | Modo | Contrato | Rondas | Todo decidido | Alguna sin decidir | Al límite | Consultas | Confirmadas / descartadas / sin decidir | Poda / transición / verificación |
+|---|---|---|---|---|---|---|---|---|---|
+| Azure | epa | AssetTransfer | 46 | 2 | 44 | 0 | 28.913 | 125 / 0 / 28.788 | 14.577 / 14.336 / 0 |
+| Azure | epa | BasicProvenance | 15 | 3 | 12 | 0 | 42 | 14 / 0 / 28 | 26 / 16 / 0 |
+| Azure | epa | DefectiveComponentCounter | 8 | 2 | 6 | 0 | 11 | 5 / 0 / 6 | 7 / 4 / 0 |
+| Azure | epa | DigitalLocker | 42 | 3 | 39 | 0 | 12.472 | 121 / 0 / 12.351 | 6.328 / 6.144 / 0 |
+| Azure | epa | FrequentFlyerRewardsCalculator | 8 | 1 | 7 | 0 | 11 | 3 / 0 / 8 | 7 / 4 / 0 |
+| Azure | epa | HelloBlockchain | 12 | 0 | 12 | 0 | 32 | 11 / 0 / 21 | 20 / 12 / 0 |
+| Azure | epa | RefrigeratedTransportation | 21 | 4 | 17 | 0 | 122 | 25 / 0 / 97 | 74 / 48 / 0 |
+| Azure | epa | RoomThermostat | 15 | 0 | 15 | 0 | 83 | 18 / 0 / 65 | 51 / 32 / 0 |
+| Azure | epa | SimpleMarketplace | 15 | 1 | 14 | 0 | 79 | 19 / 0 / 60 | 47 / 32 / 0 |
+| Azure | epa | **Total** | 182 | 16 | 166 | 0 | 41.765 | 341 / 0 / 41.424 | 21.137 / 20.628 / 0 |
+| Azure | states | AssetTransfer | 11 | 0 | 11 | 0 | 493 | 21 / 0 / 472 | 40 / 451 / 2 |
+| Azure | states | BasicProvenance | 9 | 1 | 8 | 0 | 36 | 7 / 0 / 29 | 6 / 28 / 2 |
+| Azure | states | DefectiveComponentCounter | 7 | 1 | 6 | 0 | 13 | 3 / 0 / 10 | 2 / 9 / 2 |
+| Azure | states | DigitalLocker | 15 | 0 | 15 | 0 | 441 | 23 / 0 / 418 | 54 / 385 / 2 |
+| Azure | states | FrequentFlyerRewardsCalculator | 5 | 1 | 4 | 0 | 9 | 2 / 0 / 7 | 1 / 6 / 2 |
+| Azure | states | HelloBlockchain | 7 | 0 | 7 | 0 | 21 | 5 / 0 / 16 | 4 / 15 / 2 |
+| Azure | states | RefrigeratedTransportation | 11 | 1 | 10 | 0 | 79 | 11 / 0 / 68 | 12 / 65 / 2 |
+| Azure | states | RoomThermostat | 7 | 0 | 7 | 0 | 29 | 7 / 0 / 22 | 6 / 21 / 2 |
+| Azure | states | SimpleMarketplace | 9 | 0 | 9 | 0 | 51 | 7 / 0 / 44 | 9 / 40 / 2 |
+| Azure | states | **Total** | 81 | 4 | 77 | 0 | 1.172 | 86 / 0 / 1.086 | 134 / 1.020 / 18 |
+| SmartPulse | epa | Auction | 28 | 0 | 28 | 0 | 300 | 43 / 0 / 257 | 172 / 128 / 0 |
+| SmartPulse | epa | Crowdfunding | 25 | 0 | 25 | 0 | 500 | 47 / 0 / 453 | 276 / 224 / 0 |
+| SmartPulse | epa | EPXCrowdsale | 28 | 0 | 28 | 0 | 585 | 45 / 0 / 540 | 329 / 256 / 0 |
+| SmartPulse | epa | EscrowVault | 44 | 0 | 44 | 0 | 6.831 | 110 / 0 / 6.721 | 3.503 / 3.328 / 0 |
+| SmartPulse | epa | RefundEscrow | 35 | 0 | 35 | 0 | 1.382 | 69 / 0 / 1.313 | 742 / 640 / 0 |
+| SmartPulse | epa | RockPaperScissors | 19 | 0 | 19 | 0 | 102 | 14 / 0 / 88 | 62 / 40 / 0 |
+| SmartPulse | epa | SimpleAuction | 22 | 0 | 22 | 0 | 215 | 39 / 0 / 176 | 119 / 96 / 0 |
+| SmartPulse | epa | **Total** | 201 | 0 | 201 | 0 | 9.915 | 367 / 0 / 9.548 | 5.203 / 4.712 / 0 |
+| SmartPulse | states | EscrowVault | 11 | 0 | 11 | 0 | 199 | 24 / 0 / 175 | 32 / 165 / 2 |
+| SmartPulse | states | RefundEscrow | 9 | 0 | 9 | 0 | 96 | 17 / 0 / 79 | 18 / 76 / 2 |
+| SmartPulse | states | RockPaperScissors | 9 | 0 | 9 | 0 | 81 | 7 / 0 / 74 | 9 / 70 / 2 |
+| SmartPulse | states | **Total** | 29 | 0 | 29 | 0 | 376 | 48 / 0 / 328 | 59 / 311 / 6 |
