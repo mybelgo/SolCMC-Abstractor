@@ -15,8 +15,8 @@
 #   BMC_ITERACIONES_CICLOS=N  iteraciones con que BMC desenrolla cada ciclo (default 1).
 #                      Solo con el motor b.
 #   DEBUG=1       pasa --debug: conserva la carpeta consultas/ al terminar.
-#   DESCARTAR_INCIERTAS=1  pasa --descartar-inciertas: el grafo final omite las transiciones
-#                      sin decidir ([¿?]). La exploración igual sigue sus estados de llegada.
+#   DESCARTAR_INCIERTAS=1  pasa --descartar-inciertas: no explora los destinos de las
+#                      transiciones sin decidir ([¿?]) ni las incluye en el grafo.
 #
 # Ejemplos (desde cualquier directorio; el script se ubica solo en la raíz del repo):
 #   scripts/correr-epa-chc.sh Casino Casino                     -> resultados/Casino_epa_chc

@@ -310,7 +310,7 @@ def generar_abstraccion():
 
             for transición in transiciones_propuestas_desde_estado:
                 respuesta = transiciones_respondidas_nuevas[transición]
-                if respuesta in {True, None}:
+                if respuesta is True or (respuesta is None and not descartar_inciertas):
                     if transición.estado_llegada not in estados_ya_revisados:
                         if transición.estado_llegada not in estados_para_revisar:
                             estados_para_revisar.append(transición.estado_llegada)
@@ -326,7 +326,6 @@ def generar_abstraccion():
         archivo_tiempo.write(str(tiempo_final) + "\n")
     registro(f"\nTiempo (segundos): {tiempo_final}")
 
-    # Se descartan recién al dibujar: durante la exploración sí se siguen sus estados de llegada.
     if descartar_inciertas:
         cantidad_inciertas = sum(r is None for r in transiciones_respondidas.values())
         transiciones_respondidas = {
