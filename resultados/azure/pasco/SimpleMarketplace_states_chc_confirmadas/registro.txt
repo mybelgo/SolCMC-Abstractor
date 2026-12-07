@@ -1,0 +1,155 @@
+
+Ruta archivo contrato: contratos/azure/pasco/SimpleMarketplace.sol
+Ruta archivos salidas: resultados/azure/pasco/SimpleMarketplace_states_chc_confirmadas
+Ruta estados predefinidos: estados-predefinidos/azure/SimpleMarketplace.json
+
+ Estado: ItemAvailable
+   Condición: State == StateType.ItemAvailable
+
+ Estado: OfferPlaced
+   Condición: State == StateType.OfferPlaced
+
+ Estado: Accepted
+   Condición: State == StateType.Accepted
+
+Precondiciones externas: precondiciones/azure/SimpleMarketplace.json
+  MakeOffer: State == StateType.ItemAvailable
+  Reject: State == StateType.OfferPlaced
+  AcceptOffer: State == StateType.OfferPlaced
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: MakeOffer(int offerPrice)
+ Precondición: ((State == StateType.ItemAvailable))
+
+ Función: Reject()
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: AcceptOffer()
+ Precondición: ((State == StateType.OfferPlaced))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1294410228729248
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.1330268383026123
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (ItemAvailable)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3554818630218506
+
+Explorando desde (ItemAvailable)
+ Buscando funciones impedidas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (ItemAvailable) -----> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.30501413345336914
+  Reject no puede ser invocada
+  AcceptOffer no puede ser invocada
+ Explorando mediante ---MakeOffer-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (ItemAvailable) ---MakeOffer--> (OfferPlaced)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1007490158081055
+
+Explorando desde (OfferPlaced)
+ Buscando funciones impedidas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (OfferPlaced) -----> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (OfferPlaced) -----> (AcceptOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0036051273345947
+  MakeOffer no puede ser invocada
+ Explorando mediante ---Reject-->
+ Explorando mediante ---AcceptOffer-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (OfferPlaced) ---Reject--> (ItemAvailable)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (OfferPlaced) ---AcceptOffer--> (Accepted)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9120800495147705
+
+Explorando desde (Accepted)
+ Buscando funciones impedidas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.12951207160949707
+  MakeOffer no puede ser invocada
+  Reject no puede ser invocada
+  AcceptOffer no puede ser invocada
+ Consultando transiciones
+
+
+Tiempo (segundos): 4.0707409381866455
+Transiciones sin decidir descartadas: 0
+Digrafo guardado en resultados/azure/pasco/SimpleMarketplace_states_chc_confirmadas/abstraccion.dot[.pdf]

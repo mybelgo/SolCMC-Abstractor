@@ -1,0 +1,15 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	Completed [label=Completed]
+	Created [label=Created]
+	InTransit [label=InTransit]
+	OutOfCompliance [label=OutOfCompliance]
+	init -> Created [label=constructor fontsize=10]
+	Created -> OutOfCompliance [label="IngestTelemetry(humidity, temperature, timestamp)" fontsize=10]
+	Created -> InTransit [label="TransferResponsibility(newCounterparty)" fontsize=10]
+	InTransit -> OutOfCompliance [label="IngestTelemetry(humidity, temperature, timestamp)" fontsize=10]
+	InTransit -> InTransit [label="TransferResponsibility(newCounterparty)" fontsize=10]
+	InTransit -> Completed [label="Complete()" fontsize=10]
+}

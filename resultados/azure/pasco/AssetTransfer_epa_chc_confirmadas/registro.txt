@@ -1,0 +1,1724 @@
+
+Ruta archivo contrato: contratos/azure/pasco/AssetTransfer.sol
+Ruta archivos salidas: resultados/azure/pasco/AssetTransfer_epa_chc_confirmadas
+
+Precondiciones externas: precondiciones/azure/AssetTransfer.json
+  Terminate: State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted
+  Modify: State == StateType.Active
+  MakeOffer: State == StateType.Active
+  AcceptOffer: State == StateType.OfferPlaced
+  Reject: State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted
+  Accept: State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted
+  ModifyOffer: State == StateType.OfferPlaced
+  RescindOffer: State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted
+  MarkAppraised: State == StateType.PendingInspection || State == StateType.Inspected
+  MarkInspected: State == StateType.PendingInspection || State == StateType.Appraised
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: sí
+Buscar habilitación obligada: sí
+Buscar habilitación impedida: sí
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: no
+
+Funciones encontradas:
+ Función: Terminate()
+ Precondición: ((State != StateType.Terminated && State != StateType.Accepted && State != StateType.SellerAccepted))
+
+ Función: Modify(uint256 price)
+ Precondición: ((State == StateType.Active))
+
+ Función: MakeOffer(address inspector, address appraiser, uint256 offerPrice)
+ Precondición: ((State == StateType.Active))
+
+ Función: AcceptOffer()
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: Reject()
+ Precondición: ((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted))
+
+ Función: Accept()
+ Precondición: ((State == StateType.NotionalAcceptance || State == StateType.BuyerAccepted || State == StateType.SellerAccepted))
+
+ Función: ModifyOffer(uint256 offerPrice)
+ Precondición: ((State == StateType.OfferPlaced))
+
+ Función: RescindOffer()
+ Precondición: ((State == StateType.OfferPlaced || State == StateType.PendingInspection || State == StateType.Inspected || State == StateType.Appraised || State == StateType.NotionalAcceptance || State == StateType.SellerAccepted))
+
+ Función: MarkAppraised()
+ Precondición: ((State == StateType.PendingInspection || State == StateType.Inspected))
+
+ Función: MarkInspected()
+ Precondición: ((State == StateType.PendingInspection || State == StateType.Appraised))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0045719146728516
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3386969566345215
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6285252571105957
+ Consultando transiciones
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9112422466278076
+
+Explorando desde (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7679789066314697
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (⊤) -----> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.1085550785064697
+ Explorando mediante ---Modify-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.785197734832764
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3450179100036621
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MakeOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (AcceptOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (ModifyOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (5 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.071890115737915
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (5 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3590879440307617
+   Terminate siempre habilitada
+   AcceptOffer siempre habilitada
+   Reject siempre habilitada
+   ModifyOffer siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.8242290019989014
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---Modify--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate()) ---MakeOffer--> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.411197900772095
+
+Explorando desde ()
+ Consultando transiciones
+
+Explorando desde (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7267429828643799
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---AcceptOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkAppraised habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkInspected habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (5 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.638318300247192
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (5 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3801231384277344
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   RescindOffer siempre habilitada
+   MarkAppraised siempre habilitada
+   MarkInspected siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.187289237976074
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.889677047729492
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3441619873046875
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---ModifyOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (AcceptOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (ModifyOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (5 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.490346908569336
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (5 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.35482025146484375
+   Terminate siempre habilitada
+   AcceptOffer siempre habilitada
+   Reject siempre habilitada
+   ModifyOffer siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.1921651363372803
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.357280969619751
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (5 consultas)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---AcceptOffer--> (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---ModifyOffer--> (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (AcceptOffer()-ModifyOffer(offerPrice)-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.5705602169036865
+
+Explorando desde (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7047011852264404
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.723426818847656
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3584108352661133
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.040079832077026
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3623349666595459
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MarkAppraised-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (MarkInspected habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.8272929191589355
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0227241516113281
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   RescindOffer siempre habilitada
+   MarkInspected siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.69658899307251
+ Explorando mediante ---MarkInspected-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (MarkAppraised habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.63594126701355
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.0264801979064941
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   RescindOffer siempre habilitada
+   MarkAppraised siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (MarkAppraised()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.7400288581848145
+ Consultando transiciones
+      Consultas aisladas: (5 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (MarkInspected()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (MarkAppraised()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (5 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.106259822845459
+
+Explorando desde (MarkInspected()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7142190933227539
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.456898927688599
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3616609573364258
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.636496067047119
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.36590099334716797
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MarkInspected-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Accept habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.096752882003784
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.2099978923797607
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   Accept siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (Accept()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.112292051315308
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkInspected()-Reject()-RescindOffer()-Terminate()) ---MarkInspected--> (Accept()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.6754419803619385
+
+Explorando desde (MarkAppraised()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7139232158660889
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.360686302185059
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.36292290687561035
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.312625169754028
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.36877012252807617
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---MarkAppraised-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Accept habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.9492149353027344
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.059521198272705
+   Terminate siempre habilitada
+   Reject siempre habilitada
+   Accept siempre habilitada
+   RescindOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (MarkAppraised()-Reject()-RescindOffer()-Terminate()) ---MarkAppraised--> (Accept()-Reject()-RescindOffer()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.630066871643066
+
+Explorando desde (Accept()-Reject()-RescindOffer()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7117760181427002
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.542015075683594
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.37312912940979004
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Accept-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Reject habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (RescindOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.510864973068237
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Terminate deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Reject deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (RescindOffer deshabilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.490247011184692
+   Accept siempre habilitada
+Buscando estados inalcanzables
+      Consultas aisladas: (7 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (Accept()-Reject()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (⊤) -----> (Accept()-RescindOffer())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 8.09713888168335
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.641560792922974
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.35634708404541016
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept()-Reject()-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---Accept--> (Accept()-RescindOffer())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-RescindOffer()-Terminate()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (5 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 9.050848960876465
+
+Explorando desde (Accept()-Reject()-Terminate())
+ Explorando mediante ---Terminate-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7019150257110596
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---Reject-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.319407939910889
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3575279712677002
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Explorando mediante ---Accept-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.4685559272766113
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Terminate--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Reject--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-Reject()-Terminate()) ---Accept--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 10.244339942932129
+
+Explorando desde (Accept()-RescindOffer())
+ Explorando mediante ---Accept-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 10 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.54447603225708
+   Terminate siempre deshabilitada
+   Modify siempre deshabilitada
+   MakeOffer siempre deshabilitada
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+Buscando estados inalcanzables
+ Explorando mediante ---RescindOffer-->
+  Buscando habilitaciones impedidas
+      Consultas aisladas: (10 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (Terminate habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (Modify habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (MakeOffer habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.675546884536743
+   AcceptOffer siempre deshabilitada
+   Reject siempre deshabilitada
+   Accept siempre deshabilitada
+   ModifyOffer siempre deshabilitada
+   RescindOffer siempre deshabilitada
+   MarkAppraised siempre deshabilitada
+   MarkInspected siempre deshabilitada
+  Buscando habilitaciones obligadas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.3587150573730469
+   Terminate siempre habilitada
+   Modify siempre habilitada
+   MakeOffer siempre habilitada
+Buscando estados inalcanzables
+ Consultando transiciones
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---Accept--> ()
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Accept()-RescindOffer()) ---RescindOffer--> (MakeOffer(inspector, appraiser, offerPrice)-Modify(price)-Terminate())
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.707850933074951
+
+
+Tiempo (segundos): 229.49904894828796
+Transiciones sin decidir descartadas: 0
+Digrafo guardado en resultados/azure/pasco/AssetTransfer_epa_chc_confirmadas/abstraccion.dot[.pdf]

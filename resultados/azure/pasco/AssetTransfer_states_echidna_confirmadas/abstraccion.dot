@@ -1,0 +1,18 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	Active [label=Active]
+	OfferPlaced [label=OfferPlaced]
+	PendingInspection [label=PendingInspection]
+	Terminated [label=Terminated]
+	init -> Active [label=constructor fontsize=10]
+	Active -> Terminated [label="Terminate()" fontsize=10]
+	Active -> Active [label="Modify(price)" fontsize=10]
+	Active -> OfferPlaced [label="MakeOffer(inspector, appraiser, offerPrice)" fontsize=10]
+	OfferPlaced -> Terminated [label="Terminate()" fontsize=10]
+	OfferPlaced -> PendingInspection [label="AcceptOffer()" fontsize=10]
+	OfferPlaced -> Active [label="Reject()\nRescindOffer()" fontsize=10]
+	OfferPlaced -> OfferPlaced [label="ModifyOffer(offerPrice)" fontsize=10]
+	PendingInspection -> Active [label="RescindOffer()" fontsize=10]
+}

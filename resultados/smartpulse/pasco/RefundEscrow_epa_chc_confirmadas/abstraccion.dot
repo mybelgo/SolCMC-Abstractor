@@ -1,0 +1,15 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	"beneficiaryWithdraw()-transferPrimary(recipient)" [label="beneficiaryWithdraw()\ntransferPrimary(recipient)"]
+	"close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)" [label="close()\ndeposit(refundee)\nenableRefunds()\ntransferPrimary(recipient)"]
+	"transferPrimary(recipient)" [label="transferPrimary(recipient)"]
+	init -> "close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)" [label=constructor fontsize=10]
+	"close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)" -> "close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)" [label="transferPrimary(recipient)\ndeposit(refundee)" fontsize=10]
+	"close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)" -> "beneficiaryWithdraw()-transferPrimary(recipient)" [label="close()" fontsize=10]
+	"close()-deposit(refundee)-enableRefunds()-transferPrimary(recipient)" -> "transferPrimary(recipient)" [label="close()\nenableRefunds()" fontsize=10]
+	"beneficiaryWithdraw()-transferPrimary(recipient)" -> "beneficiaryWithdraw()-transferPrimary(recipient)" [label="transferPrimary(recipient)\nbeneficiaryWithdraw()" fontsize=10]
+	"beneficiaryWithdraw()-transferPrimary(recipient)" -> "transferPrimary(recipient)" [label="beneficiaryWithdraw()" fontsize=10]
+	"transferPrimary(recipient)" -> "transferPrimary(recipient)" [label="transferPrimary(recipient)" fontsize=10]
+}

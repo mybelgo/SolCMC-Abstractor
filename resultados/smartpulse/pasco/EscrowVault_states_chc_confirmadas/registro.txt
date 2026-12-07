@@ -1,0 +1,359 @@
+
+Ruta archivo contrato: contratos/smartpulse/pasco/EscrowVault.sol
+Ruta archivos salidas: resultados/smartpulse/pasco/EscrowVault_states_chc_confirmadas
+Ruta estados predefinidos: estados-predefinidos/smartpulse/EscrowVault.json
+
+ Estado: Active
+   Condición: state == State.Active
+
+ Estado: Refunding
+   Condición: state == State.Refunding
+
+ Estado: GoalReached
+   Condición: state == State.GoalReached
+
+ Estado: Closed
+   Condición: state == State.Closed
+
+Precondiciones externas: precondiciones/smartpulse/EscrowVault.json
+  deposit: (state == State.Active || state == State.GoalReached)
+  setGoalReached: state == State.Active
+  withdraw: state == State.GoalReached
+  withdrawAll: state == State.GoalReached
+  close: state == State.GoalReached
+  enableRefunds: state == State.Active
+  refund: state == State.Refunding
+  transferOwnership: true
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: deposit(address investor)
+ Precondición: (((state == State.Active || state == State.GoalReached))) && (state == State.Active || state == State.GoalReached)
+ (es pagable)
+
+ Función: setGoalReached()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: withdraw(uint256 _amount)
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: withdrawAll()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: close()
+ Precondición: ((state == State.GoalReached)) && (state == State.GoalReached)
+
+ Función: enableRefunds()
+ Precondición: ((state == State.Active)) && (state == State.Active)
+
+ Función: refund(address payable investor)
+ Precondición: ((state == State.Refunding)) && (state == State.Refunding)
+
+ Función: transferOwnership(address newOwner)
+ Precondición: ((true))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4539148807525635
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4589838981628418
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6835110187530518
+
+Explorando desde (Active)
+ Buscando funciones impedidas
+      Consultas aisladas: (8 consultas)
+      CHC (solc): (1 consultas)
+        (Active) -----> (deposit habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) -----> (setGoalReached habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) -----> (enableRefunds habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (4 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.1322541236877441
+  withdraw no puede ser invocada
+  withdrawAll no puede ser invocada
+  close no puede ser invocada
+  refund no puede ser invocada
+ Explorando mediante ---deposit-->
+ Explorando mediante ---setGoalReached-->
+ Explorando mediante ---enableRefunds-->
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Consultas aisladas: (16 consultas)
+      CHC (solc): (1 consultas)
+        (Active) ---deposit--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) ---setGoalReached--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) ---enableRefunds--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) ---transferOwnership--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 12 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.228712320327759
+
+Explorando desde (GoalReached)
+ Buscando funciones impedidas
+      Consultas aisladas: (8 consultas)
+      CHC (solc): (1 consultas)
+        (GoalReached) -----> (deposit habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) -----> (withdraw habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) -----> (withdrawAll habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) -----> (close habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (5 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.7113871574401855
+  setGoalReached no puede ser invocada
+  enableRefunds no puede ser invocada
+  refund no puede ser invocada
+ Explorando mediante ---deposit-->
+ Explorando mediante ---withdraw-->
+ Explorando mediante ---withdrawAll-->
+ Explorando mediante ---close-->
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Consultas aisladas: (20 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) ---deposit--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) ---withdraw--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) ---withdrawAll--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) ---close--> (Closed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (GoalReached) ---transferOwnership--> (GoalReached)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (5 confirmadas, 15 descartadas, 0 sin decidir)
+      Tiempo consultando: 5.010464906692505
+
+Explorando desde (Refunding)
+ Buscando funciones impedidas
+      Consultas aisladas: (8 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Refunding) -----> (refund habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Refunding) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.6948659420013428
+  deposit no puede ser invocada
+  setGoalReached no puede ser invocada
+  withdraw no puede ser invocada
+  withdrawAll no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+ Explorando mediante ---refund-->
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Consultas aisladas: (8 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Refunding) ---refund--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Refunding) ---transferOwnership--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 6 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.0541799068450928
+
+Explorando desde (Closed)
+ Buscando funciones impedidas
+      Consultas aisladas: (8 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Closed) -----> (transferOwnership habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 7 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.6248838901519775
+  deposit no puede ser invocada
+  setGoalReached no puede ser invocada
+  withdraw no puede ser invocada
+  withdrawAll no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+  refund no puede ser invocada
+ Explorando mediante ---transferOwnership-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Closed) ---transferOwnership--> (Closed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.7906410694122314
+
+
+Tiempo (segundos): 25.847288131713867
+Transiciones sin decidir descartadas: 0
+Digrafo guardado en resultados/smartpulse/pasco/EscrowVault_states_chc_confirmadas/abstraccion.dot[.pdf]

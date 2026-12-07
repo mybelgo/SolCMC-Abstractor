@@ -1,0 +1,204 @@
+
+Ruta archivo contrato: contratos/azure/pasco/RefrigeratedTransportation.sol
+Ruta archivos salidas: resultados/azure/pasco/RefrigeratedTransportation_states_chc_confirmadas
+Ruta estados predefinidos: estados-predefinidos/azure/RefrigeratedTransportation.json
+
+ Estado: Created
+   Condición: State == StateType.Created
+
+ Estado: InTransit
+   Condición: State == StateType.InTransit
+
+ Estado: Completed
+   Condición: State == StateType.Completed
+
+ Estado: OutOfCompliance
+   Condición: State == StateType.OutOfCompliance
+
+Precondiciones externas: precondiciones/azure/RefrigeratedTransportation.json
+  IngestTelemetry: State != StateType.Completed && State != StateType.OutOfCompliance
+  TransferResponsibility: State != StateType.Completed && State != StateType.OutOfCompliance
+  Complete: State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: IngestTelemetry(int humidity, int temperature, int timestamp)
+ Precondición: ((State != StateType.Completed && State != StateType.OutOfCompliance))
+
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: ((State != StateType.Completed && State != StateType.OutOfCompliance))
+
+ Función: Complete()
+ Precondición: ((State != StateType.Completed && State != StateType.OutOfCompliance && State != StateType.Created))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21846294403076172
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21929192543029785
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (Created)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5311620235443115
+
+Explorando desde (Created)
+ Buscando funciones impedidas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (Created) -----> (IngestTelemetry habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Created) -----> (TransferResponsibility habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.4005138874053955
+  Complete no puede ser invocada
+ Explorando mediante ---IngestTelemetry-->
+ Explorando mediante ---TransferResponsibility-->
+ Consultando transiciones
+      Consultas aisladas: (8 consultas)
+      CHC (solc): (1 consultas)
+        (Created) ---IngestTelemetry--> (Created)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Created) ---IngestTelemetry--> (OutOfCompliance)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Created) ---TransferResponsibility--> (InTransit)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (3 confirmadas, 5 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.1806862354278564
+
+Explorando desde (OutOfCompliance)
+ Buscando funciones impedidas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21799206733703613
+  IngestTelemetry no puede ser invocada
+  TransferResponsibility no puede ser invocada
+  Complete no puede ser invocada
+ Consultando transiciones
+
+Explorando desde (InTransit)
+ Buscando funciones impedidas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (InTransit) -----> (IngestTelemetry habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) -----> (TransferResponsibility habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) -----> (Complete habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (3 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.494525194168091
+ Explorando mediante ---IngestTelemetry-->
+ Explorando mediante ---TransferResponsibility-->
+ Explorando mediante ---Complete-->
+ Consultando transiciones
+      Consultas aisladas: (12 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) ---IngestTelemetry--> (InTransit)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) ---IngestTelemetry--> (OutOfCompliance)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) ---TransferResponsibility--> (InTransit)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) ---Complete--> (Completed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 4.159799098968506
+
+Explorando desde (Completed)
+ Buscando funciones impedidas
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 3 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.21971583366394043
+  IngestTelemetry no puede ser invocada
+  TransferResponsibility no puede ser invocada
+  Complete no puede ser invocada
+ Consultando transiciones
+
+
+Tiempo (segundos): 10.64429497718811
+Transiciones sin decidir descartadas: 0
+Digrafo guardado en resultados/azure/pasco/RefrigeratedTransportation_states_chc_confirmadas/abstraccion.dot[.pdf]

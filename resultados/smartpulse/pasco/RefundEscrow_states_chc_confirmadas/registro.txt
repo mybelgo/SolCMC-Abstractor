@@ -1,0 +1,238 @@
+
+Ruta archivo contrato: contratos/smartpulse/pasco/RefundEscrow.sol
+Ruta archivos salidas: resultados/smartpulse/pasco/RefundEscrow_states_chc_confirmadas
+Ruta estados predefinidos: estados-predefinidos/smartpulse/RefundEscrow.json
+
+ Estado: Active
+   Condición: _state == State.Active
+
+ Estado: Refunding
+   Condición: _state == State.Refunding
+
+ Estado: Closed
+   Condición: _state == State.Closed
+
+Precondiciones externas: precondiciones/smartpulse/RefundEscrow.json
+  deposit: _state == State.Active
+  close: _state == State.Active
+  enableRefunds: _state == State.Active
+  beneficiaryWithdraw: _state == State.Closed && address(this).balance > 0
+  withdraw: depositsCount > 0 && _state == State.Refunding
+  transferPrimary: true
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: transferPrimary(address recipient)
+ Precondición: ((true))
+
+ Función: deposit(address refundee)
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+ (es pagable)
+
+ Función: close()
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+
+ Función: enableRefunds()
+ Precondición: ((_state == State.Active)) && (_state == State.Active)
+
+ Función: beneficiaryWithdraw()
+ Precondición: ((_state == State.Closed && address(this).balance > 0)) && (_state == State.Closed)
+
+ Función: withdraw(address payable payee)
+ Precondición: ((depositsCount > 0 && _state == State.Refunding)) && (withdrawalAllowed(payee)) && (depositsCount > 0) && (_deposits[payee] > 0)
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2573099136352539
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.2569301128387451
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5769789218902588
+
+Explorando desde (Active)
+ Buscando funciones impedidas
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (Active) -----> (transferPrimary habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) -----> (deposit habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) -----> (close habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) -----> (enableRefunds habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.6286571025848389
+  beneficiaryWithdraw no puede ser invocada
+  withdraw no puede ser invocada
+ Explorando mediante ---transferPrimary-->
+ Explorando mediante ---deposit-->
+ Explorando mediante ---close-->
+ Explorando mediante ---enableRefunds-->
+ Consultando transiciones
+      Consultas aisladas: (12 consultas)
+      CHC (solc): (1 consultas)
+        (Active) ---transferPrimary--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) ---deposit--> (Active)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) ---close--> (Closed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Active) ---enableRefunds--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (4 confirmadas, 8 descartadas, 0 sin decidir)
+      Tiempo consultando: 3.710240125656128
+
+Explorando desde (Closed)
+ Buscando funciones impedidas
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (Closed) -----> (transferPrimary habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Closed) -----> (beneficiaryWithdraw habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.9909818172454834
+  deposit no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+  withdraw no puede ser invocada
+ Explorando mediante ---transferPrimary-->
+ Explorando mediante ---beneficiaryWithdraw-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Closed) ---transferPrimary--> (Closed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Closed) ---beneficiaryWithdraw--> (Closed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 2.121786117553711
+
+Explorando desde (Refunding)
+ Buscando funciones impedidas
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (Refunding) -----> (transferPrimary habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Refunding) -----> (withdraw habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.666590929031372
+  deposit no puede ser invocada
+  close no puede ser invocada
+  enableRefunds no puede ser invocada
+  beneficiaryWithdraw no puede ser invocada
+ Explorando mediante ---transferPrimary-->
+ Explorando mediante ---withdraw-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Refunding) ---transferPrimary--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Refunding) ---withdraw--> (Refunding)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 7.969588041305542
+
+
+Tiempo (segundos): 25.18149471282959
+Transiciones sin decidir descartadas: 0
+Digrafo guardado en resultados/smartpulse/pasco/RefundEscrow_states_chc_confirmadas/abstraccion.dot[.pdf]

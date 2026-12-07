@@ -1,0 +1,117 @@
+
+Ruta archivo contrato: contratos/azure/pasco/DefectiveComponentCounter.sol
+Ruta archivos salidas: resultados/azure/pasco/DefectiveComponentCounter_states_echidna_confirmadas
+Ruta estados predefinidos: estados-predefinidos/azure/DefectiveComponentCounter.json
+
+ Estado: Create
+   Condición: State == StateType.Create
+
+ Estado: ComputeTotal
+   Condición: State == StateType.ComputeTotal
+
+Precondiciones externas: precondiciones/azure/DefectiveComponentCounter.json
+  ComputeTotal: State != StateType.ComputeTotal
+
+Motores: [Echidna: 5000 seq]
+  Semilla de Echidna: 1
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: ComputeTotal()
+ Precondición: ((State != StateType.ComputeTotal))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.5392749309539795
+ No se logró decidir
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.5460011959075928
+ No se logró decidir
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (Create)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (ComputeTotal)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 0.7552337646484375
+
+Explorando desde (Create)
+ Buscando funciones impedidas
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (Create) -----> (ComputeTotal habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5340092182159424
+ Explorando mediante ---ComputeTotal-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (Create) ---ComputeTotal[¿?]--> (Create)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Create) ---ComputeTotal--> (ComputeTotal)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Create) ---ComputeTotal[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 0.663196325302124
+
+Explorando desde (ComputeTotal)
+ Buscando funciones impedidas
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (ComputeTotal) ---[¿?]--> (ComputeTotal habilitada)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.5393829345703125
+ Explorando mediante ---ComputeTotal-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      Echidna: (1 consultas)
+        (ComputeTotal) ---ComputeTotal[¿?]--> (Create)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (ComputeTotal) ---ComputeTotal[¿?]--> (ComputeTotal)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (ComputeTotal) ---ComputeTotal[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 0.6501796245574951
+
+
+Tiempo (segundos): 4.228461980819702
+Transiciones sin decidir descartadas: 7
+Digrafo guardado en resultados/azure/pasco/DefectiveComponentCounter_states_echidna_confirmadas/abstraccion.dot[.pdf]

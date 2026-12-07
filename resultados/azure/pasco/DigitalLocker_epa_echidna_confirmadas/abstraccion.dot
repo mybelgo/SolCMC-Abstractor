@@ -1,0 +1,22 @@
+digraph {
+	rankdir=TB
+	node [shape=box]
+	init [label=init]
+	"" [label=""]
+	"AcceptSharingRequest()-RejectSharingRequest()-Terminate()" [label="AcceptSharingRequest()\nRejectSharingRequest()\nTerminate()"]
+	"BeginReviewProcess()" [label="BeginReviewProcess()"]
+	"ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()" [label="ReleaseLockerAccess()\nRevokeAccessFromThirdParty()\nTerminate()"]
+	"RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()" [label="RequestLockerAccess()\nShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)\nTerminate()"]
+	"UploadDocuments(lockerIdentifier, imageCode)" [label="UploadDocuments(lockerIdentifier, imageCode)"]
+	init -> "BeginReviewProcess()" [label=constructor fontsize=10]
+	"BeginReviewProcess()" -> "UploadDocuments(lockerIdentifier, imageCode)" [label="BeginReviewProcess()" fontsize=10]
+	"UploadDocuments(lockerIdentifier, imageCode)" -> "RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()" [label="UploadDocuments(lockerIdentifier, imageCode)" fontsize=10]
+	"RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()" -> "ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()" [label="ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)" fontsize=10]
+	"RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()" -> "AcceptSharingRequest()-RejectSharingRequest()-Terminate()" [label="RequestLockerAccess()" fontsize=10]
+	"RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()" -> "" [label="Terminate()" fontsize=10]
+	"ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()" -> "RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()" [label="ReleaseLockerAccess()\nRevokeAccessFromThirdParty()" fontsize=10]
+	"ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()" -> "" [label="Terminate()" fontsize=10]
+	"AcceptSharingRequest()-RejectSharingRequest()-Terminate()" -> "ReleaseLockerAccess()-RevokeAccessFromThirdParty()-Terminate()" [label="AcceptSharingRequest()" fontsize=10]
+	"AcceptSharingRequest()-RejectSharingRequest()-Terminate()" -> "RequestLockerAccess()-ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp)-Terminate()" [label="RejectSharingRequest()" fontsize=10]
+	"AcceptSharingRequest()-RejectSharingRequest()-Terminate()" -> "" [label="Terminate()" fontsize=10]
+}

@@ -1,0 +1,142 @@
+
+Ruta archivo contrato: contratos/azure/pasco/BasicProvenance.sol
+Ruta archivos salidas: resultados/azure/pasco/BasicProvenance_states_chc_confirmadas
+Ruta estados predefinidos: estados-predefinidos/azure/BasicProvenance.json
+
+ Estado: Created
+   Condición: State == StateType.Created
+
+ Estado: InTransit
+   Condición: State == StateType.InTransit
+
+ Estado: Completed
+   Condición: State == StateType.Completed
+
+Precondiciones externas: precondiciones/azure/BasicProvenance.json
+  TransferResponsibility: State != StateType.Completed
+  Complete: State != StateType.Completed && State != StateType.Created
+
+Motores: [CHC (solc): 180 s]
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: ((State != StateType.Completed))
+
+ Función: Complete()
+ Precondición: ((State != StateType.Completed && State != StateType.Created))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09548401832580566
+ Todo estado concreto alcanzable está contemplado
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09663200378417969
+ Los estados abstractos predefinidos son disjuntos
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (init) ---_constructor_--> (Created)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.377504825592041
+
+Explorando desde (Created)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (Created) -----> (TransferResponsibility habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 1 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.27220988273620605
+  Complete no puede ser invocada
+ Explorando mediante ---TransferResponsibility-->
+ Consultando transiciones
+      Consultas aisladas: (3 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (Created) ---TransferResponsibility--> (InTransit)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (1 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.7580101490020752
+
+Explorando desde (InTransit)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (InTransit) -----> (TransferResponsibility habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) -----> (Complete habilitada)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.9447240829467773
+ Explorando mediante ---TransferResponsibility-->
+ Explorando mediante ---Complete-->
+ Consultando transiciones
+      Consultas aisladas: (6 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) ---TransferResponsibility--> (InTransit)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (InTransit) ---Complete--> (Completed)
+        (1 confirmadas, 0 descartadas, 0 sin decidir)
+        (2 confirmadas, 4 descartadas, 0 sin decidir)
+      Tiempo consultando: 1.139570951461792
+
+Explorando desde (Completed)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+      CHC (solc): (1 consultas)
+        (0 confirmadas, 1 descartadas, 0 sin decidir)
+        (0 confirmadas, 2 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.09091901779174805
+  TransferResponsibility no puede ser invocada
+  Complete no puede ser invocada
+ Consultando transiciones
+
+
+Tiempo (segundos): 3.776765823364258
+Transiciones sin decidir descartadas: 0
+Digrafo guardado en resultados/azure/pasco/BasicProvenance_states_chc_confirmadas/abstraccion.dot[.pdf]

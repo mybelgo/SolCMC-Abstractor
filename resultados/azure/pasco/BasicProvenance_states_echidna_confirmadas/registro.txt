@@ -1,0 +1,207 @@
+
+Ruta archivo contrato: contratos/azure/pasco/BasicProvenance.sol
+Ruta archivos salidas: resultados/azure/pasco/BasicProvenance_states_echidna_confirmadas
+Ruta estados predefinidos: estados-predefinidos/azure/BasicProvenance.json
+
+ Estado: Created
+   Condición: State == StateType.Created
+
+ Estado: InTransit
+   Condición: State == StateType.InTransit
+
+ Estado: Completed
+   Condición: State == StateType.Completed
+
+Precondiciones externas: precondiciones/azure/BasicProvenance.json
+  TransferResponsibility: State != StateType.Completed
+  Complete: State != StateType.Completed && State != StateType.Created
+
+Motores: [Echidna: 5000 seq]
+  Semilla de Echidna: 1
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: no
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: sí
+  Buscar funciones impedidas: sí
+  Verificar estados completos: sí
+  Verificar estados disjuntos: sí
+
+Funciones encontradas:
+ Función: TransferResponsibility(address newCounterparty)
+ Precondición: ((State != StateType.Completed))
+
+ Función: Complete()
+ Precondición: ((State != StateType.Completed && State != StateType.Created))
+
+Verificando estados completos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.4698917865753174
+ No se logró decidir
+Verificando estados disjuntos:
+      Consultas aisladas: (1 consultas)
+      Echidna: (1 consultas)
+        (⊤) ---[¿?]--> (superposición)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.4694550037384033
+ No se logró decidir
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (Created)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (InTransit)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (Completed)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 0.6044747829437256
+
+Explorando desde (Created)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (Created) -----> (TransferResponsibility habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---[¿?]--> (Complete habilitada)
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 1 sin decidir)
+      Tiempo consultando: 0.5083770751953125
+ Explorando mediante ---TransferResponsibility-->
+ Explorando mediante ---Complete-->
+ Consultando transiciones
+      Consultas aisladas: (8 consultas)
+      Echidna: (1 consultas)
+        (Created) ---TransferResponsibility[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---TransferResponsibility--> (InTransit)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---TransferResponsibility[¿?]--> (Completed)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---TransferResponsibility[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---Complete[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---Complete[¿?]--> (InTransit)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---Complete[¿?]--> (Completed)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Created) ---Complete[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 7 sin decidir)
+      Tiempo consultando: 1.180812120437622
+
+Explorando desde (InTransit)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (InTransit) -----> (TransferResponsibility habilitada)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) -----> (Complete habilitada)
+        (1 confirmadas, 0 sin decidir)
+        (2 confirmadas, 0 descartadas, 0 sin decidir)
+      Tiempo consultando: 0.5108258724212646
+ Explorando mediante ---TransferResponsibility-->
+ Explorando mediante ---Complete-->
+ Consultando transiciones
+      Consultas aisladas: (8 consultas)
+      Echidna: (1 consultas)
+        (InTransit) ---TransferResponsibility[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) ---TransferResponsibility--> (InTransit)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) ---TransferResponsibility[¿?]--> (Completed)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) ---TransferResponsibility[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) ---Complete[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) ---Complete[¿?]--> (InTransit)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) ---Complete--> (Completed)
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (InTransit) ---Complete[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (2 confirmadas, 0 descartadas, 6 sin decidir)
+      Tiempo consultando: 1.1858532428741455
+
+Explorando desde (Completed)
+ Buscando funciones impedidas
+      Consultas aisladas: (2 consultas)
+      Echidna: (1 consultas)
+        (Completed) ---[¿?]--> (TransferResponsibility habilitada)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---[¿?]--> (Complete habilitada)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 2 sin decidir)
+      Tiempo consultando: 0.5063369274139404
+ Explorando mediante ---TransferResponsibility-->
+ Explorando mediante ---Complete-->
+ Consultando transiciones
+      Consultas aisladas: (8 consultas)
+      Echidna: (1 consultas)
+        (Completed) ---TransferResponsibility[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---TransferResponsibility[¿?]--> (InTransit)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---TransferResponsibility[¿?]--> (Completed)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---TransferResponsibility[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---Complete[¿?]--> (Created)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---Complete[¿?]--> (InTransit)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---Complete[¿?]--> (Completed)
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (Completed) ---Complete[¿?]--> (complemento)
+        (0 confirmadas, 1 sin decidir)
+        (0 confirmadas, 0 descartadas, 8 sin decidir)
+      Tiempo consultando: 1.1808950901031494
+
+
+Tiempo (segundos): 6.618759870529175
+Transiciones sin decidir descartadas: 24
+Digrafo guardado en resultados/azure/pasco/BasicProvenance_states_echidna_confirmadas/abstraccion.dot[.pdf]
