@@ -11,16 +11,23 @@
 #   precondiciones.
 #
 # Modos (default sin -m: epa_chc):
-#   modo epa             modo states             qué corre                              carpeta de salida
-#   -------------------  ----------------------  -------------------------------------  ----------------------
-#   epa_bmc              states_bmc              BMC 180 s + invariante                 ..._bmc
-#   epa_chc              states_chc              CHC 180 s aislado, en paralelo         ..._chc
-#   epa_chc_300          states_chc_300          idem con 300 s                         ..._chc_300
-#   epa_chc_secuencial   states_chc_secuencial   idem 180 s con PARALELO=1 (control)    ..._chc_secuencial
-#   epa_chc_sin_aislar   states_chc_sin_aislar   180 s sin --aislar-consultas           ..._chc_sin_aislar
-#   epa_chc_echidna      states_chc_echidna      Echidna 5000 seq + CHC 180 s           ..._chc_echidna
-#   epa_echidna          states_echidna          Echidna 5000 seq como único motor      ..._echidna
-#   epa_chc_explorativo  (no hay)                CHC 180 s sin podas (linea de base)    ..._chc_explorativo
+#   modo epa                 modo states                 qué corre                              carpeta de salida
+#   -----------------------  --------------------------  -------------------------------------  ----------------------
+#   epa_bmc                  states_bmc                  BMC 180 s + invariante                 ..._bmc
+#   epa_chc                  states_chc                  CHC 180 s aislado, en paralelo         ..._chc
+#   epa_chc_300              states_chc_300              idem con 300 s                         ..._chc_300
+#   epa_chc_secuencial       states_chc_secuencial       idem 180 s con PARALELO=1 (control)    ..._chc_secuencial
+#   epa_chc_sin_aislar       states_chc_sin_aislar       180 s sin --aislar-consultas           ..._chc_sin_aislar
+#   epa_chc_echidna          states_chc_echidna          Echidna 5000 seq + CHC 180 s           ..._chc_echidna
+#   epa_echidna              states_echidna              Echidna 5000 seq, podas sintácticas    ..._echidna
+#   epa_chc_explorativo      (no hay)                    CHC 180 s sin podas (linea de base)    ..._chc_explorativo
+#   epa_chc_confirmadas      states_chc_confirmadas      CHC 180 s, podas sintácticas           ..._chc_confirmadas
+#   epa_echidna_confirmadas  states_echidna_confirmadas  Echidna 5000 seq, podas sintácticas    ..._echidna_confirmadas
+#
+# Los modos con podas sintácticas solo usan las opciones que no requieren que el motor pruebe que
+# algo no ocurre (Echidna no puede): en epa, la poda de precondiciones tautológicas; en states, las
+# verificaciones de los estados, sin la búsqueda de funciones impedidas. Los *_confirmadas agregan
+# --descartar-inciertas y usan las mismas opciones con ambos motores, para compararlos entre sí.
 #
 # Las variables TIMEOUT / PARALELO / SUFIJO / AISLAR / INVARIANTE del entorno se respetan salvo que el
 # modo las fije (p.ej. epa_chc_300 fija TIMEOUT y SUFIJO). INVARIANTE=0|1 pasa o no --usar-invariante
@@ -46,7 +53,7 @@ set -u
 cd "$(dirname "$0")" || exit 1
 SCRIPTS=scripts
 
-uso() { sed -n '2,43p' "$0"; exit 1; }
+uso() { sed -n '2,51p' "$0"; exit 1; }
 
 # modo -> "script|VAR=valor VAR=valor"
 configuracion_de_modo() {
@@ -66,6 +73,10 @@ configuracion_de_modo() {
 		epa_echidna)           echo "correr-epa-echidna.sh|" ;;
 		states_echidna)        echo "correr-states-echidna.sh|" ;;
 		epa_chc_explorativo)   echo "correr-epa-chc-explorativo.sh|" ;;
+		epa_chc_confirmadas)        echo "correr-epa-confirmadas.sh|MOTOR=chc" ;;
+		states_chc_confirmadas)     echo "correr-states-confirmadas.sh|MOTOR=chc" ;;
+		epa_echidna_confirmadas)    echo "correr-epa-confirmadas.sh|MOTOR=echidna" ;;
+		states_echidna_confirmadas) echo "correr-states-confirmadas.sh|MOTOR=echidna" ;;
 		*) return 1 ;;
 	esac
 }

@@ -61,6 +61,13 @@ sufijo_echidna=""
 [ -n "${ECHIDNA_LIMITE:-}" ] && sufijo_echidna="_limite$ECHIDNA_LIMITE"
 ECHIDNA_LIMITE=${ECHIDNA_LIMITE:-5000}
 
+# Opciones de los modos con podas sintácticas (*_echidna y *_confirmadas): solo las que no
+# requieren que el motor pruebe que algo no ocurre, porque Echidna no puede. En epa, la poda de
+# precondiciones tautológicas; en states, las verificaciones de los estados, sin la búsqueda de
+# funciones impedidas.
+args_epa_solo_confirmar="--generación-explorativa --buscar-precondición-tautológica"
+args_states_solo_confirmar="--generación-explorativa --utilizar-estados-predefinidos --verificar-estados-disjuntos --verificar-estados-completos"
+
 args_precondiciones() {
 	if [ -n "$1" ]; then echo "--precondiciones precondiciones/$1.json"; fi
 }
