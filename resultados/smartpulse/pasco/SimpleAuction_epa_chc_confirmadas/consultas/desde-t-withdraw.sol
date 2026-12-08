@@ -161,24 +161,227 @@ contract SimpleAuction {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
-		// (t()-withdraw()) ---withdraw--> (t()-withdraw())
+		// (t()-withdraw()) ---withdraw--> (auctionEnd()-bid()-t()-withdraw())
 		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
 		withdraw();
-		assert(!(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))))));  // Consulta 0
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
-		// (t()-withdraw()) ---withdraw--> (t())
+		// (t()-withdraw()) ---withdraw--> (auctionEnd()-t()-withdraw())
 		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
 		withdraw();
-		assert(!(true && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 1
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))))));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
+		// (t()-withdraw()) ---withdraw--> (auctionEnd()-bid()-t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 2
+	}
+
+	function consulta_3() consulta public {
+		// (t()-withdraw()) ---withdraw--> (bid()-t()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)))));  // Consulta 3
+	}
+
+	function consulta_4() consulta public {
+		// (t()-withdraw()) ---withdraw--> (auctionEnd()-bid()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!true)));  // Consulta 4
+	}
+
+	function consulta_5() consulta public {
+		// (t()-withdraw()) ---withdraw--> (auctionEnd()-t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && true && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 5
+	}
+
+	function consulta_6() consulta public {
+		// (t()-withdraw()) ---withdraw--> (t()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))))));  // Consulta 6
+	}
+
+	function consulta_7() consulta public {
+		// (t()-withdraw()) ---withdraw--> (auctionEnd()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true)));  // Consulta 7
+	}
+
+	function consulta_8() consulta public {
+		// (t()-withdraw()) ---withdraw--> (bid()-t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 8
+	}
+
+	function consulta_9() consulta public {
+		// (t()-withdraw()) ---withdraw--> (auctionEnd()-bid())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 9
+	}
+
+	function consulta_10() consulta public {
+		// (t()-withdraw()) ---withdraw--> (bid()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!true)));  // Consulta 10
+	}
+
+	function consulta_11() consulta public {
+		// (t()-withdraw()) ---withdraw--> (t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!(true && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 11
+	}
+
+	function consulta_12() consulta public {
+		// (t()-withdraw()) ---withdraw--> (auctionEnd())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 12
+	}
+
+	function consulta_13() consulta public {
+		// (t()-withdraw()) ---withdraw--> (withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true)));  // Consulta 13
+	}
+
+	function consulta_14() consulta public {
+		// (t()-withdraw()) ---withdraw--> (bid())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 14
+	}
+
+	function consulta_15() consulta public {
+		// (t()-withdraw()) ---withdraw--> ()
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		withdraw();
+		assert(!((!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 15
+	}
+
+	function consulta_16() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd()-bid()-t()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0))));  // Consulta 16
+	}
+
+	function consulta_17() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd()-t()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))))));  // Consulta 17
+	}
+
+	function consulta_18() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd()-bid()-t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 18
+	}
+
+	function consulta_19() consulta public {
+		// (t()-withdraw()) ---t--> (bid()-t()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)))));  // Consulta 19
+	}
+
+	function consulta_20() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd()-bid()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!true)));  // Consulta 20
+	}
+
+	function consulta_21() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd()-t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && true && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 21
+	}
+
+	function consulta_22() consulta public {
 		// (t()-withdraw()) ---t--> (t()-withdraw())
 		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
 		t();
-		assert(!(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))))));  // Consulta 2
+		assert(!(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))))));  // Consulta 22
+	}
+
+	function consulta_23() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true)));  // Consulta 23
+	}
+
+	function consulta_24() consulta public {
+		// (t()-withdraw()) ---t--> (bid()-t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && true && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 24
+	}
+
+	function consulta_25() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd()-bid())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 25
+	}
+
+	function consulta_26() consulta public {
+		// (t()-withdraw()) ---t--> (bid()-withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!true)));  // Consulta 26
+	}
+
+	function consulta_27() consulta public {
+		// (t()-withdraw()) ---t--> (t())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!(true && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 27
+	}
+
+	function consulta_28() consulta public {
+		// (t()-withdraw()) ---t--> (auctionEnd())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended)) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 28
+	}
+
+	function consulta_29() consulta public {
+		// (t()-withdraw()) ---t--> (withdraw())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true)));  // Consulta 29
+	}
+
+	function consulta_30() consulta public {
+		// (t()-withdraw()) ---t--> (bid())
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime))) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 30
+	}
+
+	function consulta_31() consulta public {
+		// (t()-withdraw()) ---t--> ()
+		require(true && (((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)) && (!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))));
+		t();
+		assert(!((!(((!ended && time >= (auctionStart + biddingTime))) && (time >= (auctionStart + biddingTime)) && (!ended))) && (!(((time <= (auctionStart + biddingTime))) && (time <= (auctionStart + biddingTime)))) && (!true) && (!(((pendingReturnsCount > 0)) && (pendingReturnsCount > 0)))));  // Consulta 31
 	}
 
 	bool consultado = false;

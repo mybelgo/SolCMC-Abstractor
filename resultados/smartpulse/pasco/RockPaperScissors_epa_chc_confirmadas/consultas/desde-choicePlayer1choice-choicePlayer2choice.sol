@@ -80,17 +80,115 @@ contract RockPaperScissors {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(int choice) consulta public {
-		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer2(choice))
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer1(choice)-choicePlayer2(choice)-determineWinner())
 		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
 		choicePlayer1(choice);
-		assert(!((((p2Choice == -1))) && (!(((p1Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 0
+		assert(!((((p1Choice == -1))) && (((p2Choice == -1))) && (((p1Choice != -1 && p2Choice != -1)))));  // Consulta 0
 	}
 
 	function consulta_1(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer2(choice)-determineWinner())
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer1(choice);
+		assert(!((((p2Choice == -1))) && (((p1Choice != -1 && p2Choice != -1))) && (!(((p1Choice == -1))))));  // Consulta 1
+	}
+
+	function consulta_2(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer1(choice)-determineWinner())
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer1(choice);
+		assert(!((((p1Choice == -1))) && (((p1Choice != -1 && p2Choice != -1))) && (!(((p2Choice == -1))))));  // Consulta 2
+	}
+
+	function consulta_3(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer1(choice)-choicePlayer2(choice))
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer1(choice);
+		assert(!((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 3
+	}
+
+	function consulta_4(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (determineWinner())
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer1(choice);
+		assert(!((((p1Choice != -1 && p2Choice != -1))) && (!(((p1Choice == -1)))) && (!(((p2Choice == -1))))));  // Consulta 4
+	}
+
+	function consulta_5(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer2(choice))
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer1(choice);
+		assert(!((((p2Choice == -1))) && (!(((p1Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 5
+	}
+
+	function consulta_6(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> (choicePlayer1(choice))
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer1(choice);
+		assert(!((((p1Choice == -1))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 6
+	}
+
+	function consulta_7(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer1--> ()
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer1(choice);
+		assert(!((!(((p1Choice == -1)))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 7
+	}
+
+	function consulta_8(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer1(choice)-choicePlayer2(choice)-determineWinner())
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer2(choice);
+		assert(!((((p1Choice == -1))) && (((p2Choice == -1))) && (((p1Choice != -1 && p2Choice != -1)))));  // Consulta 8
+	}
+
+	function consulta_9(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer2(choice)-determineWinner())
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer2(choice);
+		assert(!((((p2Choice == -1))) && (((p1Choice != -1 && p2Choice != -1))) && (!(((p1Choice == -1))))));  // Consulta 9
+	}
+
+	function consulta_10(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer1(choice)-determineWinner())
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer2(choice);
+		assert(!((((p1Choice == -1))) && (((p1Choice != -1 && p2Choice != -1))) && (!(((p2Choice == -1))))));  // Consulta 10
+	}
+
+	function consulta_11(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer1(choice)-choicePlayer2(choice))
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer2(choice);
+		assert(!((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 11
+	}
+
+	function consulta_12(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (determineWinner())
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer2(choice);
+		assert(!((((p1Choice != -1 && p2Choice != -1))) && (!(((p1Choice == -1)))) && (!(((p2Choice == -1))))));  // Consulta 12
+	}
+
+	function consulta_13(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer2(choice))
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer2(choice);
+		assert(!((((p2Choice == -1))) && (!(((p1Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 13
+	}
+
+	function consulta_14(int choice) consulta public {
 		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> (choicePlayer1(choice))
 		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
 		choicePlayer2(choice);
-		assert(!((((p1Choice == -1))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 1
+		assert(!((((p1Choice == -1))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 14
+	}
+
+	function consulta_15(int choice) consulta public {
+		// (choicePlayer1(choice)-choicePlayer2(choice)) ---choicePlayer2--> ()
+		require((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1)))));
+		choicePlayer2(choice);
+		assert(!((!(((p1Choice == -1)))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 15
 	}
 
 	bool consultado = false;

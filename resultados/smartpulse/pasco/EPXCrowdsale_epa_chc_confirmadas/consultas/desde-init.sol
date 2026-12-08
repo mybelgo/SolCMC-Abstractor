@@ -286,10 +286,227 @@ contract EPXCrowdsale is owned, safeMath {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true));  // Consulta 0
+	}
+
+	function consulta_1(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy()-checkGoalReached()-refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))))));  // Consulta 1
+	}
+
+	function consulta_2(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)))));  // Consulta 2
+	}
+
+	function consulta_3(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup)))));  // Consulta 3
+	}
+
+	function consulta_4(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && true && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 4
+	}
+
+	function consulta_5(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached()-refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!true)));  // Consulta 5
+	}
+
+	function consulta_6(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (checkGoalReached()-refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!((((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)))));  // Consulta 6
+	}
+
+	function consulta_7(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy()-refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup)))));  // Consulta 7
+	}
+
+	function consulta_8(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy()-checkGoalReached()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 8
+	}
+
+	function consulta_9(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy()-checkGoalReached()-refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!true)));  // Consulta 9
+	}
+
+	function consulta_10(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup)))));  // Consulta 10
+	}
+
+	function consulta_11(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && true && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 11
+	}
+
+	function consulta_12(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached()-refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!true)));  // Consulta 12
+	}
+
+	function consulta_13(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && true && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 13
+	}
+
+	function consulta_14(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!true)));  // Consulta 14
+	}
+
+	function consulta_15(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy()-checkGoalReached())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 15
+	}
+
+	function consulta_16(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (refund()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!((((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup)))));  // Consulta 16
+	}
+
+	function consulta_17(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (checkGoalReached()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!((((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 17
+	}
+
+	function consulta_18(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (checkGoalReached()-refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!((((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!true)));  // Consulta 18
+	}
+
+	function consulta_19(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy()-t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 19
+	}
+
+	function consulta_20(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy()-refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!true)));  // Consulta 20
+	}
+
+	function consulta_21(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy()-checkGoalReached())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 21
+	}
+
+	function consulta_22(uint256 _blockNumber) consulta public {
 		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-t())
 		require(!construido);
 		_constructor_(_blockNumber);
-		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && true && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 0
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && true && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 22
+	}
+
+	function consulta_23(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!true)));  // Consulta 23
+	}
+
+	function consulta_24(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-checkGoalReached())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 24
+	}
+
+	function consulta_25(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock)-buy())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && ((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 25
+	}
+
+	function consulta_26(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (t())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(true && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)))));  // Consulta 26
+	}
+
+	function consulta_27(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (refund())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!((((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0)) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!true)));  // Consulta 27
+	}
+
+	function consulta_28(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (checkGoalReached())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!((((isCrowdSaleSetup)) && (isCrowdSaleSetup)) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 28
+	}
+
+	function consulta_29(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (buy())
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0)) && (!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 29
+	}
+
+	function consulta_30(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> (SetupCrowdsale(_fundingStartBlock, _fundingEndBlock))
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!(((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0)))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 30
+	}
+
+	function consulta_31(uint256 _blockNumber) consulta public {
+		// (init) ---_constructor_--> ()
+		require(!construido);
+		_constructor_(_blockNumber);
+		assert(!((!((((!isCrowdSaleSetup && !(beneficiaryWallet != address(0x0))))))) && (!((((tokensRemaining > 0 && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock)))) && (blockNumber <= fundingEndBlock) && (blockNumber >= fundingStartBlock) && (tokensRemaining > 0))) && (!(((isCrowdSaleSetup)) && (isCrowdSaleSetup))) && (!(((((amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount != 0)))) && (amountRaisedInWei < fundingMinCapInWei) && (isCrowdSaleClosed) && (blockNumber > fundingEndBlock) && (usersEPXfundValueCount > 0))) && (!true)));  // Consulta 31
 	}
 
 	bool consultado = false;

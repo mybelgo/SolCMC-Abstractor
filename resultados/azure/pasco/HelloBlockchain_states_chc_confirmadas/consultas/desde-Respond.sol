@@ -72,5 +72,19 @@ contract HelloBlockchain {
 		assert(!(State == StateType.Respond));  // Consulta 1
 	}
 
+	function consulta_2(uint responseMessageCode) consulta public {
+		// (Respond) ---SendResponse--> (Request)
+		require(State == StateType.Respond);
+		SendResponse(responseMessageCode);
+		assert(!(State == StateType.Request));  // Consulta 2
+	}
+
+	function consulta_3(uint responseMessageCode) consulta public {
+		// (Respond) ---SendResponse--> (Respond)
+		require(State == StateType.Respond);
+		SendResponse(responseMessageCode);
+		assert(!(State == StateType.Respond));  // Consulta 3
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

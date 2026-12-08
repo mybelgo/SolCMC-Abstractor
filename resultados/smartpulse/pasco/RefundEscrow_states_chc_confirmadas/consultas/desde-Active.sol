@@ -316,5 +316,47 @@ contract RefundEscrow {
 		assert(!(_state == State.Closed));  // Consulta 11
 	}
 
+	function consulta_12() consulta public {
+		// (Active) ---beneficiaryWithdraw--> (Active)
+		require(_state == State.Active);
+		beneficiaryWithdraw();
+		assert(!(_state == State.Active));  // Consulta 12
+	}
+
+	function consulta_13() consulta public {
+		// (Active) ---beneficiaryWithdraw--> (Refunding)
+		require(_state == State.Active);
+		beneficiaryWithdraw();
+		assert(!(_state == State.Refunding));  // Consulta 13
+	}
+
+	function consulta_14() consulta public {
+		// (Active) ---beneficiaryWithdraw--> (Closed)
+		require(_state == State.Active);
+		beneficiaryWithdraw();
+		assert(!(_state == State.Closed));  // Consulta 14
+	}
+
+	function consulta_15(address payable payee) consulta public {
+		// (Active) ---withdraw--> (Active)
+		require(_state == State.Active);
+		withdraw(payee);
+		assert(!(_state == State.Active));  // Consulta 15
+	}
+
+	function consulta_16(address payable payee) consulta public {
+		// (Active) ---withdraw--> (Refunding)
+		require(_state == State.Active);
+		withdraw(payee);
+		assert(!(_state == State.Refunding));  // Consulta 16
+	}
+
+	function consulta_17(address payable payee) consulta public {
+		// (Active) ---withdraw--> (Closed)
+		require(_state == State.Active);
+		withdraw(payee);
+		assert(!(_state == State.Closed));  // Consulta 17
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

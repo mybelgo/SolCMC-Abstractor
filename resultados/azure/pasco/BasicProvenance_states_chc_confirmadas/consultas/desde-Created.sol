@@ -80,5 +80,26 @@ contract BasicProvenance {
 		assert(!(State == StateType.Completed));  // Consulta 2
 	}
 
+	function consulta_3() consulta public {
+		// (Created) ---Complete--> (Created)
+		require(State == StateType.Created);
+		Complete();
+		assert(!(State == StateType.Created));  // Consulta 3
+	}
+
+	function consulta_4() consulta public {
+		// (Created) ---Complete--> (InTransit)
+		require(State == StateType.Created);
+		Complete();
+		assert(!(State == StateType.InTransit));  // Consulta 4
+	}
+
+	function consulta_5() consulta public {
+		// (Created) ---Complete--> (Completed)
+		require(State == StateType.Created);
+		Complete();
+		assert(!(State == StateType.Completed));  // Consulta 5
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

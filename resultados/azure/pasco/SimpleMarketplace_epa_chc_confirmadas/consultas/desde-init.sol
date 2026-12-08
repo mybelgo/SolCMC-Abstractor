@@ -78,10 +78,59 @@ contract SimpleMarketplace {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(int price) consulta public {
+		// (init) ---_constructor_--> (AcceptOffer()-MakeOffer(offerPrice)-Reject())
+		require(!construido);
+		_constructor_(price);
+		assert(!((((State == StateType.OfferPlaced))) && (((State == StateType.ItemAvailable))) && (((State == StateType.OfferPlaced)))));  // Consulta 0
+	}
+
+	function consulta_1(int price) consulta public {
+		// (init) ---_constructor_--> (AcceptOffer()-Reject())
+		require(!construido);
+		_constructor_(price);
+		assert(!((((State == StateType.OfferPlaced))) && (((State == StateType.OfferPlaced))) && (!(((State == StateType.ItemAvailable))))));  // Consulta 1
+	}
+
+	function consulta_2(int price) consulta public {
+		// (init) ---_constructor_--> (AcceptOffer()-MakeOffer(offerPrice))
+		require(!construido);
+		_constructor_(price);
+		assert(!((((State == StateType.OfferPlaced))) && (((State == StateType.ItemAvailable))) && (!(((State == StateType.OfferPlaced))))));  // Consulta 2
+	}
+
+	function consulta_3(int price) consulta public {
+		// (init) ---_constructor_--> (MakeOffer(offerPrice)-Reject())
+		require(!construido);
+		_constructor_(price);
+		assert(!((((State == StateType.ItemAvailable))) && (((State == StateType.OfferPlaced))) && (!(((State == StateType.OfferPlaced))))));  // Consulta 3
+	}
+
+	function consulta_4(int price) consulta public {
+		// (init) ---_constructor_--> (AcceptOffer())
+		require(!construido);
+		_constructor_(price);
+		assert(!((((State == StateType.OfferPlaced))) && (!(((State == StateType.ItemAvailable)))) && (!(((State == StateType.OfferPlaced))))));  // Consulta 4
+	}
+
+	function consulta_5(int price) consulta public {
+		// (init) ---_constructor_--> (Reject())
+		require(!construido);
+		_constructor_(price);
+		assert(!((((State == StateType.OfferPlaced))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.ItemAvailable))))));  // Consulta 5
+	}
+
+	function consulta_6(int price) consulta public {
 		// (init) ---_constructor_--> (MakeOffer(offerPrice))
 		require(!construido);
 		_constructor_(price);
-		assert(!((((State == StateType.ItemAvailable))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced))))));  // Consulta 0
+		assert(!((((State == StateType.ItemAvailable))) && (!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.OfferPlaced))))));  // Consulta 6
+	}
+
+	function consulta_7(int price) consulta public {
+		// (init) ---_constructor_--> ()
+		require(!construido);
+		_constructor_(price);
+		assert(!((!(((State == StateType.OfferPlaced)))) && (!(((State == StateType.ItemAvailable)))) && (!(((State == StateType.OfferPlaced))))));  // Consulta 7
 	}
 
 	bool consultado = false;

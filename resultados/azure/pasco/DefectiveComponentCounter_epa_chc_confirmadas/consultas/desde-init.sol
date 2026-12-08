@@ -60,5 +60,12 @@ contract DefectiveComponentCounter {
 		assert(!((((State != StateType.ComputeTotal)))));  // Consulta 0
 	}
 
+	function consulta_1(int[12] memory defectiveComponentsCount) consulta public {
+		// (init) ---_constructor_--> ()
+		require(!construido);
+		_constructor_(defectiveComponentsCount);
+		assert(!((!(((State != StateType.ComputeTotal))))));  // Consulta 1
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

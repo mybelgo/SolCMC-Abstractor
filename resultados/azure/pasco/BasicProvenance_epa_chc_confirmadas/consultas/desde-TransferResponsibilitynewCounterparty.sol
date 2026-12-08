@@ -66,5 +66,26 @@ contract BasicProvenance {
 		assert(!((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed)))));  // Consulta 0
 	}
 
+	function consulta_1(address newCounterparty) consulta public {
+		// (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete())
+		require((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created)))));
+		TransferResponsibility(newCounterparty);
+		assert(!((((State != StateType.Completed && State != StateType.Created))) && (!(((State != StateType.Completed))))));  // Consulta 1
+	}
+
+	function consulta_2(address newCounterparty) consulta public {
+		// (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility(newCounterparty))
+		require((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created)))));
+		TransferResponsibility(newCounterparty);
+		assert(!((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created))))));  // Consulta 2
+	}
+
+	function consulta_3(address newCounterparty) consulta public {
+		// (TransferResponsibility(newCounterparty)) ---TransferResponsibility--> ()
+		require((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created)))));
+		TransferResponsibility(newCounterparty);
+		assert(!((!(((State != StateType.Completed && State != StateType.Created)))) && (!(((State != StateType.Completed))))));  // Consulta 3
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

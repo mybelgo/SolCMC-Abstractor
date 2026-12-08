@@ -54,10 +54,17 @@ contract DefectiveComponentCounter {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
+		// (ComputeTotal()) ---ComputeTotal--> (ComputeTotal())
+		require((((State != StateType.ComputeTotal))));
+		ComputeTotal();
+		assert(!((((State != StateType.ComputeTotal)))));  // Consulta 0
+	}
+
+	function consulta_1() consulta public {
 		// (ComputeTotal()) ---ComputeTotal--> ()
 		require((((State != StateType.ComputeTotal))));
 		ComputeTotal();
-		assert(!((!(((State != StateType.ComputeTotal))))));  // Consulta 0
+		assert(!((!(((State != StateType.ComputeTotal))))));  // Consulta 1
 	}
 
 	bool consultado = false;

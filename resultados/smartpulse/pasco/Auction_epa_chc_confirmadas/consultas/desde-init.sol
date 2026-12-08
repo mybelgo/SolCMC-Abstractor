@@ -85,17 +85,115 @@ contract Auction {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
-		// (init) ---_constructor_--> (AuctionEnd()-t())
+		// (init) ---_constructor_--> (AuctionEnd()-Bid()-Withdraw()-t())
 		require(!construido);
 		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
-		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && true && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0))))));  // Consulta 0
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && ((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true));  // Consulta 0
 	}
 
 	function consulta_1(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd()-Withdraw()-t())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && (auctionStart + biddingTime) >= blockNumber)))))));  // Consulta 1
+	}
+
+	function consulta_2(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd()-Bid()-t())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && ((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && true && (!(((pendingReturnsCount > 0))))));  // Consulta 2
+	}
+
+	function consulta_3(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (Bid()-Withdraw()-t())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime))))))));  // Consulta 3
+	}
+
+	function consulta_4(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd()-Bid()-Withdraw())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && ((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (!true)));  // Consulta 4
+	}
+
+	function consulta_5(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd()-t())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && true && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0))))));  // Consulta 5
+	}
+
+	function consulta_6(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (Withdraw()-t())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!((((pendingReturnsCount > 0))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber)))))));  // Consulta 6
+	}
+
+	function consulta_7(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd()-Withdraw())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (((pendingReturnsCount > 0))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!true)));  // Consulta 7
+	}
+
+	function consulta_8(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
 		// (init) ---_constructor_--> (Bid()-t())
 		require(!construido);
 		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
-		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0))))));  // Consulta 1
+		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0))))));  // Consulta 8
+	}
+
+	function consulta_9(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd()-Bid())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && ((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (!(((pendingReturnsCount > 0)))) && (!true)));  // Consulta 9
+	}
+
+	function consulta_10(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (Bid()-Withdraw())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (((pendingReturnsCount > 0))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!true)));  // Consulta 10
+	}
+
+	function consulta_11(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (t())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(true && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0))))));  // Consulta 11
+	}
+
+	function consulta_12(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (AuctionEnd())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && blockNumber > (auctionStart + biddingTime))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0)))) && (!true)));  // Consulta 12
+	}
+
+	function consulta_13(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (Withdraw())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!((((pendingReturnsCount > 0))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!true)));  // Consulta 13
+	}
+
+	function consulta_14(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> (Bid())
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!(((((!ended && (auctionStart + biddingTime) >= blockNumber)))) && (!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!(((pendingReturnsCount > 0)))) && (!true)));  // Consulta 14
+	}
+
+	function consulta_15(uint _auctionStart, uint _biddingTime, address payable _beneficiary, uint _blockNumber) consulta public {
+		// (init) ---_constructor_--> ()
+		require(!construido);
+		_constructor_(_auctionStart, _biddingTime, _beneficiary, _blockNumber);
+		assert(!((!((((!ended && blockNumber > (auctionStart + biddingTime)))))) && (!((((!ended && (auctionStart + biddingTime) >= blockNumber))))) && (!(((pendingReturnsCount > 0)))) && (!true)));  // Consulta 15
 	}
 
 	bool consultado = false;

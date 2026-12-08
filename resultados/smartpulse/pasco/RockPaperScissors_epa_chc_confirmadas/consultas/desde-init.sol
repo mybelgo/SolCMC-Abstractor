@@ -80,10 +80,59 @@ contract RockPaperScissors {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0(address payable _player1, address payable _player2, address payable _owner) consulta public {
+		// (init) ---_constructor_--> (choicePlayer1(choice)-choicePlayer2(choice)-determineWinner())
+		require(!construido);
+		_constructor_(_player1, _player2, _owner);
+		assert(!((((p1Choice == -1))) && (((p2Choice == -1))) && (((p1Choice != -1 && p2Choice != -1)))));  // Consulta 0
+	}
+
+	function consulta_1(address payable _player1, address payable _player2, address payable _owner) consulta public {
+		// (init) ---_constructor_--> (choicePlayer2(choice)-determineWinner())
+		require(!construido);
+		_constructor_(_player1, _player2, _owner);
+		assert(!((((p2Choice == -1))) && (((p1Choice != -1 && p2Choice != -1))) && (!(((p1Choice == -1))))));  // Consulta 1
+	}
+
+	function consulta_2(address payable _player1, address payable _player2, address payable _owner) consulta public {
+		// (init) ---_constructor_--> (choicePlayer1(choice)-determineWinner())
+		require(!construido);
+		_constructor_(_player1, _player2, _owner);
+		assert(!((((p1Choice == -1))) && (((p1Choice != -1 && p2Choice != -1))) && (!(((p2Choice == -1))))));  // Consulta 2
+	}
+
+	function consulta_3(address payable _player1, address payable _player2, address payable _owner) consulta public {
 		// (init) ---_constructor_--> (choicePlayer1(choice)-choicePlayer2(choice))
 		require(!construido);
 		_constructor_(_player1, _player2, _owner);
-		assert(!((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 0
+		assert(!((((p1Choice == -1))) && (((p2Choice == -1))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 3
+	}
+
+	function consulta_4(address payable _player1, address payable _player2, address payable _owner) consulta public {
+		// (init) ---_constructor_--> (determineWinner())
+		require(!construido);
+		_constructor_(_player1, _player2, _owner);
+		assert(!((((p1Choice != -1 && p2Choice != -1))) && (!(((p1Choice == -1)))) && (!(((p2Choice == -1))))));  // Consulta 4
+	}
+
+	function consulta_5(address payable _player1, address payable _player2, address payable _owner) consulta public {
+		// (init) ---_constructor_--> (choicePlayer2(choice))
+		require(!construido);
+		_constructor_(_player1, _player2, _owner);
+		assert(!((((p2Choice == -1))) && (!(((p1Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 5
+	}
+
+	function consulta_6(address payable _player1, address payable _player2, address payable _owner) consulta public {
+		// (init) ---_constructor_--> (choicePlayer1(choice))
+		require(!construido);
+		_constructor_(_player1, _player2, _owner);
+		assert(!((((p1Choice == -1))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 6
+	}
+
+	function consulta_7(address payable _player1, address payable _player2, address payable _owner) consulta public {
+		// (init) ---_constructor_--> ()
+		require(!construido);
+		_constructor_(_player1, _player2, _owner);
+		assert(!((!(((p1Choice == -1)))) && (!(((p2Choice == -1)))) && (!(((p1Choice != -1 && p2Choice != -1))))));  // Consulta 7
 	}
 
 	bool consultado = false;

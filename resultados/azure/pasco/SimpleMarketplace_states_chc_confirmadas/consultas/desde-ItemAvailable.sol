@@ -98,5 +98,47 @@ contract SimpleMarketplace {
 		assert(!(State == StateType.Accepted));  // Consulta 2
 	}
 
+	function consulta_3() consulta public {
+		// (ItemAvailable) ---Reject--> (ItemAvailable)
+		require(State == StateType.ItemAvailable);
+		Reject();
+		assert(!(State == StateType.ItemAvailable));  // Consulta 3
+	}
+
+	function consulta_4() consulta public {
+		// (ItemAvailable) ---Reject--> (OfferPlaced)
+		require(State == StateType.ItemAvailable);
+		Reject();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 4
+	}
+
+	function consulta_5() consulta public {
+		// (ItemAvailable) ---Reject--> (Accepted)
+		require(State == StateType.ItemAvailable);
+		Reject();
+		assert(!(State == StateType.Accepted));  // Consulta 5
+	}
+
+	function consulta_6() consulta public {
+		// (ItemAvailable) ---AcceptOffer--> (ItemAvailable)
+		require(State == StateType.ItemAvailable);
+		AcceptOffer();
+		assert(!(State == StateType.ItemAvailable));  // Consulta 6
+	}
+
+	function consulta_7() consulta public {
+		// (ItemAvailable) ---AcceptOffer--> (OfferPlaced)
+		require(State == StateType.ItemAvailable);
+		AcceptOffer();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 7
+	}
+
+	function consulta_8() consulta public {
+		// (ItemAvailable) ---AcceptOffer--> (Accepted)
+		require(State == StateType.ItemAvailable);
+		AcceptOffer();
+		assert(!(State == StateType.Accepted));  // Consulta 8
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

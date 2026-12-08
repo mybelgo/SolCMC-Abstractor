@@ -177,5 +177,54 @@ contract RockPaperScissors {
 		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 13
 	}
 
+	function consulta_14() consulta public {
+		// (Sin apuestas) ---determineWinner--> (Sin apuestas)
+		require(p1Choice == -1 && p2Choice == -1);
+		determineWinner();
+		assert(!(p1Choice == -1 && p2Choice == -1));  // Consulta 14
+	}
+
+	function consulta_15() consulta public {
+		// (Sin apuestas) ---determineWinner--> (Solo apuesta 2)
+		require(p1Choice == -1 && p2Choice == -1);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice == -1));  // Consulta 15
+	}
+
+	function consulta_16() consulta public {
+		// (Sin apuestas) ---determineWinner--> (Solo apuesta 1)
+		require(p1Choice == -1 && p2Choice == -1);
+		determineWinner();
+		assert(!(p1Choice == -1 && p2Choice != -1));  // Consulta 16
+	}
+
+	function consulta_17() consulta public {
+		// (Sin apuestas) ---determineWinner--> (Apuestan ambos y gana 1)
+		require(p1Choice == -1 && p2Choice == -1);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1));  // Consulta 17
+	}
+
+	function consulta_18() consulta public {
+		// (Sin apuestas) ---determineWinner--> (Apuestan ambos y gana 2)
+		require(p1Choice == -1 && p2Choice == -1);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2));  // Consulta 18
+	}
+
+	function consulta_19() consulta public {
+		// (Sin apuestas) ---determineWinner--> (Apuestan ambos y gana Owner)
+		require(p1Choice == -1 && p2Choice == -1);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0));  // Consulta 19
+	}
+
+	function consulta_20() consulta public {
+		// (Sin apuestas) ---determineWinner--> (complemento)
+		require(p1Choice == -1 && p2Choice == -1);
+		determineWinner();
+		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 20
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

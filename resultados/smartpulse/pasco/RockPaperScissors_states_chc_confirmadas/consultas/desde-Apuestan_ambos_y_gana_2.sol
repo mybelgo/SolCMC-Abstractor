@@ -79,53 +79,151 @@ contract RockPaperScissors {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0() consulta public {
-		// (Apuestan ambos y gana 2) ---determineWinner--> (Sin apuestas)
+	function consulta_0(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer1--> (Sin apuestas)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
-		determineWinner();
+		choicePlayer1(choice);
 		assert(!(p1Choice == -1 && p2Choice == -1));  // Consulta 0
 	}
 
-	function consulta_1() consulta public {
-		// (Apuestan ambos y gana 2) ---determineWinner--> (Solo apuesta 2)
+	function consulta_1(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer1--> (Solo apuesta 2)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
-		determineWinner();
+		choicePlayer1(choice);
 		assert(!(p1Choice != -1 && p2Choice == -1));  // Consulta 1
 	}
 
-	function consulta_2() consulta public {
-		// (Apuestan ambos y gana 2) ---determineWinner--> (Solo apuesta 1)
+	function consulta_2(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer1--> (Solo apuesta 1)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
-		determineWinner();
+		choicePlayer1(choice);
 		assert(!(p1Choice == -1 && p2Choice != -1));  // Consulta 2
 	}
 
-	function consulta_3() consulta public {
-		// (Apuestan ambos y gana 2) ---determineWinner--> (Apuestan ambos y gana 1)
+	function consulta_3(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer1--> (Apuestan ambos y gana 1)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
-		determineWinner();
+		choicePlayer1(choice);
 		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1));  // Consulta 3
 	}
 
-	function consulta_4() consulta public {
-		// (Apuestan ambos y gana 2) ---determineWinner--> (Apuestan ambos y gana 2)
+	function consulta_4(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer1--> (Apuestan ambos y gana 2)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
-		determineWinner();
+		choicePlayer1(choice);
 		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2));  // Consulta 4
 	}
 
-	function consulta_5() consulta public {
-		// (Apuestan ambos y gana 2) ---determineWinner--> (Apuestan ambos y gana Owner)
+	function consulta_5(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer1--> (Apuestan ambos y gana Owner)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
-		determineWinner();
+		choicePlayer1(choice);
 		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0));  // Consulta 5
 	}
 
-	function consulta_6() consulta public {
+	function consulta_6(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer1--> (complemento)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer1(choice);
+		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 6
+	}
+
+	function consulta_7(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer2--> (Sin apuestas)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer2(choice);
+		assert(!(p1Choice == -1 && p2Choice == -1));  // Consulta 7
+	}
+
+	function consulta_8(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer2--> (Solo apuesta 2)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer2(choice);
+		assert(!(p1Choice != -1 && p2Choice == -1));  // Consulta 8
+	}
+
+	function consulta_9(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer2--> (Solo apuesta 1)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer2(choice);
+		assert(!(p1Choice == -1 && p2Choice != -1));  // Consulta 9
+	}
+
+	function consulta_10(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer2--> (Apuestan ambos y gana 1)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer2(choice);
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1));  // Consulta 10
+	}
+
+	function consulta_11(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer2--> (Apuestan ambos y gana 2)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer2(choice);
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2));  // Consulta 11
+	}
+
+	function consulta_12(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer2--> (Apuestan ambos y gana Owner)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer2(choice);
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0));  // Consulta 12
+	}
+
+	function consulta_13(int choice) consulta public {
+		// (Apuestan ambos y gana 2) ---choicePlayer2--> (complemento)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		choicePlayer2(choice);
+		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 13
+	}
+
+	function consulta_14() consulta public {
+		// (Apuestan ambos y gana 2) ---determineWinner--> (Sin apuestas)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		determineWinner();
+		assert(!(p1Choice == -1 && p2Choice == -1));  // Consulta 14
+	}
+
+	function consulta_15() consulta public {
+		// (Apuestan ambos y gana 2) ---determineWinner--> (Solo apuesta 2)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice == -1));  // Consulta 15
+	}
+
+	function consulta_16() consulta public {
+		// (Apuestan ambos y gana 2) ---determineWinner--> (Solo apuesta 1)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		determineWinner();
+		assert(!(p1Choice == -1 && p2Choice != -1));  // Consulta 16
+	}
+
+	function consulta_17() consulta public {
+		// (Apuestan ambos y gana 2) ---determineWinner--> (Apuestan ambos y gana 1)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1));  // Consulta 17
+	}
+
+	function consulta_18() consulta public {
+		// (Apuestan ambos y gana 2) ---determineWinner--> (Apuestan ambos y gana 2)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2));  // Consulta 18
+	}
+
+	function consulta_19() consulta public {
+		// (Apuestan ambos y gana 2) ---determineWinner--> (Apuestan ambos y gana Owner)
+		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
+		determineWinner();
+		assert(!(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0));  // Consulta 19
+	}
+
+	function consulta_20() consulta public {
 		// (Apuestan ambos y gana 2) ---determineWinner--> (complemento)
 		require(p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2);
 		determineWinner();
-		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 6
+		assert(!(0 + ((p1Choice == -1 && p2Choice == -1)?1:0) + ((p1Choice != -1 && p2Choice == -1)?1:0) + ((p1Choice == -1 && p2Choice != -1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 1)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 2)?1:0) + ((p1Choice != -1 && p2Choice != -1 && payoffMatrix[uint(p1Choice)][uint(p2Choice)] == 0)?1:0) == 0));  // Consulta 20
 	}
 
 	bool consultado = false;

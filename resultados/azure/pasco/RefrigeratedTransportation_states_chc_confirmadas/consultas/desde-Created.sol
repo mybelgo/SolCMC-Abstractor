@@ -208,5 +208,33 @@ contract RefrigeratedTransportation {
 		assert(!(State == StateType.OutOfCompliance));  // Consulta 7
 	}
 
+	function consulta_8() consulta public {
+		// (Created) ---Complete--> (Created)
+		require(State == StateType.Created);
+		Complete();
+		assert(!(State == StateType.Created));  // Consulta 8
+	}
+
+	function consulta_9() consulta public {
+		// (Created) ---Complete--> (InTransit)
+		require(State == StateType.Created);
+		Complete();
+		assert(!(State == StateType.InTransit));  // Consulta 9
+	}
+
+	function consulta_10() consulta public {
+		// (Created) ---Complete--> (Completed)
+		require(State == StateType.Created);
+		Complete();
+		assert(!(State == StateType.Completed));  // Consulta 10
+	}
+
+	function consulta_11() consulta public {
+		// (Created) ---Complete--> (OutOfCompliance)
+		require(State == StateType.Created);
+		Complete();
+		assert(!(State == StateType.OutOfCompliance));  // Consulta 11
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

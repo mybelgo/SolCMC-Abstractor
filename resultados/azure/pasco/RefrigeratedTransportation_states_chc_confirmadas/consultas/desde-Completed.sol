@@ -1,0 +1,240 @@
+contract RefrigeratedTransportation {
+    //Set of States
+    enum StateType { Created, InTransit, Completed, OutOfCompliance}
+    enum SensorType { None, Humidity, Temperature }
+
+    //List of properties
+    StateType State;
+    address Owner;
+    address InitiatingCounterparty;
+    address Counterparty;
+    address PreviousCounterparty;
+    address Device;
+    address SupplyChainOwner;
+    address SupplyChainObserver;
+    int MinHumidity;
+    int MaxHumidity;
+    int MinTemperature;
+    int MaxTemperature;
+    SensorType ComplianceSensorType;
+    int ComplianceSensorReading;
+    bool ComplianceStatus;
+    enum ComplianceDetailEnum {NA, HumidityOutOfRange, TemperatureOutOfRange}
+    ComplianceDetailEnum ComplianceDetail;
+    int LastSensorUpdateTimestamp;
+
+    function _constructor_(address device, address supplyChainOwner, address supplyChainObserver, int minHumidity, int maxHumidity, int minTemperature, int maxTemperature) el_constructor public
+    {
+        ComplianceStatus = true;
+        ComplianceSensorReading = -1;
+        InitiatingCounterparty = msg.sender;
+        Owner = InitiatingCounterparty;
+        Counterparty = InitiatingCounterparty;
+        Device = device;
+        SupplyChainOwner = supplyChainOwner;
+        SupplyChainObserver = supplyChainObserver;
+        MinHumidity = minHumidity;
+        MaxHumidity = maxHumidity;
+        MinTemperature = minTemperature;
+        MaxTemperature = maxTemperature;
+        State = StateType.Created;
+        ComplianceDetail = ComplianceDetailEnum.NA;
+    }
+
+    function IngestTelemetry(int humidity, int temperature, int timestamp) fue_construido  public
+    {
+        // Separately check for states and sender 
+        // to avoid not checking for state when the sender is the device
+        // because of the logical OR
+        if ( State == StateType.Completed )
+        {
+            revert();
+        }
+
+        if ( State == StateType.OutOfCompliance )
+        {
+            revert();
+        }
+
+        if (Device != msg.sender)
+        {
+            revert();
+        }
+
+        LastSensorUpdateTimestamp = timestamp;
+
+        if (humidity > MaxHumidity || humidity < MinHumidity)
+        {
+            ComplianceSensorType = SensorType.Humidity;
+            ComplianceSensorReading = humidity;
+            ComplianceDetail = ComplianceDetailEnum.HumidityOutOfRange;
+            ComplianceStatus = false;
+        }
+        else if (temperature > MaxTemperature || temperature < MinTemperature)
+        {
+            ComplianceSensorType = SensorType.Temperature;
+            ComplianceSensorReading = temperature;
+            ComplianceDetail = ComplianceDetailEnum.TemperatureOutOfRange;
+            ComplianceStatus = false;
+        }
+
+        if (ComplianceStatus == false)
+        {
+            State = StateType.OutOfCompliance;
+        }
+    }
+
+    function TransferResponsibility(address newCounterparty) fue_construido  public
+    {
+        // keep the state checking, message sender, and device checks separate
+        // to not get cloberred by the order of evaluation for logical OR
+        if ( State == StateType.Completed )
+        {
+            revert();
+        }
+
+        if ( State == StateType.OutOfCompliance )
+        {
+            revert();
+        }
+
+        if ( InitiatingCounterparty != msg.sender && Counterparty != msg.sender )
+        {
+            revert();
+        }
+
+        if ( newCounterparty == Device )
+        {
+            revert();
+        }
+
+        if (State == StateType.Created)
+        {
+            State = StateType.InTransit;
+        }
+
+        PreviousCounterparty = Counterparty;
+        Counterparty = newCounterparty;
+
+    }
+
+    function Complete() fue_construido  public
+    {
+        // keep the state checking, message sender, and device checks separate
+        // to not get cloberred by the order of evaluation for logical OR
+        if ( State == StateType.Completed )
+        {
+            revert();
+        }
+
+        if ( State == StateType.OutOfCompliance )
+        {
+            revert();
+        }
+
+        if (Owner != msg.sender && SupplyChainOwner != msg.sender)
+        {
+            revert();
+        }
+
+        //Fix: Add precondition
+        if ( State == StateType.Created )
+        {
+            revert();
+        }
+
+        State = StateType.Completed;
+        PreviousCounterparty = Counterparty;
+        Counterparty = address(0x0);
+    }
+
+	bool construido = false;
+	modifier fue_construido { require(construido); _; }
+	modifier el_constructor { require(!construido); construido = true; _; }
+
+	function consulta_0(int humidity, int temperature, int timestamp) consulta public {
+		// (Completed) ---IngestTelemetry--> (Created)
+		require(State == StateType.Completed);
+		IngestTelemetry(humidity, temperature, timestamp);
+		assert(!(State == StateType.Created));  // Consulta 0
+	}
+
+	function consulta_1(int humidity, int temperature, int timestamp) consulta public {
+		// (Completed) ---IngestTelemetry--> (InTransit)
+		require(State == StateType.Completed);
+		IngestTelemetry(humidity, temperature, timestamp);
+		assert(!(State == StateType.InTransit));  // Consulta 1
+	}
+
+	function consulta_2(int humidity, int temperature, int timestamp) consulta public {
+		// (Completed) ---IngestTelemetry--> (Completed)
+		require(State == StateType.Completed);
+		IngestTelemetry(humidity, temperature, timestamp);
+		assert(!(State == StateType.Completed));  // Consulta 2
+	}
+
+	function consulta_3(int humidity, int temperature, int timestamp) consulta public {
+		// (Completed) ---IngestTelemetry--> (OutOfCompliance)
+		require(State == StateType.Completed);
+		IngestTelemetry(humidity, temperature, timestamp);
+		assert(!(State == StateType.OutOfCompliance));  // Consulta 3
+	}
+
+	function consulta_4(address newCounterparty) consulta public {
+		// (Completed) ---TransferResponsibility--> (Created)
+		require(State == StateType.Completed);
+		TransferResponsibility(newCounterparty);
+		assert(!(State == StateType.Created));  // Consulta 4
+	}
+
+	function consulta_5(address newCounterparty) consulta public {
+		// (Completed) ---TransferResponsibility--> (InTransit)
+		require(State == StateType.Completed);
+		TransferResponsibility(newCounterparty);
+		assert(!(State == StateType.InTransit));  // Consulta 5
+	}
+
+	function consulta_6(address newCounterparty) consulta public {
+		// (Completed) ---TransferResponsibility--> (Completed)
+		require(State == StateType.Completed);
+		TransferResponsibility(newCounterparty);
+		assert(!(State == StateType.Completed));  // Consulta 6
+	}
+
+	function consulta_7(address newCounterparty) consulta public {
+		// (Completed) ---TransferResponsibility--> (OutOfCompliance)
+		require(State == StateType.Completed);
+		TransferResponsibility(newCounterparty);
+		assert(!(State == StateType.OutOfCompliance));  // Consulta 7
+	}
+
+	function consulta_8() consulta public {
+		// (Completed) ---Complete--> (Created)
+		require(State == StateType.Completed);
+		Complete();
+		assert(!(State == StateType.Created));  // Consulta 8
+	}
+
+	function consulta_9() consulta public {
+		// (Completed) ---Complete--> (InTransit)
+		require(State == StateType.Completed);
+		Complete();
+		assert(!(State == StateType.InTransit));  // Consulta 9
+	}
+
+	function consulta_10() consulta public {
+		// (Completed) ---Complete--> (Completed)
+		require(State == StateType.Completed);
+		Complete();
+		assert(!(State == StateType.Completed));  // Consulta 10
+	}
+
+	function consulta_11() consulta public {
+		// (Completed) ---Complete--> (OutOfCompliance)
+		require(State == StateType.Completed);
+		Complete();
+		assert(!(State == StateType.OutOfCompliance));  // Consulta 11
+	}
+
+	bool consultado = false;
+	modifier consulta { require(!consultado); consultado = true; _; }}

@@ -66,11 +66,53 @@ contract BasicProvenance {
 		assert(!((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed)))));  // Consulta 0
 	}
 
-	function consulta_1() consulta public {
+	function consulta_1(address newCounterparty) consulta public {
+		// (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (Complete())
+		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
+		TransferResponsibility(newCounterparty);
+		assert(!((((State != StateType.Completed && State != StateType.Created))) && (!(((State != StateType.Completed))))));  // Consulta 1
+	}
+
+	function consulta_2(address newCounterparty) consulta public {
+		// (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> (TransferResponsibility(newCounterparty))
+		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
+		TransferResponsibility(newCounterparty);
+		assert(!((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created))))));  // Consulta 2
+	}
+
+	function consulta_3(address newCounterparty) consulta public {
+		// (Complete()-TransferResponsibility(newCounterparty)) ---TransferResponsibility--> ()
+		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
+		TransferResponsibility(newCounterparty);
+		assert(!((!(((State != StateType.Completed && State != StateType.Created)))) && (!(((State != StateType.Completed))))));  // Consulta 3
+	}
+
+	function consulta_4() consulta public {
+		// (Complete()-TransferResponsibility(newCounterparty)) ---Complete--> (Complete()-TransferResponsibility(newCounterparty))
+		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
+		Complete();
+		assert(!((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed)))));  // Consulta 4
+	}
+
+	function consulta_5() consulta public {
+		// (Complete()-TransferResponsibility(newCounterparty)) ---Complete--> (Complete())
+		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
+		Complete();
+		assert(!((((State != StateType.Completed && State != StateType.Created))) && (!(((State != StateType.Completed))))));  // Consulta 5
+	}
+
+	function consulta_6() consulta public {
+		// (Complete()-TransferResponsibility(newCounterparty)) ---Complete--> (TransferResponsibility(newCounterparty))
+		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
+		Complete();
+		assert(!((((State != StateType.Completed))) && (!(((State != StateType.Completed && State != StateType.Created))))));  // Consulta 6
+	}
+
+	function consulta_7() consulta public {
 		// (Complete()-TransferResponsibility(newCounterparty)) ---Complete--> ()
 		require((((State != StateType.Completed && State != StateType.Created))) && (((State != StateType.Completed))));
 		Complete();
-		assert(!((!(((State != StateType.Completed && State != StateType.Created)))) && (!(((State != StateType.Completed))))));  // Consulta 1
+		assert(!((!(((State != StateType.Completed && State != StateType.Created)))) && (!(((State != StateType.Completed))))));  // Consulta 7
 	}
 
 	bool consultado = false;

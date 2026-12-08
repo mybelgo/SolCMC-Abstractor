@@ -229,143 +229,703 @@ contract AssetTransfer {
 	modifier el_constructor { require(!construido); construido = true; _; }
 
 	function consulta_0() consulta public {
-		// (SellerAccepted) ---Accept--> (Active)
+		// (SellerAccepted) ---Terminate--> (Active)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.Active));  // Consulta 0
 	}
 
 	function consulta_1() consulta public {
-		// (SellerAccepted) ---Accept--> (OfferPlaced)
+		// (SellerAccepted) ---Terminate--> (OfferPlaced)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.OfferPlaced));  // Consulta 1
 	}
 
 	function consulta_2() consulta public {
-		// (SellerAccepted) ---Accept--> (PendingInspection)
+		// (SellerAccepted) ---Terminate--> (PendingInspection)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.PendingInspection));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
-		// (SellerAccepted) ---Accept--> (Inspected)
+		// (SellerAccepted) ---Terminate--> (Inspected)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.Inspected));  // Consulta 3
 	}
 
 	function consulta_4() consulta public {
-		// (SellerAccepted) ---Accept--> (Appraised)
+		// (SellerAccepted) ---Terminate--> (Appraised)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.Appraised));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
-		// (SellerAccepted) ---Accept--> (NotionalAcceptance)
+		// (SellerAccepted) ---Terminate--> (NotionalAcceptance)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.NotionalAcceptance));  // Consulta 5
 	}
 
 	function consulta_6() consulta public {
-		// (SellerAccepted) ---Accept--> (BuyerAccepted)
+		// (SellerAccepted) ---Terminate--> (BuyerAccepted)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.BuyerAccepted));  // Consulta 6
 	}
 
 	function consulta_7() consulta public {
-		// (SellerAccepted) ---Accept--> (SellerAccepted)
+		// (SellerAccepted) ---Terminate--> (SellerAccepted)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.SellerAccepted));  // Consulta 7
 	}
 
 	function consulta_8() consulta public {
-		// (SellerAccepted) ---Accept--> (Accepted)
+		// (SellerAccepted) ---Terminate--> (Accepted)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.Accepted));  // Consulta 8
 	}
 
 	function consulta_9() consulta public {
-		// (SellerAccepted) ---Accept--> (Terminated)
+		// (SellerAccepted) ---Terminate--> (Terminated)
 		require(State == StateType.SellerAccepted);
-		Accept();
+		Terminate();
 		assert(!(State == StateType.Terminated));  // Consulta 9
 	}
 
-	function consulta_10() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (Active)
+	function consulta_10(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (Active)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.Active));  // Consulta 10
 	}
 
-	function consulta_11() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (OfferPlaced)
+	function consulta_11(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (OfferPlaced)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.OfferPlaced));  // Consulta 11
 	}
 
-	function consulta_12() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (PendingInspection)
+	function consulta_12(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (PendingInspection)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.PendingInspection));  // Consulta 12
 	}
 
-	function consulta_13() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (Inspected)
+	function consulta_13(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (Inspected)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.Inspected));  // Consulta 13
 	}
 
-	function consulta_14() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (Appraised)
+	function consulta_14(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (Appraised)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.Appraised));  // Consulta 14
 	}
 
-	function consulta_15() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (NotionalAcceptance)
+	function consulta_15(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (NotionalAcceptance)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.NotionalAcceptance));  // Consulta 15
 	}
 
-	function consulta_16() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (BuyerAccepted)
+	function consulta_16(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (BuyerAccepted)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.BuyerAccepted));  // Consulta 16
 	}
 
-	function consulta_17() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (SellerAccepted)
+	function consulta_17(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (SellerAccepted)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.SellerAccepted));  // Consulta 17
 	}
 
-	function consulta_18() consulta public {
-		// (SellerAccepted) ---RescindOffer--> (Accepted)
+	function consulta_18(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (Accepted)
 		require(State == StateType.SellerAccepted);
-		RescindOffer();
+		Modify(price);
 		assert(!(State == StateType.Accepted));  // Consulta 18
 	}
 
-	function consulta_19() consulta public {
+	function consulta_19(uint256 price) consulta public {
+		// (SellerAccepted) ---Modify--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		Modify(price);
+		assert(!(State == StateType.Terminated));  // Consulta 19
+	}
+
+	function consulta_20(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (Active)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.Active));  // Consulta 20
+	}
+
+	function consulta_21(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.OfferPlaced));  // Consulta 21
+	}
+
+	function consulta_22(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.PendingInspection));  // Consulta 22
+	}
+
+	function consulta_23(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.Inspected));  // Consulta 23
+	}
+
+	function consulta_24(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.Appraised));  // Consulta 24
+	}
+
+	function consulta_25(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 25
+	}
+
+	function consulta_26(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 26
+	}
+
+	function consulta_27(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.SellerAccepted));  // Consulta 27
+	}
+
+	function consulta_28(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.Accepted));  // Consulta 28
+	}
+
+	function consulta_29(address inspector, address appraiser, uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---MakeOffer--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		MakeOffer(inspector, appraiser, offerPrice);
+		assert(!(State == StateType.Terminated));  // Consulta 29
+	}
+
+	function consulta_30() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (Active)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.Active));  // Consulta 30
+	}
+
+	function consulta_31() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 31
+	}
+
+	function consulta_32() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.PendingInspection));  // Consulta 32
+	}
+
+	function consulta_33() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.Inspected));  // Consulta 33
+	}
+
+	function consulta_34() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.Appraised));  // Consulta 34
+	}
+
+	function consulta_35() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 35
+	}
+
+	function consulta_36() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 36
+	}
+
+	function consulta_37() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.SellerAccepted));  // Consulta 37
+	}
+
+	function consulta_38() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.Accepted));  // Consulta 38
+	}
+
+	function consulta_39() consulta public {
+		// (SellerAccepted) ---AcceptOffer--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		AcceptOffer();
+		assert(!(State == StateType.Terminated));  // Consulta 39
+	}
+
+	function consulta_40() consulta public {
+		// (SellerAccepted) ---Reject--> (Active)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.Active));  // Consulta 40
+	}
+
+	function consulta_41() consulta public {
+		// (SellerAccepted) ---Reject--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 41
+	}
+
+	function consulta_42() consulta public {
+		// (SellerAccepted) ---Reject--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.PendingInspection));  // Consulta 42
+	}
+
+	function consulta_43() consulta public {
+		// (SellerAccepted) ---Reject--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.Inspected));  // Consulta 43
+	}
+
+	function consulta_44() consulta public {
+		// (SellerAccepted) ---Reject--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.Appraised));  // Consulta 44
+	}
+
+	function consulta_45() consulta public {
+		// (SellerAccepted) ---Reject--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 45
+	}
+
+	function consulta_46() consulta public {
+		// (SellerAccepted) ---Reject--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 46
+	}
+
+	function consulta_47() consulta public {
+		// (SellerAccepted) ---Reject--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.SellerAccepted));  // Consulta 47
+	}
+
+	function consulta_48() consulta public {
+		// (SellerAccepted) ---Reject--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.Accepted));  // Consulta 48
+	}
+
+	function consulta_49() consulta public {
+		// (SellerAccepted) ---Reject--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		Reject();
+		assert(!(State == StateType.Terminated));  // Consulta 49
+	}
+
+	function consulta_50() consulta public {
+		// (SellerAccepted) ---Accept--> (Active)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.Active));  // Consulta 50
+	}
+
+	function consulta_51() consulta public {
+		// (SellerAccepted) ---Accept--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 51
+	}
+
+	function consulta_52() consulta public {
+		// (SellerAccepted) ---Accept--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.PendingInspection));  // Consulta 52
+	}
+
+	function consulta_53() consulta public {
+		// (SellerAccepted) ---Accept--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.Inspected));  // Consulta 53
+	}
+
+	function consulta_54() consulta public {
+		// (SellerAccepted) ---Accept--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.Appraised));  // Consulta 54
+	}
+
+	function consulta_55() consulta public {
+		// (SellerAccepted) ---Accept--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 55
+	}
+
+	function consulta_56() consulta public {
+		// (SellerAccepted) ---Accept--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 56
+	}
+
+	function consulta_57() consulta public {
+		// (SellerAccepted) ---Accept--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.SellerAccepted));  // Consulta 57
+	}
+
+	function consulta_58() consulta public {
+		// (SellerAccepted) ---Accept--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.Accepted));  // Consulta 58
+	}
+
+	function consulta_59() consulta public {
+		// (SellerAccepted) ---Accept--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		Accept();
+		assert(!(State == StateType.Terminated));  // Consulta 59
+	}
+
+	function consulta_60(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (Active)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.Active));  // Consulta 60
+	}
+
+	function consulta_61(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.OfferPlaced));  // Consulta 61
+	}
+
+	function consulta_62(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.PendingInspection));  // Consulta 62
+	}
+
+	function consulta_63(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.Inspected));  // Consulta 63
+	}
+
+	function consulta_64(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.Appraised));  // Consulta 64
+	}
+
+	function consulta_65(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 65
+	}
+
+	function consulta_66(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 66
+	}
+
+	function consulta_67(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.SellerAccepted));  // Consulta 67
+	}
+
+	function consulta_68(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.Accepted));  // Consulta 68
+	}
+
+	function consulta_69(uint256 offerPrice) consulta public {
+		// (SellerAccepted) ---ModifyOffer--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		ModifyOffer(offerPrice);
+		assert(!(State == StateType.Terminated));  // Consulta 69
+	}
+
+	function consulta_70() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (Active)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.Active));  // Consulta 70
+	}
+
+	function consulta_71() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 71
+	}
+
+	function consulta_72() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.PendingInspection));  // Consulta 72
+	}
+
+	function consulta_73() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.Inspected));  // Consulta 73
+	}
+
+	function consulta_74() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.Appraised));  // Consulta 74
+	}
+
+	function consulta_75() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 75
+	}
+
+	function consulta_76() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 76
+	}
+
+	function consulta_77() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.SellerAccepted));  // Consulta 77
+	}
+
+	function consulta_78() consulta public {
+		// (SellerAccepted) ---RescindOffer--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		RescindOffer();
+		assert(!(State == StateType.Accepted));  // Consulta 78
+	}
+
+	function consulta_79() consulta public {
 		// (SellerAccepted) ---RescindOffer--> (Terminated)
 		require(State == StateType.SellerAccepted);
 		RescindOffer();
-		assert(!(State == StateType.Terminated));  // Consulta 19
+		assert(!(State == StateType.Terminated));  // Consulta 79
+	}
+
+	function consulta_80() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (Active)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.Active));  // Consulta 80
+	}
+
+	function consulta_81() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 81
+	}
+
+	function consulta_82() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.PendingInspection));  // Consulta 82
+	}
+
+	function consulta_83() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.Inspected));  // Consulta 83
+	}
+
+	function consulta_84() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.Appraised));  // Consulta 84
+	}
+
+	function consulta_85() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 85
+	}
+
+	function consulta_86() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 86
+	}
+
+	function consulta_87() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.SellerAccepted));  // Consulta 87
+	}
+
+	function consulta_88() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.Accepted));  // Consulta 88
+	}
+
+	function consulta_89() consulta public {
+		// (SellerAccepted) ---MarkAppraised--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		MarkAppraised();
+		assert(!(State == StateType.Terminated));  // Consulta 89
+	}
+
+	function consulta_90() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (Active)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.Active));  // Consulta 90
+	}
+
+	function consulta_91() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (OfferPlaced)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 91
+	}
+
+	function consulta_92() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (PendingInspection)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.PendingInspection));  // Consulta 92
+	}
+
+	function consulta_93() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (Inspected)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.Inspected));  // Consulta 93
+	}
+
+	function consulta_94() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (Appraised)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.Appraised));  // Consulta 94
+	}
+
+	function consulta_95() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (NotionalAcceptance)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.NotionalAcceptance));  // Consulta 95
+	}
+
+	function consulta_96() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (BuyerAccepted)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.BuyerAccepted));  // Consulta 96
+	}
+
+	function consulta_97() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (SellerAccepted)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.SellerAccepted));  // Consulta 97
+	}
+
+	function consulta_98() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (Accepted)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.Accepted));  // Consulta 98
+	}
+
+	function consulta_99() consulta public {
+		// (SellerAccepted) ---MarkInspected--> (Terminated)
+		require(State == StateType.SellerAccepted);
+		MarkInspected();
+		assert(!(State == StateType.Terminated));  // Consulta 99
 	}
 
 	bool consultado = false;

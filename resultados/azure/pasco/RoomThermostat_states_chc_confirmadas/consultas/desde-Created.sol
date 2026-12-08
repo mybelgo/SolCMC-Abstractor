@@ -64,5 +64,33 @@ contract RoomThermostat {
 		assert(!(State == StateType.InUse));  // Consulta 1
 	}
 
+	function consulta_2(int targetTemperature) consulta public {
+		// (Created) ---SetTargetTemperature--> (Created)
+		require(State == StateType.Created);
+		SetTargetTemperature(targetTemperature);
+		assert(!(State == StateType.Created));  // Consulta 2
+	}
+
+	function consulta_3(int targetTemperature) consulta public {
+		// (Created) ---SetTargetTemperature--> (InUse)
+		require(State == StateType.Created);
+		SetTargetTemperature(targetTemperature);
+		assert(!(State == StateType.InUse));  // Consulta 3
+	}
+
+	function consulta_4(ModeEnum mode) consulta public {
+		// (Created) ---SetMode--> (Created)
+		require(State == StateType.Created);
+		SetMode(mode);
+		assert(!(State == StateType.Created));  // Consulta 4
+	}
+
+	function consulta_5(ModeEnum mode) consulta public {
+		// (Created) ---SetMode--> (InUse)
+		require(State == StateType.Created);
+		SetMode(mode);
+		assert(!(State == StateType.InUse));  // Consulta 5
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

@@ -253,25 +253,109 @@ contract RefundEscrow {
 		assert(!(_state == State.Closed));  // Consulta 2
 	}
 
-	function consulta_3() consulta public {
-		// (Closed) ---beneficiaryWithdraw--> (Active)
+	function consulta_3(address refundee) consulta public payable {
+		// (Closed) ---deposit--> (Active)
 		require(_state == State.Closed);
-		beneficiaryWithdraw();
+		deposit(refundee);
 		assert(!(_state == State.Active));  // Consulta 3
 	}
 
-	function consulta_4() consulta public {
-		// (Closed) ---beneficiaryWithdraw--> (Refunding)
+	function consulta_4(address refundee) consulta public payable {
+		// (Closed) ---deposit--> (Refunding)
 		require(_state == State.Closed);
-		beneficiaryWithdraw();
+		deposit(refundee);
 		assert(!(_state == State.Refunding));  // Consulta 4
 	}
 
-	function consulta_5() consulta public {
+	function consulta_5(address refundee) consulta public payable {
+		// (Closed) ---deposit--> (Closed)
+		require(_state == State.Closed);
+		deposit(refundee);
+		assert(!(_state == State.Closed));  // Consulta 5
+	}
+
+	function consulta_6() consulta public {
+		// (Closed) ---close--> (Active)
+		require(_state == State.Closed);
+		close();
+		assert(!(_state == State.Active));  // Consulta 6
+	}
+
+	function consulta_7() consulta public {
+		// (Closed) ---close--> (Refunding)
+		require(_state == State.Closed);
+		close();
+		assert(!(_state == State.Refunding));  // Consulta 7
+	}
+
+	function consulta_8() consulta public {
+		// (Closed) ---close--> (Closed)
+		require(_state == State.Closed);
+		close();
+		assert(!(_state == State.Closed));  // Consulta 8
+	}
+
+	function consulta_9() consulta public {
+		// (Closed) ---enableRefunds--> (Active)
+		require(_state == State.Closed);
+		enableRefunds();
+		assert(!(_state == State.Active));  // Consulta 9
+	}
+
+	function consulta_10() consulta public {
+		// (Closed) ---enableRefunds--> (Refunding)
+		require(_state == State.Closed);
+		enableRefunds();
+		assert(!(_state == State.Refunding));  // Consulta 10
+	}
+
+	function consulta_11() consulta public {
+		// (Closed) ---enableRefunds--> (Closed)
+		require(_state == State.Closed);
+		enableRefunds();
+		assert(!(_state == State.Closed));  // Consulta 11
+	}
+
+	function consulta_12() consulta public {
+		// (Closed) ---beneficiaryWithdraw--> (Active)
+		require(_state == State.Closed);
+		beneficiaryWithdraw();
+		assert(!(_state == State.Active));  // Consulta 12
+	}
+
+	function consulta_13() consulta public {
+		// (Closed) ---beneficiaryWithdraw--> (Refunding)
+		require(_state == State.Closed);
+		beneficiaryWithdraw();
+		assert(!(_state == State.Refunding));  // Consulta 13
+	}
+
+	function consulta_14() consulta public {
 		// (Closed) ---beneficiaryWithdraw--> (Closed)
 		require(_state == State.Closed);
 		beneficiaryWithdraw();
-		assert(!(_state == State.Closed));  // Consulta 5
+		assert(!(_state == State.Closed));  // Consulta 14
+	}
+
+	function consulta_15(address payable payee) consulta public {
+		// (Closed) ---withdraw--> (Active)
+		require(_state == State.Closed);
+		withdraw(payee);
+		assert(!(_state == State.Active));  // Consulta 15
+	}
+
+	function consulta_16(address payable payee) consulta public {
+		// (Closed) ---withdraw--> (Refunding)
+		require(_state == State.Closed);
+		withdraw(payee);
+		assert(!(_state == State.Refunding));  // Consulta 16
+	}
+
+	function consulta_17(address payable payee) consulta public {
+		// (Closed) ---withdraw--> (Closed)
+		require(_state == State.Closed);
+		withdraw(payee);
+		assert(!(_state == State.Closed));  // Consulta 17
 	}
 
 	bool consultado = false;

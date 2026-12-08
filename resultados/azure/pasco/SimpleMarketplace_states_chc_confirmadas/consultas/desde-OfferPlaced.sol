@@ -77,46 +77,67 @@ contract SimpleMarketplace {
 	modifier fue_construido { require(construido); _; }
 	modifier el_constructor { require(!construido); construido = true; _; }
 
-	function consulta_0() consulta public {
-		// (OfferPlaced) ---Reject--> (ItemAvailable)
+	function consulta_0(int offerPrice) consulta public {
+		// (OfferPlaced) ---MakeOffer--> (ItemAvailable)
 		require(State == StateType.OfferPlaced);
-		Reject();
+		MakeOffer(offerPrice);
 		assert(!(State == StateType.ItemAvailable));  // Consulta 0
 	}
 
-	function consulta_1() consulta public {
-		// (OfferPlaced) ---Reject--> (OfferPlaced)
+	function consulta_1(int offerPrice) consulta public {
+		// (OfferPlaced) ---MakeOffer--> (OfferPlaced)
 		require(State == StateType.OfferPlaced);
-		Reject();
+		MakeOffer(offerPrice);
 		assert(!(State == StateType.OfferPlaced));  // Consulta 1
 	}
 
-	function consulta_2() consulta public {
-		// (OfferPlaced) ---Reject--> (Accepted)
+	function consulta_2(int offerPrice) consulta public {
+		// (OfferPlaced) ---MakeOffer--> (Accepted)
 		require(State == StateType.OfferPlaced);
-		Reject();
+		MakeOffer(offerPrice);
 		assert(!(State == StateType.Accepted));  // Consulta 2
 	}
 
 	function consulta_3() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (ItemAvailable)
+		// (OfferPlaced) ---Reject--> (ItemAvailable)
 		require(State == StateType.OfferPlaced);
-		AcceptOffer();
+		Reject();
 		assert(!(State == StateType.ItemAvailable));  // Consulta 3
 	}
 
 	function consulta_4() consulta public {
-		// (OfferPlaced) ---AcceptOffer--> (OfferPlaced)
+		// (OfferPlaced) ---Reject--> (OfferPlaced)
 		require(State == StateType.OfferPlaced);
-		AcceptOffer();
+		Reject();
 		assert(!(State == StateType.OfferPlaced));  // Consulta 4
 	}
 
 	function consulta_5() consulta public {
+		// (OfferPlaced) ---Reject--> (Accepted)
+		require(State == StateType.OfferPlaced);
+		Reject();
+		assert(!(State == StateType.Accepted));  // Consulta 5
+	}
+
+	function consulta_6() consulta public {
+		// (OfferPlaced) ---AcceptOffer--> (ItemAvailable)
+		require(State == StateType.OfferPlaced);
+		AcceptOffer();
+		assert(!(State == StateType.ItemAvailable));  // Consulta 6
+	}
+
+	function consulta_7() consulta public {
+		// (OfferPlaced) ---AcceptOffer--> (OfferPlaced)
+		require(State == StateType.OfferPlaced);
+		AcceptOffer();
+		assert(!(State == StateType.OfferPlaced));  // Consulta 7
+	}
+
+	function consulta_8() consulta public {
 		// (OfferPlaced) ---AcceptOffer--> (Accepted)
 		require(State == StateType.OfferPlaced);
 		AcceptOffer();
-		assert(!(State == StateType.Accepted));  // Consulta 5
+		assert(!(State == StateType.Accepted));  // Consulta 8
 	}
 
 	bool consultado = false;

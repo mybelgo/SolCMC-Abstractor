@@ -230,5 +230,341 @@ contract DigitalLocker {
 		assert(!(State == StateType.Terminated));  // Consulta 5
 	}
 
+	function consulta_6(uint lockerIdentifier, uint imageCode) consulta public {
+		// (Requested) ---UploadDocuments--> (Requested)
+		require(State == StateType.Requested);
+		UploadDocuments(lockerIdentifier, imageCode);
+		assert(!(State == StateType.Requested));  // Consulta 6
+	}
+
+	function consulta_7(uint lockerIdentifier, uint imageCode) consulta public {
+		// (Requested) ---UploadDocuments--> (DocumentReview)
+		require(State == StateType.Requested);
+		UploadDocuments(lockerIdentifier, imageCode);
+		assert(!(State == StateType.DocumentReview));  // Consulta 7
+	}
+
+	function consulta_8(uint lockerIdentifier, uint imageCode) consulta public {
+		// (Requested) ---UploadDocuments--> (AvailableToShare)
+		require(State == StateType.Requested);
+		UploadDocuments(lockerIdentifier, imageCode);
+		assert(!(State == StateType.AvailableToShare));  // Consulta 8
+	}
+
+	function consulta_9(uint lockerIdentifier, uint imageCode) consulta public {
+		// (Requested) ---UploadDocuments--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		UploadDocuments(lockerIdentifier, imageCode);
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 9
+	}
+
+	function consulta_10(uint lockerIdentifier, uint imageCode) consulta public {
+		// (Requested) ---UploadDocuments--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		UploadDocuments(lockerIdentifier, imageCode);
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 10
+	}
+
+	function consulta_11(uint lockerIdentifier, uint imageCode) consulta public {
+		// (Requested) ---UploadDocuments--> (Terminated)
+		require(State == StateType.Requested);
+		UploadDocuments(lockerIdentifier, imageCode);
+		assert(!(State == StateType.Terminated));  // Consulta 11
+	}
+
+	function consulta_12(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+		// (Requested) ---ShareWithThirdParty--> (Requested)
+		require(State == StateType.Requested);
+		ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp);
+		assert(!(State == StateType.Requested));  // Consulta 12
+	}
+
+	function consulta_13(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+		// (Requested) ---ShareWithThirdParty--> (DocumentReview)
+		require(State == StateType.Requested);
+		ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp);
+		assert(!(State == StateType.DocumentReview));  // Consulta 13
+	}
+
+	function consulta_14(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+		// (Requested) ---ShareWithThirdParty--> (AvailableToShare)
+		require(State == StateType.Requested);
+		ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp);
+		assert(!(State == StateType.AvailableToShare));  // Consulta 14
+	}
+
+	function consulta_15(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+		// (Requested) ---ShareWithThirdParty--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp);
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 15
+	}
+
+	function consulta_16(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+		// (Requested) ---ShareWithThirdParty--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp);
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 16
+	}
+
+	function consulta_17(address thirdPartyRequestor, uint expirationTimestamp) consulta public {
+		// (Requested) ---ShareWithThirdParty--> (Terminated)
+		require(State == StateType.Requested);
+		ShareWithThirdParty(thirdPartyRequestor, expirationTimestamp);
+		assert(!(State == StateType.Terminated));  // Consulta 17
+	}
+
+	function consulta_18() consulta public {
+		// (Requested) ---AcceptSharingRequest--> (Requested)
+		require(State == StateType.Requested);
+		AcceptSharingRequest();
+		assert(!(State == StateType.Requested));  // Consulta 18
+	}
+
+	function consulta_19() consulta public {
+		// (Requested) ---AcceptSharingRequest--> (DocumentReview)
+		require(State == StateType.Requested);
+		AcceptSharingRequest();
+		assert(!(State == StateType.DocumentReview));  // Consulta 19
+	}
+
+	function consulta_20() consulta public {
+		// (Requested) ---AcceptSharingRequest--> (AvailableToShare)
+		require(State == StateType.Requested);
+		AcceptSharingRequest();
+		assert(!(State == StateType.AvailableToShare));  // Consulta 20
+	}
+
+	function consulta_21() consulta public {
+		// (Requested) ---AcceptSharingRequest--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		AcceptSharingRequest();
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 21
+	}
+
+	function consulta_22() consulta public {
+		// (Requested) ---AcceptSharingRequest--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		AcceptSharingRequest();
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 22
+	}
+
+	function consulta_23() consulta public {
+		// (Requested) ---AcceptSharingRequest--> (Terminated)
+		require(State == StateType.Requested);
+		AcceptSharingRequest();
+		assert(!(State == StateType.Terminated));  // Consulta 23
+	}
+
+	function consulta_24() consulta public {
+		// (Requested) ---RejectSharingRequest--> (Requested)
+		require(State == StateType.Requested);
+		RejectSharingRequest();
+		assert(!(State == StateType.Requested));  // Consulta 24
+	}
+
+	function consulta_25() consulta public {
+		// (Requested) ---RejectSharingRequest--> (DocumentReview)
+		require(State == StateType.Requested);
+		RejectSharingRequest();
+		assert(!(State == StateType.DocumentReview));  // Consulta 25
+	}
+
+	function consulta_26() consulta public {
+		// (Requested) ---RejectSharingRequest--> (AvailableToShare)
+		require(State == StateType.Requested);
+		RejectSharingRequest();
+		assert(!(State == StateType.AvailableToShare));  // Consulta 26
+	}
+
+	function consulta_27() consulta public {
+		// (Requested) ---RejectSharingRequest--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		RejectSharingRequest();
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 27
+	}
+
+	function consulta_28() consulta public {
+		// (Requested) ---RejectSharingRequest--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		RejectSharingRequest();
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 28
+	}
+
+	function consulta_29() consulta public {
+		// (Requested) ---RejectSharingRequest--> (Terminated)
+		require(State == StateType.Requested);
+		RejectSharingRequest();
+		assert(!(State == StateType.Terminated));  // Consulta 29
+	}
+
+	function consulta_30() consulta public {
+		// (Requested) ---RequestLockerAccess--> (Requested)
+		require(State == StateType.Requested);
+		RequestLockerAccess();
+		assert(!(State == StateType.Requested));  // Consulta 30
+	}
+
+	function consulta_31() consulta public {
+		// (Requested) ---RequestLockerAccess--> (DocumentReview)
+		require(State == StateType.Requested);
+		RequestLockerAccess();
+		assert(!(State == StateType.DocumentReview));  // Consulta 31
+	}
+
+	function consulta_32() consulta public {
+		// (Requested) ---RequestLockerAccess--> (AvailableToShare)
+		require(State == StateType.Requested);
+		RequestLockerAccess();
+		assert(!(State == StateType.AvailableToShare));  // Consulta 32
+	}
+
+	function consulta_33() consulta public {
+		// (Requested) ---RequestLockerAccess--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		RequestLockerAccess();
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 33
+	}
+
+	function consulta_34() consulta public {
+		// (Requested) ---RequestLockerAccess--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		RequestLockerAccess();
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 34
+	}
+
+	function consulta_35() consulta public {
+		// (Requested) ---RequestLockerAccess--> (Terminated)
+		require(State == StateType.Requested);
+		RequestLockerAccess();
+		assert(!(State == StateType.Terminated));  // Consulta 35
+	}
+
+	function consulta_36() consulta public {
+		// (Requested) ---ReleaseLockerAccess--> (Requested)
+		require(State == StateType.Requested);
+		ReleaseLockerAccess();
+		assert(!(State == StateType.Requested));  // Consulta 36
+	}
+
+	function consulta_37() consulta public {
+		// (Requested) ---ReleaseLockerAccess--> (DocumentReview)
+		require(State == StateType.Requested);
+		ReleaseLockerAccess();
+		assert(!(State == StateType.DocumentReview));  // Consulta 37
+	}
+
+	function consulta_38() consulta public {
+		// (Requested) ---ReleaseLockerAccess--> (AvailableToShare)
+		require(State == StateType.Requested);
+		ReleaseLockerAccess();
+		assert(!(State == StateType.AvailableToShare));  // Consulta 38
+	}
+
+	function consulta_39() consulta public {
+		// (Requested) ---ReleaseLockerAccess--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		ReleaseLockerAccess();
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 39
+	}
+
+	function consulta_40() consulta public {
+		// (Requested) ---ReleaseLockerAccess--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		ReleaseLockerAccess();
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 40
+	}
+
+	function consulta_41() consulta public {
+		// (Requested) ---ReleaseLockerAccess--> (Terminated)
+		require(State == StateType.Requested);
+		ReleaseLockerAccess();
+		assert(!(State == StateType.Terminated));  // Consulta 41
+	}
+
+	function consulta_42() consulta public {
+		// (Requested) ---RevokeAccessFromThirdParty--> (Requested)
+		require(State == StateType.Requested);
+		RevokeAccessFromThirdParty();
+		assert(!(State == StateType.Requested));  // Consulta 42
+	}
+
+	function consulta_43() consulta public {
+		// (Requested) ---RevokeAccessFromThirdParty--> (DocumentReview)
+		require(State == StateType.Requested);
+		RevokeAccessFromThirdParty();
+		assert(!(State == StateType.DocumentReview));  // Consulta 43
+	}
+
+	function consulta_44() consulta public {
+		// (Requested) ---RevokeAccessFromThirdParty--> (AvailableToShare)
+		require(State == StateType.Requested);
+		RevokeAccessFromThirdParty();
+		assert(!(State == StateType.AvailableToShare));  // Consulta 44
+	}
+
+	function consulta_45() consulta public {
+		// (Requested) ---RevokeAccessFromThirdParty--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		RevokeAccessFromThirdParty();
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 45
+	}
+
+	function consulta_46() consulta public {
+		// (Requested) ---RevokeAccessFromThirdParty--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		RevokeAccessFromThirdParty();
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 46
+	}
+
+	function consulta_47() consulta public {
+		// (Requested) ---RevokeAccessFromThirdParty--> (Terminated)
+		require(State == StateType.Requested);
+		RevokeAccessFromThirdParty();
+		assert(!(State == StateType.Terminated));  // Consulta 47
+	}
+
+	function consulta_48() consulta public {
+		// (Requested) ---Terminate--> (Requested)
+		require(State == StateType.Requested);
+		Terminate();
+		assert(!(State == StateType.Requested));  // Consulta 48
+	}
+
+	function consulta_49() consulta public {
+		// (Requested) ---Terminate--> (DocumentReview)
+		require(State == StateType.Requested);
+		Terminate();
+		assert(!(State == StateType.DocumentReview));  // Consulta 49
+	}
+
+	function consulta_50() consulta public {
+		// (Requested) ---Terminate--> (AvailableToShare)
+		require(State == StateType.Requested);
+		Terminate();
+		assert(!(State == StateType.AvailableToShare));  // Consulta 50
+	}
+
+	function consulta_51() consulta public {
+		// (Requested) ---Terminate--> (SharingRequestPending)
+		require(State == StateType.Requested);
+		Terminate();
+		assert(!(State == StateType.SharingRequestPending));  // Consulta 51
+	}
+
+	function consulta_52() consulta public {
+		// (Requested) ---Terminate--> (SharingWithThirdParty)
+		require(State == StateType.Requested);
+		Terminate();
+		assert(!(State == StateType.SharingWithThirdParty));  // Consulta 52
+	}
+
+	function consulta_53() consulta public {
+		// (Requested) ---Terminate--> (Terminated)
+		require(State == StateType.Requested);
+		Terminate();
+		assert(!(State == StateType.Terminated));  // Consulta 53
+	}
+
 	bool consultado = false;
 	modifier consulta { require(!consultado); consultado = true; _; }}

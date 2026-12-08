@@ -225,60 +225,172 @@ contract EscrowVault is Ownable {
 		assert(!(state == State.Closed));  // Consulta 7
 	}
 
-	function consulta_8() consulta public {
-		// (Active) ---enableRefunds--> (Active)
+	function consulta_8(uint256 _amount) consulta public {
+		// (Active) ---withdraw--> (Active)
 		require(state == State.Active);
-		enableRefunds();
+		withdraw(_amount);
 		assert(!(state == State.Active));  // Consulta 8
 	}
 
-	function consulta_9() consulta public {
-		// (Active) ---enableRefunds--> (Refunding)
+	function consulta_9(uint256 _amount) consulta public {
+		// (Active) ---withdraw--> (Refunding)
 		require(state == State.Active);
-		enableRefunds();
+		withdraw(_amount);
 		assert(!(state == State.Refunding));  // Consulta 9
 	}
 
-	function consulta_10() consulta public {
-		// (Active) ---enableRefunds--> (GoalReached)
+	function consulta_10(uint256 _amount) consulta public {
+		// (Active) ---withdraw--> (GoalReached)
 		require(state == State.Active);
-		enableRefunds();
+		withdraw(_amount);
 		assert(!(state == State.GoalReached));  // Consulta 10
 	}
 
-	function consulta_11() consulta public {
-		// (Active) ---enableRefunds--> (Closed)
+	function consulta_11(uint256 _amount) consulta public {
+		// (Active) ---withdraw--> (Closed)
 		require(state == State.Active);
-		enableRefunds();
+		withdraw(_amount);
 		assert(!(state == State.Closed));  // Consulta 11
 	}
 
-	function consulta_12(address newOwner) consulta public {
-		// (Active) ---transferOwnership--> (Active)
+	function consulta_12() consulta public {
+		// (Active) ---withdrawAll--> (Active)
 		require(state == State.Active);
-		transferOwnership(newOwner);
+		withdrawAll();
 		assert(!(state == State.Active));  // Consulta 12
 	}
 
-	function consulta_13(address newOwner) consulta public {
-		// (Active) ---transferOwnership--> (Refunding)
+	function consulta_13() consulta public {
+		// (Active) ---withdrawAll--> (Refunding)
 		require(state == State.Active);
-		transferOwnership(newOwner);
+		withdrawAll();
 		assert(!(state == State.Refunding));  // Consulta 13
 	}
 
-	function consulta_14(address newOwner) consulta public {
-		// (Active) ---transferOwnership--> (GoalReached)
+	function consulta_14() consulta public {
+		// (Active) ---withdrawAll--> (GoalReached)
 		require(state == State.Active);
-		transferOwnership(newOwner);
+		withdrawAll();
 		assert(!(state == State.GoalReached));  // Consulta 14
 	}
 
-	function consulta_15(address newOwner) consulta public {
+	function consulta_15() consulta public {
+		// (Active) ---withdrawAll--> (Closed)
+		require(state == State.Active);
+		withdrawAll();
+		assert(!(state == State.Closed));  // Consulta 15
+	}
+
+	function consulta_16() consulta public {
+		// (Active) ---close--> (Active)
+		require(state == State.Active);
+		close();
+		assert(!(state == State.Active));  // Consulta 16
+	}
+
+	function consulta_17() consulta public {
+		// (Active) ---close--> (Refunding)
+		require(state == State.Active);
+		close();
+		assert(!(state == State.Refunding));  // Consulta 17
+	}
+
+	function consulta_18() consulta public {
+		// (Active) ---close--> (GoalReached)
+		require(state == State.Active);
+		close();
+		assert(!(state == State.GoalReached));  // Consulta 18
+	}
+
+	function consulta_19() consulta public {
+		// (Active) ---close--> (Closed)
+		require(state == State.Active);
+		close();
+		assert(!(state == State.Closed));  // Consulta 19
+	}
+
+	function consulta_20() consulta public {
+		// (Active) ---enableRefunds--> (Active)
+		require(state == State.Active);
+		enableRefunds();
+		assert(!(state == State.Active));  // Consulta 20
+	}
+
+	function consulta_21() consulta public {
+		// (Active) ---enableRefunds--> (Refunding)
+		require(state == State.Active);
+		enableRefunds();
+		assert(!(state == State.Refunding));  // Consulta 21
+	}
+
+	function consulta_22() consulta public {
+		// (Active) ---enableRefunds--> (GoalReached)
+		require(state == State.Active);
+		enableRefunds();
+		assert(!(state == State.GoalReached));  // Consulta 22
+	}
+
+	function consulta_23() consulta public {
+		// (Active) ---enableRefunds--> (Closed)
+		require(state == State.Active);
+		enableRefunds();
+		assert(!(state == State.Closed));  // Consulta 23
+	}
+
+	function consulta_24(address payable investor) consulta public {
+		// (Active) ---refund--> (Active)
+		require(state == State.Active);
+		refund(investor);
+		assert(!(state == State.Active));  // Consulta 24
+	}
+
+	function consulta_25(address payable investor) consulta public {
+		// (Active) ---refund--> (Refunding)
+		require(state == State.Active);
+		refund(investor);
+		assert(!(state == State.Refunding));  // Consulta 25
+	}
+
+	function consulta_26(address payable investor) consulta public {
+		// (Active) ---refund--> (GoalReached)
+		require(state == State.Active);
+		refund(investor);
+		assert(!(state == State.GoalReached));  // Consulta 26
+	}
+
+	function consulta_27(address payable investor) consulta public {
+		// (Active) ---refund--> (Closed)
+		require(state == State.Active);
+		refund(investor);
+		assert(!(state == State.Closed));  // Consulta 27
+	}
+
+	function consulta_28(address newOwner) consulta public {
+		// (Active) ---transferOwnership--> (Active)
+		require(state == State.Active);
+		transferOwnership(newOwner);
+		assert(!(state == State.Active));  // Consulta 28
+	}
+
+	function consulta_29(address newOwner) consulta public {
+		// (Active) ---transferOwnership--> (Refunding)
+		require(state == State.Active);
+		transferOwnership(newOwner);
+		assert(!(state == State.Refunding));  // Consulta 29
+	}
+
+	function consulta_30(address newOwner) consulta public {
+		// (Active) ---transferOwnership--> (GoalReached)
+		require(state == State.Active);
+		transferOwnership(newOwner);
+		assert(!(state == State.GoalReached));  // Consulta 30
+	}
+
+	function consulta_31(address newOwner) consulta public {
 		// (Active) ---transferOwnership--> (Closed)
 		require(state == State.Active);
 		transferOwnership(newOwner);
-		assert(!(state == State.Closed));  // Consulta 15
+		assert(!(state == State.Closed));  // Consulta 31
 	}
 
 	bool consultado = false;
