@@ -18,11 +18,11 @@
 #   epa_chc_300              states_chc_300              idem con 300 s                         ..._chc_300
 #   epa_chc_secuencial       states_chc_secuencial       idem 180 s con PARALELO=1 (control)    ..._chc_secuencial
 #   epa_chc_sin_aislar       states_chc_sin_aislar       180 s sin --aislar-consultas           ..._chc_sin_aislar
-#   epa_chc_echidna          states_chc_echidna          Echidna 5000 seq + CHC 180 s           ..._chc_echidna
-#   epa_echidna              states_echidna              Echidna 5000 seq, podas sintácticas    ..._echidna
+#   epa_chc_echidna          states_chc_echidna          Echidna 5000 tx + CHC 180 s            ..._chc_echidna
+#   epa_echidna              states_echidna              Echidna 5000 tx, podas sintácticas     ..._echidna
 #   epa_chc_explorativo      (no hay)                    CHC 180 s sin podas (linea de base)    ..._chc_explorativo
 #   epa_chc_confirmadas      states_chc_confirmadas      CHC 180 s, podas sintácticas           ..._chc_confirmadas
-#   epa_echidna_confirmadas  states_echidna_confirmadas  Echidna 5000 seq, podas sintácticas    ..._echidna_confirmadas
+#   epa_echidna_confirmadas  states_echidna_confirmadas  Echidna 5000 tx, podas sintácticas     ..._echidna_confirmadas
 #
 # Los modos con podas sintácticas solo usan las opciones que no requieren que el motor pruebe que
 # algo no ocurre (Echidna no puede): en epa, la poda de precondiciones tautológicas; en states, las
@@ -31,8 +31,8 @@
 #
 # Las variables TIMEOUT / PARALELO / SUFIJO / AISLAR / INVARIANTE del entorno se respetan salvo que el
 # modo las fije (p.ej. epa_chc_300 fija TIMEOUT y SUFIJO). INVARIANTE=0|1 pasa o no --usar-invariante
-# (default: 1 en BMC, 0 en CHC). En los modos *_echidna, ECHIDNA_LIMITE=N fija las secuencias de
-# transacciones por consulta (default 5000; si se da, la carpeta es ..._chc_echidna_limiteN) y
+# (default: 1 en BMC, 0 en CHC). En los modos *_echidna, ECHIDNA_LIMITE=N fija las transacciones
+# (no secuencias) por consulta (default 5000; si se da, la carpeta es ..._chc_echidna_limiteN) y
 # ECHIDNA_SEMILLA=N la semilla de Echidna (default 1). BMC_ITERACIONES_CICLOS=N fija las iteraciones
 # con que BMC desenrolla cada ciclo (default 1). DEBUG=1 conserva la carpeta consultas/ al terminar.
 # DESCARTAR_INCIERTAS=1 no explora ni grafica las transiciones sin decidir ([¿?]).

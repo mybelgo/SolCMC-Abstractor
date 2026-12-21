@@ -64,7 +64,7 @@ def generar_abstraccion():
                          + ", ".join(f"{c} ({n})" for c, n in MOTORES.items()))
             if i + 1 >= len(sys.argv) or not sys.argv[i + 1].isdigit():
                 sys.exit(f"--motores: falta el presupuesto después de '{motor}' "
-                         "(segundos para s y b, secuencias de transacciones para e)")
+                         "(segundos para s y b, transacciones para e)")
             motores.append((motor, int(sys.argv[i + 1])))
             i += 2
         if not motores:

@@ -8,7 +8,7 @@
 #   TIMEOUT=N     segundos de timeout para CHC/BMC (default 180).
 #   PARALELO=N    consultas aisladas en simultáneo (default 6; solo con AISLAR=1).
 #   SUFIJO=_x     sufijo extra de la carpeta resultados/<contrato>_<modo><SUFIJO>.
-#   ECHIDNA_LIMITE=N   secuencias de transacciones por consulta de Echidna (default 5000): el
+#   ECHIDNA_LIMITE=N   transacciones (no secuencias) por consulta de Echidna (default 5000): el
 #                      --test-limit de cada invocación (una por consulta con AISLAR=1).
 #                      Solo modos *_echidna; si se da, agrega "_limiteN" a la carpeta.
 #   ECHIDNA_SEMILLA=N  semilla de Echidna, --seed (default 1). Solo con el motor e.

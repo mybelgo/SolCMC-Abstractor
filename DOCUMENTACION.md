@@ -159,7 +159,7 @@ terminar, salvo con `--debug`.
 Los motores de `--motores` se aplican en cascada: cada uno recibe solo las consultas que los
 anteriores dejaron sin decidir. Por defecto se usa `s 180`. Se puede generar una cadena de motores,
 por ejemplo anteponiendo Echidna (`e 5000 s 180`). El número de cada motor es su presupuesto:
-segundos por consulta para CHC y BMC, secuencias de transacciones por consulta para Echidna.
+segundos por consulta para CHC y BMC, transacciones por consulta para Echidna.
 
 | Código | Motor | Puede |
 |---|---|---|
@@ -188,12 +188,16 @@ desde un directorio propio dentro de `consultas/`, borrado al terminar (Echidna 
 `crytic-export/` en el directorio de trabajo).
 Cada `consulta_N` falsificada se confirma y el resto queda sin decidir. El presupuesto
 `--motores e <N>` es el `--test-limit` (`T = N`) de cada invocación. La campaña termina al
-confirmar todas las consultas o al llegar a `T` secuencias; no tiene límite de tiempo, porque
+confirmar todas las consultas o al llegar a `T` transacciones; no tiene límite de tiempo, porque
 Echidna no acepta `--seed` junto con `--timeout`. Con la semilla fija (la constante
 `ECHIDNA_SEMILLA` de `consultador_transiciones.py`, configurable con `--e-semilla`) Echidna confirma las mismas consultas en cada
 corrida. Las que no confirma pasan al motor siguiente.
 
-Sin `--aislar-consultas`, Echidna recibe el lote completo y reparte las `N` secuencias entre las
+`--test-limit` cuenta **transacciones**, no secuencias. Echidna arma secuencias de
+hasta 100 transacciones (`--seq-len`, que no se cambia), así que el presupuesto por defecto de
+5000 transacciones equivale a unas 50 secuencias por consulta, y 50000, a unas 500.
+
+Sin `--aislar-consultas`, Echidna recibe el lote completo y reparte las `N` transacciones entre las
 funciones del lote al azar, así que el presupuesto de cada consulta es menor cuanto mayor es el
 lote. Con `--aislar-consultas`, cada invocación tiene una sola consulta y `N` es su presupuesto.
 
@@ -232,11 +236,11 @@ todos pasan el JSON de precondiciones con `--precondiciones`.
 | `epa_chc_300` | `states_chc_300` | ídem con 300 s |
 | `epa_chc_secuencial` | `states_chc_secuencial` | ídem con 180 s y una consulta a la vez (control del paralelismo) |
 | `epa_chc_sin_aislar` | `states_chc_sin_aislar` | CHC 180 s sin aislar consultas |
-| `epa_chc_echidna` | `states_chc_echidna` | Echidna 5000 secuencias por consulta y después CHC 180 s, ambos aislados y en paralelo |
+| `epa_chc_echidna` | `states_chc_echidna` | Echidna 5000 transacciones por consulta y después CHC 180 s, ambos aislados y en paralelo |
 | `epa_chc_explorativo` | — | CHC 180 s, aislado y en paralelo, sin podas (línea de base) |
-| `epa_echidna` | `states_echidna` | Echidna 5000 secuencias por consulta como único motor, aislado y en paralelo, con podas sintácticas |
+| `epa_echidna` | `states_echidna` | Echidna 5000 transacciones por consulta como único motor, aislado y en paralelo, con podas sintácticas |
 | `epa_chc_confirmadas` | `states_chc_confirmadas` | CHC 180 s, aislado y en paralelo, con podas sintácticas y `--descartar-inciertas` |
-| `epa_echidna_confirmadas` | `states_echidna_confirmadas` | Echidna 5000 secuencias por consulta, aislado y en paralelo, con podas sintácticas y `--descartar-inciertas` |
+| `epa_echidna_confirmadas` | `states_echidna_confirmadas` | Echidna 5000 transacciones por consulta, aislado y en paralelo, con podas sintácticas y `--descartar-inciertas` |
 
 Los modos `epa` exploran desde `init` y usan las cuatro podas de la sección 3.2, salvo
 `epa_chc_explorativo`, que no usa ninguna. Los modos `states` agregan los estados predefinidos y
@@ -266,7 +270,7 @@ Los scripts respetan estas variables de entorno, salvo que el modo las fije (por
 | `TIMEOUT=N` | Segundos por invocación de CHC o BMC. | 180 |
 | `PARALELO=N` | Consultas aisladas en simultáneo. | 6 |
 | `SUFIJO=_x` | Sufijo de la carpeta de resultados. | — |
-| `ECHIDNA_LIMITE=N` | Secuencias de transacciones por consulta de Echidna; si se da, agrega `_limiteN` a la carpeta. | 5000 |
+| `ECHIDNA_LIMITE=N` | Transacciones por consulta de Echidna (`--test-limit`), no secuencias; si se da, agrega `_limiteN` a la carpeta. | 5000 |
 | `ECHIDNA_SEMILLA=N` | Semilla de Echidna (`--e-semilla N`); solo con el motor `e`. | 1 |
 | `BMC_ITERACIONES_CICLOS=N` | Iteraciones con que BMC desenrolla cada ciclo (`--b-iteraciones-ciclos N`); solo con el motor `b`. | 1 |
 | `DEBUG=1` | Pasa `--debug`: conserva `consultas/` al terminar. | 0 |
@@ -306,7 +310,7 @@ python3 programa/generar_abstraccion.py contratos/Stack.sol resultados/Stack_sta
 
 | Flag | Efecto |
 |---|---|
-| `--motores <m1> <n1> <m2> <n2> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su presupuesto: segundos para `s` y `b`, secuencias de transacciones por consulta para `e`. Por defecto, `s 180`. |
+| `--motores <m1> <n1> <m2> <n2> ...` | Motores en cascada (`s`, `b`, `e`), cada uno con su presupuesto: segundos para `s` y `b`, transacciones por consulta para `e` (no secuencias: ver 3.4). Por defecto, `s 180`. |
 | `--generación-explorativa` | Explora desde `init` en lugar de tomar todos los candidatos como estados de partida. |
 | `--buscar-estado-inalcanzable`, `--buscar-habilitación-impedida`, `--buscar-habilitación-obligada`, `--buscar-precondición-tautológica` | Podas (sección 3.2). |
 | `--utilizar-estados-predefinidos` | Usa los estados del JSON pasado como tercer argumento. |

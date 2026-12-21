@@ -169,7 +169,8 @@ def consultar_transiciones_echidna(transiciones_propuestas, ruta_archivo_consult
     """Corre Echidna en modo assertion: una consulta falsificada es una transición
     alcanzable; el resto queda sin decidir (Echidna no puede descartar).
 
-    `secuencias` es el límite de la campaña (--test-limit). Con --aislar-consultas cada
+    `secuencias` es el límite de la campaña (--test-limit), que Echidna cuenta en
+    transacciones, no en secuencias. Con --aislar-consultas cada
     invocación recibe una sola consulta, así que es el presupuesto por consulta."""
     if len(transiciones_propuestas) == 0:
         return {}
