@@ -113,7 +113,7 @@ def generar_abstraccion():
             for e in estados_predefinidos]
 
     registro("Motores: " + " → ".join(
-        f"[{MOTORES[m]}: {p} {'seq' if m == 'e' else 's'}]" for m, p in motores))
+        f"[{MOTORES[m]}: {p} {'txn' if m == 'e' else 's'}]" for m, p in motores))
     if any(m == 'e' for m, _ in motores):
         registro(f"  Semilla de Echidna: {consultador_transiciones.ECHIDNA_SEMILLA}")
     if any(m == 'b' for m, _ in motores):
