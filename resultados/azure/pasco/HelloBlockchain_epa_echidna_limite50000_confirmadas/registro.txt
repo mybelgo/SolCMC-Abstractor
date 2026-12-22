@@ -1,0 +1,90 @@
+
+Ruta archivo contrato: contratos/azure/pasco/HelloBlockchain.sol
+Ruta archivos salidas: resultados/azure/pasco/HelloBlockchain_epa_echidna_limite50000_confirmadas
+
+Precondiciones externas: precondiciones/azure/HelloBlockchain.json
+  SendRequest: State == StateType.Respond
+  SendResponse: State == StateType.Request
+
+Motores: [Echidna: 50000 txn]
+  Semilla de Echidna: 1
+Debug: sí
+Descartar inciertas: sí
+Generación explorativa: sí
+Buscar estado inalcanzable: no
+Buscar habilitación obligada: no
+Buscar habilitación impedida: no
+Buscar precondición tautológica: sí
+Aislar consultas: sí
+  Consultas aisladas en paralelo: 6
+Usar invariante: no
+Utilizar estados predefinidos: no
+
+Funciones encontradas:
+ Función: SendRequest(uint requestMessageCode)
+ Precondición: ((State == StateType.Respond))
+
+ Función: SendResponse(uint responseMessageCode)
+ Precondición: ((State == StateType.Request))
+
+Explorando desde (init)
+ Explorando mediante ---_constructor_-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (SendRequest(requestMessageCode)-SendResponse(responseMessageCode))
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> (SendResponse(responseMessageCode))
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_--> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (init) ---_constructor_[¿?]--> ()
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 1.4966158866882324
+
+Explorando desde (SendRequest(requestMessageCode))
+ Explorando mediante ---SendRequest-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest[¿?]--> (SendRequest(requestMessageCode)-SendResponse(responseMessageCode))
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest--> (SendResponse(responseMessageCode))
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest[¿?]--> (SendRequest(requestMessageCode))
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (SendRequest(requestMessageCode)) ---SendRequest[¿?]--> ()
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 1.4822511672973633
+
+Explorando desde (SendResponse(responseMessageCode))
+ Explorando mediante ---SendResponse-->
+ Consultando transiciones
+      Consultas aisladas: (4 consultas)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse[¿?]--> (SendRequest(requestMessageCode)-SendResponse(responseMessageCode))
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse[¿?]--> (SendResponse(responseMessageCode))
+        (0 confirmadas, 1 sin decidir)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse--> (SendRequest(requestMessageCode))
+        (1 confirmadas, 0 sin decidir)
+      Echidna: (1 consultas)
+        (SendResponse(responseMessageCode)) ---SendResponse[¿?]--> ()
+        (0 confirmadas, 1 sin decidir)
+        (1 confirmadas, 0 descartadas, 3 sin decidir)
+      Tiempo consultando: 1.482201099395752
+
+
+Tiempo (segundos): 4.461788177490234
+Transiciones sin decidir descartadas: 9
+Digrafo guardado en resultados/azure/pasco/HelloBlockchain_epa_echidna_limite50000_confirmadas/abstraccion.dot[.pdf]
