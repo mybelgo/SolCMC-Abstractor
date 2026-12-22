@@ -70,8 +70,10 @@ DIFICILES = set()
 # Sufijo de carpeta de resultados -> (modo, motor).
 _SUFIJOS = {
     "_epa_chc_confirmadas": ("epa", "chc_confirmadas"),
+    "_epa_echidna_limite50000_confirmadas": ("epa", "echidna_limite50000_confirmadas"),
     "_epa_echidna_confirmadas": ("epa", "echidna_confirmadas"),
     "_states_chc_confirmadas": ("states", "chc_confirmadas"),
+    "_states_echidna_limite50000_confirmadas": ("states", "echidna_limite50000_confirmadas"),
     "_states_echidna_confirmadas": ("states", "echidna_confirmadas"),
     "_epa_bmc": ("epa", "bmc"),
     "_epa_chc_secuencial": ("epa", "chc_secuencial"),
@@ -104,6 +106,7 @@ TITULOS = {
     "chc_explorativo": "CHC 180 (explorativo)",
     "chc_confirmadas": "CHC 180 (confirmadas)",
     "echidna_confirmadas": "Echidna (confirmadas)",
+    "echidna_limite50000_confirmadas": "Echidna 50k (confirmadas)",
 }
 
 # Escenarios de RESUMEN.md: (título, motores, modos). Cada variante se compara contra PASCo.
@@ -116,7 +119,8 @@ ESCENARIOS = [
     ("CHC, CHC secuencial y CHC sin aislar", ["chc", "chc_secuencial", "chc_sin_aislar"],
      ("epa", "states")),
     ("CHC y CHC explorativo", ["chc", "chc_explorativo"], ("epa",)),
-    ("CHC confirmadas y Echidna confirmadas", ["chc_confirmadas", "echidna_confirmadas"],
+    ("CHC confirmadas, Echidna confirmadas y Echidna 50k confirmadas",
+     ["chc_confirmadas", "echidna_confirmadas", "echidna_limite50000_confirmadas"],
      ("epa", "states")),
 ]
 
@@ -448,7 +452,7 @@ def main():
     # Tabla de tiempos: todos los contratos, con o sin contraparte.
     motores = ("bmc", "chc_echidna", "chc_echidna_limite50000", "chc", "chc_300",
                "chc_secuencial", "chc_sin_aislar", "chc_explorativo", "chc_confirmadas",
-               "echidna_confirmadas")
+               "echidna_confirmadas", "echidna_limite50000_confirmadas")
     md.append("## Tiempos (s)")
     md.append("")
     md.append("| Benchmark | Modo | Contrato | " + " | ".join(TITULOS[m] for m in motores) + " |")
